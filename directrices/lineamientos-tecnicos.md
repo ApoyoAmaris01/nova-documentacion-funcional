@@ -1,15 +1,16 @@
 # Lineamientos técnicos para los documentos funcionales NOVA
 
-Versión 1.0 · 04/12/2026. Reúne los lineamientos técnicos que un documento funcional debe respetar al describir datos, seguridad, integraciones, fechas y requisitos no funcionales. Es una guía para redactar y revisar; no sustituye las decisiones del Arquitecto de software ni del administrador de base de datos, que prevalecen cuando las hay.
+Versión 1.1 · 04/12/2026. Reúne los lineamientos técnicos que un documento funcional debe respetar al describir datos, seguridad, integraciones, fechas y requisitos no funcionales. Es una guía para redactar y revisar; no sustituye las decisiones del Arquitecto de software ni del administrador de base de datos, que prevalecen cuando las hay.
 
 ## 1. Modelo de datos
 
-- Se sigue `estandar-datos-nova.md`: nombres en plural y `snake_case`, prefijos `ms_`, `cat_`, `config_` y `h_`, claves foráneas con el nombre completo de la tabla más `_id`, tipos de SQL Server, bloque de auditoría `creado_por`, `creado_el`, `actualizado_por` y `actualizado_el`, restricciones nombradas `PK_`, `FK_`, `UQ_`, `IX_` y `CK_`.
+- Se sigue `estandar-datos-nova.md`, que incorpora los acuerdos del DBA del 04/12/2026 (sección 13 de ese estándar): nombres en plural y `snake_case`; prefijos `ms_` (o `m_`), `cat_`, `config_` y `h_` (o `hs_`), con un mismo largo de prefijo en todo el modelo; un esquema por módulo; claves foráneas con la tabla referenciada en singular sin prefijo más `_id` (`auditoria_id`); tipo de PK según el volumen (`SMALLINT`, `INT`, `BIGINT`); tipos de SQL Server; auditoría `creado_por` (`BIGINT`), `creado_el` (`DATETIME2(3)`, UTC), `actualizado_por` y `actualizado_el`, con solo `creado_por` y `creado_el` en las `h_` de solo inserción; restricciones nombradas `PK_`, `FK_`, `UQ_`, `IX_` y `CK_`; índice en toda clave foránea; reglas del funcional como `check`.
+- Las listas de valores siguen la regla `check` o tabla `cat_` del estándar (13.2). Las referencias a otros módulos llevan el tipo de la PK del dueño. El actor de un proceso automático es una cuenta de servicio de Seguridad.
 - Los estados de flujo tienen su propio catálogo, separado del estado técnico activo o inactivo; las transiciones se validan en la aplicación.
 - Nada derivable se almacena: los indicadores y descripciones calculables se obtienen con vistas.
 - Las referencias a datos de otro sistema son lógicas (por identificador) y no claves foráneas físicas entre bases; se documentan en una tabla de referencias externas con propietario y estado del contrato.
 - Nulabilidad funcional y física se distinguen: un dato exigido solo al enviar, aprobar o cerrar puede ser nulo antes y se valida en la transición.
-- Si un módulo toma otra convención (por ejemplo la del documento de Vales), la diferencia se registra en el Anexo B y la decide el administrador de base de datos.
+- Si un módulo toma otra convención (por ejemplo la de Calidad o la del documento de Vales), la diferencia se registra en el Anexo B y la decide el administrador de base de datos.
 
 ## 2. Seguridad y autorización
 

@@ -25,13 +25,13 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Sistema de origen (SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías o SHO).
 - **Dominio:** BC03.
 - **Pantallas:** ninguna; el resultado se ve en P01 Bandeja de ACR.
-- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17.
+- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18.
 - **Precondiciones:** el origen está activo en el catálogo; el contrato común incluye los ocho campos obligatorios.
 - **Flujo principal:**
   1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable.
   2. El sistema valida que existan los ocho campos obligatorios (sistema de origen, referencia, título, descripción, clasificación, unidad operativa, área responsable y reportante) y que el sistema de origen exista.
   3. El sistema busca la pareja sistema de origen y referencia de origen.
-  4. El sistema crea el expediente con el código `ACR-AAAA-NNN`, fecha de gatillado igual a la fecha actual en Lima y fecha límite igual a la fecha de gatillado más el plazo del origen.
+  4. El sistema crea el expediente con el código `ACR-AAAA-NNN` según RN-ACR-IO-18, fecha de gatillado igual a la fecha actual en Lima y fecha límite igual a la fecha de gatillado más el plazo del origen.
   5. Si el contrato trae responsable, el sistema deja el expediente En elaboración y registra "Responsable recibido del hallazgo"; si no, lo deja Pendiente de asignación y registra "ACR gatillado automáticamente sin responsable".
   6. El sistema registra el historial "ACR gatillado automáticamente" con la referencia de origen.
   7. El sistema avisa al responsable (si lo hay) o al Coordinador ACR del origen.
@@ -55,18 +55,18 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Coordinador ACR de origen, Coordinador ACR global, Responsable del ACR, Responsable de acción, Coordinador evaluador.
 - **Dominio:** BC01.
 - **Pantallas:** P01 Bandeja de ACR.
-- **Reglas:** RN-ACR-20, RN-ACR-28, RN-ACR-29, RN-ACR-31, RN-ACR-SA-16, RN-ACR-SA-19.
+- **Reglas:** RN-ACR-20, RN-ACR-28, RN-ACR-29, RN-ACR-31, RN-ACR-32, RN-ACR-SA-16, RN-ACR-SA-19.
 - **Precondiciones:** el usuario tiene un perfil efectivo.
 - **Flujo principal:**
   1. El actor abre "Bandeja de ACR" en el menú Gestión de casos (para el Responsable del ACR el título es "Mis ACR").
-  2. El sistema muestra el perfil ("<nombre> · <perfil>"), las tarjetas de resumen (Pendientes de asignación, Pendientes de aprobación, En ejecución y Cerrados; para perfiles que no son coordinadores, Mis pendientes en lugar de Pendientes de asignación) y el formulario de búsqueda.
+  2. El sistema muestra el perfil ("<nombre> · <perfil>"), las tarjetas de resumen pulsables (Pendientes de asignación, Pendientes de aprobación, En ejecución y Cerrados; para los perfiles que no son Coordinador ACR, Mis pendientes en lugar de Pendientes de asignación, según RN-ACR-32) y el formulario de búsqueda.
   3. El sistema aplica el filtro inicial: el origen del Coordinador ACR; para el resto, el estado Mis pendientes.
   4. El sistema lista los casos visibles con ID ACR, fecha de gatillado, fecha de vencimiento y estado del plazo, caso de origen, sistema de origen, área responsable y unidad, responsable del ACR, estado, avance, adherencia y el botón de acceso.
   5. El actor filtra por Buscar ACR (código, asunto u origen, sin distinguir mayúsculas ni tildes), Sistema de origen, Estado (incluye Mis pendientes) y Responsable del ACR, y pulsa Buscar.
   6. El actor pulsa el botón de acceso: Asignar, Revisar propuesta, Elaborar ACR o Ver ACR, según su rol y el estado del caso.
 - **Flujos alternativos:**
   - FA-01 Limpiar filtros. El sistema restablece el filtro inicial del perfil.
-  - FA-02 Tarjeta de resumen. Al pulsar una tarjeta el sistema filtra por ese estado.
+  - FA-02 Tarjeta de resumen. Al pulsar una tarjeta el sistema filtra por ese estado; la tarjeta Mis pendientes aplica los criterios de RN-ACR-32.
   - FA-03 Cambio de tamaño de página. El actor elige 5 u 8 casos por página.
   - FA-04 Coordinador ACR global. El sistema muestra todos los orígenes, con el aviso "Alcance operativo global por validar".
 - **Flujos de excepción:**
@@ -78,7 +78,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 
 #### CU-ACR-03 · Exportar la bandeja a Excel
 
-- **Actor:** Coordinador ACR de origen, Coordinador ACR global, Responsable del ACR, Coordinador evaluador.
+- **Actor:** Coordinador ACR de origen, Coordinador ACR global, Responsable del ACR, Responsable de acción, Coordinador evaluador.
 - **Dominio:** BC01.
 - **Pantallas:** P01 Bandeja de ACR.
 - **Reglas:** RN-ACR-SA-24, RN-ACR-SA-27, RN-ACR-28.
@@ -87,7 +87,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   1. El actor pulsa "Exportar a Excel".
   2. El sistema genera un archivo con una fila por cada caso que cumple el filtro vigente y las 17 columnas definidas en RN-ACR-SA-24, incluidas Fecha de cierre y Cumplimiento del plazo de presentación.
   3. El navegador descarga el archivo y el sistema informa "Bandeja exportada a Excel".
-- **Flujos alternativos:** FA-01 Con filtros activos, el archivo contiene solo los casos filtrados.
+- **Flujos alternativos:** FA-01 Con filtros activos, el archivo contiene solo los casos filtrados. FA-02 El archivo nunca contiene expedientes que el perfil del actor no ve en su bandeja (RN-ACR-28); el Responsable de acción exporta solo los expedientes con plan aprobado y acciones asignadas a él.
 - **Flujos de excepción:** FE-01 Sin casos, el botón Exportar a Excel está deshabilitado.
 - **Postcondiciones:** se descarga un archivo; no se modifica ningún dato.
 - **Entidades involucradas:** Expediente ACR.

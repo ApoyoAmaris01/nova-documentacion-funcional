@@ -44,6 +44,11 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-01-10 | RN-ACR-IO-05 | Un contrato con contexto de SHO (agente, GES, riesgo, fechas) | El origen envía el caso a otro sistema distinto de SHO | Los datos de SHO no son campos obligatorios para los demás orígenes |
 | CA-ACR-01-11 | RN-ACR-IO-07 | Un caso gatillado el 03/12/2026 de un origen con plazo de 7 días | Se crea el expediente | La fecha límite es el 10/12/2026 |
 | CA-ACR-01-12 | RN-ACR-IO-17 | Un caso recibido a las 23:30 hora de Lima | Se crea el expediente | La fecha de gatillado es la fecha de Lima y el instante se guarda en UTC |
+| CA-ACR-01-13 | RN-ACR-IO-18 | El último expediente creado en 2026 es `ACR-2026-014` | Se recibe un caso de cualquier origen en 2026 | El expediente nuevo es `ACR-2026-015` |
+| CA-ACR-01-14 | RN-ACR-IO-18 | El primer caso recibido el 01/01/2027 hora de Lima | Se crea el expediente | El código es `ACR-2027-001` |
+| CA-ACR-01-15 | RN-ACR-IO-18 | El último expediente del año es `ACR-2026-999` | Se recibe otro caso | El código es `ACR-2026-1000` y el caso no se rechaza |
+| CA-ACR-01-16 | RN-ACR-IO-18, RN-ACR-IO-01 | Un expediente ya vinculado a la pareja origen y referencia | El origen reenvía el mismo contrato | No se asigna un número nuevo y el siguiente caso toma el número que correspondía |
+| CA-ACR-01-17 | RN-ACR-IO-18 | Dos casos de orígenes distintos que llegan a la vez | Se crean los expedientes | Cada uno recibe un código distinto y consecutivo |
 
 ### CU-ACR-02 · Consultar la bandeja de ACR
 
@@ -60,12 +65,21 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-02-09 | RN-ACR-20 | Un expediente con fecha límite pasada y sin envío | Se consulta la bandeja | El estado del plazo es Vencido y se muestra la marca Vencido |
 | CA-ACR-02-10 | RN-ACR-20 | Un primer envío el día de la fecha límite | Se consulta la bandeja | El estado del plazo es Presentado en plazo |
 | CA-ACR-02-11 | RN-ACR-20 | Un primer envío un día después de la fecha límite | Se consulta la bandeja | El estado del plazo es Presentado fuera de plazo |
-| CA-ACR-02-12 | RN-ACR-20 | Un origen sin plazo parametrizado | Se consulta la bandeja | El estado del plazo es Plazo por definir |
+| CA-ACR-02-12 | RN-ACR-20 | Un expediente Vencido porque no tiene primer envío y su fecha límite pasó | El Responsable del ACR envía la propuesta | El estado del plazo pasa de Vencido a Presentado fuera de plazo |
 | CA-ACR-02-13 | RN-ACR-SA-16 | Un plan con una de dos acciones completadas | Se consulta la bandeja | El avance es 50 % y el expediente sigue En ejecución |
 | CA-ACR-02-14 | RN-ACR-SA-19 | Un plan sin acciones con fecha compromiso anterior al corte | Se consulta la bandeja | La adherencia muestra "No aplica" |
 | CA-ACR-02-15 | RN-ACR-28 | Un perfil sin expedientes en su ámbito | Abre la bandeja | Se muestra "Aún no hay casos" |
 | CA-ACR-02-16 | RN-ACR-28 | Un filtro sin resultados | Pulsa Buscar | Se muestra "No encontramos casos" y el botón Limpiar filtros |
 | CA-ACR-02-17 | RN-ACR-31 | Un usuario con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local | Abre la bandeja y Mis pendientes | Ve los expedientes de Calidad y las evidencias del nivel Local, como la unión de sus perfiles |
+| CA-ACR-02-18 | RN-ACR-32 | Un Coordinador ACR con un expediente Pendiente de asignación y otro En ejecución sin avisos | Filtra por Mis pendientes | Ve solo el expediente Pendiente de asignación |
+| CA-ACR-02-19 | RN-ACR-32 | Un Coordinador ACR con un expediente En ejecución con una reprogramación pendiente de evaluar | Filtra por Mis pendientes | Ve ese expediente |
+| CA-ACR-02-20 | RN-ACR-32, RN-ACR-20 | Un Coordinador ACR con un expediente sin primer envío y con fecha límite pasada | Filtra por Mis pendientes | Ve ese expediente |
+| CA-ACR-02-21 | RN-ACR-32 | Un Responsable del ACR con un expediente En elaboración y otro Pendiente de aprobación que él envió | Filtra por Mis pendientes | Ve solo el expediente En elaboración |
+| CA-ACR-02-22 | RN-ACR-32 | Un Responsable de acción cuya única acción en un expediente En ejecución está Completada | Filtra por Mis pendientes | No ve ese expediente |
+| CA-ACR-02-23 | RN-ACR-32 | Un Coordinador evaluador Local con una evidencia Pendiente de revisión en nivel Local de una acción que no es suya | Filtra por Mis pendientes | Ve ese expediente |
+| CA-ACR-02-24 | RN-ACR-32 | El Coordinador ACR global | Abre la bandeja y filtra por Mis pendientes | Ve la tarjeta Pendientes de asignación y la lista de Mis pendientes vacía |
+| CA-ACR-02-25 | RN-ACR-32 | Un Responsable de acción | Abre la bandeja | La primera tarjeta es Mis pendientes y al pulsarla se filtra por ese criterio |
+| CA-ACR-02-26 | RN-ACR-32 | Un Coordinador ACR de SIGTASA Calidad | Abre la bandeja | La primera tarjeta es Pendientes de asignación y la lista Estado incluye Mis pendientes |
 
 ### CU-ACR-03 · Exportar la bandeja a Excel
 
@@ -78,6 +92,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-03-05 | RN-ACR-SA-27 | Cuatro expedientes de un origen: dos Presentado en plazo, uno Presentado fuera de plazo y uno Vencido | Se calcula el indicador por origen | Presentados en plazo es 50 % |
 | CA-ACR-03-06 | RN-ACR-SA-27 | Dos expedientes Cerrados con 6 y 10 días entre el gatillado y el cierre | Se calcula el tiempo hasta el cierre | El valor es 8 días y no hay una meta asociada |
 | CA-ACR-03-07 | RN-ACR-SA-27 | Planes aprobados con 10 acciones, 4 Completadas | Se calcula el porcentaje de acciones con evidencia aprobada | El valor es 40 % y coincide con el avance consolidado |
+| CA-ACR-03-08 | RN-ACR-SA-24, RN-ACR-28 | Un Responsable de acción con acciones en un expediente En ejecución, y otros expedientes del origen donde no tiene acciones | Pulsa "Exportar a Excel" | El archivo contiene solo el expediente donde tiene acciones, con las 17 columnas |
 
 ### CU-ACR-04 · Asignar o reasignar al Responsable del ACR
 
@@ -200,6 +215,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-12-01 | RN-ACR-SA-23 | Un Responsable de acción con dos acciones en seguimiento y una completada | Abre Mis pendientes | Los contadores muestran 2 en seguimiento y 1 completada |
 | CA-ACR-12-02 | RN-ACR-SA-23 | Un Coordinador evaluador Local | Abre el menú | La pantalla se llama "Evidencias por revisar" y no tiene el filtro Mostrar |
 | CA-ACR-12-03 | RN-ACR-SA-23 | El filtro Origen = SHO | Aplica el filtro | Solo se listan acciones de SHO |
+| CA-ACR-12-07 | RN-ACR-SA-23, RN-ACR-32 | Un Responsable de acción en la pantalla Mis pendientes | Pulsa un contador | No se aplica ningún filtro: los contadores son informativos |
 | CA-ACR-12-04 | RN-ACR-30 | Un Coordinador ACR con un caso por asignar | Abre las notificaciones | Aparece "Nuevo ACR por asignar" con el botón Abrir |
 | CA-ACR-12-05 | RN-ACR-30 | Un Responsable de acción con una evidencia observada | Abre las notificaciones | Aparece "Evidencia observada" |
 | CA-ACR-12-06 | RN-ACR-30 | Un perfil sin tareas | Abre las notificaciones | Se muestra "Este perfil no tiene avisos pendientes." |
@@ -331,9 +347,11 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 
 | Escenario | Regla | Dado | Cuando | Entonces |
 |---|---|---|---|---|
-| CA-ACR-22-01 | RN-ACR-IO-11 | Un caso derivado por Auditorías con referencia HAL-2026-049 | Auditorías consulta por la referencia | Recibe el código ACR, el responsable, el estado, el plan, las evidencias y los resultados |
+| CA-ACR-22-01 | RN-ACR-IO-11 | Un caso derivado por Auditorías con referencia HAL-2026-049 | Auditorías consulta por la referencia | Recibe el código ACR, el responsable, el estado, las causas raíz, el plan, las evidencias y los resultados |
 | CA-ACR-22-02 | RN-ACR-IO-11 | Una referencia sin expediente | El origen consulta | Recibe que no existe un ACR para esa referencia |
 | CA-ACR-22-03 | RN-ACR-IO-05 | Una consulta del origen | El módulo responde | No devuelve datos propios del origen que el módulo no conserva |
+| CA-ACR-22-04 | RN-ACR-IO-11, RN-ACR-IO-12 | Un expediente de SIGTASA SSOMA con el plan aprobado, referencia SSO-2026-042 | SIGTASA SSOMA consulta por el código del evento | Recibe el estado, las causas raíz, el plan y el avance y cumplimiento de las acciones; el expediente no se cierra por esa consulta |
+| CA-ACR-22-05 | RN-ACR-IO-11 | Un expediente de SIGTASA SSOMA aún sin el plan aprobado | SIGTASA SSOMA consulta por el código del evento | Recibe el estado y la lista de causas raíz vacía |
 
 ### Reglas transversales
 

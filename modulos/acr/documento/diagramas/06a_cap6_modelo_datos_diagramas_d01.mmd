@@ -1,25 +1,24 @@
 erDiagram
-  cat_acr_origenes ||--o{ ms_acr_expedientes : "origina N expedientes"
-  cat_acr_estados_expediente ||--o{ ms_acr_expedientes : "clasifica N expedientes"
-  ms_acr_expedientes ||--|| ms_acr_analisis : "tiene un análisis"
-  ms_acr_expedientes ||--o| ms_acr_contextos_origen : "tiene un contexto"
-  ms_acr_expedientes ||--o{ h_acr_asignaciones : "registra N asignaciones"
-  ms_acr_expedientes ||--o{ h_acr_envios_propuestas : "registra N envíos"
-  h_acr_envios_propuestas ||--o| h_acr_decisiones_propuestas : "recibe una decisión"
-  ms_acr_expedientes ||--o{ h_acr_eventos_expediente : "registra N eventos"
-  ms_acr_expedientes ||--o| ms_acr_programaciones_eficacia : "tiene una programación (Calidad)"
-  ms_acr_programaciones_eficacia ||--o{ h_acr_programaciones_eficacia_cambios : "conserva N cambios"
-  ms_acr_expedientes {
-    bigint id PK
+  cat_origenes ||--o{ ms_expedientes : "origina N expedientes"
+  cat_estados_expediente ||--o{ ms_expedientes : "clasifica N expedientes"
+  ms_expedientes ||--|| ms_analisis : "tiene un análisis"
+  ms_expedientes ||--o| ms_contextos_origen : "tiene un contexto"
+  ms_expedientes ||--o{ h_asignaciones : "registra N asignaciones"
+  ms_expedientes ||--o{ h_envios_propuestas : "registra N envíos"
+  h_envios_propuestas ||--o| h_decisiones_propuestas : "recibe una decisión"
+  ms_expedientes ||--o{ h_eventos_expediente : "registra N eventos"
+  ms_expedientes ||--o| ms_programaciones_eficacia : "tiene una programación (Calidad)"
+  ms_programaciones_eficacia ||--o{ h_programaciones_eficacia_cambios : "conserva N cambios"
+  ms_expedientes {
+    int id PK
     varchar codigo UK
-    smallint cat_acr_origenes_id FK
+    smallint origen_id FK
     varchar referencia_origen UK
-    smallint cat_acr_estados_expediente_id FK
-    int responsable_id
+    smallint estado_expediente_id FK
+    bigint responsable_id
     date fecha_gatillado
-    date fecha_limite
   }
-  ms_acr_analisis {
-    bigint id PK
-    bigint ms_acr_expedientes_id UK
+  ms_analisis {
+    int id PK
+    int expediente_id UK
   }

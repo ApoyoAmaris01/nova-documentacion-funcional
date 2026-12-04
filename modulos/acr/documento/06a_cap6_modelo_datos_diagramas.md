@@ -6,22 +6,22 @@ Este capítulo es el modelo lógico propuesto del módulo. Sigue los lineamiento
 
 | Tema | Convención | Fuente |
 |---|---|---|
-| Motor | Azure SQL (SQL Server). El módulo usa un esquema propio dentro de la base de la gerencia; el nombre del esquema lo define el administrador de base de datos. | ACR-FE Q3; ESTÁNDAR DATOS NOVA §3 |
-| Nombres de tablas | Plural, minúsculas, `snake_case`, con el prefijo de clasificación: `ms_` maestras y registros principales, `cat_` catálogos, `config_` relaciones de configuración, `h_` históricos, decisiones, envíos e instantáneas. Todas las tablas del módulo llevan además la marca `acr_`. | ESTÁNDAR DATOS NOVA §4.1; DEF. ANALISTA 03/12/2026 |
-| Nombres de columnas | `snake_case`, descriptivos, sin abreviaturas ambiguas. Booleanos con `bit` y prefijo `es_`, `tiene_` o `ind_`. | ESTÁNDAR DATOS NOVA §4.2 |
-| Claves foráneas de negocio | Nombre completo de la tabla referenciada más `_id`, por ejemplo `ms_acr_expedientes_id`. Si hay dos relaciones con la misma tabla se añade un calificador. | ESTÁNDAR DATOS NOVA §4.2 |
-| Identificadores | `bigint` en maestras, registros de negocio e históricos; `smallint` en catálogos propios. | ESTÁNDAR DATOS NOVA §5 |
-| Referencias a personas | `int`, referencia lógica a `ms_usuarios.id` de Seguridad NOVA. No es una FK física entre bases. | ESTÁNDAR DATOS NOVA §5, §9 |
+| Motor y esquema | Azure SQL (SQL Server). El módulo usa el esquema `acr`, propuesto por este documento y confirmado por el administrador de base de datos (B-29). Las tablas se escriben `acr.ms_expedientes`; el documento las cita sin esquema. | ACR-FE Q3; ESTÁNDAR DATOS NOVA §13.1; DEF. ANALISTA 04/12/2026 |
+| Nombres de tablas | Plural, minúsculas, `snake_case`, con el prefijo de clasificación: `ms_` maestras y registros principales, `cat_` catálogos, `config_` relaciones de configuración, `h_` históricos, decisiones, envíos e instantáneas. El largo del prefijo es único en el modelo (`ms_` y `h_`). El esquema `acr` identifica el módulo, por lo que los nombres de tabla no llevan marca propia. | ESTÁNDAR DATOS NOVA §4.1, §13.1; DEF. ANALISTA 04/12/2026 |
+| Nombres de columnas | `snake_case`, descriptivos, sin abreviaturas ambiguas y sin nombres genéricos como `fecha`, `tipo` o `texto`. Booleanos con `bit` y prefijo `es_`, `tiene_` o `ind_`; el prefijo `ind_` no se usa en columnas que no sean booleanas. | ESTÁNDAR DATOS NOVA §4.2, §13 |
+| Claves foráneas de negocio | Nombre de la tabla referenciada en singular y sin su prefijo, más `_id`, por ejemplo `expediente_id` y `estado_expediente_id`. Si hay dos relaciones con la misma tabla se añade un calificador, por ejemplo `causa_nodo_efecto_id`. | ESTÁNDAR DATOS NOVA §4.2; acuerdo DBA 04/12/2026 |
+| Identificadores | `smallint` en catálogos, con `id` fijo y sin `IDENTITY`; `int` en maestras, configuración y los históricos de volumen moderado; `bigint` en los históricos de eventos, de integración y de evidencias. Las claves foráneas llevan el tipo de la clave que referencian. El volumen que lo justifica está en 6.3. | ESTÁNDAR DATOS NOVA §13.3; DEF. ANALISTA 04/12/2026 |
+| Referencias a personas | `bigint`, referencia lógica a `seguridad.ms_usuario.id` de Seguridad NOVA. No es una FK física entre bases. | ESTÁNDAR DATOS NOVA §5, §9, §13.4 |
 | Fechas | `date` para fechas sin hora; `datetime2(3)` para marcas de tiempo. Las marcas de tiempo se guardan en UTC y se muestran en la hora de Lima. | ESTÁNDAR DATOS NOVA §5; ACR-FE Q19 |
-| Auditoría | Toda tabla propia lleva `creado_por int NOT NULL`, `creado_el datetime2(3) NOT NULL DEFAULT SYSDATETIME()`, `actualizado_por int NULL` y `actualizado_el datetime2(3) NULL`. Ambas columnas de actualización son nulas hasta la primera modificación real. | ESTÁNDAR DATOS NOVA §6.1 |
+| Auditoría | Toda tabla propia lleva `creado_por bigint NOT NULL` y `creado_el datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME()`. Las tablas que se modifican llevan además `actualizado_por bigint NULL` y `actualizado_el datetime2(3) NULL`, nulas hasta la primera modificación real. El actor de un proceso automático es una cuenta de servicio de Seguridad (B-31). | ESTÁNDAR DATOS NOVA §6.1, §13.5 |
 | Auditoría condicional | El módulo no usa `autorizado_*` porque la aprobación del plan es un hecho de negocio con sus propias columnas, ni `eliminado_*` porque no hay eliminación lógica: los registros del historial no se eliminan y los datos editables se reemplazan antes de la aprobación. | ESTÁNDAR DATOS NOVA §6.2 |
-| Restricciones | Nombres explícitos: `PK_<tabla>`, `FK_<tabla_hija>_<tabla_destino>`, `UQ_<tabla>_<atributos>`, `IX_<tabla>_<atributos>`, `CK_<tabla>_<condición>`. | ESTÁNDAR DATOS NOVA §7 |
+| Restricciones | Nombres explícitos: `PK_<tabla>`, `FK_<tabla_hija>_<tabla_padre>`, `UQ_<tabla>_<columna>`, `IX_<tabla>_<columna>`, `CK_<tabla>_<columna>`. Toda clave foránea lleva un índice. Las reglas de una sola fila se declaran como `check`; las que cruzan filas o tablas se validan en la aplicación. | ESTÁNDAR DATOS NOVA §7, §13 |
 | Eliminación | Sin borrado en cascada. | ESTÁNDAR DATOS NOVA §7 |
-| Históricos | Las tablas `h_` conservan los cuatro campos de auditoría comunes y no se reescriben una vez emitido el hecho que registran. | ESTÁNDAR DATOS NOVA §6.3 |
-| Estados | Cada estado de flujo tiene su catálogo propio, separado del estado técnico activo o inactivo. La validación de transiciones se hace en la aplicación. | ESTÁNDAR DATOS NOVA §8 |
-| Zona horaria | El default `SYSDATETIME()` devuelve UTC en Azure SQL. | ACR-FE Q19; ESTÁNDAR DATOS NOVA §6.1 |
+| Históricos | Las tablas `h_` no se reescriben una vez emitido el hecho que registran. Las de solo inserción llevan dos columnas de auditoría; las tres que cambian de estado (`h_evidencias_versiones`, `h_reprogramaciones` y `h_retornos_origen`) conservan las cuatro (B-35). | ESTÁNDAR DATOS NOVA §6.3 |
+| Estados y listas de valores | Cada estado de flujo tiene su catálogo propio, separado del estado técnico activo o inactivo. Las listas con atributos o que se muestran en pantalla son catálogos `cat_`; las cerradas y cortas son restricciones `check` con códigos en mayúsculas. La validación de transiciones se hace en la aplicación. | ESTÁNDAR DATOS NOVA §8, §13.2 |
+| Zona horaria | El default `SYSUTCDATETIME()` guarda la marca en UTC; la hora de Lima se calcula al mostrar. | ACR-FE Q19; ESTÁNDAR DATOS NOVA §6.1 |
 
-Diferencia con la guía de documento funcional de Vales: esa guía propone claves `INT IDENTITY`, `DATETIME2` y prefijos de clave `estado_id`. Este modelo aplica el estándar de datos de NOVA del repositorio, que prevalece para el módulo ACR; la diferencia está registrada en el Anexo B.
+Diferencia con SIGTASA Calidad y con la guía de Vales: Calidad usa claves foráneas con el nombre completo de la tabla, referencias de usuario `int` y cuatro campos de auditoría en todas las `h_`; este modelo aplica los acuerdos del administrador de base de datos del 04/12/2026. La diferencia está registrada en el Anexo B (B-14).
 
 ## 6.1 Diagramas entidad-relación por dominio
 
@@ -31,79 +31,78 @@ Notación: los diagramas usan pata de gallo. `||` significa uno y solo uno, `o|`
 
 ```mermaid
 erDiagram
-  cat_acr_origenes ||--o{ ms_acr_expedientes : "origina N expedientes"
-  cat_acr_estados_expediente ||--o{ ms_acr_expedientes : "clasifica N expedientes"
-  ms_acr_expedientes ||--|| ms_acr_analisis : "tiene un análisis"
-  ms_acr_expedientes ||--o| ms_acr_contextos_origen : "tiene un contexto"
-  ms_acr_expedientes ||--o{ h_acr_asignaciones : "registra N asignaciones"
-  ms_acr_expedientes ||--o{ h_acr_envios_propuestas : "registra N envíos"
-  h_acr_envios_propuestas ||--o| h_acr_decisiones_propuestas : "recibe una decisión"
-  ms_acr_expedientes ||--o{ h_acr_eventos_expediente : "registra N eventos"
-  ms_acr_expedientes ||--o| ms_acr_programaciones_eficacia : "tiene una programación (Calidad)"
-  ms_acr_programaciones_eficacia ||--o{ h_acr_programaciones_eficacia_cambios : "conserva N cambios"
-  ms_acr_expedientes {
-    bigint id PK
+  cat_origenes ||--o{ ms_expedientes : "origina N expedientes"
+  cat_estados_expediente ||--o{ ms_expedientes : "clasifica N expedientes"
+  ms_expedientes ||--|| ms_analisis : "tiene un análisis"
+  ms_expedientes ||--o| ms_contextos_origen : "tiene un contexto"
+  ms_expedientes ||--o{ h_asignaciones : "registra N asignaciones"
+  ms_expedientes ||--o{ h_envios_propuestas : "registra N envíos"
+  h_envios_propuestas ||--o| h_decisiones_propuestas : "recibe una decisión"
+  ms_expedientes ||--o{ h_eventos_expediente : "registra N eventos"
+  ms_expedientes ||--o| ms_programaciones_eficacia : "tiene una programación (Calidad)"
+  ms_programaciones_eficacia ||--o{ h_programaciones_eficacia_cambios : "conserva N cambios"
+  ms_expedientes {
+    int id PK
     varchar codigo UK
-    smallint cat_acr_origenes_id FK
+    smallint origen_id FK
     varchar referencia_origen UK
-    smallint cat_acr_estados_expediente_id FK
-    int responsable_id
+    smallint estado_expediente_id FK
+    bigint responsable_id
     date fecha_gatillado
-    date fecha_limite
   }
-  ms_acr_analisis {
-    bigint id PK
-    bigint ms_acr_expedientes_id UK
+  ms_analisis {
+    int id PK
+    int expediente_id UK
   }
 ```
 
-Texto de apoyo: el expediente pertenece a un origen y a un estado; tiene un análisis, un contexto de origen opcional y una programación de eficacia solo en SIGTASA Calidad; registra asignaciones, envíos, decisiones y eventos del historial. La pareja `cat_acr_origenes_id` más `referencia_origen` es única (UK1).
+Texto de apoyo: el expediente pertenece a un origen y a un estado; tiene un análisis, un contexto de origen opcional y una programación de eficacia solo en SIGTASA Calidad; registra asignaciones, envíos, decisiones y eventos del historial. La pareja `origen_id` más `referencia_origen` es única (UK1).
 
 ### 6.1.2 BC01 Expediente ACR, figura (b): análisis, mapa de causas y causas raíz
 
 ```mermaid
 erDiagram
-  ms_acr_analisis ||--o{ config_acr_analisis_integrantes : "tiene N integrantes"
-  ms_acr_expedientes ||--o{ ms_acr_causas_nodos : "tiene N porqués"
-  ms_acr_causas_nodos ||--o{ config_acr_causas_relaciones : "es efecto de N conexiones"
-  ms_acr_causas_nodos ||--o{ config_acr_causas_relaciones : "es explicación de N conexiones"
-  ms_acr_causas_nodos ||--o| ms_acr_causas_raiz : "origina una causa raíz"
-  ms_acr_expedientes ||--o{ ms_acr_causas_raiz : "tiene N causas raíz"
-  ms_acr_causas_raiz ||--o{ config_acr_causas_medidas : "marca N medidas"
-  cat_acr_medidas_cero_fallas ||--o{ config_acr_causas_medidas : "se marca en N causas"
-  cat_acr_estados_validacion_causa ||--o{ ms_acr_causas_raiz : "clasifica N causas"
-  ms_acr_expedientes ||--o{ ms_acr_documentos : "tiene N documentos"
-  ms_acr_causas_raiz ||--o{ ms_acr_documentos : "respalda con N documentos"
+  ms_analisis ||--o{ config_analisis_integrantes : "tiene N integrantes"
+  ms_expedientes ||--o{ ms_causas_nodos : "tiene N porqués"
+  ms_causas_nodos ||--o{ config_causas_relaciones : "es efecto de N conexiones"
+  ms_causas_nodos ||--o{ config_causas_relaciones : "es explicación de N conexiones"
+  ms_causas_nodos ||--o| ms_causas_raiz : "origina una causa raíz"
+  ms_expedientes ||--o{ ms_causas_raiz : "tiene N causas raíz"
+  ms_causas_raiz ||--o{ config_causas_medidas : "marca N medidas"
+  cat_medidas_cero_fallas ||--o{ config_causas_medidas : "se marca en N causas"
+  cat_estados_validacion_causa ||--o{ ms_causas_raiz : "clasifica N causas"
+  ms_expedientes ||--o{ ms_documentos : "tiene N documentos"
+  ms_causas_raiz ||--o{ ms_documentos : "respalda con N documentos"
 ```
 
 ### 6.1.3 BC02 Seguimiento de acciones
 
 ```mermaid
 erDiagram
-  ms_acr_expedientes ||--o{ ms_acr_acciones : "tiene N acciones"
-  ms_acr_causas_raiz ||--o{ ms_acr_acciones : "se trata con N acciones"
-  cat_acr_tipos_accion ||--o{ ms_acr_acciones : "clasifica N acciones"
-  cat_acr_plazos_accion ||--o{ ms_acr_acciones : "clasifica N acciones"
-  cat_acr_tipos_control_sho ||--o{ ms_acr_acciones : "clasifica N acciones SHO"
-  ms_acr_acciones ||--o| ms_acr_controles_sho : "genera un control (SHO)"
-  ms_acr_acciones ||--o{ ms_acr_evidencias : "tiene N evidencias"
-  cat_acr_estados_evidencia ||--o{ ms_acr_evidencias : "clasifica N evidencias"
-  ms_acr_evidencias ||--|{ h_acr_evidencias_versiones : "tiene N versiones"
-  h_acr_evidencias_versiones ||--o{ h_acr_evidencias_decisiones : "recibe N decisiones"
-  cat_acr_niveles_revision ||--o{ h_acr_evidencias_decisiones : "se aplica en N decisiones"
-  ms_acr_acciones ||--o{ h_acr_reprogramaciones : "tiene N reprogramaciones"
-  cat_acr_estados_reprogramacion ||--o{ h_acr_reprogramaciones : "clasifica N solicitudes"
+  ms_expedientes ||--o{ ms_acciones : "tiene N acciones"
+  ms_causas_raiz ||--o{ ms_acciones : "se trata con N acciones"
+  cat_tipos_accion ||--o{ ms_acciones : "clasifica N acciones"
+  cat_plazos_accion ||--o{ ms_acciones : "clasifica N acciones"
+  cat_tipos_control_sho ||--o{ ms_acciones : "clasifica N acciones SHO"
+  ms_acciones ||--o| ms_controles_sho : "genera un control (SHO)"
+  ms_acciones ||--o{ ms_evidencias : "tiene N evidencias"
+  cat_estados_evidencia ||--o{ ms_evidencias : "clasifica N evidencias"
+  ms_evidencias ||--|{ h_evidencias_versiones : "tiene N versiones"
+  h_evidencias_versiones ||--o{ h_evidencias_decisiones : "recibe N decisiones"
+  cat_niveles_revision ||--o{ h_evidencias_decisiones : "se aplica en N decisiones"
+  ms_acciones ||--o{ h_reprogramaciones : "tiene N reprogramaciones"
+  cat_estados_reprogramacion ||--o{ h_reprogramaciones : "clasifica N solicitudes"
 ```
 
 ### 6.1.4 BC03 Integración con orígenes
 
 ```mermaid
 erDiagram
-  cat_acr_origenes ||--|{ config_acr_origenes_niveles_revision : "define N niveles"
-  cat_acr_niveles_revision ||--o{ config_acr_origenes_niveles_revision : "se usa en N orígenes"
-  cat_acr_origenes ||--o{ h_acr_casos_recibidos : "envía N casos"
-  ms_acr_expedientes ||--o{ h_acr_casos_recibidos : "recibe N reenvíos"
-  ms_acr_expedientes ||--o| h_acr_retornos_origen : "genera un retorno"
+  cat_origenes ||--|{ config_origenes_niveles_revision : "define N niveles"
+  cat_niveles_revision ||--o{ config_origenes_niveles_revision : "se usa en N orígenes"
+  cat_origenes ||--o{ h_casos_recibidos : "envía N casos"
+  ms_expedientes ||--o{ h_casos_recibidos : "recibe N reenvíos"
+  ms_expedientes ||--o| h_retornos_origen : "genera un retorno"
 ```
 
 ## 6.2 Diagrama de clases de las entidades del capítulo 3

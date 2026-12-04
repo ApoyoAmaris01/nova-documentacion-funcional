@@ -128,12 +128,13 @@ flowchart TB
 - **Dominios que participan:** SIGTASA SSOMA, SIGTASA Auditorías, BC03, BC01.
 - **Disparador:** SIGTASA SSOMA gestiona un incidente o accidente que requiere ACR. [BITÁCORA SSO-02]
 - **Secuencia de operaciones:**
-  1. SIGTASA SSOMA comunica el evento a SIGTASA Auditorías, que mantiene el vínculo con el evento original.
-  2. SIGTASA Auditorías gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen.
+  1. El evento que requiere ACR genera en SIGTASA Auditorías un hallazgo clasificado como No Conformidad Mayor bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente). El hallazgo conserva el vínculo con el evento original.
+  2. SIGTASA Auditorías, mediante su flujo de tratamiento de hallazgos, gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen y el código del evento como referencia de origen.
   3. El módulo crea el expediente con el sistema de origen SIGTASA SSOMA y lo asigna al Coordinador ACR de SIGTASA SSOMA.
-  4. Al cerrar el expediente, el resultado retorna vinculado al evento de incidente o accidente para el informe.
-  5. El cierre del evento de incidente o accidente lo realiza SIGTASA SSOMA cuando están completos las acciones y el informe.
-- **Datos intercambiados:** contrato común y resultado de cierre vinculado al evento.
+  4. SIGTASA SSOMA consulta el ACR asociado al evento por el código del evento: estado, avance, causas raíz del análisis aprobado, plan y avance y cumplimiento de las acciones.
+  5. Al cerrar el expediente, el resultado retorna vinculado al evento de incidente o accidente para el informe.
+  6. El Informe de Investigación lo elabora SIGTASA SSOMA para el enfoque de Seguridad y Salud en el Trabajo; en Medio Ambiente se mantiene el flujo de Lecciones Aprendidas del origen. SIGTASA SSOMA cierra el evento cuando están completos las acciones y el informe.
+- **Datos intercambiados:** contrato común, consulta del ACR asociado al evento y resultado de cierre vinculado al evento.
 - **Reglas que aplica:** RN-ACR-IO-12, RN-ACR-IO-14, RN-ACR-IO-09, RN-ACR-26.
 
 ### CU-CD-ACR-06 · Designar y consultar la eficacia según el origen
@@ -225,9 +226,10 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 
 | Aspecto | Definición | Fuente |
 |---|---|---|
-| Gatillador | Incidente o accidente gestionado en SIGTASA SSOMA, que llega al módulo por SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen. No se incorporan gatilladores nuevos desde SALVA ni Gestor IPERC. | BITÁCORA SSO-02, SSO-06; DEF. ANALISTA 03/12/2026 |
+| Gatillador | Incidente o accidente gestionado en SIGTASA SSOMA que requiere ACR. Genera en SIGTASA Auditorías un hallazgo No Conformidad Mayor bajo ISO 45001 o ISO 14001, y Auditorías gatilla el ACR con SIGTASA SSOMA como sistema de origen. No se incorporan gatilladores nuevos desde SALVA ni Gestor IPERC. | BITÁCORA SSO-02, SSO-06; DEF. ANALISTA 03/12/2026 y 04/12/2026 |
 | Referencia de origen | Código del evento, por ejemplo `SSO-2026-042` | HTML V14 |
-| Contexto que viaja | Datos del Anexo de incidentes y accidentes cuando la clasificación es Incidente o accidente | HTML V14 |
+| Contexto que viaja | Ningún campo de contexto propio confirmado. El código del evento viaja como referencia de origen. El Anexo de incidentes y accidentes no se transmite en esta versión: lo ingresa el Responsable del ACR (B-37). | DEF. ANALISTA 04/12/2026 |
+| Consulta desde el origen | SIGTASA SSOMA consulta el ACR asociado al evento según RN-ACR-IO-11. La integración directa de SIGTASA SSOMA con el módulo es backlog (BK-03). | DEF. ANALISTA 04/12/2026 |
 | Responsable | Asignado por el Coordinador ACR de SIGTASA SSOMA | HTML V14 |
 | Niveles de revisión de evidencias | Un nivel: Revisión SSOMA | HTML V14 |
 | Retorno al cerrar | Resultado del tratamiento vinculado al evento de incidente o accidente para el informe de investigación. No se duplica en el módulo la elaboración de datos generales, investigación, alerta ni lecciones aprendidas del origen. | BITÁCORA SSO-04 |

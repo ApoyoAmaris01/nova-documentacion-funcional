@@ -1,4 +1,4 @@
-#### cat_acr_estados_expediente
+#### cat_estados_expediente
 
 - **Propósito:** estados de flujo del expediente, separados del estado técnico. Datos iniciales: 1 assign Pendiente de asignación; 2 draft En elaboración; 3 review Pendiente de aprobación; 4 observed Observado; 5 running En ejecución; 6 closed Cerrado. [HTML V14] [ESTÁNDAR DATOS NOVA §8]
 
@@ -9,11 +9,11 @@
 | nombre | nvarchar(100) | No | No | No | | Nombre visible |
 | es_terminal | bit | No | No | No | Default 0 | Indica estado sin transiciones de salida |
 
-- **Restricciones:** `PK_cat_acr_estados_expediente (id)`; `UQ_cat_acr_estados_expediente_codigo`; `CK_cat_acr_estados_expediente_actualizacion`.
+- **Restricciones:** `PK_cat_estados_expediente (id)`; `UQ_cat_estados_expediente_codigo`; `CK_cat_estados_expediente_actualizacion`.
 
 ### 6.3.2 BC02 · Seguimiento de acciones
 
-#### cat_acr_tipos_accion
+#### cat_tipos_accion
 
 - **Propósito:** tipos de acción. Datos iniciales: 1 Correctiva; 2 Preventiva; 3 Mejoramiento. [HTML V14]
 
@@ -23,9 +23,9 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código |
 | nombre | nvarchar(100) | No | No | No | | Nombre |
 
-- **Restricciones:** `PK_cat_acr_tipos_accion (id)`; `UQ_cat_acr_tipos_accion_codigo`; `CK_cat_acr_tipos_accion_actualizacion`.
+- **Restricciones:** `PK_cat_tipos_accion (id)`; `UQ_cat_tipos_accion_codigo`; `CK_cat_tipos_accion_actualizacion`.
 
-#### cat_acr_plazos_accion
+#### cat_plazos_accion
 
 - **Propósito:** clasificación manual del plazo de la acción. Datos iniciales: 1 Corto; 2 Mediano; 3 Largo. No se calcula. [BITÁCORA TR-06]
 
@@ -35,9 +35,9 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código |
 | nombre | nvarchar(100) | No | No | No | | Nombre |
 
-- **Restricciones:** `PK_cat_acr_plazos_accion (id)`; `UQ_cat_acr_plazos_accion_codigo`; `CK_cat_acr_plazos_accion_actualizacion`.
+- **Restricciones:** `PK_cat_plazos_accion (id)`; `UQ_cat_plazos_accion_codigo`; `CK_cat_plazos_accion_actualizacion`.
 
-#### cat_acr_tipos_control_sho
+#### cat_tipos_control_sho
 
 - **Propósito:** tipos de control de SHO. Datos iniciales: 1 EPP; 2 Administrativo; 3 Ingeniería; 4 Sustitución; 5 Eliminación. [HTML V14]
 
@@ -47,9 +47,9 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código |
 | nombre | nvarchar(100) | No | No | No | | Nombre |
 
-- **Restricciones:** `PK_cat_acr_tipos_control_sho (id)`; `UQ_cat_acr_tipos_control_sho_codigo`; `CK_cat_acr_tipos_control_sho_actualizacion`.
+- **Restricciones:** `PK_cat_tipos_control_sho (id)`; `UQ_cat_tipos_control_sho_codigo`; `CK_cat_tipos_control_sho_actualizacion`.
 
-#### cat_acr_estados_evidencia
+#### cat_estados_evidencia
 
 - **Propósito:** estados de la evidencia. Datos iniciales: 1 draft En preparación; 2 review Pendiente de revisión; 3 observed Observada; 4 approved Aprobada; 5 presented Presentada. [HTML V14]
 
@@ -59,9 +59,9 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código técnico |
 | nombre | nvarchar(100) | No | No | No | | Nombre visible |
 
-- **Restricciones:** `PK_cat_acr_estados_evidencia (id)`; `UQ_cat_acr_estados_evidencia_codigo`; `CK_cat_acr_estados_evidencia_actualizacion`.
+- **Restricciones:** `PK_cat_estados_evidencia (id)`; `UQ_cat_estados_evidencia_codigo`; `CK_cat_estados_evidencia_actualizacion`.
 
-#### cat_acr_estados_reprogramacion
+#### cat_estados_reprogramacion
 
 - **Propósito:** estados de la solicitud de reprogramación. Datos iniciales: 1 pending; 2 approved; 3 rejected; 4 cancelled.
 
@@ -71,77 +71,79 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código técnico |
 | nombre | nvarchar(100) | No | No | No | | Nombre visible |
 
-- **Restricciones:** `PK_cat_acr_estados_reprogramacion (id)`; `UQ_cat_acr_estados_reprogramacion_codigo`; `CK_cat_acr_estados_reprogramacion_actualizacion`.
+- **Restricciones:** `PK_cat_estados_reprogramacion (id)`; `UQ_cat_estados_reprogramacion_codigo`; `CK_cat_estados_reprogramacion_actualizacion`.
 
-#### ms_acr_acciones
+#### ms_acciones
 
 - **Propósito:** acciones del plan. Equivalente AS-IS: tabla del plan de acción del formato ACR y acciones de cada origen.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
-| id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_expedientes_id | bigint | No | UK1 | No | FK a `ms_acr_expedientes` | Expediente |
+| id | int | Sí | No | No | | Identificador interno |
+| expediente_id | int | No | UK1 | No | FK a `ms_expedientes` | Expediente |
 | numero_accion | smallint | No | UK1 | No | Consecutivo desde 1 | Número de acción en el expediente |
-| ms_acr_causas_raiz_id | bigint | No | No | No | FK a `ms_acr_causas_raiz` | Causa que trata |
+| causa_raiz_id | int | No | No | No | FK a `ms_causas_raiz` | Causa que trata |
 | nombre | nvarchar(220) | No | No | No | No vacío | Descripción de la acción |
-| cat_acr_plazos_accion_id | smallint | No | No | No | FK | Plazo de acción |
-| cat_acr_tipos_accion_id | smallint | No | No | No | FK | Tipo de acción |
-| cat_acr_tipos_control_sho_id | smallint | No | No | Sí | FK; obligatorio si el origen es SHO | Tipo de control |
-| responsable_id | int | No | No | No | Referencia lógica a `ms_usuarios.id` | Responsable de la acción |
+| plazo_accion_id | smallint | No | No | No | FK | Plazo de acción |
+| tipo_accion_id | smallint | No | No | No | FK | Tipo de acción |
+| tipo_control_sho_id | smallint | No | No | Sí | FK; obligatorio si el origen es SHO | Tipo de control |
+| responsable_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Responsable de la acción |
 | fecha_inicio | date | No | No | Sí | Obligatoria si el origen es SHO; menor o igual a la fecha compromiso cuando existe; se completa con la fecha de la primera carga de evidencia | Fecha de inicio |
 | fecha_compromiso | date | No | No | No | | Fecha compromiso vigente |
 | fecha_compromiso_original | date | No | No | Sí | Obligatorio desde la aprobación; no cambia después | Fecha compromiso original |
 | es_finalizada | bit | No | No | No | Default 0 | Estado Finalizado; En proceso si es 0 |
 
-- **Restricciones:** `PK_ms_acr_acciones (id)`; `UQ_ms_acr_acciones_ms_acr_expedientes_id_numero_accion`; `FK_ms_acr_acciones_ms_acr_expedientes`; `FK_ms_acr_acciones_ms_acr_causas_raiz`; `FK_ms_acr_acciones_cat_acr_plazos_accion`; `FK_ms_acr_acciones_cat_acr_tipos_accion`; `FK_ms_acr_acciones_cat_acr_tipos_control_sho`; `CK_ms_acr_acciones_fechas (fecha_inicio IS NULL OR fecha_inicio <= fecha_compromiso)`; `CK_ms_acr_acciones_actualizacion`.
-- **Índices:** `IX_ms_acr_acciones_responsable_id (responsable_id, es_finalizada)` para Mis pendientes; `IX_ms_acr_acciones_ms_acr_causas_raiz_id (ms_acr_causas_raiz_id)`.
+- **Restricciones:** `PK_ms_acciones (id)`; `UQ_ms_acciones_expediente_id_numero_accion`; `FK_ms_acciones_ms_expedientes`; `FK_ms_acciones_ms_causas_raiz`; `FK_ms_acciones_cat_plazos_accion`; `FK_ms_acciones_cat_tipos_accion`; `FK_ms_acciones_cat_tipos_control_sho`; `CK_ms_acciones_numero_accion (numero_accion >= 1)`; `CK_ms_acciones_fechas (fecha_inicio IS NULL OR fecha_inicio <= fecha_compromiso)`; `CK_ms_acciones_actualizacion`.
+- **Índices:** `IX_ms_acciones_responsable_id (responsable_id, es_finalizada)` para Mis pendientes; `IX_ms_acciones_causa_raiz_id (causa_raiz_id)`; `IX_ms_acciones_plazo_accion_id (plazo_accion_id)`; `IX_ms_acciones_tipo_accion_id (tipo_accion_id)`; `IX_ms_acciones_tipo_control_sho_id (tipo_control_sho_id)`.
 
-#### ms_acr_controles_sho
+#### ms_controles_sho
 
 - **Propósito:** control vinculado al Registro de Controles de SHO.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
-| id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_acciones_id | bigint | No | Sí | No | FK a `ms_acr_acciones`; solo origen SHO | Acción |
+| id | int | Sí | No | No | | Identificador interno |
+| accion_id | int | No | Sí | No | FK a `ms_acciones`; solo origen SHO | Acción |
 | codigo_control | nvarchar(60) | No | Sí | No | Formato `CTRL-<código ACR>-<n>` | Identificador del control |
-| cat_acr_tipos_control_sho_id | smallint | No | No | No | FK | Tipo de control copiado de la acción |
+| tipo_control_sho_id | smallint | No | No | No | FK | Tipo de control copiado de la acción |
 
-- **Restricciones:** `PK_ms_acr_controles_sho (id)`; `UQ_ms_acr_controles_sho_ms_acr_acciones_id`; `UQ_ms_acr_controles_sho_codigo_control`; `FK_ms_acr_controles_sho_ms_acr_acciones`; `FK_ms_acr_controles_sho_cat_acr_tipos_control_sho`; `CK_ms_acr_controles_sho_actualizacion`.
+- **Restricciones:** `PK_ms_controles_sho (id)`; `UQ_ms_controles_sho_accion_id`; `UQ_ms_controles_sho_codigo_control`; `FK_ms_controles_sho_ms_acciones`; `FK_ms_controles_sho_cat_tipos_control_sho`; `CK_ms_controles_sho_actualizacion`.
+- **Índices:** `IX_ms_controles_sho_tipo_control_sho_id (tipo_control_sho_id)`.
 
-#### ms_acr_evidencias
+#### ms_evidencias
 
 - **Propósito:** evidencia de una acción. Equivalente AS-IS: evidencias del origen.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
-| id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_acciones_id | bigint | No | No | No | FK a `ms_acr_acciones` | Acción |
+| id | int | Sí | No | No | | Identificador interno |
+| accion_id | int | No | No | No | FK a `ms_acciones` | Acción |
 | titulo | nvarchar(1000) | No | No | No | No vacío | Descripción de la evidencia |
-| cat_acr_estados_evidencia_id | smallint | No | No | No | FK | Estado |
+| estado_evidencia_id | smallint | No | No | No | FK | Estado |
 | nivel_actual | smallint | No | No | Sí | Solo si está Pendiente de revisión; posición del nivel | Nivel actual de revisión |
 
-- **Restricciones:** `PK_ms_acr_evidencias (id)`; `FK_ms_acr_evidencias_ms_acr_acciones`; `FK_ms_acr_evidencias_cat_acr_estados_evidencia`; `CK_ms_acr_evidencias_nivel (nivel_actual IS NULL OR nivel_actual >= 1)`; `CK_ms_acr_evidencias_actualizacion`.
-- **Índices:** `IX_ms_acr_evidencias_ms_acr_acciones_id (ms_acr_acciones_id, cat_acr_estados_evidencia_id)`.
+- **Restricciones:** `PK_ms_evidencias (id)`; `FK_ms_evidencias_ms_acciones`; `FK_ms_evidencias_cat_estados_evidencia`; `CK_ms_evidencias_nivel (nivel_actual IS NULL OR nivel_actual >= 1)`; `CK_ms_evidencias_nivel_estado (nivel_actual IS NULL OR estado_evidencia_id = 2)`; `CK_ms_evidencias_actualizacion`.
+- **Índices:** `IX_ms_evidencias_accion_id (accion_id, estado_evidencia_id)`; `IX_ms_evidencias_estado_evidencia_id (estado_evidencia_id)`.
 
-#### h_acr_evidencias_versiones
+#### h_evidencias_versiones
 
-- **Propósito:** versiones de una evidencia. Inmutable una vez enviada.
+- **Propósito:** versiones de una evidencia. Inmutable una vez enviada. Conserva los cuatro campos de auditoría porque la versión cambia de estado antes de enviarse (B-35).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_evidencias_id | bigint | No | UK1 | No | FK a `ms_acr_evidencias` | Evidencia |
+| evidencia_id | int | No | UK1 | No | FK a `ms_evidencias` | Evidencia |
 | numero_version | smallint | No | UK1 | No | Consecutivo desde 1 | Número de versión |
 | nombre_archivo | nvarchar(200) | No | No | No | No vacío | Archivo |
 | descripcion | nvarchar(1000) | No | No | No | No vacío | Descripción |
 | fecha_carga | date | No | No | No | | Fecha de carga |
 | fecha_envio | date | No | No | Sí | Nulo en preparación | Fecha de envío |
-| cat_acr_estados_evidencia_id | smallint | No | No | No | FK | Estado de la versión |
+| estado_evidencia_id | smallint | No | No | No | FK | Estado de la versión |
 
-- **Restricciones:** `PK_h_acr_evidencias_versiones (id)`; `UQ_h_acr_evidencias_versiones_ms_acr_evidencias_id_numero_version`; `FK_h_acr_evidencias_versiones_ms_acr_evidencias`; `FK_h_acr_evidencias_versiones_cat_acr_estados_evidencia`; `CK_h_acr_evidencias_versiones_actualizacion`.
+- **Restricciones:** `PK_h_evidencias_versiones (id)`; `UQ_h_evidencias_versiones_evidencia_id_numero_version`; `FK_h_evidencias_versiones_ms_evidencias`; `FK_h_evidencias_versiones_cat_estados_evidencia`; `CK_h_evidencias_versiones_numero_version (numero_version >= 1)`; `CK_h_evidencias_versiones_actualizacion`.
+- **Índices:** `IX_h_evidencias_versiones_estado_evidencia_id (estado_evidencia_id)`.
 
-#### cat_acr_niveles_revision
+#### cat_niveles_revision
 
 - **Propósito:** nombres de los niveles de revisión. Datos iniciales: 1 Local; 2 Corporativa; 3 Revisión SSOMA; 4 Higiene Ocupacional. [HTML V14]
 
@@ -151,50 +153,52 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código |
 | nombre | nvarchar(100) | No | No | No | | Nombre |
 
-- **Restricciones:** `PK_cat_acr_niveles_revision (id)`; `UQ_cat_acr_niveles_revision_codigo`; `CK_cat_acr_niveles_revision_actualizacion`.
+- **Restricciones:** `PK_cat_niveles_revision (id)`; `UQ_cat_niveles_revision_codigo`; `CK_cat_niveles_revision_actualizacion`.
 
-#### h_acr_evidencias_decisiones
+#### h_evidencias_decisiones
 
 - **Propósito:** decisiones de los evaluadores sobre una versión.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
-| h_acr_evidencias_versiones_id | bigint | No | No | No | FK a `h_acr_evidencias_versiones` | Versión |
-| cat_acr_niveles_revision_id | smallint | No | No | No | FK | Nivel en que se decide |
-| ind_decision | nvarchar(20) | No | No | No | `CK`: Aprobada, Observada | Decisión |
-| evaluador_id | int | No | No | No | Distinto del responsable de la acción | Evaluador |
-| fecha | date | No | No | No | | Fecha |
+| evidencia_version_id | bigint | No | No | No | FK a `h_evidencias_versiones` | Versión |
+| nivel_revision_id | smallint | No | No | No | FK | Nivel en que se decide |
+| decision_evidencia | nvarchar(20) | No | No | No | `CK`: `APROBADA` (Aprobada), `OBSERVADA` (Observada) | Decisión |
+| evaluador_id | bigint | No | No | No | Distinto del responsable de la acción | Evaluador |
+| fecha_decision | date | No | No | No | | Fecha |
 | comentario | nvarchar(600) | No | No | Sí | Obligatorio si Observada | Comentario |
 
-- **Restricciones:** `PK_h_acr_evidencias_decisiones (id)`; `FK_h_acr_evidencias_decisiones_h_acr_evidencias_versiones`; `FK_h_acr_evidencias_decisiones_cat_acr_niveles_revision`; `CK_h_acr_evidencias_decisiones_decision`; `CK_h_acr_evidencias_decisiones_comentario (ind_decision <> 'Observada' OR comentario IS NOT NULL)`; `CK_h_acr_evidencias_decisiones_actualizacion`.
-- **Índices:** `IX_h_acr_evidencias_decisiones_h_acr_evidencias_versiones_id (h_acr_evidencias_versiones_id, id)`.
+- **Restricciones:** `PK_h_evidencias_decisiones (id)`; `FK_h_evidencias_decisiones_h_evidencias_versiones`; `FK_h_evidencias_decisiones_cat_niveles_revision`; `CK_h_evidencias_decisiones_decision_evidencia`; `CK_h_evidencias_decisiones_comentario (decision_evidencia <> 'OBSERVADA' OR comentario IS NOT NULL)`.
+- **Auditoría:** tabla de solo inserción; lleva únicamente `creado_por` y `creado_el`.
+- **Índices:** `IX_h_evidencias_decisiones_evidencia_version_id (evidencia_version_id, id)`; `IX_h_evidencias_decisiones_nivel_revision_id (nivel_revision_id)`.
 
-#### h_acr_reprogramaciones
+#### h_reprogramaciones
 
-- **Propósito:** solicitudes de reprogramación y sus decisiones.
+- **Propósito:** solicitudes de reprogramación y sus decisiones. Conserva los cuatro campos de auditoría porque la solicitud pendiente cambia de estado al decidirse (B-35).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
-| id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_acciones_id | bigint | No | No | No | FK a `ms_acr_acciones` | Acción |
-| cat_acr_estados_reprogramacion_id | smallint | No | No | No | FK | Estado |
+| id | int | Sí | No | No | | Identificador interno |
+| accion_id | int | No | No | No | FK a `ms_acciones` | Acción |
+| estado_reprogramacion_id | smallint | No | No | No | FK | Estado |
 | fecha_vigente_previa | date | No | No | No | | Fecha vigente al solicitar |
 | fecha_propuesta | date | No | No | No | Posterior a la fecha vigente previa | Fecha propuesta |
 | motivo | nvarchar(600) | No | No | No | No vacío | Motivo y sustento |
 | nombre_archivo_sustento | nvarchar(200) | No | No | Sí | | Archivo de sustento |
-| solicitante_id | int | No | No | No | Referencia lógica a `ms_usuarios.id` | Solicitante |
+| solicitante_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Solicitante |
 | fecha_solicitud | date | No | No | No | | Fecha de solicitud |
-| evaluador_id | int | No | No | Sí | Distinto del solicitante | Evaluador |
+| evaluador_id | bigint | No | No | Sí | Distinto del solicitante | Evaluador |
 | fecha_decision | date | No | No | Sí | | Fecha de decisión |
 | fecha_aprobada | date | No | No | Sí | Posterior a la vigente previa si se aprueba | Fecha aprobada |
 | comentario_decision | nvarchar(600) | No | No | Sí | Obligatorio al decidir | Comentario |
 
-- **Restricciones:** `PK_h_acr_reprogramaciones (id)`; `FK_h_acr_reprogramaciones_ms_acr_acciones`; `FK_h_acr_reprogramaciones_cat_acr_estados_reprogramacion`; `CK_h_acr_reprogramaciones_fechas (fecha_propuesta > fecha_vigente_previa)`; `CK_h_acr_reprogramaciones_actualizacion`. La unicidad de una solicitud pendiente por acción se declara como índice único filtrado: `UQ_h_acr_reprogramaciones_ms_acr_acciones_id_pendiente (ms_acr_acciones_id) WHERE cat_acr_estados_reprogramacion_id = 1`.
+- **Restricciones:** `PK_h_reprogramaciones (id)`; `FK_h_reprogramaciones_ms_acciones`; `FK_h_reprogramaciones_cat_estados_reprogramacion`; `CK_h_reprogramaciones_fechas (fecha_propuesta > fecha_vigente_previa)`; `CK_h_reprogramaciones_fecha_aprobada (fecha_aprobada IS NULL OR fecha_aprobada > fecha_vigente_previa)`; `CK_h_reprogramaciones_comentario (estado_reprogramacion_id NOT IN (2, 3) OR comentario_decision IS NOT NULL)`; `CK_h_reprogramaciones_actualizacion`. La unicidad de una solicitud pendiente por acción se declara como índice único filtrado: `UQ_h_reprogramaciones_accion_id_pendiente (accion_id) WHERE estado_reprogramacion_id = 1`.
+- **Índices:** `IX_h_reprogramaciones_accion_id (accion_id)`; `IX_h_reprogramaciones_estado_reprogramacion_id (estado_reprogramacion_id)`.
 
 ### 6.3.3 BC03 · Integración con orígenes
 
-#### cat_acr_origenes
+#### cat_origenes
 
 - **Propósito:** sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA; 2 SIGTASA Calidad; 3 SIGTASA Auditorías; 4 SHO, cada uno con plazo de 7 días; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 03/12/2026]
 
@@ -208,55 +212,60 @@
 | es_genera_control_origen | bit | No | No | No | Default 0 | Genera control al aprobar |
 | es_activo | bit | No | No | No | Default 1 | Estado técnico |
 
-- **Restricciones:** `PK_cat_acr_origenes (id)`; `UQ_cat_acr_origenes_codigo`; `UQ_cat_acr_origenes_nombre`; `CK_cat_acr_origenes_plazo (plazo_elaboracion_dias > 0)`; `CK_cat_acr_origenes_actualizacion`.
+- **Restricciones:** `PK_cat_origenes (id)`; `UQ_cat_origenes_codigo`; `UQ_cat_origenes_nombre`; `CK_cat_origenes_plazo (plazo_elaboracion_dias > 0)`; `CK_cat_origenes_actualizacion`.
 
-#### config_acr_origenes_niveles_revision
+#### config_origenes_niveles_revision
 
 - **Propósito:** niveles de revisión por origen.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
-| id | bigint | Sí | No | No | | Identificador interno |
-| cat_acr_origenes_id | smallint | No | UK1 | No | FK a `cat_acr_origenes` | Origen |
-| cat_acr_niveles_revision_id | smallint | No | No | No | FK a `cat_acr_niveles_revision` | Nivel |
+| id | int | Sí | No | No | | Identificador interno |
+| origen_id | smallint | No | UK1 | No | FK a `cat_origenes` | Origen |
+| nivel_revision_id | smallint | No | No | No | FK a `cat_niveles_revision` | Nivel |
 | orden | smallint | No | UK1 | No | Consecutivo desde 1 | Posición |
 
 - **Datos iniciales:** SIGTASA SSOMA, 1 Revisión SSOMA; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.
-- **Restricciones:** `PK_config_acr_origenes_niveles_revision (id)`; `UQ_config_acr_origenes_niveles_revision_cat_acr_origenes_id_orden`; `FK_config_acr_origenes_niveles_revision_cat_acr_origenes`; `FK_config_acr_origenes_niveles_revision_cat_acr_niveles_revision`; `CK_config_acr_origenes_niveles_revision_actualizacion`.
+- **Restricciones:** `PK_config_origenes_niveles_revision (id)`; `UQ_config_origenes_niveles_revision_origen_id_orden`; `FK_config_origenes_niveles_revision_cat_origenes`; `FK_config_origenes_niveles_revision_cat_niveles_revision`; `CK_config_origenes_niveles_revision_orden (orden >= 1)`; `CK_config_origenes_niveles_revision_actualizacion`.
+- **Índices:** `IX_config_origenes_niveles_revision_nivel_revision_id (nivel_revision_id)`.
 
-#### h_acr_casos_recibidos
+#### h_casos_recibidos
 
-- **Propósito:** cada recepción de un caso derivado.
+- **Propósito:** cada recepción de un caso derivado. El proceso de recepción escribe con su cuenta de servicio (B-31).
+- **Datos personales:** `contenido_recibido` incluye el reportante y, según el origen, el anexo de incidentes y accidentes (B-33).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
-| cat_acr_origenes_id | smallint | No | No | No | FK a `cat_acr_origenes` | Origen |
+| origen_id | smallint | No | No | No | FK a `cat_origenes` | Origen |
 | referencia_origen | nvarchar(60) | No | No | No | | Referencia recibida |
-| ms_acr_expedientes_id | bigint | No | No | No | FK a `ms_acr_expedientes` | Expediente creado o vinculado |
-| ind_resultado | nvarchar(30) | No | No | No | `CK`: Expediente creado, Ya vinculado | Resultado |
+| expediente_id | int | No | No | No | FK a `ms_expedientes` | Expediente creado o vinculado |
+| resultado_recepcion | nvarchar(30) | No | No | No | `CK`: `EXPEDIENTE_CREADO` (Expediente creado), `YA_VINCULADO` (Ya vinculado) | Resultado de la recepción |
 | contenido_recibido | nvarchar(max) | No | No | No | Formato JSON del contrato | Contrato recibido |
 | recibido_el | datetime2(3) | No | No | No | UTC | Fecha y hora de recepción |
 
-- **Restricciones:** `PK_h_acr_casos_recibidos (id)`; `FK_h_acr_casos_recibidos_cat_acr_origenes`; `FK_h_acr_casos_recibidos_ms_acr_expedientes`; `CK_h_acr_casos_recibidos_resultado`; `CK_h_acr_casos_recibidos_actualizacion`.
-- **Índices:** `IX_h_acr_casos_recibidos_cat_acr_origenes_id_referencia_origen (cat_acr_origenes_id, referencia_origen)`.
+- **Restricciones:** `PK_h_casos_recibidos (id)`; `FK_h_casos_recibidos_cat_origenes`; `FK_h_casos_recibidos_ms_expedientes`; `CK_h_casos_recibidos_resultado_recepcion`.
+- **Auditoría:** tabla de solo inserción; lleva únicamente `creado_por` y `creado_el`.
+- **Índices:** `IX_h_casos_recibidos_origen_id_referencia_origen (origen_id, referencia_origen)`; `IX_h_casos_recibidos_expediente_id (expediente_id)`.
 
-#### h_acr_retornos_origen
+#### h_retornos_origen
 
 - **Propósito:** retorno del resultado al origen.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
-| ms_acr_expedientes_id | bigint | No | Sí | No | FK a `ms_acr_expedientes` | Expediente |
-| cat_acr_origenes_id | smallint | No | No | No | FK a `cat_acr_origenes` | Origen |
-| ind_tipo_retorno | nvarchar(60) | No | No | No | `CK`: PAC completado, Plan completado con verificador, Resultado de cierre disponible, Resultado vinculado al evento | Tipo de retorno |
-| verificador_id | int | No | No | Sí | Solo Calidad | Verificador comunicado |
+| expediente_id | int | No | Sí | No | FK a `ms_expedientes` | Expediente |
+| origen_id | smallint | No | No | No | FK a `cat_origenes` | Origen |
+| tipo_retorno | nvarchar(60) | No | No | No | `CK`: `PAC_COMPLETADO` (PAC completado), `PLAN_COMPLETADO_CON_VERIFICADOR` (Plan completado con verificador), `RESULTADO_DE_CIERRE_DISPONIBLE` (Resultado de cierre disponible), `RESULTADO_VINCULADO_AL_EVENTO` (Resultado vinculado al evento) | Tipo de retorno |
+| verificador_id | bigint | No | No | Sí | Solo Calidad | Verificador comunicado |
 | fecha_eficacia | date | No | No | Sí | Solo Calidad | Fecha de eficacia comunicada |
-| ind_resultado_envio | nvarchar(30) | No | No | No | `CK`: Simulado | Resultado del envío; otros valores se definen al conectar el origen |
+| resultado_envio | nvarchar(30) | No | No | No | `CK`: `SIMULADO` (Simulado) | Resultado del envío; otros valores se definen al conectar el origen |
 | retornado_el | datetime2(3) | No | No | No | UTC | Fecha y hora del retorno |
 
-- **Restricciones:** `PK_h_acr_retornos_origen (id)`; `UQ_h_acr_retornos_origen_ms_acr_expedientes_id`; `FK_h_acr_retornos_origen_ms_acr_expedientes`; `FK_h_acr_retornos_origen_cat_acr_origenes`; `CK_h_acr_retornos_origen_tipo`; `CK_h_acr_retornos_origen_actualizacion`.
+- **Restricciones:** `PK_h_retornos_origen (id)`; `UQ_h_retornos_origen_expediente_id`; `FK_h_retornos_origen_ms_expedientes`; `FK_h_retornos_origen_cat_origenes`; `CK_h_retornos_origen_tipo_retorno`; `CK_h_retornos_origen_resultado_envio`; `CK_h_retornos_origen_actualizacion`.
+- **Índices:** `IX_h_retornos_origen_origen_id (origen_id)`.
+- **Auditoría:** conserva los cuatro campos porque el resultado del envío cambia cuando se conecta el origen (B-35). El proceso de retorno escribe con su cuenta de servicio (B-31).
 
 ### 6.3.4 Vistas de consulta propuestas
 
@@ -264,12 +273,12 @@ Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR D
 
 | Vista | Qué devuelve | Reglas |
 |---|---|---|
-| vw_acr_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
-| vw_acr_indicadores_plan | Por expediente: avance, adherencia, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
-| vw_acr_bandeja | Por expediente: datos de la bandeja, estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
-| vw_acr_indicadores_origen | Por origen y período de gatillado: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
-| vw_acr_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
-| vw_acr_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |
+| vw_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
+| vw_indicadores_plan | Por expediente: avance, adherencia, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
+| vw_bandeja | Por expediente: datos de la bandeja, fecha límite (fecha de gatillado más plazo de elaboración), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
+| vw_indicadores_origen | Por origen y período de gatillado: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
+| vw_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
+| vw_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |
 
 Las vistas usan la fecha de corte de la hora de Lima: la fecha UTC del servidor se convierte con la zona `SA Pacific Standard Time`. [DEF. ANALISTA 03/12/2026]
 
@@ -277,7 +286,8 @@ Las vistas usan la fecha de corte de la hora de Lima: la fecha UTC del servidor 
 
 | Referencia | Propietario | Tipo | Uso | Estado del contrato |
 |---|---|---|---|---|
-| ms_usuarios.id | Seguridad NOVA | int | Responsables, evaluadores, verificadores, integrantes y auditoría | Referencia lógica; no se despliega la tabla ni se crea FK física |
+| seguridad.ms_usuario.id | Seguridad NOVA | bigint | Responsables, evaluadores, verificadores, integrantes, auditoría y actor de los procesos automáticos (cuenta de servicio) | Referencia lógica; no se despliega la tabla ni se crea FK física. Las cuentas de servicio las publica Seguridad (B-31) |
+| Unidad operativa, área, equipo y código SAP del equipo | Configuraciones y MDM | Texto | Instantánea del nombre que envía el origen, guardada en el expediente y en el análisis | Sin referencia por identificador; por homologar con MDM (B-32) |
 | Directorio de personas (nombre y cargo) | Directorio corporativo | Texto | Búsqueda de responsables e integrantes | Consumo por contrato; sin tabla propia |
 | Hallazgo, SAC y PAC | SIGTASA Auditorías y SIGTASA Calidad | Texto | Referencia de origen | Referencia lógica por identificador |
 | Evento de incidente o accidente | SIGTASA SSOMA | Texto | Vínculo del resultado | Referencia lógica por identificador |

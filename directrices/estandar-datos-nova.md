@@ -4,7 +4,9 @@ inclusion: always
 
 # Lineamientos de modelado y estandarización de datos — NOVA
 
-Versión 1.0 | Referencia exclusiva: SIGTASA Calidad | 02/12/2026
+Versión 1.1 | Referencia: SIGTASA Calidad, con los acuerdos del administrador de base de datos (DBA) del 04/12/2026 | 02/12/2026
+
+> **Precedencia.** Donde este documento y la sección 13 (acuerdos del DBA) difieren, rige la sección 13. Las secciones 4 a 7 ya están alineadas con ella; las diferencias que se conservan de Calidad se indican como tales.
 
 ## 1. Propósito y aplicación
 
@@ -37,29 +39,31 @@ Usar nombres lógicos en español, en plural, minúsculas y `snake_case`. Los no
 
 | Prefijo | Uso en la referencia | Ejemplo real de Calidad |
 |---|---|---|
-| `ms_` | Maestras y registros principales o de detalle del negocio | `ms_auditorias`, `ms_resultados_requisitos` |
+| `ms_` (o `m_`) | Maestras y registros principales o de detalle del negocio | `ms_auditorias`, `ms_resultados_requisitos` |
 | `cat_` | Catálogos y valores controlados | `cat_normas_versiones`, `cat_tipos_acciones_calidad` |
 | `config_` | Relaciones de configuración, asociación y aplicabilidad | `config_equipos_auditorias`, `config_ambitos_estados_flujos` |
-| `h_` | Históricos, decisiones, envíos, revisiones e instantáneas | `h_evaluaciones_auditorias`, `h_revisiones_planes` |
+| `h_` (o `hs_`) | Históricos, hechos, decisiones, envíos, revisiones e instantáneas | `h_evaluaciones_auditorias`, `h_revisiones_planes` |
 
-La clasificación refleja el modelo de Calidad; no imponer una reclasificación de sus registros operativos `ms_` ni aplicar otra convención de prefijos sin una decisión explícita. Los nombres físicos externos pueden diferir del alias lógico y deben preservarse en su origen.
+El largo del prefijo se elige una vez por tipo y se mantiene en todo el modelo: todas las maestras con `m_` o todas con `ms_`, y todas las históricas con `h_` o todas con `hs_`. Las dos elecciones son independientes (`ms_` con `h_` es la combinación de Seguridad y de la mayoría de módulos NOVA). No se mezclan `m_` y `ms_`, ni `h_` y `hs_`, en un mismo modelo. En un modelo existente se sigue el prefijo que ya usa. Los nombres físicos externos pueden diferir del alias lógico y deben preservarse en su origen.
 
 ### 4.2 Atributos y claves de negocio
 
 - Usar `snake_case`, nombres descriptivos y sin abreviaturas ambiguas. Mantener una denominación para un mismo concepto.
 - Usar `id` como identificador de la tabla cuando corresponda al patrón del modelo; separar `codigo` de negocio del identificador interno.
 - Indicadores booleanos: usar `bit` y nombre que exprese la condición (por ejemplo, `es_informe_emitido`). Aplicar prefijos `es_`, `tiene_` o `ind_` según sentido cuando corresponda; no usar un indicador para sustituir un estado complejo.
-- FK de negocio: seguir el nombre completo de la tabla lógica referenciada + `_id`, como `ms_auditorias_id`, `cat_normas_versiones_id` o `ms_usuarios_id`. Cuando haya varias relaciones con el mismo destino, añadir un calificador que distinga la función y conservar la referencia reconocible.
+- FK de negocio (acuerdo DBA 04/12/2026): nombre de la tabla referenciada en singular, sin su prefijo, + `_id`, como `auditoria_id`, `reserva_id` o `estado_id`; no `ms_auditorias_id` ni `cat_estados_id`. Cuando haya varias relaciones con el mismo destino, añadir un calificador que distinga la función y conservar la referencia reconocible.
 - Excepción: actores de auditoría técnica conservan `creado_por`, `actualizado_por`, `autorizado_por` y `eliminado_por`.
-- No reemplazar las FK de Calidad por la convención en singular sin prefijo de otros proyectos.
+- Nombres específicos: evitar `fecha`, `tipo`, `texto`, `clave`, `version` u `operacion`; usar nombres que digan qué son (`fecha_reserva`, `tipo_reaccion`).
+- Otros objetos: vistas `vw_`, procedimientos `usp_` y funciones `ufn_`; los procedimientos y funciones empiezan por un verbo (`usp_obtener_reservas`).
+- Las FK de Calidad con nombre completo de tabla (`ms_auditorias_id`) son una diferencia conocida con esta convención; se registra en el Anexo B del módulo que la encuentre y la decide el DBA.
 
 ## 5. Tipos de datos y nulabilidad
 
 | Tipo de SQL Server | Aplicación |
 |---|---|
-| `bigint` | Identificadores de registros de negocio y maestros que así lo definan. |
+| `bigint` | Actores de auditoría (tipo de `seguridad.ms_usuario.id`), tablas `h_` de alto volumen y referencias lógicas cuyo dueño usa `bigint`. |
 | `smallint` | Identificadores de catálogos propios; usar el mismo tipo en FK. |
-| `int` | Actores de auditoría en la proyección lógica de Calidad y otros enteros según necesidad. |
+| `int` | Identificadores de maestras, configuración y `h_` de volumen moderado, y otros enteros según necesidad. |
 | `bit` | Indicadores verdaderos/falsos. |
 | `date` | Fechas sin componente horario. |
 | `datetime2(3)` | Marcas de tiempo propias de auditoría y eventos que requieran fecha y hora. |
@@ -67,7 +71,7 @@ La clasificación refleja el modelo de Calidad; no imponer una reclasificación 
 | `nvarchar(max)` | Texto libre de extensión no acotada, cuando la necesidad funcional lo justifique. |
 | `decimal(p,s)` | Pesos, calificaciones y cantidades con precisión definida; validar escala y redondeo. |
 
-No asignar automáticamente `bigint` a las referencias de usuario de Calidad. El contrato físico de Seguridad aún debe homologarse: la referencia lógica `ms_usuarios.id` de esta base es `INT`. Si el proyecto destino confirma otro tipo, actualizar en una sola decisión la proyección y todas sus FK, y documentar la compatibilidad. No sustituir identificadores externos por nombres de usuario o correos.
+La referencia al usuario lleva el tipo de la PK de `seguridad.ms_usuario`, hoy `BIGINT` (acuerdo DBA 04/12/2026). La proyección de Calidad usa `INT`; esa diferencia se registra y la decide el DBA. Si Seguridad cambia el tipo, se actualizan en una sola decisión todas las referencias. No sustituir identificadores externos por nombres de usuario o correos.
 
 Definir `NOT NULL` cuando el dato sea requerido desde la creación. Si solo se exige al presentar, aprobar o finalizar, admitir nulo en borrador cuando corresponda y establecer la validación de transición. Una condición funcional no equivale automáticamente a una columna físicamente no nula. Los tamaños propuestos, las escalas, los valores predeterminados y las políticas de tiempo se validan con el equipo técnico y el negocio; no inventar fórmulas.
 
@@ -79,23 +83,23 @@ Mantener los nombres exactos y el orden lógico actor/fecha. Estos metadatos son
 
 | Atributo | Tipo | Nulo | Valor predeterminado / comportamiento |
 |---|---|---|---|
-| `creado_por` | `int` | No | FK lógica a `ms_usuarios.id`; actor real. |
-| `creado_el` | `datetime2(3)` | No | `DEFAULT SYSDATETIME()`. |
-| `actualizado_por` | `int` | Sí | FK lógica; nulo hasta modificación real. |
+| `creado_por` | `bigint` | No | Referencia lógica a `seguridad.ms_usuario.id`; actor real. |
+| `creado_el` | `datetime2(3)` | No | `DEFAULT SYSUTCDATETIME()` (UTC). |
+| `actualizado_por` | `bigint` | Sí | Referencia lógica; nulo hasta modificación real. |
 | `actualizado_el` | `datetime2(3)` | Sí | Nulo hasta modificación real. |
 
-La creación se registra una sola vez. La actualización se informa con su actor y fecha juntos. No poblar la actualización al crear ni inventar usuarios para completar el metadato; resolver el actor de operaciones automáticas mediante el contrato correspondiente. La política de zona horaria debe confirmarse; no sustituir el default acordado por otro sin aprobación.
+La creación se registra una sola vez. La actualización se informa con su actor y fecha juntos. No poblar la actualización al crear ni inventar usuarios para completar el metadato. El actor de operaciones automáticas es una cuenta de servicio (sección 13.5). Todas las fechas con hora se guardan en UTC.
 
 ### 6.2 Autorización y eliminación condicionales
 
 | Operación | Actor | Momento | Nulabilidad |
 |---|---|---|---|
-| Autorización | `autorizado_por int` | `autorizado_el datetime2(3)` | Ambos nulos hasta autorizar |
-| Eliminación | `eliminado_por int` | `eliminado_el datetime2(3)` | Ambos nulos hasta la eliminación permitida |
+| Autorización | `autorizado_por bigint` | `autorizado_el datetime2(3)` | Ambos nulos hasta autorizar |
+| Eliminación | `eliminado_por bigint` | `eliminado_el datetime2(3)` | Ambos nulos hasta la eliminación permitida |
 
 Incorporar estos pares únicamente si la entidad admite esa operación. En Calidad la autorización se aplica a auditorías, ACR y evidencias; la eliminación lógica a auditorías, hallazgos, evidencias, grupos de correo e integrantes de grupos. Son ejemplos de aplicabilidad, no reglas universales del nuevo negocio. No usar `fecha_autorizo` ni `autorizado_en` como reemplazo: la sección 6.2.1 y el DBML de referencia utilizan `autorizado_el`.
 
-Comprobar la consistencia de cada par mediante una restricción o control equivalente aprobado. Ejemplo ilustrativo de CK de implementación:
+Cada par se llena completo o queda vacío, y se declara con un `check` nombrado `CK_<tabla>_<par>`. No usar `autorizado_por NOT NULL` copiando al creador. Ejemplo ilustrativo:
 
 ```sql
 CHECK (
@@ -108,10 +112,9 @@ No presentar esta expresión como una CK ya materializada en todas las tablas de
 
 ### 6.3 Históricos y referencias externas
 
-- En el DBML de Calidad inspeccionado, las 18 tablas `h_` conservan los cuatro campos comunes. Mantener este patrón al reproducir esa base, sin incorporar autorizaciones o eliminaciones genéricas.
+- Las tablas `h_` de solo inserción llevan únicamente `creado_por` y `creado_el` (acuerdo DBA 04/12/2026). Calidad conserva los cuatro campos comunes en sus 18 tablas `h_`; esa diferencia se registra y la decide el DBA. Sin autorizaciones o eliminaciones genéricas.
 - Una tabla histórica conserva hechos/decisiones anteriores. La existencia de `actualizado_por` y `actualizado_el` no habilita reescribir una revisión presentada, decisión confirmada o comunicación emitida. Implementar la inmutabilidad según su ciclo de vida.
 - No confundir un historial de hechos con una relación que se cierra por vigencia. Conservar las asignaciones anteriores y permitir solo las modificaciones sustentadas.
-- Una futura simplificación del bloque `h_` a solo creación requiere aprobación explícita; no se declara como convención ya aplicada en Calidad.
 - Los recursos externos mantienen sus metadatos de origen. No añadirles campos de auditoría de Calidad ni desplegarlos desde un consumidor.
 
 ## 7. Claves, restricciones e índices
@@ -119,21 +122,21 @@ No presentar esta expresión como una CK ya materializada en todas las tablas de
 - Declarar PK para cada tabla propia. Definir generación del identificador en el diseño de implementación, sin asumir que el DBML implica `IDENTITY`.
 - Las FK deben apuntar a claves existentes, tener tipos compatibles y representar relaciones válidas. Una FK compuesta puede asegurar que dos referencias pertenecen al mismo objeto de negocio.
 - Usar UQ para códigos o combinaciones que no puedan repetirse. Usar IX para consultas justificadas. Un IX no sustituye una regla de unicidad.
-- Nombrar explícitamente PK, FK, UQ, IX y CK. Patrones de Calidad: `PK_<tabla>`, `FK_<tabla_hija>_<tabla_destino>`, `UQ_<tabla>_<atributos_o_regla>`, `IX_<tabla>_<atributos_o_consulta>`, `CK_<tabla>_<condicion>`. Diferenciar relaciones repetidas al mismo destino; revisar longitud y colisiones en SQL Server.
+- Nombrar explícitamente PK, FK, UQ, IX y CK: `PK_<tabla>`, `FK_<tabla_hija>_<tabla_padre>`, `UQ_<tabla>_<columna>`, `IX_<tabla>_<columna>`, `CK_<tabla>_<columna>`. Toda FK lleva un índice. Diferenciar relaciones repetidas al mismo destino; revisar longitud y colisiones en SQL Server.
 - Validar fechas de inicio/fin, límites de valores y pares de campos. Documentar restricciones entre filas, transiciones, no traslape y unicidades filtradas; indicar si corresponden a DDL, aplicación o control transaccional.
 - No introducir borrado en cascada sin sustento. La eliminación lógica conserva la información relacionada.
 - Verificar exportación SQL: la prueba registrada en Calidad omitió nombres PK y tradujo UQ a índices únicos. No utilizar el SQL exportado directamente como script definitivo. Revisar y declarar PK/UQ explícitas y verificar FK, IX, CK y acciones referenciales.
 
-Ejemplo adaptado del patrón de asociación del modelo (solo ilustrativo):
+Ejemplo adaptado del patrón de asociación del modelo, con la nomenclatura de Calidad (solo ilustrativo; en módulos nuevos las FK siguen la sección 4.2):
 
 ```dbml
 Table config_auditorias_normas {
   id bigint [not null]
   ms_auditorias_id bigint [not null]
   cat_normas_versiones_id smallint [not null]
-  creado_por int [not null]
-  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
-  actualizado_por int [null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null]
   actualizado_el datetime2(3) [null]
   indexes {
     id [pk, name: 'PK_config_auditorias_normas']
@@ -191,3 +194,37 @@ No cambiar atributos, relaciones, nombres o alcance de una versión aprobada sin
 ## 12. Aplicación en AI-DLC (adaptación de trabajo, no regla de Calidad)
 
 En Inception, identificar datos, actores, objetos de negocio y preguntas pendientes. En Construction, diseñar por unidad aprobada, presentar el modelo y las restricciones antes de generar persistencia o migraciones, y verificar que los escenarios de prueba protejan las invariantes. En Operations, entregar contratos y cambios aprobados con evidencias; no autorizar despliegues por la mera existencia de un DBML. El flujo AI-DLC instalado y las aprobaciones humanas siguen gobernando las fases.
+
+## 13. Acuerdos del DBA (04/12/2026)
+Fuente: guía de la API del modelo de datos de drawDB, sección 9, y acuerdos del DBA vigentes. Son obligatorios en los modelos de SIGTASA y rigen sobre las secciones anteriores si hay diferencia.
+
+### 13.1 Esquemas y nombres
+- Un esquema por módulo, con el nombre del módulo en español, `snake_case`, sin prefijo ni versión (`seguridad`, `configuraciones`). Las tablas se escriben `esquema.tabla`. El DBA confirma el esquema de un módulo nuevo; el documento lo propone y lo lista en el Anexo B.
+- Nombres en español, `snake_case`, minúsculas, sin tildes, espacios ni palabras reservadas de SQL.
+- PK: `id`. Booleanos con `es_`, `tiene_` o `ind_`.
+
+### 13.2 Lista de valores: `check` o tabla `cat_`
+- `check`: la lista es cerrada y corta, sus valores no tienen atributos propios y solo cambia con un despliegue porque el código depende de cada valor. Valores en mayúsculas, sin tildes ni espacios (`EN_PROCESO`).
+- Tabla `cat_`: si cada valor tiene atributos (nombre visible, descripción, orden, estado), se muestra en pantallas o reportes, lo usan varias tablas, o un administrador puede agregar valores sin desplegar. Lleva `id` fijo sin `IDENTITY`, o una columna `codigo` con `UQ`.
+- Si los usuarios agregan valores mientras operan, la lista es una maestra (`ms_`) con auditoría.
+- En caso de duda, si el funcional muestra el valor al usuario, `cat_`.
+- Las reglas del funcional (dominios, rangos, obligatorios condicionales, `fecha_fin >= fecha_inicio`) van como `check`. La unicidad condicional (asignación vigente, no eliminados) va como índice único filtrado.
+
+### 13.3 Tipo de las claves
+- El tipo entero de la PK se elige por las filas que tendrá la tabla en toda su vida (filas por año por años de retención, con margen de 10): `SMALLINT` (hasta 32 767) para `cat_`; `INT` (hasta 2 147 483 647) para `ms_`, `config_` y `h_` de volumen moderado; `BIGINT` para `h_` de alto volumen (trazabilidad, eventos, bitácoras, integraciones).
+- Las FK llevan exactamente el tipo de la PK que referencian. `TINYINT` no se usa en PK. Si hay duda en una `h_`, `BIGINT`.
+- El `comment` de la tabla documenta el volumen estimado que justifica el tipo.
+- Las PK `UNIQUEIDENTIFIER` se generan secuenciales o se dejan `NONCLUSTERED`.
+
+### 13.4 Referencias a otros módulos
+- Son referencias lógicas documentadas en el `comment`, sin FK física hacia tablas de otro módulo.
+- Una referencia lleva el tipo de la PK del módulo dueño, aunque no haya FK. Hoy son `BIGINT`: el usuario (`seguridad.ms_usuario.id`) y las unidades de negocio, centros operativos, ubicaciones técnicas y equipos (`configuraciones.cat_*`).
+- Si el maestro no tiene dueño publicado (cargos, sedes fuera de Configuraciones): no se copia la tabla, se usa `INT` provisional, el `comment` dice "tipo pendiente de MDM" y se reporta.
+
+### 13.5 Procesos automáticos
+El actor de jobs, integraciones y sincronizaciones es una cuenta de servicio registrada en `seguridad.ms_usuario` (tipo de cuenta de servicio, sin `persona_id`), una por proceso o microservicio. No se usa `NULL`, `0`, `-1` ni un texto como `'SISTEMA'`. Mientras Seguridad no publique esas cuentas, el `comment` de la tabla indica qué proceso la escribe y se reporta como pendiente con Seguridad.
+
+### 13.6 Datos sensibles y tipos
+- Los datos personales y sensibles (DNI, salud, contenido privado) se marcan en el `comment` y se cifran con AES-256 o se enmascaran (Ley 29733). El DNI no es clave ni referencia de usuario.
+- No se guardan URL firmadas, tokens ni credenciales en columnas; las contraseñas solo como hash BCrypt o Argon2.
+- `BIT` para booleanos, `NVARCHAR` para texto que escribe el usuario, `NVARCHAR(MAX)` solo si se justifica, nunca `TEXT`; ninguna columna `VARCHAR` sin tamaño. El mismo dato lleva el mismo tipo en todas las tablas.

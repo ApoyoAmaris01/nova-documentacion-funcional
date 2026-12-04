@@ -9,8 +9,8 @@ El módulo se construye primero; después cada sistema de origen se adapta para 
 | Elemento | Estado |
 |---|---|
 | Versión del documento | 0.1, en revisión |
-| Revisión con la directriz | 26 puntos: 7 bloqueantes cerrados, 19 no bloqueantes por cerrar (`revisiones/revision-directriz-v0.1.md`) |
-| Consistencia | 75 reglas, 22 casos de uso, 6 casos entre dominios, 203 escenarios; cada regla con caso de uso y escenario |
+| Revisión con la directriz | 26 puntos: 7 bloqueantes cerrados, 5 no bloqueantes resueltos (puntos 8 a 12) y 14 por cerrar (`revisiones/revision-directriz-v0.1.md`) |
+| Consistencia | 77 reglas, 22 casos de uso, 6 casos entre dominios, 221 escenarios; cada regla con caso de uso y escenario |
 | Modelo de datos | 34 tablas, propuesta pendiente de certificación del administrador de base de datos |
 | Word | `documento/Documento_Funcional_Estructura_-_Modulo_ACR_v0_1.docx` con 16 diagramas |
 

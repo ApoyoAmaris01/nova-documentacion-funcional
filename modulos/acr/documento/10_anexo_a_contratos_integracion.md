@@ -35,7 +35,7 @@ Campos del objeto contexto:
 | SIGTASA Calidad | norma_nombre, norma_version, norma_clausula, norma_proceso |
 | SIGTASA Auditorías | norma_nombre, norma_version, norma_clausula, norma_proceso, auditoria_codigo, auditoria_tipo |
 | SHO | monitoreo_agente, monitoreo_ges, monitoreo_riesgo, monitoreo_fecha, monitoreo_fecha_recepcion |
-| SIGTASA SSOMA | evento: referencia del incidente o accidente; anexo de incidentes y accidentes cuando aplica |
+| SIGTASA SSOMA | Sin campos de contexto propios confirmados: el código del evento viaja como `referencia_origen` y el anexo de incidentes y accidentes no se transmite en esta versión (B-37) |
 
 Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
 
@@ -60,6 +60,7 @@ Ejemplos con datos ficticios:
 | Salida: codigo_acr | Texto | Código del expediente |
 | Salida: responsable | Texto | Responsable del ACR |
 | Salida: estado | Texto | Uno de los seis estados |
+| Salida: causas | Lista | Causas raíz del análisis aprobado; vacía mientras el expediente no tiene el plan aprobado |
 | Salida: plan | Lista | Acciones con responsable, fecha compromiso vigente y original, y progreso |
 | Salida: evidencias | Lista | Evidencias con versión, estado y nivel |
 | Salida: resultados | Objeto | Avance, adherencia y fecha de cierre si el expediente está Cerrado |
@@ -91,7 +92,7 @@ Qué hace el origen con el resultado: [BITÁCORA AUD-05, CAL-04, SHO-05, SSO-04]
 
 | Elemento | Descripción | Estado |
 |---|---|---|
-| Identificador de usuario | Entero que identifica a la persona; es la referencia lógica `ms_usuarios.id` | Simulado |
+| Identificador de usuario | Entero que identifica a la persona; es la referencia lógica `seguridad.ms_usuario.id` | Simulado |
 | Nombre visible | Nombre que se muestra junto al perfil | Simulado |
 | Perfiles efectivos | Uno o más perfiles del usuario en el módulo, que determinan visibilidad y operaciones; los permisos son la unión de los perfiles | Simulado con el selector "Simular perfil", que activa un perfil a la vez |
 | Alcance organizacional | Origen o nivel de revisión que el perfil puede ver | Simulado |

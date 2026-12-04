@@ -39,6 +39,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-29 | Perfiles simulados e ilustrativos | Seguridad NOVA | Media | CU-ACR-02 |
 | RN-ACR-30 | Avisos por perfil | Expediente ACR, Acción, Evidencia | Media | CU-ACR-12 |
 | RN-ACR-31 | Un usuario puede tener más de un perfil; permisos efectivos como unión; separación de funciones por persona | Seguridad NOVA | Alta | CU-ACR-02, CU-ACR-11, CU-ACR-15 |
+| RN-ACR-32 | Mis pendientes y tarjetas de la bandeja por perfil | Expediente ACR | Media | CU-ACR-02, CU-ACR-12 |
 
 ### Dominio BC02 · Seguimiento de acciones
 
@@ -93,6 +94,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-IO-15 | No se homologan las reglas particulares de cada origen | Origen | Alta | CU-ACR-18, CU-ACR-20 |
 | RN-ACR-IO-16 | Control de SHO vinculado y sin gestión independiente | Control SHO | Media | CU-ACR-20 |
 | RN-ACR-IO-17 | UTC y hora de Lima con corte diario | Todas las entidades con fecha | Alta | CU-ACR-01, CU-ACR-19 |
+| RN-ACR-IO-18 | Código del expediente consecutivo por año y común a los orígenes | Expediente ACR | Alta | CU-ACR-01 |
 
 ### Reglas transversales
 

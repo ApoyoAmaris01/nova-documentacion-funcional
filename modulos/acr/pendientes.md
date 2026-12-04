@@ -2,6 +2,9 @@
 
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
+## Dónde se retomó (04/12/2026)
+Los puntos 8 a 12 de la revisión V0.1 están resueltos (D-21 a D-25). El siguiente es el punto 13 (qué activa la sección Avería y el Anexo de incidentes y accidentes). Propuesta presentada al analista y sin confirmar: el Anexo se muestra cuando el origen es SIGTASA SSOMA, y la sección Avería se abre con la clasificación "Avería" o con datos ya cargados. Después siguen los puntos 14 a 26 en orden; el 14 se resuelve con el prototipo (22 campos). El 05/12/2026 el analista confirma con el Owner si la integración directa de SIGTASA SSOMA (BK-03) pasa a decisión tomada; si es así se registra como decisión nueva y se revisan D-01, D-09 y D-21.
+
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
 | ID | Tema | Qué falta | Estado |
@@ -9,7 +12,7 @@ Ordenados por prioridad para aterrizar el documento: el módulo sale primero y d
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
 | PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
-| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente | Abierto |
+| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 12 están resueltos y quedan 14 | Abierto |
 
 ## Puntos no bloqueantes de la revisión V0.1
 
@@ -17,11 +20,11 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 
 | N.º | Tema | Pregunta para el área funcional | Estado |
 |---|---|---|---|
-| 8 | Datos del Anexo de incidentes y accidentes de SSOMA | ¿Dónde se guardan y se precargan los datos que envía SSOMA? ¿Dónde se guarda el vínculo al evento original? | Abierto |
-| 9 | Numeración del código `ACR-AAAA-NNN` | ¿Es consecutiva por año, global o por origen? ¿Qué pasa al superar 999? | Abierto |
-| 10 | Estado "Plazo por definir" | ¿Puede existir un origen sin plazo? Si no, ¿se elimina ese estado? | Abierto |
-| 11 | Filtro "Mis pendientes" de la bandeja | ¿Qué expedientes lista para cada perfil? | Abierto |
-| 12 | Exportación por el Responsable de acción | ¿Puede exportar la bandeja? | Abierto |
+| 8 | Datos del Anexo de incidentes y accidentes de SSOMA | ¿Dónde se guardan y se precargan los datos que envía SSOMA? ¿Dónde se guarda el vínculo al evento original? | Resuelto 04/12/2026 (D-21); el contrato queda en B-37 |
+| 9 | Numeración del código `ACR-AAAA-NNN` | ¿Es consecutiva por año, global o por origen? ¿Qué pasa al superar 999? | Resuelto 04/12/2026 (D-22) |
+| 10 | Estado "Plazo por definir" | ¿Puede existir un origen sin plazo? Si no, ¿se elimina ese estado? | Resuelto 04/12/2026 (D-23) |
+| 11 | Filtro "Mis pendientes" de la bandeja | ¿Qué expedientes lista para cada perfil? | Resuelto 04/12/2026 (D-24) |
+| 12 | Exportación por el Responsable de acción | ¿Puede exportar la bandeja? | Resuelto 04/12/2026 (D-25) |
 | 13 | Clasificaciones que activan secciones | ¿Qué valores activan la sección Avería y el Anexo de incidentes y accidentes? | Abierto |
 | 14 | Campos del Anexo de incidentes y accidentes | ¿Son 22 o 24 campos, y cuáles? | Abierto |
 | 15 | Cambio manual del nivel de un porqué | ¿El actor puede cambiarlo a mano? Si no, ¿cuándo se muestra el mensaje? | Abierto |

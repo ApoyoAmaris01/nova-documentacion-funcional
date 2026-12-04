@@ -69,7 +69,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 - **Objetivo:** consultar los casos del ámbito del perfil y atender el siguiente paso del flujo.
 - **Actor:** todos los perfiles.
 - **Acceso:** menú Gestión de casos, "Bandeja de ACR"; título "Mis ACR" para el Responsable del ACR. El subtítulo es "Consulta los casos de tu ámbito y atiende el siguiente paso del flujo." y, para el Coordinador ACR global, "Consulta consolidada de los orígenes. Alcance operativo global por validar.".
-- **Zona de resumen:** línea de perfil "<nombre> · <perfil>" y cuatro tarjetas pulsables: Pendientes de asignación (o Mis pendientes), Pendientes de aprobación, En ejecución y Cerrados.
+- **Zona de resumen:** línea de perfil "<nombre> · <perfil>" y cuatro tarjetas pulsables que filtran por estado: Pendientes de asignación para el Coordinador ACR (o Mis pendientes para los demás perfiles), Pendientes de aprobación, En ejecución y Cerrados.
 - **Formulario Buscar casos:**
 
 | Campo | Tipo | Obligatorio | Origen de datos | Edición |
@@ -89,7 +89,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 
 - **Objetivo:** atender las acciones asignadas o las evidencias del nivel de revisión.
 - **Actor:** Responsable de acción, Responsable del ACR, Coordinador evaluador.
-- **Contenido:** tres contadores; filtros Origen y Mostrar (En seguimiento, Completadas, Todas las acciones; no aplica al evaluador); tabla con Acción o control, Expediente, Origen, Fecha compromiso, Cumplimiento de plazo, Seguimiento y Acceso.
+- **Contenido:** tres contadores informativos que no filtran; filtros Origen y Mostrar (En seguimiento, Completadas, Todas las acciones; no aplica al evaluador); tabla con Acción o control, Expediente, Origen, Fecha compromiso, Cumplimiento de plazo, Seguimiento y Acceso.
 - **Acciones por fila:** Cargar evidencia, Subsanar evidencia, Ver seguimiento, Revisar evidencia, Solicitar reprogramación y Ver ACR.
 - **Estado vacío:** "Sin resultados para esta vista".
 

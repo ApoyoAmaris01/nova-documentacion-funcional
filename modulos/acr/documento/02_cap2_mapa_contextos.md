@@ -149,7 +149,8 @@ Correspondencias entre denominación de interfaz y concepto funcional:
 |---|---|
 | Bandeja de ACR | Lista de expedientes visibles para el perfil |
 | Mis ACR | Bandeja del Responsable del ACR |
-| Mis pendientes | Cola de acciones del Responsable de acción, o de evidencias por revisar para el Coordinador evaluador |
+| Mis pendientes (pantalla) | Cola de acciones del Responsable de acción, o de evidencias por revisar para el Coordinador evaluador; sus tres contadores son informativos |
+| Mis pendientes (bandeja) | Tarjeta y filtro de la bandeja con los expedientes que requieren una acción del usuario (RN-ACR-32) |
 | Evidencias por revisar | Nombre de Mis pendientes para el Coordinador evaluador |
 | Formato ACR | Pestaña con el análisis completo |
 | Control (SHO) | Acción del plan de un expediente de SHO |

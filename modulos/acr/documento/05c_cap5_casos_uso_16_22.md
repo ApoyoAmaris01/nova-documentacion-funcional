@@ -133,12 +133,12 @@
 - **Precondiciones:** el expediente fue derivado por ese origen.
 - **Flujo principal:**
   1. El origen consulta por su referencia de origen.
-  2. El sistema devuelve el código ACR, el responsable, el estado, el plan, las evidencias y los resultados del expediente vinculado.
+  2. El sistema devuelve el código ACR, el responsable, el estado, las causas raíz del análisis aprobado, el plan, las evidencias y los resultados del expediente vinculado, incluidos el avance y el cumplimiento de las acciones.
   3. El origen muestra esos datos en su propio sistema sin duplicar la gestión.
 - **Flujos alternativos:** FA-01 El origen consulta un expediente Cerrado y recibe también el resultado de cierre.
 - **Flujos de excepción:** FE-01 Referencia sin expediente vinculado. El sistema devuelve que no existe un ACR para esa referencia.
 - **Postcondiciones:** ninguna modificación.
-- **Entidades involucradas:** Expediente ACR, Acción, Evidencia, Retorno al origen.
+- **Entidades involucradas:** Expediente ACR, Causa raíz, Acción, Evidencia, Retorno al origen.
 
 ## 5.2 Diagramas de flujo
 

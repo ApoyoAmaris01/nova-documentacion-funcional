@@ -85,7 +85,7 @@
 - **Precondiciones:** el usuario tiene un perfil efectivo.
 - **Flujo principal:**
   1. El actor abre "Mis pendientes" en el menú (para el Coordinador evaluador la pantalla se llama "Evidencias por revisar").
-  2. El sistema muestra tres contadores: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
+  2. El sistema muestra tres contadores informativos que no filtran: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
   3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
   4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
   5. El actor pulsa el botón de la fila: "Cargar evidencia", "Subsanar evidencia", "Ver seguimiento" o "Revisar evidencia", según el progreso.
