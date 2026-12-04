@@ -21,7 +21,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Retira o reasigna las acciones vinculadas antes de eliminar esta causa. | Error | Mapa de causas | RN-ACR-10 |
 | Conserva las causas que tienen acciones vinculadas. | Error | Mapa de causas | RN-ACR-10 |
 | Hay causas con acciones que ya no son terminales o están desconectadas. Revisa el mapa o las acciones. | Error | Al guardar el análisis | RN-ACR-10 |
-| Registra el sustento o evidencia de las causas verificadas. | Error | Al guardar el análisis | RN-ACR-12 |
+| Registra el sustento o evidencia de las causas verificadas o descartadas. | Error | Al guardar el análisis (literal adoptado) | RN-ACR-12 |
 | Reasigna las acciones vinculadas antes de descartar una causa. | Error | Validación de causa | RN-ACR-12 |
 | Completa la descripción de la acción. | Error | Diálogo de acción | RN-ACR-16 |
 | La fecha de ejecución debe ser igual o posterior a la de inicio. | Error | Diálogo de acción | RN-ACR-16 |

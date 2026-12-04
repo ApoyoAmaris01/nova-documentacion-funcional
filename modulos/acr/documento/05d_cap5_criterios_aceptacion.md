@@ -155,12 +155,19 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | Escenario | Regla | Dado | Cuando | Entonces |
 |---|---|---|---|---|
 | CA-ACR-07-01 | RN-ACR-12 | Una causa raíz sin validación | El actor marca "Validar causa raíz" y elige Verificada con sustento | La causa queda Verificada |
-| CA-ACR-07-02 | RN-ACR-12 | Una causa en estado Verificada sin sustento ni evidencia | El actor guarda | Se muestra "Registra el sustento o evidencia de las causas verificadas." |
+| CA-ACR-07-02 | RN-ACR-12 | Una causa en estado Verificada sin sustento, referencia ni documento | El actor guarda | Se muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." |
 | CA-ACR-07-03 | RN-ACR-12 | Una causa con validación registrada | El actor desactiva la validación | El sistema pregunta "¿Desactivar la validación y retirar su sustento registrado?" y, al aceptar, retira el sustento |
 | CA-ACR-07-04 | RN-ACR-12 | Una causa Descartada sin acciones | El actor envía la propuesta | La causa no exige acciones |
 | CA-ACR-07-05 | RN-ACR-12 | Una causa con acciones vinculadas | El actor intenta descartarla | Se muestra "Reasigna las acciones vinculadas antes de descartar una causa." |
 | CA-ACR-07-06 | RN-ACR-13 | La documentación complementaria desactivada | El actor guarda sin referencias | El análisis se guarda y no exige documentos |
 | CA-ACR-07-07 | RN-ACR-13 | La documentación complementaria activada | El actor registra referencias y nombres de archivos | Se guardan las referencias y los nombres |
+| CA-ACR-07-08 | RN-ACR-12 | Una causa en estado Descartada sin sustento, referencia ni documento | El actor guarda | Se muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." y no se guarda |
+| CA-ACR-07-09 | RN-ACR-12 | Una causa Verificada con un documento adjunto y sin sustento escrito | El actor guarda | Se guarda la validación |
+| CA-ACR-07-10 | RN-ACR-12, RN-ACR-09 | Una causa Descartada con sustento | El actor guarda | La causa sigue en el mapa y en la tabla de causas con su estado y sustento, y no exige acciones |
+| CA-ACR-07-11 | RN-ACR-09 | Un porqué P que solo explica una causa X Descartada | El actor guarda | P es causa raíz, aparece en la tabla de causas y exige al menos una acción |
+| CA-ACR-07-12 | RN-ACR-09 | Un porqué P que explica una causa X Descartada y otra causa Y no descartada | El actor guarda | P no es causa raíz; Y sigue siéndolo |
+| CA-ACR-07-13 | RN-ACR-10, RN-ACR-12 | Un porqué P que es causa raíz con una acción porque X está Descartada | El actor devuelve X a Por verificar | Se muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." y X sigue Descartada |
+| CA-ACR-07-14 | RN-ACR-17 | Todas las causas Descartadas y ninguna otra causa raíz | El responsable intenta enviar la propuesta | Se muestra "Completar la propuesta" con el detalle |
 
 ### CU-ACR-08 · Registrar el plan de acción
 

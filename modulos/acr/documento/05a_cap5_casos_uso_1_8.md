@@ -187,12 +187,12 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   3. El actor elige el estado, escribe el sustento y la referencia, y adjunta los documentos.
   4. El actor marca "Documentación complementaria" en el panel Complementos metodológicos y completa las referencias, los enlaces y los documentos de sustento.
   5. El actor pulsa "Guardar análisis".
-  6. El sistema valida y guarda; las causas Descartadas dejan de exigir acciones.
+  6. El sistema valida y guarda; las causas Descartadas se conservan, dejan de exigir acciones y el porqué que solo explica causas Descartadas pasa a ser causa raíz (RN-ACR-09).
 - **Flujos alternativos:**
   - FA-01 Desactivar la validación. El sistema pide confirmación "¿Desactivar la validación y retirar su sustento registrado?"; si el actor acepta, la validación vuelve a Por verificar sin sustento.
   - FA-02 Retirar archivos. El actor retira los archivos guardados con la casilla "Retirar documentos guardados" o con el botón × de cada archivo.
 - **Flujos de excepción:**
-  - FE-01 Causa verificada sin sustento. El sistema muestra "Registra el sustento o evidencia de las causas verificadas." y no guarda.
+  - FE-01 Causa Verificada o Descartada sin sustento, referencia ni documento. El sistema muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." y no guarda.
   - FE-02 Descartar una causa con acciones. El sistema muestra "Reasigna las acciones vinculadas antes de descartar una causa." y no cambia el estado.
 - **Postcondiciones:** la validación y la documentación quedan guardadas; no se evalúa la eficacia.
 - **Entidades involucradas:** Causa raíz, Documento complementario, Análisis del problema.

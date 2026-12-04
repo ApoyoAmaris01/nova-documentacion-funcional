@@ -231,8 +231,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | descripcion_causa | nvarchar(max) | No | No | No | No vacío | Texto de la causa |
 | es_validacion_habilitada | bit | No | No | No | Default 0 | Validación habilitada |
 | estado_validacion_causa_id | smallint | No | No | No | FK a `cat_estados_validacion_causa`; default Por verificar | Estado de validación |
-| sustento_validacion | nvarchar(max) | No | No | Sí | Obligatorio si Verificada | Sustento |
-| evidencia_diagnostico | nvarchar(max) | No | No | Sí | | Referencia de evidencia de diagnóstico |
+| sustento_validacion | nvarchar(max) | No | No | Sí | Verificada o Descartada exige al menos uno de sustento, referencia de evidencia o documento; se valida en la aplicación porque los documentos están en otra tabla (RN-ACR-12) | Sustento |
+| evidencia_diagnostico | nvarchar(max) | No | No | Sí | Ver `sustento_validacion` | Referencia de evidencia de diagnóstico |
 
 - **Restricciones:** `PK_ms_causas_raiz (id)`; `UQ_ms_causas_raiz_expediente_id_numero_causa`; `FK_ms_causas_raiz_ms_expedientes`; `FK_ms_causas_raiz_ms_causas_nodos`; `FK_ms_causas_raiz_cat_estados_validacion_causa`; `CK_ms_causas_raiz_numero_causa (numero_causa >= 1)`; `CK_ms_causas_raiz_actualizacion`.
 - **Índices:** `IX_ms_causas_raiz_causa_nodo_id (causa_nodo_id)`; `IX_ms_causas_raiz_estado_validacion_causa_id (estado_validacion_causa_id)`.
