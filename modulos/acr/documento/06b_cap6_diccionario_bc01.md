@@ -14,7 +14,7 @@
 Restricción de consistencia del par de actualización, repetida en cada tabla que lleva ese par con su nombre `CK_<tabla>_actualizacion`: `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)`. [ESTÁNDAR DATOS NOVA §6.2]
 
 - **Equivalente AS-IS.** Todas las tablas son nuevas en NOVA: el módulo reemplaza la gestión dispersa del ACR en cada sistema de origen y no tiene un equivalente único en el sistema actual.
-- **Longitudes.** Códigos y referencias cortas, 30; referencia de origen, 60 (máximo del contrato); nombres, títulos y archivos, 200; motivos y comentarios, 600; descripciones de evidencia, 1000; acción, 220; texto libre sin límite funcional, `nvarchar(max)`, solo en el texto que escribe el usuario en el análisis, en la descripción del origen, en el contrato recibido y en el anexo de incidentes y accidentes (B-34). [HTML V14] [DEF. ANALISTA 03/12/2026]
+- **Longitudes.** Códigos y referencias cortas, 30; referencia de origen, 60 (máximo del contrato); nombres, títulos y archivos, 200; motivos y comentarios, 600; descripciones de evidencia, 1000; acción, 220; texto libre sin límite funcional, `nvarchar(max)`, solo en el texto que escribe el usuario en el análisis, en la descripción del origen y en el contrato recibido (B-34). [HTML V14] [DEF. ANALISTA 03/12/2026]
 - **Actor de procesos automáticos.** La recepción de casos y el retorno al origen usan una cuenta de servicio de Seguridad por proceso en `creado_por`, `asignado_por` y `actor_id`; no se usa nulo, cero ni un texto. Mientras Seguridad no las publique, el `comment` de cada tabla indica qué proceso la escribe (B-31). [ESTÁNDAR DATOS NOVA §13.5]
 - **Datos personales o sensibles.** Se marcan en cada tabla. El cifrado o enmascarado lo define el administrador de base de datos con Seguridad (B-33). [ESTÁNDAR DATOS NOVA §13.6]
 - **Nulabilidad.** Una columna es `NOT NULL` si el dato existe desde la creación del registro. Los datos que solo se exigen al enviar, aprobar o cerrar admiten nulo y la transición los valida. [ESTÁNDAR DATOS NOVA §5]
@@ -58,7 +58,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### ms_expedientes
 
-- **Propósito:** expediente ACR, unidad de gestión de un caso derivado. Equivalente AS-IS: nueva en NOVA. La fecha límite no se almacena: `vw_bandeja` la calcula como `fecha_gatillado` más `plazo_elaboracion_dias`. [ESTÁNDAR DATOS NOVA §3] [DEF. ANALISTA 04/12/2026]
+- **Propósito:** expediente ACR, unidad de gestión de un caso derivado. Equivalente AS-IS: nueva en NOVA. La fecha límite no se almacena: `vw_bandeja` la calcula como `fecha_gatillado` más `plazo_elaboracion_dias`, en días calendario o hábiles según `es_plazo_habil` (RN-ACR-IO-07). [ESTÁNDAR DATOS NOVA §3] [DEF. ANALISTA 04/12/2026]
 - **Unidad operativa y área:** se guardan como texto, instantánea de lo que envía el origen, porque el módulo no mantiene esos maestros (D-12, B-32).
 - **Datos personales:** `reportante`. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
 - **Actor de creación:** persona o cuenta de servicio del proceso de recepción de casos (B-31).
@@ -78,6 +78,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | reportante | nvarchar(100) | No | No | No | Dato personal | Reportante en el origen |
 | fecha_gatillado | date | No | No | No | Fecha de Lima | Fecha de gatillado |
 | plazo_elaboracion_dias | smallint | No | No | No | Mayor que 0 | Plazo con el que nació el expediente |
+| es_plazo_habil | bit | No | No | No | Default 0 | Unidad del plazo con el que nació el expediente: días hábiles si es 1, calendario si es 0 |
 | estado_expediente_id | smallint | No | No | No | FK a `cat_estados_expediente` | Estado del expediente |
 | responsable_id | bigint | No | No | Sí | Obligatorio desde En elaboración | Responsable del ACR (referencia lógica a `seguridad.ms_usuario.id`) |
 | fecha_primera_asignacion | date | No | No | Sí | | Primera asignación |
@@ -95,7 +96,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 #### ms_analisis
 
 - **Propósito:** contenido del Formato ACR (FTO-117). Equivalente AS-IS: formato ACR en hoja de cálculo del origen.
-- **Datos personales o sensibles:** `averia_persona_repara` es un dato personal; `anexo_incidente` puede contener datos de salud de personas y se marca como sensible hasta que se confirme su contenido. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
+- **Datos personales o sensibles:** `averia_persona_repara` es un dato personal. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
 - **Equipo:** `equipo_maquina` y `codigo_sap_equipo` se guardan como texto, instantánea del origen (B-32).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
@@ -129,7 +130,6 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | es_validacion_habilitada | bit | No | No | Sí | | Validación de causas habilitada; nulo significa que se deduce de los datos |
 | es_documentacion_habilitada | bit | No | No | Sí | | Documentación complementaria habilitada; nulo significa que se deduce de los datos |
 | referencias_documentos | nvarchar(max) | No | No | Sí | | Referencias de documentos o enlaces |
-| anexo_incidente | nvarchar(max) | No | No | Sí | Formato JSON; solo Incidente o accidente; dato sensible | Campos del Anexo de incidentes y accidentes; los ingresa el Responsable del ACR, sin precarga del origen ni cambio en el evento original |
 
 - **Restricciones:** `PK_ms_analisis (id)`; `UQ_ms_analisis_expediente_id`; `FK_ms_analisis_ms_expedientes`; `CK_ms_analisis_averia_fechas (averia_fin IS NULL OR averia_inicio IS NULL OR averia_fin >= averia_inicio)`; `CK_ms_analisis_actualizacion`.
 - **Índices:** ninguno adicional; la clave única cubre la consulta por expediente.
@@ -143,7 +143,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 |---|---|---|---|---|---|---|
 | id | int | Sí | No | No | | Identificador interno |
 | expediente_id | int | No | Sí | No | FK a `ms_expedientes` | Expediente |
-| norma_nombre | nvarchar(100) | No | No | Sí | Solo Calidad y Auditorías | Norma, por ejemplo ISO 9001 |
+| norma_nombre | nvarchar(100) | No | No | Sí | Solo Calidad y Auditorías, incluidos los casos de SIGTASA SSOMA que llegan por Auditorías | Norma, por ejemplo ISO 9001, ISO 45001 o ISO 14001 |
 | norma_version | nvarchar(30) | No | No | Sí | | Versión de la norma |
 | norma_clausula | nvarchar(30) | No | No | Sí | | Cláusula |
 | norma_proceso | nvarchar(200) | No | No | Sí | | Proceso |

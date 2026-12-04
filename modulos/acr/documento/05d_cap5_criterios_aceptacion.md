@@ -42,11 +42,16 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-01-08 | RN-ACR-IO-13 | Un hallazgo de SIGTASA Auditorías de clasificación Crítica | Auditorías envía el caso | El módulo lo acepta; lo mismo para Menor, Mayor y Seria |
 | CA-ACR-01-09 | RN-ACR-IO-06 | Una observación que el origen no considera que requiera análisis | Un usuario intenta registrarla en el módulo | El módulo no ofrece alta manual de observaciones |
 | CA-ACR-01-10 | RN-ACR-IO-05 | Un contrato con contexto de SHO (agente, GES, riesgo, fechas) | El origen envía el caso a otro sistema distinto de SHO | Los datos de SHO no son campos obligatorios para los demás orígenes |
-| CA-ACR-01-11 | RN-ACR-IO-07 | Un caso gatillado el 03/12/2026 de un origen con plazo de 7 días | Se crea el expediente | La fecha límite es el 10/12/2026 |
+| CA-ACR-01-11 | RN-ACR-IO-07 | Un caso de SHO gatillado el 03/12/2026 | Se crea el expediente | La fecha límite es el 10/12/2026 |
 | CA-ACR-01-12 | RN-ACR-IO-17 | Un caso recibido a las 23:30 hora de Lima | Se crea el expediente | La fecha de gatillado es la fecha de Lima y el instante se guarda en UTC |
-| CA-ACR-01-13 | RN-ACR-IO-18 | El último expediente creado en 2026 es `ACR-2026-014` | Se recibe un caso de cualquier origen en 2026 | El expediente nuevo es `ACR-2026-015` |
-| CA-ACR-01-14 | RN-ACR-IO-18 | El primer caso recibido el 01/01/2027 hora de Lima | Se crea el expediente | El código es `ACR-2027-001` |
-| CA-ACR-01-15 | RN-ACR-IO-18 | El último expediente del año es `ACR-2026-999` | Se recibe otro caso | El código es `ACR-2026-1000` y el caso no se rechaza |
+| CA-ACR-01-18 | RN-ACR-IO-18 | El último expediente creado en 2026 es `ACR-2026-014` | Se recibe un caso de cualquier origen en 2026 | El expediente nuevo es `ACR-2026-015` |
+| CA-ACR-01-19 | RN-ACR-IO-18 | El primer caso recibido el 01/01/2027 hora de Lima | Se crea el expediente | El código es `ACR-2027-001` |
+| CA-ACR-01-20 | RN-ACR-IO-18 | El último expediente del año es `ACR-2026-999` | Se recibe otro caso | El código es `ACR-2026-1000` y el caso no se rechaza |
+| CA-ACR-01-21 | RN-ACR-IO-07 | Un caso de SIGTASA SSOMA gatillado el lunes 09/03/2026 | Se crea el expediente | La fecha límite es el lunes 16/03/2026, cinco días hábiles después, aunque el caso llegue por SIGTASA Auditorías |
+| CA-ACR-01-22 | RN-ACR-IO-07 | Un caso de SIGTASA Auditorías gatillado el 03/12/2026 | Se crea el expediente | La fecha límite es el 18/12/2026, quince días calendario después |
+| CA-ACR-01-23 | RN-ACR-IO-12 | Un expediente de SIGTASA SSOMA que llegó por SIGTASA Auditorías | Un Coordinador ACR de SIGTASA Auditorías abre la bandeja | No ve ese expediente y no puede asignarlo ni aprobarlo |
+| CA-ACR-01-24 | RN-ACR-IO-19 | Un contrato de SIGTASA Calidad con clasificación No Conformidad | El origen envía el caso | El expediente conserva la clasificación recibida y no se mapea a otro catálogo |
+| CA-ACR-01-25 | RN-ACR-IO-19 | Un expediente cuya clasificación de origen no es Avería | Abre el Formato ACR | La sección Datos de avería está disponible igual que en cualquier otro expediente |
 | CA-ACR-01-16 | RN-ACR-IO-18, RN-ACR-IO-01 | Un expediente ya vinculado a la pareja origen y referencia | El origen reenvía el mismo contrato | No se asigna un número nuevo y el siguiente caso toma el número que correspondía |
 | CA-ACR-01-17 | RN-ACR-IO-18 | Dos casos de orígenes distintos que llegan a la vez | Se crean los expedientes | Cada uno recibe un código distinto y consecutivo |
 
@@ -118,9 +123,11 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-05-06 | RN-ACR-06 | Un 5W + 1H completo | Pulsa "Generar descripción desde 5W + 1H" | El campo Descripción del problema (fenómeno) se completa con las seis respuestas |
 | CA-ACR-05-07 | RN-ACR-14 | Un directorio con una persona de cargo Jefe de almacén | Busca por el cargo y pulsa "Agregar" | La persona se agrega a los integrantes |
 | CA-ACR-05-08 | RN-ACR-14 | Un texto que no coincide con el directorio | Pulsa "Agregar" | Se muestra "Selecciona un nombre o cargo del directorio." |
-| CA-ACR-05-09 | RN-ACR-15 | Una clasificación Avería | Abre el Formato ACR | La sección Datos de avería se muestra abierta |
-| CA-ACR-05-10 | RN-ACR-15 | Una clasificación Incidente o accidente | Abre el Formato ACR | Se muestra el Anexo de incidentes y accidentes |
+| CA-ACR-05-09 | RN-ACR-15 | Un expediente de cualquier origen sin datos de avería | Abre el Formato ACR | La sección Datos de avería se muestra contraída y es opcional |
+| CA-ACR-05-10 | RN-ACR-15 | Un expediente con datos de avería ya registrados | Abre el Formato ACR | La sección Datos de avería se muestra expandida |
 | CA-ACR-05-11 | RN-ACR-15 | Un expediente de SHO | Abre el Formato ACR | Se muestra el campo Efecto opcional; en los demás orígenes no se muestra |
+| CA-ACR-05-12 | RN-ACR-15 | Un expediente En elaboración, Observado y otro Pendiente de aprobación | El Responsable del ACR abre la sección Datos de avería | La puede completar en los dos primeros estados y en el tercero se muestra sin edición |
+| CA-ACR-05-13 | RN-ACR-15 | Un expediente de SIGTASA SSOMA | Abre el Formato ACR | No existe un Anexo de incidentes y accidentes en ninguna pantalla del módulo |
 
 ### CU-ACR-06 · Construir el mapa de causas
 
@@ -244,7 +251,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-14-01 | RN-ACR-SA-06 | Una evidencia En preparación de SIGTASA Calidad | El actor la envía | Queda Pendiente de revisión en el nivel Local y el diálogo indica "La primera revisión corresponde al nivel Local." |
 | CA-ACR-14-02 | RN-ACR-SA-06 | Una evidencia de un origen sin niveles | El actor la envía | Queda Presentada |
 | CA-ACR-14-03 | RN-ACR-SA-07 | Una evidencia de SHO | El actor la envía | El primer nivel es Higiene Ocupacional |
-| CA-ACR-14-04 | RN-ACR-SA-07 | Una evidencia de SIGTASA SSOMA | El actor la envía | El primer nivel es Revisión SSOMA |
+| CA-ACR-14-04 | RN-ACR-SA-07 | Una evidencia de SIGTASA SSOMA | El actor la envía | El primer nivel es Local y el segundo es Corporativa |
 | CA-ACR-14-05 | RN-ACR-SA-07 | Una evidencia de SIGTASA Auditorías | El actor la envía | El primer nivel es Local y el segundo Corporativa |
 | CA-ACR-14-06 | RN-ACR-SA-06 | Un origen cuyas reglas de evaluación no están definidas | El actor intenta enviar | Se muestra "Revisión pendiente de definir" y la evidencia se conserva |
 
@@ -311,6 +318,10 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-19-09 | RN-ACR-SA-19 | Una acción exigible Completada cuya evidencia no tiene fecha de envío | Se consulta el plan | La adherencia muestra "No aplica" |
 | CA-ACR-19-14 | RN-ACR-SA-19 | Una acción exigible vencida y no completada, y otra exigible cumplida en plazo | Se consulta el plan | La adherencia es 50 %: la vencida entra en el denominador y no suma al numerador |
 | CA-ACR-19-15 | RN-ACR-SA-19 | Tres acciones exigibles, todas vencidas y sin completar | Se consulta el plan | La adherencia es 0 % y no "No aplica" |
+| CA-ACR-19-16 | RN-ACR-SA-16, RN-ACR-SA-19 | Un plan de diez acciones: 3 completadas en plazo y exigibles al corte, 1 completada fuera de plazo, 1 pendiente vencida y 5 con compromiso futuro | Se consulta el plan | El avance es 40 % y la adherencia es 60 % |
+| CA-ACR-19-17 | RN-ACR-SA-19 | Un plan cuyas acciones tienen todas compromiso futuro | Se consulta el plan | La adherencia muestra "No aplica" y no 0 % ni 100 % |
+| CA-ACR-19-18 | RN-ACR-SA-17 | Una acción con una evidencia observada o pendiente de aprobación | Se consulta el plan | La acción no está Completada para el avance ni para la adherencia |
+| CA-ACR-19-19 | RN-ACR-SA-17 | Una acción con solicitud de reprogramación pendiente | Se consulta el plan | La fecha compromiso vigente no cambia y la adherencia usa esa fecha |
 | CA-ACR-19-10 | RN-ACR-SA-20 | Una acción cumplida 3 días después del compromiso | Se consulta el plan | El retraso es 3 días y el retraso acumulado suma los retrasos de todas las acciones |
 | CA-ACR-19-11 | RN-ACR-SA-20 | Una acción reprogramada | Se consulta el plan | La fecha original se muestra bajo la vigente y el retraso se mide contra la vigente |
 | CA-ACR-19-12 | RN-ACR-IO-17 | Un corte a las 00:30 UTC del día siguiente (19:30 hora de Lima) | Se consulta el plan | El corte usa la fecha de Lima |
@@ -333,6 +344,9 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-20-11 | RN-ACR-IO-15 | Un expediente de SIGTASA Calidad con reprogramación de acciones | Se cierra | El módulo no impone al origen una regla de reprogramación nueva |
 | CA-ACR-20-12 | RN-ACR-IO-16 | Un expediente de SHO | Se cierra | Los controles vinculados quedan completados y el módulo no gestiona controles de SHO por separado |
 | CA-ACR-20-13 | RN-ACR-IO-10 | Una evaluación de eficacia no eficaz en Auditorías | El origen la registra | El expediente Cerrado del módulo no se reabre |
+| CA-ACR-20-14 | RN-ACR-IO-10 | Un expediente de SIGTASA SSOMA con enfoque de Seguridad | Se cierra | No existe verificación de eficacia y el cierre del evento lo decide SIGTASA SSOMA |
+| CA-ACR-20-15 | RN-ACR-IO-10, RN-ACR-IO-09 | Un expediente de SIGTASA SSOMA con enfoque de Medio Ambiente | Se cierra | Los resultados quedan disponibles para SIGTASA Auditorías, que designa el verificador desde la SAC; el módulo no ofrece una pantalla de verificación de eficacia |
+| CA-ACR-20-16 | RN-ACR-IO-14 | Un expediente cuyo hallazgo sigue abierto en el origen | Se completan todas las acciones y se aprueban sus evidencias | El expediente pasa a Cerrado sin esperar el cierre del hallazgo, del evento ni la conclusión de eficacia |
 
 ### CU-ACR-21 · Consultar el historial e imprimir el formato
 
@@ -341,7 +355,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-21-01 | RN-ACR-27 | Un expediente con eventos del 03/12 al 10/12 | Se abre el Historial | Se listan del 10/12 al 03/12 con etiqueta, nombre, fecha y comentario |
 | CA-ACR-21-02 | RN-ACR-27 | Cualquier perfil | Busca una operación para editar un evento | No existe |
 | CA-ACR-21-03 | RN-ACR-28 | Un usuario sin acceso al expediente | Intenta imprimir | No se imprime |
-| CA-ACR-21-04 | RN-ACR-27 | Un expediente Incidente o accidente | Se imprime | La hoja incluye el Anexo de incidentes y accidentes |
+| CA-ACR-21-04 | RN-ACR-27 | Un expediente con datos de avería registrados | Se imprime | La hoja incluye los datos de avería |
 
 ### CU-ACR-22 · Vista en espejo
 

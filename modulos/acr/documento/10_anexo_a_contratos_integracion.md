@@ -35,7 +35,7 @@ Campos del objeto contexto:
 | SIGTASA Calidad | norma_nombre, norma_version, norma_clausula, norma_proceso |
 | SIGTASA Auditorías | norma_nombre, norma_version, norma_clausula, norma_proceso, auditoria_codigo, auditoria_tipo |
 | SHO | monitoreo_agente, monitoreo_ges, monitoreo_riesgo, monitoreo_fecha, monitoreo_fecha_recepcion |
-| SIGTASA SSOMA | Sin campos de contexto propios confirmados: el código del evento viaja como `referencia_origen` y el anexo de incidentes y accidentes no se transmite en esta versión (B-37) |
+| SIGTASA SSOMA | Sin campos de contexto propios confirmados: el código del evento viaja como `referencia_origen` y la norma del hallazgo (ISO 45001 o ISO 14001), como contexto del contrato de Auditorías (B-37). El módulo no recibe el anexo de incidentes y accidentes |
 
 Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
 
@@ -48,7 +48,7 @@ Ejemplos con datos ficticios:
 | SIGTASA Auditorías | HAL-2026-049 | No conformidad Mayor | Sin responsable | Auditoría AUD-2026-033, tipo Interna, ISO 9001 versión 2015, cláusula 8.5.2 |
 | SIGTASA Calidad | CAL-2026-040 | No conformidad | Con responsable | ISO 9001 versión 2015, cláusula 8.6, Control y liberación de producto terminado |
 | SHO | MON-2026-109 | Monitoreo ocupacional | Predeterminado por área | Agente Polvo, GES Operarios de Almacén, riesgo Alto |
-| SIGTASA SSOMA | SSO-2026-042 | Incidente o accidente | Sin responsable | Evento de incidente o accidente SSO-2026-042 |
+| SIGTASA SSOMA | SSO-2026-042 | Incidente/Accidente, sujeta a la confirmación del contrato (B-39) | Sin responsable | Evento SSO-2026-042; hallazgo en SIGTASA Auditorías bajo ISO 45001 |
 
 [HTML V14]
 

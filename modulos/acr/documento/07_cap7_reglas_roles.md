@@ -22,7 +22,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-12 | Validación opcional de la causa raíz | Causa raíz | Media | CU-ACR-07 |
 | RN-ACR-13 | Documentación complementaria opcional | Documento complementario | Baja | CU-ACR-07 |
 | RN-ACR-14 | Integrantes del análisis tomados del directorio | Integrante del análisis | Media | CU-ACR-05 |
-| RN-ACR-15 | Datos de avería, anexo de incidentes y efecto de SHO según clasificación y origen | Análisis del problema | Baja | CU-ACR-05 |
+| RN-ACR-15 | Datos de avería opcionales en todos los orígenes y efecto de SHO | Análisis del problema | Baja | CU-ACR-05 |
 | RN-ACR-16 | Datos y validaciones de una acción del plan | Acción | Alta | CU-ACR-08 |
 | RN-ACR-17 | Completitud para enviar la propuesta | Expediente ACR, Causa raíz, Acción | Alta | CU-ACR-10 |
 | RN-ACR-18 | Cambios sin guardar bloquean el envío | Análisis del problema | Media | CU-ACR-10 |
@@ -83,10 +83,10 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-IO-04 | Responsable predeterminado por área en SHO | Asignación | Media | CU-ACR-01 |
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |
 | RN-ACR-IO-06 | Sin alta manual de observaciones | Caso recibido | Media | CU-ACR-01 |
-| RN-ACR-IO-07 | Plazo de elaboración de 7 días calendario | Origen, Expediente ACR | Alta | CU-ACR-01 |
+| RN-ACR-IO-07 | Plazo de elaboración por origen funcional, en días calendario o hábiles | Origen, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-08 | Retorno del resultado al origen al cerrar | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-09 | Contenido del retorno por origen | Retorno al origen | Alta | CU-ACR-20 |
-| RN-ACR-IO-10 | La eficacia no se evalúa en el módulo ni condiciona el cierre | Expediente ACR, Retorno al origen | Alta | CU-ACR-20 |
+| RN-ACR-IO-10 | La eficacia no se evalúa en el módulo ni condiciona el cierre; su aplicabilidad depende del origen funcional | Expediente ACR, Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-11 | Vista en espejo | Expediente ACR | Baja | CU-ACR-22 |
 | RN-ACR-IO-12 | SIGTASA SSOMA llega por SIGTASA Auditorías | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-13 | Clasificaciones de Auditorías que requieren ACR | Caso recibido | Media | CU-ACR-01 |
@@ -95,6 +95,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-IO-16 | Control de SHO vinculado y sin gestión independiente | Control SHO | Media | CU-ACR-20 |
 | RN-ACR-IO-17 | UTC y hora de Lima con corte diario | Todas las entidades con fecha | Alta | CU-ACR-01, CU-ACR-19 |
 | RN-ACR-IO-18 | Código del expediente consecutivo por año y común a los orígenes | Expediente ACR | Alta | CU-ACR-01 |
+| RN-ACR-IO-19 | Clasificación de origen conservada y sin efecto sobre las secciones del análisis | Caso recibido, Expediente ACR | Media | CU-ACR-01 |
 
 ### Reglas transversales
 
@@ -137,9 +138,8 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | Responsable del ACR | Responsable del ACR; Líder de planta · SHO | Expedientes asignados | Se homologa con Seguridad NOVA |
 | Responsable de acción | Responsable de acción · Almacén | Acciones asignadas | Se homologa con Seguridad NOVA |
 | Coordinador evaluador de Higiene Ocupacional | Coordinador ACR · SHO (el prototipo lo une al perfil de coordinación) | Nivel Higiene Ocupacional de SHO | Se homologa con Seguridad NOVA |
-| Coordinador evaluador de Revisión SSOMA | Coordinador evaluador · SIGTASA SSOMA | Nivel Revisión SSOMA | Se homologa con Seguridad NOVA |
-| Coordinador evaluador Local | Coordinador evaluador · Local | Nivel Local de Calidad y Auditorías | Se homologa con Seguridad NOVA |
-| Coordinador evaluador Corporativa | Coordinador evaluador · Corporativa | Nivel Corporativa de Calidad y Auditorías | Se homologa con Seguridad NOVA |
+| Coordinador evaluador Local | Coordinador evaluador · Local | Nivel Local de Calidad, Auditorías y SIGTASA SSOMA | Se homologa con Seguridad NOVA |
+| Coordinador evaluador Corporativa | Coordinador evaluador · Corporativa | Nivel Corporativa de Calidad, Auditorías y SIGTASA SSOMA | Se homologa con Seguridad NOVA |
 
 Un usuario puede tener más de un perfil de esta tabla. Por ejemplo, el Responsable Local de SIGTASA Calidad o de SIGTASA Auditorías es una persona con los perfiles Coordinador ACR del origen y Coordinador evaluador Local; un administrador de Seguridad con alcance sobre el módulo define esa combinación como asignaciones de perfil en Seguridad NOVA, y el acceso efectivo lo resuelve Seguridad (RN-ACR-31).
 

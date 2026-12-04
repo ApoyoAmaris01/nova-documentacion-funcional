@@ -143,7 +143,7 @@
 
 #### CU-ACR-15 · Revisar una evidencia: aprobar u observar
 
-- **Actor:** Coordinador evaluador (Revisión SSOMA, Local, Corporativa o Higiene Ocupacional).
+- **Actor:** Coordinador evaluador (Local, Corporativa o Higiene Ocupacional).
 - **Dominio:** BC02.
 - **Pantallas:** P02 Evidencias por revisar, P05 Evidencias, M03 Revisar evidencia, M04 Observar evidencia, M06 Detalle de evidencia.
 - **Reglas:** RN-ACR-31, RN-ACR-SA-07, RN-ACR-SA-08, RN-ACR-SA-09, RN-ACR-SA-10, RN-ACR-SA-12, RN-ACR-SA-25.

@@ -145,7 +145,7 @@
 
 #### cat_niveles_revision
 
-- **Propósito:** nombres de los niveles de revisión. Datos iniciales: 1 Local; 2 Corporativa; 3 Revisión SSOMA; 4 Higiene Ocupacional. [HTML V14]
+- **Propósito:** nombres de los niveles de revisión. Datos iniciales: 1 Local; 2 Corporativa; 3 Higiene Ocupacional. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -200,7 +200,7 @@
 
 #### cat_origenes
 
-- **Propósito:** sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA; 2 SIGTASA Calidad; 3 SIGTASA Auditorías; 4 SHO, cada uno con plazo de 7 días; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 03/12/2026]
+- **Propósito:** sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA, plazo de 5 días hábiles; 2 SIGTASA Calidad, 15 días calendario; 3 SIGTASA Auditorías, 15 días calendario; 4 SHO, 7 días calendario; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -208,6 +208,7 @@
 | codigo | nvarchar(30) | No | Sí | No | | Código |
 | nombre | nvarchar(100) | No | Sí | No | | Nombre del sistema de origen |
 | plazo_elaboracion_dias | smallint | No | No | No | Mayor que 0 | Plazo de elaboración |
+| es_plazo_habil | bit | No | No | No | Default 0 | Días hábiles si es 1, calendario si es 0 |
 | es_eficacia_designada_en_modulo | bit | No | No | No | Default 0 | Designa verificador desde el módulo |
 | es_genera_control_origen | bit | No | No | No | Default 0 | Genera control al aprobar |
 | es_activo | bit | No | No | No | Default 1 | Estado técnico |
@@ -225,14 +226,14 @@
 | nivel_revision_id | smallint | No | No | No | FK a `cat_niveles_revision` | Nivel |
 | orden | smallint | No | UK1 | No | Consecutivo desde 1 | Posición |
 
-- **Datos iniciales:** SIGTASA SSOMA, 1 Revisión SSOMA; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.
+- **Datos iniciales:** SIGTASA SSOMA, 1 Local y 2 Corporativa; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.
 - **Restricciones:** `PK_config_origenes_niveles_revision (id)`; `UQ_config_origenes_niveles_revision_origen_id_orden`; `FK_config_origenes_niveles_revision_cat_origenes`; `FK_config_origenes_niveles_revision_cat_niveles_revision`; `CK_config_origenes_niveles_revision_orden (orden >= 1)`; `CK_config_origenes_niveles_revision_actualizacion`.
 - **Índices:** `IX_config_origenes_niveles_revision_nivel_revision_id (nivel_revision_id)`.
 
 #### h_casos_recibidos
 
 - **Propósito:** cada recepción de un caso derivado. El proceso de recepción escribe con su cuenta de servicio (B-31).
-- **Datos personales:** `contenido_recibido` incluye el reportante y, según el origen, el anexo de incidentes y accidentes (B-33).
+- **Datos personales:** `contenido_recibido` incluye el reportante (B-33).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -275,7 +276,7 @@ Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR D
 |---|---|---|
 | vw_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
 | vw_indicadores_plan | Por expediente: avance, adherencia, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
-| vw_bandeja | Por expediente: datos de la bandeja, fecha límite (fecha de gatillado más plazo de elaboración), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
+| vw_bandeja | Por expediente: datos de la bandeja, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
 | vw_indicadores_origen | Por origen y período de gatillado: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
 | vw_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
 | vw_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |

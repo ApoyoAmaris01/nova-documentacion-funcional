@@ -114,7 +114,7 @@ Texto de apoyo del diagrama: el caso viaja del sistema de origen a BC03, de BC03
 | Coordinador ACR global | Perfil de consulta y exportación de los casos de todos los orígenes. | HTML V14 |
 | Responsable del ACR | Persona que elabora el análisis y el plan. En SHO es el Líder de planta. | HTML V14 |
 | Responsable de acción | Persona asignada a ejecutar una acción y presentar su evidencia. | EVENTSTORMING #06 |
-| Coordinador evaluador | Persona que revisa las evidencias en un nivel: Revisión SSOMA, Local, Corporativa o Higiene Ocupacional. | HTML V14 |
+| Coordinador evaluador | Persona que revisa las evidencias en un nivel: Local, Corporativa o Higiene Ocupacional. | HTML V14 |
 | Formato ACR | Formato TASA FTO-117 que contiene la información del problema, el 5W + 1H, el mapa de causas, las causas, las medidas y el plan. | HTML V14 |
 | 5W + 1H | Seis preguntas que describen el problema: ¿Qué?, ¿Dónde?, ¿Cuándo?, ¿Cómo?, ¿Cuál? y ¿Quién?. | HTML V14 |
 | Fenómeno | Descripción del problema, generada desde el 5W + 1H o escrita por el Responsable del ACR. Es el nodo raíz del mapa de causas. | HTML V14 |

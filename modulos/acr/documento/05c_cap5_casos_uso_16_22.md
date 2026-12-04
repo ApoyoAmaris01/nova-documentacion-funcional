@@ -119,7 +119,7 @@
   2. El sistema muestra la línea de tiempo del expediente, del hecho más reciente al más antiguo, con etiqueta, nombre, fecha y comentario.
   3. El actor pulsa "Imprimir formato".
   4. El sistema genera la hoja de impresión con el código y el título, el Formato ACR (con el mapa en forma de tabla Porqué · Descripción · Explica a) y el plan de acción, y abre el diálogo de impresión.
-- **Flujos alternativos:** FA-01 Anexo. Si la clasificación es Incidente o accidente, la impresión incluye el Anexo de incidentes y accidentes.
+- **Flujos alternativos:** FA-01 Datos de avería. Si el expediente tiene datos de avería registrados, la impresión los incluye.
 - **Flujos de excepción:** FE-01 Expediente no visible. El sistema no imprime.
 - **Postcondiciones:** ninguna modificación.
 - **Entidades involucradas:** Evento del historial, Expediente ACR, Análisis del problema, Acción.

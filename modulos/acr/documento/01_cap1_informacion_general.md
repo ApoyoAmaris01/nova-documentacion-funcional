@@ -32,7 +32,7 @@ El alcance del módulo permite:
 - Designar un verificador y una fecha de eficacia para todo el plan, solo para SIGTASA Calidad. [BITÁCORA CAL-03]
 - Aprobar o devolver la propuesta, y habilitar la ejecución al aprobar.
 - Cargar, enviar, revisar, observar y subsanar evidencias por acción, con versionado.
-- Revisar evidencias por los niveles de cada origen: Revisión SSOMA para SIGTASA SSOMA, Local y Corporativa para SIGTASA Calidad y SIGTASA Auditorías, y Higiene Ocupacional para SHO.
+- Revisar evidencias por los niveles de cada origen: Local y Corporativa para SIGTASA SSOMA, SIGTASA Calidad y SIGTASA Auditorías, e Higiene Ocupacional para SHO.
 - Solicitar y evaluar la reprogramación de acciones con sustento, conservando la fecha original.
 - Consultar el seguimiento: avance, adherencia, pendientes vencidas y retraso acumulado.
 - Cerrar el expediente al completarse todas las acciones y retornar el resultado al sistema de origen.
@@ -84,7 +84,7 @@ Características de la situación actual que motivan la construcción del módul
 | Coordinador ACR global | Consulta y exporta todos los casos de los orígenes | Oficina |
 | Responsable del ACR | Elabora el análisis, el mapa de causas y el plan; envía la propuesta | Oficina; en SHO es el Líder de planta |
 | Responsable de acción | Ejecuta la acción, carga, envía y subsana evidencias, solicita reprogramación | Planta y oficina |
-| Coordinador evaluador | Revisa las evidencias en su nivel: Revisión SSOMA, Local, Corporativa o Higiene Ocupacional | Oficina |
+| Coordinador evaluador | Revisa las evidencias en su nivel: Local, Corporativa o Higiene Ocupacional | Oficina |
 
 Cobertura: los cuatro sistemas de origen de esta versión (SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías y SHO), con unidades operativas como Planta Callao y Planta Pisco en los datos de referencia del prototipo. [HTML V14]
 

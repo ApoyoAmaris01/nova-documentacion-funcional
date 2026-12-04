@@ -108,7 +108,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | P-15 Alerta tras el último reintento | Aviso a soporte | Soporte | RNF-ACR-14 |
 | P-16 Usuarios concurrentes de referencia | 100 al 03/12/2026 | Owner del módulo | RNF-ACR-33 |
 | P-17 Tiempo de exportación de la bandeja | 30 segundos | Líder Técnica | RNF-ACR-35 |
-| P-18 Plazo de elaboración por origen | 7 días calendario | Soporte | RN-ACR-IO-07 |
+| P-18 Plazo de elaboración por origen | SIGTASA Auditorías 15 días calendario; SIGTASA Calidad 15 días calendario; SIGTASA SSOMA 5 días hábiles; SHO 7 días calendario | Soporte | RN-ACR-IO-07 |
 | P-19 Casos por página en la bandeja | 5 y 8 | Soporte | Convenciones de los casos de uso |
 | P-20 Longitud máxima de la acción | 220 caracteres | Soporte | RN-ACR-16 |
 | P-21 Longitud máxima de motivos y comentarios | 600 caracteres | Soporte | RN-ACR-23, RN-ACR-SA-10 |

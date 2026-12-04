@@ -104,13 +104,12 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 | Panel | Contenido | Condiciones |
 |---|---|---|
 | Contexto de integración · Datos comunes | Sistema de origen, Registro de origen, Clasificación de origen, Unidad operativa, Área responsable, Reportante, Fecha de gatillado, Responsable del ACR, Primera asignación, Última asignación, Plazo de presentación, Fecha límite del ACR, Primer envío de propuesta, Cumplimiento del plazo | Solo lectura |
-| Información | Título del problema, Aprobación del plan, Problema informado por el origen, Tema, Zona, Fecha de inicio del análisis, Equipo / máquina, Código SAP del equipo, Otra pérdida · ¿Cuál?, Integrantes del análisis, Ceros y pérdidas (Cero defectos, Cero accidentes, Cero averías) y Datos de avería | Editable para el responsable en En elaboración u Observado |
+| Información | Título del problema, Aprobación del plan, Problema informado por el origen, Tema, Zona, Fecha de inicio del análisis, Equipo / máquina, Código SAP del equipo, Otra pérdida · ¿Cuál?, Integrantes del análisis, Ceros y pérdidas (Cero defectos, Cero accidentes, Cero averías) y Datos de avería (sección opcional, contraída mientras no tiene información) | Editable para el responsable en En elaboración u Observado |
 | 5W + 1H · Complementar el problema | Seis preguntas, botón "Generar descripción desde 5W + 1H", Descripción del problema (fenómeno) y Acciones inmediatas | Ídem |
 | Análisis del problema · Mapa de causas / 5 porqués | Editor de nodos con leyenda de niveles, botones "+ Primer porqué" y "Ampliar mapa", conectores arrastrables | Ídem |
 | Causas y medidas para cero fallas | Tabla N.º, Causas y las cinco medidas | Ídem |
 | Complementos metodológicos | Documentación complementaria opcional | Ídem |
 | Información complementaria · SHO | Efecto (opcional) | Solo SHO |
-| Anexo · Incidentes y accidentes | Veintidós campos | Solo clasificación Incidente o accidente |
 
 - **Acciones:** Guardar análisis, Enviar propuesta, Imprimir formato.
 - **Mensajes:** ver el Anexo D.

@@ -128,12 +128,13 @@ flowchart TB
 - **Dominios que participan:** SIGTASA SSOMA, SIGTASA Auditorías, BC03, BC01.
 - **Disparador:** SIGTASA SSOMA gestiona un incidente o accidente que requiere ACR. [BITÁCORA SSO-02]
 - **Secuencia de operaciones:**
-  1. El evento que requiere ACR genera en SIGTASA Auditorías un hallazgo clasificado como No Conformidad Mayor bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente). El hallazgo conserva el vínculo con el evento original.
+  1. El evento que requiere ACR genera en SIGTASA Auditorías un hallazgo bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente). El hallazgo conserva el vínculo con el evento original; su clasificación contractual está pendiente (B-39).
   2. SIGTASA Auditorías, mediante su flujo de tratamiento de hallazgos, gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen y el código del evento como referencia de origen.
   3. El módulo crea el expediente con el sistema de origen SIGTASA SSOMA y lo asigna al Coordinador ACR de SIGTASA SSOMA.
   4. SIGTASA SSOMA consulta el ACR asociado al evento por el código del evento: estado, avance, causas raíz del análisis aprobado, plan y avance y cumplimiento de las acciones.
   5. Al cerrar el expediente, el resultado retorna vinculado al evento de incidente o accidente para el informe.
   6. El Informe de Investigación lo elabora SIGTASA SSOMA para el enfoque de Seguridad y Salud en el Trabajo; en Medio Ambiente se mantiene el flujo de Lecciones Aprendidas del origen. SIGTASA SSOMA cierra el evento cuando están completos las acciones y el informe.
+  7. Con enfoque de Seguridad no hay verificación de eficacia. Con enfoque de Medio Ambiente, SIGTASA Auditorías continúa con la SAC para designar el verificador y ejecutar la verificación de eficacia (RN-ACR-IO-10).
 - **Datos intercambiados:** contrato común, consulta del ACR asociado al evento y resultado de cierre vinculado al evento.
 - **Reglas que aplica:** RN-ACR-IO-12, RN-ACR-IO-14, RN-ACR-IO-09, RN-ACR-26.
 
@@ -185,7 +186,8 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Eficacia | Una conclusión por PAC, en Auditorías. Si es no eficaz, Auditorías conserva el antecedente y habilita una versión sucesora vinculada (por ejemplo HA001-I, HA001-II). | BITÁCORA AUD-05, AUD-06 |
 | Reprogramación | Regla del origen: coordinador o propietario modifica la fecha con motivo obligatorio y contador de reprogramaciones desde cero. En el módulo, el Responsable de acción solicita y el Coordinador ACR decide, con límite en la fecha de eficacia cuando está designada. | BITÁCORA AUD-07 |
 | Controles complementarios del origen que se conservan | SAC y PAC, versionamiento del hallazgo, doble evaluación local y corporativa, contador de reprogramaciones | BITÁCORA AUD-03, AUD-04, AUD-06, AUD-07 |
-| Plazo de elaboración | 7 días calendario desde el gatillado; el origen documenta además 15 y 7 días, cuya aplicación exacta se valida en el Anexo B | DEF. ANALISTA 03/12/2026 |
+| Clasificación de origen | No Conformidad Menor, Mayor, Crítica y Seria, conservadas como las envía el origen (RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
+| Plazo de elaboración | 15 días calendario desde el gatillado (RN-ACR-IO-07) | DEF. ANALISTA 04/12/2026 |
 
 ### 4.3.2 SIGTASA Calidad
 
@@ -202,7 +204,8 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Eficacia | Calidad evalúa la eficacia por acción; la conclusión y el eventual reproceso permanecen en Calidad. Designar por plan y evaluar por acción son decisiones distintas. | BITÁCORA CAL-04 |
 | Reprogramación | Regla del origen: motivo, respaldo e historial, con restricciones respecto de la fecha de eficacia. En el módulo la nueva fecha no supera la fecha de eficacia vigente. | BITÁCORA CAL-05 |
 | Controles complementarios del origen que se conservan | SAC y plan de acciones de Calidad, tres niveles mínimos de porqué por rama según el documento funcional de Calidad (el módulo no impone esa regla al mapa), corte horario de las 17:00 | BITÁCORA CAL-01, CAL-05; HTML V14 |
-| Plazo de elaboración | 7 días calendario desde el gatillado; Calidad documenta 15 días con corte a las 17:00, validado en el Anexo B | DEF. ANALISTA 03/12/2026 |
+| Clasificación de origen | No Conformidad (RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
+| Plazo de elaboración | 15 días calendario desde el gatillado (RN-CAL-19 de su documento funcional); el corte de las 17:00 se valida en el Anexo B (B-38) | DEF. ANALISTA 04/12/2026 |
 
 ### 4.3.3 SHO
 
@@ -220,20 +223,22 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Eficacia | No se generaliza una regla; se conserva el proceso propio de SHO. | BITÁCORA §12 |
 | Reprogramación | Regla del origen para el monitoreo; en el módulo, solicitud sustentada y decisión del Coordinador ACR de SHO. | BITÁCORA SHO-05 |
 | Controles complementarios del origen que se conservan | Diagnóstico ocupacional, gestión de monitoreos y sus decisiones operativas, administración de controles | BITÁCORA SHO-01, SHO-06, BK-04 |
-| Plazo de elaboración | 7 días calendario desde el gatillado | HTML V14 |
+| Clasificación de origen | Información del diagnóstico de higiene ocupacional (RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
+| Plazo de elaboración | 7 días calendario desde el gatillado | HTML V14; DEF. ANALISTA 04/12/2026 |
 
 ### 4.3.4 SIGTASA SSOMA
 
 | Aspecto | Definición | Fuente |
 |---|---|---|
-| Gatillador | Incidente o accidente gestionado en SIGTASA SSOMA que requiere ACR. Genera en SIGTASA Auditorías un hallazgo No Conformidad Mayor bajo ISO 45001 o ISO 14001, y Auditorías gatilla el ACR con SIGTASA SSOMA como sistema de origen. No se incorporan gatilladores nuevos desde SALVA ni Gestor IPERC. | BITÁCORA SSO-02, SSO-06; DEF. ANALISTA 03/12/2026 y 04/12/2026 |
+| Gatillador | Evento de Incidentes y Accidentes (INC/ACC) que requiere ACR. Genera en SIGTASA Auditorías un hallazgo bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente), y SIGTASA Auditorías lo gatilla con SIGTASA SSOMA como origen funcional. No se incorporan gatilladores nuevos desde SALVA ni Gestor IPERC. | BITÁCORA SSO-02, SSO-06; DEF. ANALISTA 03/12/2026 y 04/12/2026 |
+| Clasificación de origen | Incidente/Accidente, sujeta a la confirmación del contrato vigente (B-39; RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
 | Referencia de origen | Código del evento, por ejemplo `SSO-2026-042` | HTML V14 |
-| Contexto que viaja | Ningún campo de contexto propio confirmado. El código del evento viaja como referencia de origen. El Anexo de incidentes y accidentes no se transmite en esta versión: lo ingresa el Responsable del ACR (B-37). | DEF. ANALISTA 04/12/2026 |
+| Contexto que viaja | Ningún campo de contexto propio confirmado. El código del evento viaja como referencia de origen y la norma del hallazgo, como contexto del contrato de Auditorías (B-37). El módulo no recibe ni guarda el anexo de incidentes y accidentes. | DEF. ANALISTA 04/12/2026 |
 | Consulta desde el origen | SIGTASA SSOMA consulta el ACR asociado al evento según RN-ACR-IO-11. La integración directa de SIGTASA SSOMA con el módulo es backlog (BK-03). | DEF. ANALISTA 04/12/2026 |
-| Responsable | Asignado por el Coordinador ACR de SIGTASA SSOMA | HTML V14 |
-| Niveles de revisión de evidencias | Un nivel: Revisión SSOMA | HTML V14 |
+| Responsable | Asignado por el Coordinador ACR de SIGTASA SSOMA; un Coordinador ACR de SIGTASA Auditorías no gestiona el expediente (RN-ACR-IO-12) | HTML V14; DEF. ANALISTA 04/12/2026 |
+| Niveles de revisión de evidencias | Dos niveles: Local y Corporativa | DEF. ANALISTA 04/12/2026 |
 | Retorno al cerrar | Resultado del tratamiento vinculado al evento de incidente o accidente para el informe de investigación. No se duplica en el módulo la elaboración de datos generales, investigación, alerta ni lecciones aprendidas del origen. | BITÁCORA SSO-04 |
 | Cierre del evento en el origen | Para eventos de Seguridad el cierre del evento requiere las acciones y el informe completos; se diferencia del cierre del expediente ACR. | BITÁCORA SSO-05 |
-| Eficacia | El módulo no incluye evaluación de eficacia para SIGTASA SSOMA. | BITÁCORA §12; DEF. ANALISTA 03/12/2026 |
+| Eficacia | Seguridad (ISO 45001): no aplica. Medio Ambiente (ISO 14001): la SAC de SIGTASA Auditorías designa el verificador y SIGTASA Auditorías ejecuta la verificación; el plazo de tres meses de la minuta de Medio Ambiente se contrasta con Auditorías (B-40). El módulo no tiene interfaz de eficacia para SIGTASA SSOMA. | BITÁCORA §12; DEF. ANALISTA 04/12/2026 |
 | Reapertura | No existe un mecanismo general aprobado de reapertura excepcional. | BITÁCORA SSO-06 |
-| Plazo de elaboración | 7 días calendario desde el gatillado | ACR-FE Q17 |
+| Plazo de elaboración | 5 días hábiles desde el gatillado, en eventos de Seguridad y de Medio Ambiente (RN-ACR-IO-07; B-38) | DEF. ANALISTA 04/12/2026 |

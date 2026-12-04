@@ -25,7 +25,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Sistema de origen (SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías o SHO).
 - **Dominio:** BC03.
 - **Pantallas:** ninguna; el resultado se ve en P01 Bandeja de ACR.
-- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18.
+- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18, RN-ACR-IO-19.
 - **Precondiciones:** el origen está activo en el catálogo; el contrato común incluye los ocho campos obligatorios.
 - **Flujo principal:**
   1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable.
@@ -129,7 +129,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   4. El actor agrega los integrantes del análisis buscando por nombre o cargo y pulsando "Agregar".
   5. El actor responde las seis preguntas del 5W + 1H.
   6. El actor pulsa "Generar descripción desde 5W + 1H" o escribe la descripción del problema (fenómeno) y las acciones inmediatas.
-  7. Si la clasificación es Avería, el actor completa los datos de avería; si es Incidente o accidente, completa el Anexo; si el origen es SHO, puede registrar el Efecto.
+  7. El actor puede desplegar y completar la sección Datos de avería, que está contraída mientras no tiene información; si el origen es SHO, puede registrar el Efecto.
   8. El actor pulsa "Guardar análisis".
   9. El sistema valida el 5W + 1H, guarda el análisis y informa "Análisis guardado".
 - **Flujos alternativos:**
