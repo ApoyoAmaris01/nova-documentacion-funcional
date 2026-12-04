@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph O[Sistema de origen]
+    O1([Detecta una situación que requiere ACR]) --> O2[Envía el contrato común]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    B31{¿Contrato válido?}
+    B32{¿Origen y referencia ya existen?}
+    B33[Registra caso recibido: Ya vinculado]
+    B34[Registra caso recibido: Expediente creado]
+  end
+  subgraph B1[BC01 Expediente ACR]
+    B11[Crea el expediente y calcula la fecha límite]
+    B12{¿Llegó con responsable?}
+    B13[Estado En elaboración]
+    B14[Estado Pendiente de asignación]
+    B15([Registra historial y avisa])
+  end
+  O2 --> B31
+  B31 -- No --> O3([Rechaza: Indica la referencia de origen.])
+  B31 -- Sí --> B32
+  B32 -- Sí --> B33 --> B16([Devuelve el expediente existente])
+  B32 -- No --> B34 --> B11 --> B12
+  B12 -- Sí --> B13 --> B15
+  B12 -- No --> B14 --> B15

@@ -1,0 +1,14 @@
+flowchart TD
+  A([Evaluador abre la evidencia]) --> B{¿Aprueba?}
+  B -- No --> C{¿Escribió el motivo?}
+  C -- No --> X1([Escribe el motivo de la observación.])
+  C -- Sí --> D[Evidencia Observada; vuelve al responsable]
+  B -- Sí --> E{¿Es el último nivel?}
+  E -- No --> F[Pasa al nivel siguiente]
+  E -- Sí --> G[Evidencia Aprobada]
+  G --> H{¿Todas las evidencias de la acción aprobadas?}
+  H -- No --> Z([Fin])
+  H -- Sí --> I[Acción Completada]
+  I --> J{¿Todas las acciones completas?}
+  J -- No --> Z
+  J -- Sí --> K[Expediente Cerrado y retorno al origen]

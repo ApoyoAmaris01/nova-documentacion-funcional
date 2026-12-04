@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph B2[BC02 Seguimiento de acciones]
+    C1([Última evidencia aprobada en el último nivel]) --> C2[Acción Completada] --> C3[Informa a BC01]
+  end
+  subgraph B1[BC01 Expediente ACR]
+    C4{¿Todas las acciones completas?}
+    C5[Expediente Cerrado]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    C6[Genera retorno por origen]
+  end
+  subgraph O[Sistema de origen]
+    C7([Continúa su flujo y verifica la eficacia])
+  end
+  C3 --> C4
+  C4 -- No --> C8([Continúa el seguimiento])
+  C4 -- Sí --> C5 --> C6 --> C7

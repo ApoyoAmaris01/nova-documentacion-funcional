@@ -1,0 +1,169 @@
+#### CU-ACR-09 · Designar el verificador de eficacia (SIGTASA Calidad)
+
+- **Actor:** Responsable del ACR (antes de la aprobación) y Coordinador ACR de SIGTASA Calidad (con el plan En ejecución).
+- **Dominio:** BC01.
+- **Pantallas:** P04 Plan de acción (panel Programación de verificación de eficacia), M12 Designar verificador de eficacia.
+- **Reglas:** RN-ACR-25, RN-ACR-IO-09, RN-ACR-IO-10.
+- **Precondiciones:** el origen es SIGTASA Calidad y el plan tiene al menos una acción.
+- **Flujo principal:**
+  1. El actor abre el panel Programación de verificación de eficacia y pulsa "Designar verificador" (o "Modificar designación" si ya existe).
+  2. El sistema muestra el diálogo con Verificador de eficacia (lista del directorio sin los ejecutores del plan), Fecha de eficacia (mínimo el último compromiso del plan) y, si corresponde, Motivo del cambio.
+  3. El actor elige el verificador, indica la fecha y pulsa "Guardar designación".
+  4. El sistema valida las reglas de la designación y guarda el verificador y la fecha para todo el plan.
+  5. El sistema registra el historial "Verificador de eficacia designado" o "Designación de eficacia modificada" con el cambio y informa "Designación de eficacia guardada".
+- **Flujos alternativos:**
+  - FA-01 Modificación con el plan aprobado. El sistema exige el motivo del cambio y conserva el verificador y la fecha anteriores en el historial de la designación.
+  - FA-02 Plan completo. El panel muestra "Plan completado · disponible para Calidad" y el aviso de Retorno a SIGTASA Calidad.
+- **Flujos de excepción:**
+  - FE-01 Sin acciones. El sistema muestra "Registra las acciones antes de designar al verificador.".
+  - FE-02 Verificador fuera del directorio o sin elegir. El sistema muestra "Selecciona un verificador del directorio.".
+  - FE-03 Verificador que ejecuta una acción. El sistema muestra "El verificador debe ser distinto de todos los ejecutores del plan.".
+  - FE-04 Fecha anterior al último compromiso. El sistema muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones.".
+  - FE-05 Motivo vacío en una modificación. El sistema muestra "Registra el motivo del cambio.".
+  - FE-06 Sin cambios. El sistema muestra "No se identificaron cambios en la designación.".
+  - FE-07 Designación ya cerrada. El sistema muestra "La designación ya no puede modificarse desde el ACR.".
+- **Postcondiciones:** el plan tiene un verificador y una fecha de eficacia vigentes; la evaluación de eficacia queda en Calidad.
+- **Entidades involucradas:** Programación de eficacia, Acción, Evento del historial.
+
+#### CU-ACR-10 · Enviar la propuesta
+
+- **Actor:** Responsable del ACR.
+- **Dominio:** BC01.
+- **Pantallas:** P03 Detalle del ACR, M14 Confirmación y avisos de envío.
+- **Reglas:** RN-ACR-17, RN-ACR-18, RN-ACR-19, RN-ACR-20, RN-ACR-25.
+- **Precondiciones:** el actor es el responsable asignado y el expediente está En elaboración u Observado.
+- **Flujo principal:**
+  1. El actor pulsa "Enviar propuesta" (o "Reenviar propuesta" si fue devuelta).
+  2. El sistema comprueba que no haya cambios sin guardar en el mapa, las causas, el análisis ni los complementos.
+  3. El sistema comprueba la completitud: 5W + 1H y descripción guardados, mapa completo, al menos una causa, al menos una acción por cada causa no descartada con responsable y fecha y, en SHO, tipo de control e inicio.
+  4. En SIGTASA Calidad, el sistema comprueba que la designación de eficacia sea válida.
+  5. El sistema muestra el diálogo "Enviar propuesta": "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." El actor pulsa "Enviar propuesta".
+  6. El sistema registra la fecha de envío, fija la fecha del primer envío si es el primero, pasa el expediente a Pendiente de aprobación y registra el historial "Propuesta enviada".
+  7. El sistema avisa al Coordinador ACR del origen.
+- **Flujos alternativos:** FA-01 Reenvío tras una devolución. El sistema conserva la fecha del primer envío y limpia el motivo de devolución anterior al reenviar.
+- **Flujos de excepción:**
+  - FE-01 Cambios del mapa sin guardar. El sistema muestra el diálogo "Cambios del mapa sin guardar" y no envía.
+  - FE-02 Cambios de causas sin guardar. El sistema muestra "Cambios de causas sin guardar".
+  - FE-03 Análisis sin guardar. El sistema muestra "Análisis sin guardar".
+  - FE-04 Complementos sin guardar. El sistema muestra "Complementos sin guardar".
+  - FE-05 Propuesta incompleta. El sistema muestra "Completar la propuesta" con el detalle de lo que falta.
+  - FE-06 Designación de eficacia inválida en Calidad. El sistema muestra "Completar programación de eficacia" con el motivo.
+- **Postcondiciones:** el expediente está Pendiente de aprobación y el análisis es de solo lectura.
+- **Entidades involucradas:** Expediente ACR, Envío de propuesta, Evento del historial.
+
+#### CU-ACR-11 · Revisar la propuesta: aprobar o devolver
+
+- **Actor:** Coordinador ACR de origen (quien asignó al responsable).
+- **Dominio:** BC01.
+- **Pantallas:** P03 Detalle del ACR, M07 Revisar y aprobar propuesta, M08 Devolver propuesta.
+- **Reglas:** RN-ACR-21, RN-ACR-22, RN-ACR-23, RN-ACR-24, RN-ACR-31, RN-ACR-SA-21.
+- **Precondiciones:** el expediente está Pendiente de aprobación y el actor no es el responsable del análisis.
+- **Flujo principal:**
+  1. El actor abre la propuesta desde la bandeja con "Revisar propuesta".
+  2. El sistema muestra el Formato ACR completo y el plan de acción en solo lectura.
+  3. El actor pulsa "Revisar propuesta" y, en el diálogo "Revisar y aprobar propuesta", pulsa "Aprobar y habilitar ejecución".
+  4. El sistema valida que el expediente siga Pendiente de aprobación, que el actor no sea el responsable y, en Calidad, que la designación de eficacia sea válida.
+  5. El sistema registra el aprobador y la fecha, fija la fecha original de cada acción, pasa el expediente a En ejecución y limpia el motivo de devolución.
+  6. En SHO, el sistema genera un control por acción y registra "Controles vinculados a SHO · Simulación".
+  7. El sistema registra "Plan aprobado · Ejecución habilitada", muestra el panel Plan de acción e informa "Plan aprobado · ACR en ejecución".
+- **Flujos alternativos:**
+  - FA-01 Devolver. El actor pulsa "Devolver propuesta" en el diálogo; el sistema muestra "Devolver propuesta" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Devolver propuesta" el sistema pasa el expediente a Observado, guarda el motivo y avisa al responsable.
+- **Flujos de excepción:**
+  - FE-01 Propuesta ya procesada. El sistema muestra "La propuesta ya fue procesada.".
+  - FE-02 Aprobador es el responsable. El sistema muestra "No puedes aprobar tu propio análisis.".
+  - FE-03 Devolución sin motivo. El sistema muestra "Escribe el motivo de devolución.".
+  - FE-04 Designación de eficacia inválida en Calidad. El sistema muestra el motivo de la designación y no aprueba.
+- **Postcondiciones:** el expediente está En ejecución (aprobada) u Observado (devuelta); en SHO existen los controles vinculados.
+- **Entidades involucradas:** Decisión sobre la propuesta, Expediente ACR, Acción, Control SHO, Evento del historial.
+
+#### CU-ACR-12 · Consultar Mis pendientes y las notificaciones
+
+- **Actor:** Responsable de acción, Coordinador evaluador, Coordinador ACR de origen, Responsable del ACR.
+- **Dominio:** BC02 (Mis pendientes) y BC01 (notificaciones).
+- **Pantallas:** P02 Mis pendientes o Evidencias por revisar, M13 Notificaciones pendientes.
+- **Reglas:** RN-ACR-SA-23, RN-ACR-30.
+- **Precondiciones:** el usuario tiene un perfil efectivo.
+- **Flujo principal:**
+  1. El actor abre "Mis pendientes" en el menú (para el Coordinador evaluador la pantalla se llama "Evidencias por revisar").
+  2. El sistema muestra tres contadores: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
+  3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
+  4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
+  5. El actor pulsa el botón de la fila: "Cargar evidencia", "Subsanar evidencia", "Ver seguimiento" o "Revisar evidencia", según el progreso.
+  6. El actor pulsa el indicador de notificaciones de la barra superior; el sistema muestra el diálogo "Notificaciones pendientes" con las tareas y avisos del perfil y el botón "Abrir" de cada uno.
+- **Flujos alternativos:** FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17. FA-02 "Ver ACR" abre el expediente.
+- **Flujos de excepción:**
+  - FE-01 Sin resultados. El sistema muestra "Sin resultados para esta vista" con la sugerencia de consultar los demás orígenes o cambiar el filtro.
+  - FE-02 Sin avisos. El sistema muestra "Este perfil no tiene avisos pendientes.".
+- **Postcondiciones:** ninguna modificación.
+- **Entidades involucradas:** Acción, Evidencia, Expediente ACR.
+
+### Dominio BC02 · Seguimiento de acciones – Casos de usuario
+
+#### CU-ACR-13 · Cargar una evidencia
+
+- **Actor:** Responsable de acción.
+- **Dominio:** BC02.
+- **Pantallas:** P05 Evidencias, M02 Cargar evidencia.
+- **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26.
+- **Precondiciones:** el expediente está En ejecución y el actor tiene una acción asignada no completada.
+- **Flujo principal:**
+  1. El actor abre la pestaña Evidencias (o pulsa "Cargar evidencia" en Mis pendientes) y pulsa "Cargar evidencia".
+  2. El sistema muestra el diálogo con Acción del plan, Descripción de la evidencia (obligatoria, máximo 1000 caracteres) y Archivos de sustento (obligatorio, múltiple). En SHO la descripción indica que el archivo se asocia al control vinculado.
+  3. El actor completa los datos y pulsa "Guardar evidencia".
+  4. El sistema crea una evidencia En preparación por cada archivo (con sufijo (n) si son varios) y registra el historial "Evidencia registrada".
+  5. Si la acción no tiene fecha de inicio, el sistema la completa con la fecha de esta primera carga.
+  6. El sistema informa "Evidencia guardada en preparación".
+- **Flujos alternativos:** FA-01 Guardar y enviar. Cuando el diálogo se abre con envío directo, el botón dice "Guardar y enviar a revisión", la evidencia queda Pendiente de revisión y el sistema informa "Evidencia enviada a revisión".
+- **Flujos de excepción:**
+  - FE-01 Descripción vacía o sin archivo. El sistema muestra "Completa la descripción y selecciona al menos un archivo." y no guarda.
+  - FE-02 Acción completada o expediente no En ejecución. El botón "Cargar evidencia" no se muestra y el servidor rechaza la operación.
+  - FE-03 Plan sin aprobar. La pestaña muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias.".
+- **Postcondiciones:** la acción pasa a Pendiente de envío (o En revisión si se envió); el historial queda registrado.
+- **Entidades involucradas:** Evidencia, Versión de evidencia, Acción, Evento del historial.
+
+#### CU-ACR-14 · Enviar una evidencia a revisión
+
+- **Actor:** Responsable de acción.
+- **Dominio:** BC02.
+- **Pantallas:** P05 Evidencias, M14 Confirmación de envío de evidencia.
+- **Reglas:** RN-ACR-SA-04, RN-ACR-SA-06, RN-ACR-SA-07.
+- **Precondiciones:** la evidencia está En preparación y la acción es del actor.
+- **Flujo principal:**
+  1. El actor pulsa "Enviar" en la fila de la evidencia.
+  2. El sistema muestra el diálogo "Enviar evidencia": "Se registrará la entrega de «<título>». La primera revisión corresponde al nivel <nivel>.".
+  3. El actor pulsa "Enviar evidencia".
+  4. El sistema registra la fecha de envío, pasa la evidencia a Pendiente de revisión en el primer nivel (o a Presentada si el origen no tiene niveles) y registra "Evidencia enviada".
+  5. El sistema informa "Evidencia enviada" y avisa al Coordinador evaluador del primer nivel.
+- **Flujos alternativos:** FA-01 Origen sin niveles de revisión. La evidencia queda Presentada y no se avisa a evaluadores.
+- **Flujos de excepción:**
+  - FE-01 Niveles de revisión no definidos para el origen. El sistema guarda la evidencia, muestra "Revisión pendiente de definir" con la indicación de confirmar las reglas de evaluación de ese origen y no envía.
+  - FE-02 Evidencia que no está En preparación. El botón "Enviar" no se muestra.
+- **Postcondiciones:** la evidencia espera la revisión del primer nivel; la acción queda En revisión.
+- **Entidades involucradas:** Evidencia, Versión de evidencia, Nivel de revisión del origen, Evento del historial.
+
+#### CU-ACR-15 · Revisar una evidencia: aprobar u observar
+
+- **Actor:** Coordinador evaluador (Revisión SSOMA, Local, Corporativa o Higiene Ocupacional).
+- **Dominio:** BC02.
+- **Pantallas:** P02 Evidencias por revisar, P05 Evidencias, M03 Revisar evidencia, M04 Observar evidencia, M06 Detalle de evidencia.
+- **Reglas:** RN-ACR-31, RN-ACR-SA-07, RN-ACR-SA-08, RN-ACR-SA-09, RN-ACR-SA-10, RN-ACR-SA-12, RN-ACR-SA-25.
+- **Precondiciones:** el expediente está En ejecución, la evidencia está Pendiente de revisión en el nivel del actor y la acción no es del actor.
+- **Flujo principal:**
+  1. El actor pulsa "Revisar evidencia" (en Evidencias por revisar) o "Revisar" (en la pestaña Evidencias).
+  2. El sistema muestra el diálogo "Revisar evidencia · <nivel>" con el título, el estado, la acción, y cada versión con descripción, archivo, fecha y decisiones previas.
+  3. El actor pulsa "Aprobar evidencia".
+  4. El sistema registra la decisión "Aprobada · <nivel>" con nombre y fecha.
+  5. Si el nivel no es el último, el sistema pasa la evidencia al nivel siguiente e informa "Evidencia aprobada y derivada al siguiente nivel".
+  6. Si es el último nivel, el sistema deja la evidencia Aprobada e informa "Evidencia aprobada".
+  7. Si todas las evidencias de la acción están Aprobadas, el sistema deja la acción Completada y registra "Acción completada" (en SHO, "Control completado").
+  8. Si todas las acciones están Completadas, el sistema cierra el expediente (CU-ACR-20) e informa "Evidencias completas · ACR cerrado automáticamente".
+- **Flujos alternativos:**
+  - FA-01 Observar. El actor pulsa "Observar evidencia"; el sistema muestra "Observar evidencia" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Registrar observación" la evidencia queda Observada, vuelve al responsable de la acción y el sistema informa "Evidencia observada".
+  - FA-02 Ver detalle. Cualquier perfil con acceso pulsa "Ver detalle" y consulta las versiones y decisiones sin poder decidir.
+  - FA-03 Reprogramación pendiente. Si la acción queda Completada con una solicitud de reprogramación pendiente, la solicitud se cancela.
+- **Flujos de excepción:**
+  - FE-01 Observación sin motivo. El sistema muestra "Escribe el motivo de la observación." y no registra.
+  - FE-02 Evaluador sin nivel actual. El botón "Revisar" no se muestra y el servidor rechaza la operación.
+  - FE-03 Evaluador es el responsable de la acción. El sistema no permite revisar esa evidencia.
+- **Postcondiciones:** la evidencia queda en el nivel siguiente, Aprobada u Observada; la acción puede quedar Completada; el expediente puede quedar Cerrado.
+- **Entidades involucradas:** Evidencia, Versión de evidencia, Decisión sobre la evidencia, Acción, Reprogramación, Expediente ACR, Evento del historial.

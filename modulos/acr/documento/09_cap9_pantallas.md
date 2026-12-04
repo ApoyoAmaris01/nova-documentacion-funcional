@@ -1,0 +1,181 @@
+# 9. Mockups y wireframes
+
+El diseño de interfaz del módulo es el prototipo HTML `modulos/acr/fuentes/Modulo_ACR_V14_Release_Final.html`, que es la referencia aprobada de interfaz. Este capítulo no redibuja las pantallas: las inventaría, las enlaza con sus casos de uso y especifica sus campos, acciones y condiciones de habilitación. La captura de las pantallas de referencia se obtiene abriendo el prototipo y seleccionando cada perfil con el selector "Simular perfil". Los datos del prototipo son ficticios y los adjuntos se representan por su nombre. [HTML V14] [ESTÁNDAR FUNCIONAL NOVA §10]
+
+## 9.1 Inventario de pantallas por rol
+
+### Estructura general de la interfaz
+
+| Zona | Contenido |
+|---|---|
+| Enlace de salto | "Ir al contenido" |
+| Menú lateral NOVA | Marca NOVA con "Ecosistema de aplicaciones"; grupo GESTIÓN DE CASOS con los accesos "Bandeja de ACR" y "Mis pendientes"; al pie "Guía de presentación" y la etiqueta ENTORNO DE DEMOSTRACIÓN |
+| Barra superior | Botón de colapso del menú, texto "Módulo ACR", indicador de notificaciones, selector "Simular perfil", nombre y avatar de la persona |
+| Contenido | Pantalla activa |
+| Diálogo | Contenedor modal de los formularios y confirmaciones |
+| Aviso breve | Mensaje de estado de operación, visible 4 segundos y anunciado a lectores de pantalla |
+
+### Pantallas
+
+| ID | Pantalla | Rol que la usa | Casos de uso |
+|---|---|---|---|
+| P01 | Bandeja de ACR (Mis ACR para el Responsable del ACR) | Todos los perfiles | CU-ACR-02, CU-ACR-03 |
+| P02 | Mis pendientes (Evidencias por revisar para el Coordinador evaluador) | Responsable de acción, Responsable del ACR, Coordinador evaluador | CU-ACR-12 |
+| P03 | Detalle del ACR, pestaña Formato ACR | Todos los perfiles con acceso | CU-ACR-04, CU-ACR-05, CU-ACR-06, CU-ACR-07, CU-ACR-10, CU-ACR-11 |
+| P04 | Detalle del ACR, pestaña Plan de acción | Todos los perfiles con acceso | CU-ACR-08, CU-ACR-09, CU-ACR-17, CU-ACR-18, CU-ACR-19 |
+| P05 | Detalle del ACR, pestaña Evidencias | Todos los perfiles con acceso | CU-ACR-13, CU-ACR-14, CU-ACR-15, CU-ACR-16 |
+| P06 | Detalle del ACR, pestaña Historial | Todos los perfiles con acceso | CU-ACR-21 |
+| P07 | Impresión del formato ACR | Todos los perfiles con acceso | CU-ACR-21 |
+
+### Diálogos
+
+| ID | Diálogo | Casos de uso |
+|---|---|---|
+| M01 | Asignar ACR o Reasignar responsable | CU-ACR-04 |
+| M02 | Cargar evidencia | CU-ACR-13 |
+| M03 | Revisar evidencia · <nivel> | CU-ACR-15 |
+| M04 | Observar evidencia | CU-ACR-15 |
+| M05 | Subsanar evidencia | CU-ACR-16 |
+| M06 | Detalle de evidencia | CU-ACR-15, CU-ACR-16 |
+| M07 | Revisar y aprobar propuesta | CU-ACR-11 |
+| M08 | Devolver propuesta | CU-ACR-11 |
+| M09 | Agregar acción al plan o Editar acción | CU-ACR-08 |
+| M10 | Solicitar reprogramación | CU-ACR-17 |
+| M11 | Evaluar reprogramación | CU-ACR-18 |
+| M12 | Designar o Modificar designación de eficacia | CU-ACR-09 |
+| M13 | Notificaciones pendientes | CU-ACR-12 |
+| M14 | Confirmaciones: Enviar propuesta, Enviar evidencia, Retirar acción, Solicitud en revisión y avisos de completar | CU-ACR-08, CU-ACR-10, CU-ACR-14, CU-ACR-17 |
+| M15 | Guía de presentación por perfil · V14 (solo prototipo) | No forma parte de la funcionalidad de producción |
+| M16 | Simular registro formal de hallazgo en SIGTASA Auditorías (solo prototipo) | No forma parte de la funcionalidad de producción |
+
+## 9.2 Índice de pantallas del prototipo
+
+Cada pantalla se abre en el prototipo con el perfil que se indica.
+
+| Pantalla | Cómo abrirla en el prototipo |
+|---|---|
+| P01 | Seleccionar cualquier perfil; es la pantalla de inicio |
+| P02 | Menú lateral "Mis pendientes", con el perfil Responsable de acción · Almacén o un Coordinador evaluador |
+| P03 | Abrir un caso desde la bandeja con "Ver ACR" o "Elaborar ACR" |
+| P04 | Abrir un caso y la pestaña "Plan de acción" |
+| P05 | Abrir un caso aprobado y la pestaña "Evidencias" |
+| P06 | Abrir un caso y la pestaña "Historial" |
+| M01 a M14 | Se abren desde las acciones de las pantallas anteriores con el perfil que corresponda |
+
+## 9.3 Especificación de cada pantalla
+
+### P01 · Bandeja de ACR
+
+- **Objetivo:** consultar los casos del ámbito del perfil y atender el siguiente paso del flujo.
+- **Actor:** todos los perfiles.
+- **Acceso:** menú Gestión de casos, "Bandeja de ACR"; título "Mis ACR" para el Responsable del ACR. El subtítulo es "Consulta los casos de tu ámbito y atiende el siguiente paso del flujo." y, para el Coordinador ACR global, "Consulta consolidada de los orígenes. Alcance operativo global por validar.".
+- **Zona de resumen:** línea de perfil "<nombre> · <perfil>" y cuatro tarjetas pulsables: Pendientes de asignación (o Mis pendientes), Pendientes de aprobación, En ejecución y Cerrados.
+- **Formulario Buscar casos:**
+
+| Campo | Tipo | Obligatorio | Origen de datos | Edición |
+|---|---|---|---|---|
+| Buscar ACR | Texto de búsqueda con marcador "Código, asunto u origen" | No | Usuario | Editable |
+| Sistema de origen | Lista (Todos los autorizados y los orígenes permitidos al perfil) | No | Catálogo | Editable |
+| Estado | Lista (Todos los estados, Mis pendientes y los seis estados) | No | Catálogo | Editable |
+| Responsable del ACR | Lista (Todos los responsables, Sin asignar y los responsables) | No | Directorio | Editable |
+
+- **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos).
+- **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
+- **Paginación:** "Mostrar 5 u 8 de N casos", "Mostrando a–b de N casos", botones Anterior, números y Siguiente.
+- **Estados vacíos:** "Aún no hay casos" y "No encontramos casos".
+- **Pie:** "Datos ficticios para la validación por perfil · Actualizado el <fecha y hora>".
+
+### P02 · Mis pendientes y Evidencias por revisar
+
+- **Objetivo:** atender las acciones asignadas o las evidencias del nivel de revisión.
+- **Actor:** Responsable de acción, Responsable del ACR, Coordinador evaluador.
+- **Contenido:** tres contadores; filtros Origen y Mostrar (En seguimiento, Completadas, Todas las acciones; no aplica al evaluador); tabla con Acción o control, Expediente, Origen, Fecha compromiso, Cumplimiento de plazo, Seguimiento y Acceso.
+- **Acciones por fila:** Cargar evidencia, Subsanar evidencia, Ver seguimiento, Revisar evidencia, Solicitar reprogramación y Ver ACR.
+- **Estado vacío:** "Sin resultados para esta vista".
+
+### P03 · Detalle del ACR, pestaña Formato ACR
+
+- **Objetivo:** elaborar y consultar el análisis del problema.
+- **Actor:** Responsable del ACR (edición), los demás perfiles (consulta).
+- **Cabecera:** título del caso; código ACR, sistema de origen y referencia; estado, progreso y marca Vencido; botones de control (Asignar ACR, Revisar propuesta, Reasignar responsable, Cargar ejemplo de análisis, Enviar propuesta o Reenviar propuesta) e "Imprimir formato". Avisos: "Motivo de devolución" y "Gestión del ACR finalizada · Retorno al origen simulado".
+- **Pestañas:** Formato ACR, Plan de acción, Evidencias e Historial.
+- **Paneles del Formato ACR (FTO-117):**
+
+| Panel | Contenido | Condiciones |
+|---|---|---|
+| Contexto de integración · Datos comunes | Sistema de origen, Registro de origen, Clasificación de origen, Unidad operativa, Área responsable, Reportante, Fecha de gatillado, Responsable del ACR, Primera asignación, Última asignación, Plazo de presentación, Fecha límite del ACR, Primer envío de propuesta, Cumplimiento del plazo | Solo lectura |
+| Información | Título del problema, Aprobación del plan, Problema informado por el origen, Tema, Zona, Fecha de inicio del análisis, Equipo / máquina, Código SAP del equipo, Otra pérdida · ¿Cuál?, Integrantes del análisis, Ceros y pérdidas (Cero defectos, Cero accidentes, Cero averías) y Datos de avería | Editable para el responsable en En elaboración u Observado |
+| 5W + 1H · Complementar el problema | Seis preguntas, botón "Generar descripción desde 5W + 1H", Descripción del problema (fenómeno) y Acciones inmediatas | Ídem |
+| Análisis del problema · Mapa de causas / 5 porqués | Editor de nodos con leyenda de niveles, botones "+ Primer porqué" y "Ampliar mapa", conectores arrastrables | Ídem |
+| Causas y medidas para cero fallas | Tabla N.º, Causas y las cinco medidas | Ídem |
+| Complementos metodológicos | Documentación complementaria opcional | Ídem |
+| Información complementaria · SHO | Efecto (opcional) | Solo SHO |
+| Anexo · Incidentes y accidentes | Veintidós campos | Solo clasificación Incidente o accidente |
+
+- **Acciones:** Guardar análisis, Enviar propuesta, Imprimir formato.
+- **Mensajes:** ver el Anexo D.
+
+### P04 · Detalle del ACR, pestaña Plan de acción
+
+- **Objetivo:** registrar el plan y dar seguimiento a sus acciones.
+- **Tarjetas de seguimiento:** Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con la nota del corte y las definiciones.
+- **Tabla del plan:** N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (y Original si cambió), Estado acción (y progreso), Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
+- **Acciones por fila:** Editar acción, Retirar (solo el responsable del ACR antes de aprobar), Solicitar reprogramación (responsable de la acción), Evaluar reprogramación (coordinador), Ver evidencias.
+- **Botón de panel:** Agregar acción.
+- **Avisos por origen:** Retorno a SIGTASA Auditorías · Simulación; Retorno a SIGTASA Calidad · Simulación; Controles vinculados en Registro de Controles de SHO · integración simulada.
+- **Panel Programación de verificación de eficacia (solo SIGTASA Calidad):** Verificador de eficacia, Fecha de eficacia, Último compromiso del plan, Estado y la acción Designar verificador o Modificar designación.
+
+### P05 · Detalle del ACR, pestaña Evidencias
+
+- **Objetivo:** cargar, enviar, subsanar y revisar evidencias.
+- **Contenido:** aviso según el estado ("El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." o "El sustento queda asociado al control en SHO. Revisión de Higiene Ocupacional simulada."), subtítulo según el perfil, lista Acción del plan, tabla con Evidencia (título y archivo), Acción del plan, Versión, Estado, Nivel actual y Acceso, y el botón Cargar evidencia.
+- **Acciones por fila:** Ver detalle, Enviar, Subsanar, Revisar.
+- **Estado vacío:** "Aún no hay evidencias".
+- **Nota sobre SHO:** el aviso "Revisión de Higiene Ocupacional simulada." es del prototipo y se refiere al vínculo del control con SHO; la revisión de evidencias funciona en el módulo con sus reglas y estados.
+
+### P06 · Detalle del ACR, pestaña Historial
+
+- **Contenido:** línea de tiempo con etiqueta, nombre, fecha y comentario, del hecho más reciente al más antiguo.
+
+### P07 · Impresión del formato ACR
+
+- **Contenido:** hoja con el código y el título, el Formato ACR en modo impresión (mapa como tabla Porqué, Descripción y Explica a), el plan de acción y el Anexo cuando aplica.
+
+## 9.4 Especificación de los diálogos
+
+| Diálogo | Campos | Botones | Condición de habilitación |
+|---|---|---|---|
+| M01 Asignar ACR o Reasignar responsable | Responsable del ACR (obligatorio) | Cancelar, Asignar ACR | Coordinador ACR del origen; estado Pendiente de asignación, En elaboración u Observado |
+| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple) | Cancelar, Guardar evidencia o Guardar y enviar a revisión | Responsable de acción; expediente En ejecución |
+| M03 Revisar evidencia · <nivel> | Estado, acción, versiones con descripción, archivo, fecha y decisiones | Cancelar, Observar evidencia, Aprobar evidencia | Evaluador del nivel actual |
+| M04 Observar evidencia | Motivo de la observación (obligatorio, 600) | Cancelar, Registrar observación | Evaluador del nivel actual |
+| M05 Subsanar evidencia | Descripción de la evidencia (obligatorio), Archivo corregido (obligatorio) | Cancelar, Enviar nueva versión | Responsable de la acción; evidencia Observada |
+| M06 Detalle de evidencia | Estado, acción, versiones y decisiones | Cerrar | Cualquier perfil con acceso |
+| M07 Revisar y aprobar propuesta | Botón Devolver propuesta | Cancelar, Aprobar y habilitar ejecución | Coordinador ACR; estado Pendiente de aprobación |
+| M08 Devolver propuesta | Motivo de la observación (obligatorio, 600) | Cancelar, Devolver propuesta | Coordinador ACR |
+| M09 Agregar acción al plan o Editar acción | Acción (220), Número de causa, Plazo de acción, Tipo de acción, Responsable, Fecha compromiso (Fecha de ejecución en SHO), Fecha de inicio (obligatoria solo en SHO), Estado de la acción (solo lectura), Tipo de control (solo SHO) | Cancelar, Guardar acción | Responsable del ACR; En elaboración u Observado |
+| M10 Solicitar reprogramación | Fecha propuesta, Motivo / sustento, Archivo de sustento (opcional) | Cancelar, Enviar solicitud | Responsable de la acción; expediente En ejecución |
+| M11 Evaluar reprogramación | Solicitante, Fecha vigente, Fecha propuesta, Decisión (Aprobar o Rechazar), Nueva fecha, Comentario de decisión | Cancelar, Registrar decisión | Coordinador ACR; no el solicitante |
+| M12 Designar o Modificar designación de eficacia | Verificador de eficacia, Fecha de eficacia, Motivo del cambio (cuando aplica), Último compromiso | Cancelar, Guardar designación | Responsable del ACR antes de aprobar o Coordinador ACR en ejecución; solo Calidad |
+| M13 Notificaciones pendientes | Lista de avisos con el botón Abrir | Cerrar | Todos los perfiles |
+| M14 Confirmaciones | Mensaje de la acción | Cancelar y botón de confirmación | Según la acción |
+
+## 9.5 Condiciones de los controles
+
+| Control | Se habilita cuando | Regla |
+|---|---|---|
+| Asignar ACR | El perfil coordina el origen y el estado es Pendiente de asignación | RN-ACR-02 |
+| Reasignar responsable | El perfil coordina el origen y el estado es En elaboración u Observado | RN-ACR-02 |
+| Revisar propuesta | El perfil coordina el origen y el estado es Pendiente de aprobación | RN-ACR-21 |
+| Enviar propuesta o Reenviar propuesta | El perfil es el responsable asignado y el estado es En elaboración u Observado | RN-ACR-04, RN-ACR-19 |
+| Guardar análisis | El perfil puede editar el Formato ACR | RN-ACR-04 |
+| Agregar acción, Editar acción, Retirar | El perfil puede editar el Formato ACR | RN-ACR-SA-22 |
+| Designar verificador | El origen es SIGTASA Calidad, hay acciones y el perfil es el responsable (antes de aprobar) o el coordinador (En ejecución) | RN-ACR-25 |
+| Cargar evidencia | El expediente está En ejecución y el perfil tiene una acción no completada | RN-ACR-SA-04 |
+| Enviar | La evidencia está En preparación y es del perfil | RN-ACR-SA-06 |
+| Subsanar | La evidencia está Observada y es del perfil | RN-ACR-SA-11 |
+| Revisar | La evidencia está Pendiente de revisión en el nivel del perfil y la acción no es suya | RN-ACR-SA-09 |
+| Solicitar reprogramación | El perfil es el responsable de la acción y la acción no está completada | RN-ACR-SA-13 |
+| Evaluar reprogramación | El perfil coordina el origen, hay solicitud pendiente y no es el solicitante | RN-ACR-SA-14 |
+| Exportar a Excel | La bandeja tiene al menos un caso | RN-ACR-SA-24 |
+| Cargar ejemplo de análisis | Solo en casos de demostración del prototipo; no forma parte de la funcionalidad de producción | Sin regla |

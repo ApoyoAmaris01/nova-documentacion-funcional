@@ -1,0 +1,6 @@
+erDiagram
+  cat_acr_origenes ||--|{ config_acr_origenes_niveles_revision : "define N niveles"
+  cat_acr_niveles_revision ||--o{ config_acr_origenes_niveles_revision : "se usa en N orígenes"
+  cat_acr_origenes ||--o{ h_acr_casos_recibidos : "envía N casos"
+  ms_acr_expedientes ||--o{ h_acr_casos_recibidos : "recibe N reenvíos"
+  ms_acr_expedientes ||--o| h_acr_retornos_origen : "genera un retorno"

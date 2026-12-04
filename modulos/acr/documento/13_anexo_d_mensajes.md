@@ -1,0 +1,155 @@
+# Anexo D. Catálogo de mensajes al usuario
+
+Los literales se escriben exactamente como en el prototipo V14, salvo los marcados como adoptados. Tipo: Error (impide la operación), Confirmación (resultado de una operación), Aviso (diálogo informativo que detiene la operación) e Informativo (texto de apoyo).
+
+## D.1 Errores y avisos que impiden la operación
+
+| Literal | Tipo | Dónde se muestra | Regla |
+|---|---|---|---|
+| Indica la referencia de origen. | Error | Contrato de derivación; simulación de recepción | RN-ACR-IO-02 |
+| Contrato incompleto: falta <campo>. | Error | Respuesta al origen (literal adoptado) | RN-ACR-IO-02 |
+| Selecciona un responsable válido. | Error | Diálogo de asignación | RN-ACR-02 |
+| Selecciona un responsable diferente. | Error | Diálogo de asignación | RN-ACR-02 |
+| Completa las preguntas del 5W + 1H. | Error | Al guardar el análisis | RN-ACR-05 |
+| Selecciona un nombre o cargo del directorio. | Error | Integrantes del análisis | RN-ACR-14 |
+| Selecciona otro porqué. | Error | Mapa de causas | RN-ACR-07 |
+| La conexión ya existe. | Error | Mapa de causas | RN-ACR-07 |
+| Esta conexión formaría un ciclo causal. No es posible reubicar los niveles conservando todas esas relaciones. | Error | Mapa de causas | RN-ACR-07 |
+| Completa o elimina los porqués sin descripción antes de guardar. | Error | Al guardar el análisis | RN-ACR-07 |
+| El nivel debe ser posterior a sus efectos relacionados. | Error | Mapa de causas | RN-ACR-08 |
+| Retira o reasigna la acción vinculada antes de profundizar esta causa. | Error | Mapa de causas | RN-ACR-10 |
+| Retira o reasigna las acciones vinculadas antes de eliminar esta causa. | Error | Mapa de causas | RN-ACR-10 |
+| Conserva las causas que tienen acciones vinculadas. | Error | Mapa de causas | RN-ACR-10 |
+| Hay causas con acciones que ya no son terminales o están desconectadas. Revisa el mapa o las acciones. | Error | Al guardar el análisis | RN-ACR-10 |
+| Registra el sustento o evidencia de las causas verificadas. | Error | Al guardar el análisis | RN-ACR-12 |
+| Reasigna las acciones vinculadas antes de descartar una causa. | Error | Validación de causa | RN-ACR-12 |
+| Completa la descripción de la acción. | Error | Diálogo de acción | RN-ACR-16 |
+| La fecha de ejecución debe ser igual o posterior a la de inicio. | Error | Diálogo de acción | RN-ACR-16 |
+| Primero registra una causa | Aviso | Plan de acción | RN-ACR-16 |
+| Guarda las causas en el Formato ACR y luego vincúlalas con las acciones. | Aviso | Plan de acción | RN-ACR-16 |
+| Cambios del mapa sin guardar | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Guarda el análisis antes de enviar la propuesta para conservar todas las cajas y conexiones. | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Cambios de causas sin guardar | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Guarda el análisis antes de enviar la propuesta. | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Análisis sin guardar | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Guarda los cambios de definición del problema e integrantes antes de enviar. | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Complementos sin guardar | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Guarda el análisis para conservar los cambios en los complementos. | Aviso | Al enviar la propuesta | RN-ACR-18 |
+| Completar la propuesta | Aviso | Al enviar la propuesta | RN-ACR-17 |
+| Completar programación de eficacia | Aviso | Al enviar la propuesta | RN-ACR-25 |
+| La propuesta ya fue procesada. | Error | Aprobación | RN-ACR-21 |
+| No puedes aprobar tu propio análisis. | Error | Aprobación | RN-ACR-21 |
+| Escribe el motivo de devolución. | Error | Devolver propuesta | RN-ACR-23 |
+| Registra las acciones antes de designar al verificador. | Error | Designación de eficacia | RN-ACR-25 |
+| Selecciona un verificador del directorio. | Error | Designación de eficacia | RN-ACR-25 |
+| El verificador debe ser distinto de todos los ejecutores del plan. | Error | Designación de eficacia | RN-ACR-25 |
+| La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones. | Error | Designación de eficacia | RN-ACR-25 |
+| Registra el motivo del cambio. | Error | Designación de eficacia | RN-ACR-25 |
+| No se identificaron cambios en la designación. | Error | Designación de eficacia | RN-ACR-25 |
+| La designación ya no puede modificarse desde el ACR. | Error | Designación de eficacia | RN-ACR-25 |
+| Completa la descripción y selecciona al menos un archivo. | Error | Cargar evidencia | RN-ACR-SA-05 |
+| Revisión pendiente de definir | Aviso | Enviar evidencia | RN-ACR-SA-06 |
+| Escribe el motivo de la observación. | Error | Observar evidencia | RN-ACR-SA-10 |
+| Selecciona un archivo y verifica la regla de revisión del origen. | Error | Subsanar evidencia | RN-ACR-SA-11 |
+| Indica una fecha posterior y el sustento. | Error | Solicitar reprogramación | RN-ACR-SA-13 |
+| Solicitud en revisión | Aviso | Solicitar reprogramación | RN-ACR-SA-13 |
+| No puedes evaluar tu propia solicitud. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
+| Registra el sustento de la decisión. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
+| Indica una nueva fecha posterior a la vigente. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
+| La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
+| Error al procesar su solicitud. Intente nuevamente. | Error | Cualquier operación | Convenciones del capítulo 5 |
+
+## D.2 Confirmaciones de resultado
+
+| Literal | Tipo | Dónde se muestra | Regla |
+|---|---|---|---|
+| Análisis guardado | Confirmación | Guardar análisis | RN-ACR-05 |
+| Nivel actualizado; conexiones conservadas. | Confirmación | Mapa de causas | RN-ACR-08 |
+| Acción guardada | Confirmación | Diálogo de acción | RN-ACR-16 |
+| Acción retirada | Confirmación | Plan de acción | RN-ACR-SA-22 |
+| Plan aprobado · ACR en ejecución | Confirmación | Aprobación | RN-ACR-22 |
+| Designación de eficacia guardada | Confirmación | Designación de eficacia | RN-ACR-25 |
+| Evidencia guardada en preparación | Confirmación | Cargar evidencia | RN-ACR-SA-05 |
+| Evidencia enviada a revisión | Confirmación | Cargar evidencia con envío | RN-ACR-SA-05 |
+| Evidencia enviada | Confirmación | Enviar evidencia | RN-ACR-SA-06 |
+| Evidencia aprobada | Confirmación | Revisar evidencia | RN-ACR-SA-08 |
+| Evidencia aprobada y derivada al siguiente nivel | Confirmación | Revisar evidencia | RN-ACR-SA-08 |
+| Evidencias completas · ACR cerrado automáticamente | Confirmación | Revisar evidencia | RN-ACR-26 |
+| Evidencia observada | Confirmación | Observar evidencia | RN-ACR-SA-10 |
+| Nueva versión enviada a revisión <nivel en minúsculas> | Confirmación | Subsanar evidencia | RN-ACR-SA-11 |
+| Solicitud enviada al coordinador | Confirmación | Solicitar reprogramación | RN-ACR-SA-13 |
+| Decisión registrada | Confirmación | Evaluar reprogramación | RN-ACR-SA-14 |
+| Bandeja exportada a Excel | Confirmación | Exportar a Excel | RN-ACR-SA-24 |
+| Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado | Confirmación | Recepción de un caso ya vinculado | RN-ACR-IO-01 |
+
+## D.3 Etiquetas del historial
+
+| Literal | Cuándo se registra |
+|---|---|
+| Caso recibido | Se recibe un caso con datos de la bandeja |
+| ACR gatillado automáticamente | Un origen gatilla un caso |
+| ACR gatillado automáticamente sin responsable | Un origen gatilla un caso sin responsable |
+| Responsable recibido del hallazgo | El origen entrega el responsable |
+| Responsable predeterminado por área | SHO entrega el responsable predeterminado |
+| ACR asignado | El coordinador asigna |
+| Responsable reasignado | El coordinador reasigna |
+| Propuesta enviada | El responsable envía la propuesta |
+| Propuesta devuelta | El coordinador devuelve la propuesta |
+| Plan aprobado · Ejecución habilitada | El coordinador aprueba |
+| Controles vinculados a SHO · Simulación | Se generan los controles de SHO |
+| Acción agregada | El responsable agrega una acción |
+| Acción actualizada | El responsable modifica una acción |
+| Verificador de eficacia designado | Se designa el verificador |
+| Designación de eficacia modificada | Se modifica la designación |
+| Evidencia registrada | Se guarda una evidencia en preparación |
+| Evidencia enviada a revisión | Se guarda y envía una evidencia |
+| Evidencia enviada | Se envía una evidencia |
+| Evidencia aprobada · <nivel> | Un evaluador aprueba |
+| Evidencia observada · <nivel> | Un evaluador observa |
+| Evidencia subsanada y reenviada | El responsable subsana |
+| Reprogramación solicitada | El responsable solicita |
+| Reprogramación aprobada | El coordinador aprueba |
+| Reprogramación rechazada | El coordinador rechaza |
+| Acción completada | La acción se completa |
+| Control completado | El control de SHO se completa |
+| PAC completado · Retorno al origen simulado | Cierre en Auditorías |
+| Plan completado · Retorno a Calidad simulado | Cierre en Calidad |
+| Resultado de cierre disponible para SHO · Simulación | Cierre en SHO |
+| ACR cerrado automáticamente | El expediente se cierra |
+
+## D.4 Textos de diálogos y avisos de pantalla
+
+| Literal | Dónde |
+|---|---|
+| Asignar ACR / Reasignar responsable | Título del diálogo de asignación |
+| Enviar propuesta | Título del diálogo de envío: "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." |
+| Revisar y aprobar propuesta | Título del diálogo de aprobación; descripción "La aprobación habilita las acciones y el envío de sus evidencias." (en SHO "La aprobación habilita la ejecución y genera en la demo un control por acción.") |
+| Devolver propuesta | Título del diálogo de devolución; descripción "El motivo de devolución quedará visible para el responsable del ACR." |
+| Motivo de devolución | Aviso en el detalle del expediente observado |
+| Agregar acción al plan / Editar acción | Título del diálogo de acción |
+| Retirar acción | Título de la confirmación |
+| Designar verificador de eficacia / Modificar designación de eficacia | Título del diálogo de eficacia |
+| Programación de verificación de eficacia | Panel del plan de Calidad |
+| Cargar evidencia | Título del diálogo de carga |
+| Enviar evidencia | Título de la confirmación: "Se registrará la entrega de «<título>». La primera revisión corresponde al nivel <nivel>." |
+| Revisar evidencia · <nivel> | Título del diálogo de revisión |
+| Observar evidencia | Título del diálogo: "La evidencia «<título>» volverá al responsable de la acción para su subsanación." |
+| Subsanar evidencia | Título del diálogo de subsanación |
+| Solicitar reprogramación | Título: "Compromiso vigente: <fecha>. El coordinador decide la nueva fecha." |
+| Evaluar reprogramación | Título del diálogo de evaluación |
+| Notificaciones pendientes | Título: "Tareas y avisos del perfil actual." |
+| Este perfil no tiene avisos pendientes. | Diálogo de notificaciones sin avisos |
+| Aún no hay casos | Estado vacío de la bandeja sin casos |
+| No encontramos casos | Estado vacío de la bandeja con filtros |
+| Aún no hay evidencias | Estado vacío de Evidencias |
+| Sin resultados para esta vista | Estado vacío de Mis pendientes |
+| Plan por aprobar | Progreso de las acciones antes de la aprobación |
+| Gestión del ACR finalizada · Retorno al origen simulado | Aviso del expediente Cerrado de Auditorías |
+| Retorno a SIGTASA Auditorías · Simulación | Aviso del plan de Auditorías |
+| Retorno a SIGTASA Calidad · Simulación | Aviso de la programación de eficacia |
+| Controles vinculados en Registro de Controles de SHO · integración simulada. | Aviso del plan de SHO |
+| El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias. | Aviso de Evidencias con el plan sin aprobar |
+| El sustento queda asociado al control en SHO. Revisión de Higiene Ocupacional simulada. | Aviso de Evidencias de SHO |
+| Carga, envía o subsana evidencias de las acciones que tienes asignadas. | Subtítulo de Evidencias del responsable |
+| Consulta la evidencia, su versión y las revisiones aplicables. | Subtítulo de Evidencias de los demás perfiles |
+| Sin acciones exigibles al corte | Tarjeta de adherencia sin acciones exigibles |

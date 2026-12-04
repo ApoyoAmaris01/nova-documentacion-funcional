@@ -1,0 +1,15 @@
+flowchart TD
+  A([Actor conecta dos porqués]) --> B{¿Son el mismo porqué?}
+  B -- Sí --> X1([Selecciona otro porqué.])
+  B -- No --> C{¿La conexión ya existe?}
+  C -- Sí --> X2([La conexión ya existe.])
+  C -- No --> D{¿Forma un ciclo?}
+  D -- Sí --> X3([Esta conexión formaría un ciclo causal.])
+  D -- No --> E{¿La causa de origen tiene acción vinculada?}
+  E -- Sí --> X4([Retira o reasigna la acción vinculada.])
+  E -- No --> F[Crea la conexión]
+  F --> G{¿El nivel destino es posterior al del origen?}
+  G -- No --> H[Reubica el destino y conserva sus conexiones]
+  G -- Sí --> I
+  H --> I[Actualiza causas raíz terminales]
+  I --> J([Guarda el análisis])

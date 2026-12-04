@@ -1,0 +1,13 @@
+flowchart TD
+  A([Actor pulsa Enviar propuesta]) --> B{¿Hay cambios sin guardar?}
+  B -- Sí --> X1([Aviso: Cambios sin guardar])
+  B -- No --> C{¿5W+1H, mapa, causas y acciones completos?}
+  C -- No --> X2([Aviso: Completar la propuesta])
+  C -- Sí --> D{¿Origen SIGTASA Calidad?}
+  D -- Sí --> E{¿Designación de eficacia válida?}
+  E -- No --> X3([Aviso: Completar programación de eficacia])
+  E -- Sí --> F
+  D -- No --> F[Confirma el envío]
+  F --> G[Registra fecha de envío]
+  G --> H[Estado Pendiente de aprobación]
+  H --> I([Avisa al Coordinador ACR])

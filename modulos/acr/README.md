@@ -1,0 +1,34 @@
+# Módulo ACR · Análisis de Causa Raíz
+
+Documento Funcional Estructura del módulo transversal de Análisis de Causa Raíz de NOVA y de su integración con los sistemas de origen: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías y SHO.
+
+El módulo se construye primero; después cada sistema de origen se adapta para derivar casos y recibir resultados según este documento.
+
+## Estado
+
+| Elemento | Estado |
+|---|---|
+| Versión del documento | 0.1, en revisión |
+| Revisión con la directriz | 26 puntos: 7 bloqueantes cerrados, 19 no bloqueantes por cerrar (`revisiones/revision-directriz-v0.1.md`) |
+| Consistencia | 75 reglas, 22 casos de uso, 6 casos entre dominios, 203 escenarios; cada regla con caso de uso y escenario |
+| Modelo de datos | 34 tablas, propuesta pendiente de certificación del administrador de base de datos |
+| Word | `documento/Documento_Funcional_Estructura_-_Modulo_ACR_v0_1.docx` con 16 diagramas |
+
+## Fuentes
+
+| Archivo | Uso |
+|---|---|
+| `fuentes/Modulo_ACR_V14_Release_Final.html` | Prototipo V14: literales, estados, perfiles y comportamiento de interfaz |
+| `fuentes/bitacora-funcional-acr-v14.md` | Bitácora funcional V14: decisiones, alcance y backlog |
+| `fuentes/eventstorming-acr-transcripcion.md` y `fuentes/EventStorming_ACR_TASA_V2.excalidraw` | EventStorming del flujo objetivo |
+
+## Origen
+
+Copiado del repositorio del módulo (`LuisERG/acr`, commit `ccece59` del 03/12/2026), donde se inició con AI-DLC. Desde este repositorio el documento se trabaja sin AI-DLC.
+
+## Comandos
+
+```bash
+python3 herramientas/verificar_consistencia.py acr
+python3 herramientas/generar_documento.py acr --version 0.1
+```

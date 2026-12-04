@@ -1,0 +1,344 @@
+## 5.3 Criterios de aceptación por caso de uso
+
+### Definición de Done del módulo
+
+El módulo se considera terminado cuando se cumplen todas estas condiciones: [ESTÁNDAR FUNCIONAL NOVA §7, §13]
+
+1. Cada caso de uso de este capítulo funciona en el flujo principal, en cada flujo alternativo y en cada flujo de excepción, con los literales exactos del Anexo D.
+2. Cada regla de negocio del capítulo 3 tiene al menos un escenario que la verifica y ese escenario pasa.
+3. Cada transición de las tablas de ciclo de vida existe en el sistema y ninguna transición no listada es posible, tampoco llamando directamente al servidor.
+4. Los permisos se validan en el servidor para cada operación: ocultar un botón no es un control suficiente.
+5. Los cálculos de avance, adherencia, retraso y plazos coinciden con los valores esperados de los escenarios para el corte del día en hora de Lima.
+6. La idempotencia de la recepción de casos se prueba con reenvíos de la misma referencia.
+7. Se registra evidencia de las pruebas ejecutadas; no se declara conformidad solo por el diseño.
+
+### Errores y respuestas del sistema
+
+| Tipo de error | Cómo responde el sistema | Dónde se ve |
+|---|---|---|
+| Validación de un formulario | Mantiene el diálogo abierto, muestra el mensaje en un aviso de error y conserva los datos ingresados | Diálogo |
+| Operación no permitida por estado o perfil | No muestra el botón; si la llamada llega al servidor, la rechaza sin cambios | Pantalla |
+| Error del servidor | "Error al procesar su solicitud. Intente nuevamente." con los datos conservados | Aviso |
+| Contrato de integración inválido | Rechaza el contrato con el motivo y no crea expediente | Respuesta al origen |
+
+### Convención de los escenarios
+
+Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla que verifica, y los pasos Dado, Cuando y Entonces. Los mensajes entre comillas son literales exactos.
+
+### CU-ACR-01 · Recibir un caso derivado
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-01-01 | RN-ACR-IO-03 | Un origen activo y un contrato válido con responsable | El origen envía el caso | Se crea el expediente En elaboración y se registra "Responsable recibido del hallazgo" |
+| CA-ACR-01-02 | RN-ACR-IO-03 | Un contrato válido sin responsable | El origen envía el caso | Se crea el expediente Pendiente de asignación y se avisa al Coordinador ACR |
+| CA-ACR-01-03 | RN-ACR-IO-01 | Un expediente ya vinculado a la pareja origen y referencia | El origen reenvía el mismo contrato | No se crea otro expediente, se conserva la fecha de gatillado y el sistema informa "Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado" |
+| CA-ACR-01-04 | RN-ACR-IO-02 | Un contrato sin referencia de origen | El origen envía el caso | Se rechaza con "Indica la referencia de origen." y no se crea expediente |
+| CA-ACR-01-13 | RN-ACR-IO-02 | Un contrato sin área responsable | El origen envía el caso | Se rechaza con "Contrato incompleto: falta area_responsable." y no se crea expediente |
+| CA-ACR-01-14 | RN-ACR-IO-02 | Un contrato sin forma de registro y con los ocho campos obligatorios | El origen envía el caso | Se crea el expediente con la forma de registro vacía |
+| CA-ACR-01-05 | RN-ACR-IO-02 | Un contrato con referencia de 61 caracteres | El origen envía el caso | Se rechaza porque excede el máximo de 60 caracteres |
+| CA-ACR-01-06 | RN-ACR-IO-04 | Un contrato de SHO con el responsable resuelto por área | El origen envía el caso | El expediente nace En elaboración con ese responsable y se registra "Responsable predeterminado por área" |
+| CA-ACR-01-15 | RN-ACR-IO-04 | Un contrato de SHO sin responsable | El origen envía el caso | El expediente nace Pendiente de asignación y el Coordinador ACR de SHO asigna; el módulo no consulta una tabla de áreas |
+| CA-ACR-01-07 | RN-ACR-IO-12 | Un contrato enviado por SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen | Auditorías envía el caso | El expediente tiene origen SIGTASA SSOMA y lo gestiona el Coordinador ACR de SIGTASA SSOMA |
+| CA-ACR-01-08 | RN-ACR-IO-13 | Un hallazgo de SIGTASA Auditorías de clasificación Crítica | Auditorías envía el caso | El módulo lo acepta; lo mismo para Menor, Mayor y Seria |
+| CA-ACR-01-09 | RN-ACR-IO-06 | Una observación que el origen no considera que requiera análisis | Un usuario intenta registrarla en el módulo | El módulo no ofrece alta manual de observaciones |
+| CA-ACR-01-10 | RN-ACR-IO-05 | Un contrato con contexto de SHO (agente, GES, riesgo, fechas) | El origen envía el caso a otro sistema distinto de SHO | Los datos de SHO no son campos obligatorios para los demás orígenes |
+| CA-ACR-01-11 | RN-ACR-IO-07 | Un caso gatillado el 03/12/2026 de un origen con plazo de 7 días | Se crea el expediente | La fecha límite es el 10/12/2026 |
+| CA-ACR-01-12 | RN-ACR-IO-17 | Un caso recibido a las 23:30 hora de Lima | Se crea el expediente | La fecha de gatillado es la fecha de Lima y el instante se guarda en UTC |
+
+### CU-ACR-02 · Consultar la bandeja de ACR
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-02-01 | RN-ACR-28 | Un Coordinador ACR de SIGTASA Calidad | Abre la bandeja | Ve solo los expedientes de SIGTASA Calidad |
+| CA-ACR-02-02 | RN-ACR-28 | El Coordinador ACR global | Abre la bandeja | Ve los expedientes de los cuatro orígenes y no puede asignar ni aprobar |
+| CA-ACR-02-03 | RN-ACR-28 | Un Responsable del ACR con dos expedientes asignados | Abre "Mis ACR" | Ve solo esos dos expedientes |
+| CA-ACR-02-04 | RN-ACR-28 | Un Responsable de acción con una acción en un expediente En ejecución | Abre la bandeja | Ve ese expediente y no los de planes sin aprobar |
+| CA-ACR-02-05 | RN-ACR-28 | Un Coordinador evaluador Local | Abre la bandeja | Ve los expedientes con plan aprobado de los orígenes que tienen nivel Local |
+| CA-ACR-02-06 | RN-ACR-29 | El selector de perfil | El usuario cambia de perfil | La bandeja se recalcula con el perfil nuevo; el perfil de prueba no equivale a un permiso aprobado |
+| CA-ACR-02-07 | RN-ACR-20 | Un expediente con fecha límite futura y sin envío | Se consulta la bandeja | El estado del plazo es Dentro del plazo |
+| CA-ACR-02-08 | RN-ACR-20 | Un expediente con fecha límite hoy y sin envío | Se consulta la bandeja | El estado del plazo es Vence hoy |
+| CA-ACR-02-09 | RN-ACR-20 | Un expediente con fecha límite pasada y sin envío | Se consulta la bandeja | El estado del plazo es Vencido y se muestra la marca Vencido |
+| CA-ACR-02-10 | RN-ACR-20 | Un primer envío el día de la fecha límite | Se consulta la bandeja | El estado del plazo es Presentado en plazo |
+| CA-ACR-02-11 | RN-ACR-20 | Un primer envío un día después de la fecha límite | Se consulta la bandeja | El estado del plazo es Presentado fuera de plazo |
+| CA-ACR-02-12 | RN-ACR-20 | Un origen sin plazo parametrizado | Se consulta la bandeja | El estado del plazo es Plazo por definir |
+| CA-ACR-02-13 | RN-ACR-SA-16 | Un plan con una de dos acciones completadas | Se consulta la bandeja | El avance es 50 % y el expediente sigue En ejecución |
+| CA-ACR-02-14 | RN-ACR-SA-19 | Un plan sin acciones con fecha compromiso anterior al corte | Se consulta la bandeja | La adherencia muestra "No aplica" |
+| CA-ACR-02-15 | RN-ACR-28 | Un perfil sin expedientes en su ámbito | Abre la bandeja | Se muestra "Aún no hay casos" |
+| CA-ACR-02-16 | RN-ACR-28 | Un filtro sin resultados | Pulsa Buscar | Se muestra "No encontramos casos" y el botón Limpiar filtros |
+| CA-ACR-02-17 | RN-ACR-31 | Un usuario con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local | Abre la bandeja y Mis pendientes | Ve los expedientes de Calidad y las evidencias del nivel Local, como la unión de sus perfiles |
+
+### CU-ACR-03 · Exportar la bandeja a Excel
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-03-01 | RN-ACR-SA-24 | Una bandeja con tres casos | Se pulsa "Exportar a Excel" | Se descarga un archivo con tres filas y las 17 columnas definidas, y se informa "Bandeja exportada a Excel" |
+| CA-ACR-03-02 | RN-ACR-SA-24 | Un filtro por estado Cerrado | Se exporta | El archivo contiene solo los casos Cerrados |
+| CA-ACR-03-03 | RN-ACR-SA-24 | Una bandeja sin casos | El actor mira el botón | El botón "Exportar a Excel" está deshabilitado |
+| CA-ACR-03-04 | RN-ACR-SA-24 | Un expediente Cerrado el 20/12 | Se exporta | La fila trae la Fecha de cierre 20/12 y el Cumplimiento del plazo de presentación |
+| CA-ACR-03-05 | RN-ACR-SA-27 | Cuatro expedientes de un origen: dos Presentado en plazo, uno Presentado fuera de plazo y uno Vencido | Se calcula el indicador por origen | Presentados en plazo es 50 % |
+| CA-ACR-03-06 | RN-ACR-SA-27 | Dos expedientes Cerrados con 6 y 10 días entre el gatillado y el cierre | Se calcula el tiempo hasta el cierre | El valor es 8 días y no hay una meta asociada |
+| CA-ACR-03-07 | RN-ACR-SA-27 | Planes aprobados con 10 acciones, 4 Completadas | Se calcula el porcentaje de acciones con evidencia aprobada | El valor es 40 % y coincide con el avance consolidado |
+
+### CU-ACR-04 · Asignar o reasignar al Responsable del ACR
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-04-01 | RN-ACR-02 | Un expediente Pendiente de asignación y un Coordinador ACR de su origen | Asigna a un responsable válido | El expediente pasa a En elaboración y se registra "ACR asignado" |
+| CA-ACR-04-02 | RN-ACR-02 | Un expediente En elaboración | El coordinador reasigna a otro responsable | Se registra "Responsable reasignado" con "<anterior> → <nuevo>" |
+| CA-ACR-04-03 | RN-ACR-02 | Un expediente En elaboración con responsable | El coordinador elige al mismo responsable | Se muestra "Selecciona un responsable diferente." |
+| CA-ACR-04-04 | RN-ACR-02 | Un valor de responsable que no está en el directorio | El coordinador intenta asignar | Se muestra "Selecciona un responsable válido." |
+| CA-ACR-04-05 | RN-ACR-02 | Un expediente En ejecución | El coordinador intenta reasignar | La operación no está permitida y el botón no se muestra |
+| CA-ACR-04-06 | RN-ACR-03 | Un expediente asignado el 03/12 y reasignado el 05/12 | Se consulta el detalle | La primera asignación es 03/12, la última es 05/12 y la fecha límite no cambia |
+| CA-ACR-04-07 | RN-ACR-01 | Un expediente Cerrado | Se intenta asignar | No existe transición desde Cerrado y se rechaza |
+
+### CU-ACR-05 · Elaborar el análisis del problema
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-05-01 | RN-ACR-04 | Un expediente En elaboración y el responsable asignado | Abre el Formato ACR | Puede editar todos los campos |
+| CA-ACR-05-02 | RN-ACR-04 | Un expediente Pendiente de aprobación | El responsable abre el Formato ACR | El formato es de solo lectura |
+| CA-ACR-05-03 | RN-ACR-04 | Un usuario que no es el responsable asignado | Abre el expediente | El formato es de solo lectura |
+| CA-ACR-05-04 | RN-ACR-05 | Un 5W + 1H con la pregunta ¿Quién? vacía | Pulsa "Guardar análisis" | Se muestra "Completa las preguntas del 5W + 1H." y no se guarda |
+| CA-ACR-05-05 | RN-ACR-05 | Un 5W + 1H completo | Pulsa "Guardar análisis" | Se guarda y se informa "Análisis guardado" |
+| CA-ACR-05-06 | RN-ACR-06 | Un 5W + 1H completo | Pulsa "Generar descripción desde 5W + 1H" | El campo Descripción del problema (fenómeno) se completa con las seis respuestas |
+| CA-ACR-05-07 | RN-ACR-14 | Un directorio con una persona de cargo Jefe de almacén | Busca por el cargo y pulsa "Agregar" | La persona se agrega a los integrantes |
+| CA-ACR-05-08 | RN-ACR-14 | Un texto que no coincide con el directorio | Pulsa "Agregar" | Se muestra "Selecciona un nombre o cargo del directorio." |
+| CA-ACR-05-09 | RN-ACR-15 | Una clasificación Avería | Abre el Formato ACR | La sección Datos de avería se muestra abierta |
+| CA-ACR-05-10 | RN-ACR-15 | Una clasificación Incidente o accidente | Abre el Formato ACR | Se muestra el Anexo de incidentes y accidentes |
+| CA-ACR-05-11 | RN-ACR-15 | Un expediente de SHO | Abre el Formato ACR | Se muestra el campo Efecto opcional; en los demás orígenes no se muestra |
+
+### CU-ACR-06 · Construir el mapa de causas
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-06-01 | RN-ACR-07 | Un mapa vacío | El actor pulsa "+ Primer porqué" | Se crea una caja de nivel 1 conectada al problema |
+| CA-ACR-06-02 | RN-ACR-07 | Una conexión que ya existe | El actor la repite | Se muestra "La conexión ya existe." |
+| CA-ACR-06-03 | RN-ACR-07 | Dos porqués donde A explica a B | El actor conecta B con A | Se muestra "Esta conexión formaría un ciclo causal. No es posible reubicar los niveles conservando todas esas relaciones." |
+| CA-ACR-06-04 | RN-ACR-07 | Un porqué | El actor intenta conectarlo consigo mismo | Se muestra "Selecciona otro porqué." |
+| CA-ACR-06-05 | RN-ACR-07 | Un porqué sin descripción | El actor guarda el análisis | Se muestra "Completa o elimina los porqués sin descripción antes de guardar." |
+| CA-ACR-06-06 | RN-ACR-08 | Un porqué de nivel 2 y otro de nivel 3 | El actor conecta el de nivel 3 como explicación del de nivel 2 | El de nivel 3 pasa a nivel 3 sin perder conexiones y se informa "Nivel actualizado; conexiones conservadas." |
+| CA-ACR-06-07 | RN-ACR-08 | Una caja destino de nivel igual al del origen | El actor las conecta | La caja destino se reubica en el nivel siguiente al del origen |
+| CA-ACR-06-08 | RN-ACR-09 | Un mapa con tres hojas conectadas al problema | El actor guarda | Se listan tres causas raíz en la tabla de causas |
+| CA-ACR-06-09 | RN-ACR-09 | Una causa con validación Verificada | El actor cambia el texto de su caja | La validación vuelve a Por verificar |
+| CA-ACR-06-10 | RN-ACR-10 | Una causa con una acción vinculada | El actor intenta profundizarla | Se muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." |
+| CA-ACR-06-11 | RN-ACR-10 | Una causa con una acción vinculada | El actor intenta eliminar su caja | Se muestra "Retira o reasigna las acciones vinculadas antes de eliminar esta causa." |
+| CA-ACR-06-12 | RN-ACR-11 | Una causa en la tabla de causas | El actor marca Entrenamiento y Operación correcta | Se guardan esas dos marcas y las otras tres quedan sin marcar |
+
+### CU-ACR-07 · Validar causas y documentar
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-07-01 | RN-ACR-12 | Una causa raíz sin validación | El actor marca "Validar causa raíz" y elige Verificada con sustento | La causa queda Verificada |
+| CA-ACR-07-02 | RN-ACR-12 | Una causa en estado Verificada sin sustento ni evidencia | El actor guarda | Se muestra "Registra el sustento o evidencia de las causas verificadas." |
+| CA-ACR-07-03 | RN-ACR-12 | Una causa con validación registrada | El actor desactiva la validación | El sistema pregunta "¿Desactivar la validación y retirar su sustento registrado?" y, al aceptar, retira el sustento |
+| CA-ACR-07-04 | RN-ACR-12 | Una causa Descartada sin acciones | El actor envía la propuesta | La causa no exige acciones |
+| CA-ACR-07-05 | RN-ACR-12 | Una causa con acciones vinculadas | El actor intenta descartarla | Se muestra "Reasigna las acciones vinculadas antes de descartar una causa." |
+| CA-ACR-07-06 | RN-ACR-13 | La documentación complementaria desactivada | El actor guarda sin referencias | El análisis se guarda y no exige documentos |
+| CA-ACR-07-07 | RN-ACR-13 | La documentación complementaria activada | El actor registra referencias y nombres de archivos | Se guardan las referencias y los nombres |
+
+### CU-ACR-08 · Registrar el plan de acción
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-08-01 | RN-ACR-16 | Una causa y un responsable de acción | El actor guarda una acción con inicio 05/12 y compromiso 20/12 | La acción se guarda con estado En proceso |
+| CA-ACR-08-02 | RN-ACR-16 | Una acción con inicio 21/12 y compromiso 20/12 | El actor guarda | Se muestra "La fecha de ejecución debe ser igual o posterior a la de inicio." |
+| CA-ACR-08-03 | RN-ACR-16 | Un expediente sin causas | El actor pulsa "Agregar acción" | Se muestra "Primero registra una causa" |
+| CA-ACR-08-04 | RN-ACR-16 | Un expediente de SHO | El actor guarda una acción sin tipo de control | No se permite guardar (el tipo de control es obligatorio) |
+| CA-ACR-08-05 | RN-ACR-16 | El campo de la acción | El actor escribe 221 caracteres | El sistema limita el texto a 220 caracteres |
+| CA-ACR-08-06 | RN-ACR-SA-22 | Un expediente En elaboración | El actor retira una acción y confirma | La acción se elimina y se informa "Acción retirada" |
+| CA-ACR-08-08 | RN-ACR-SA-26 | Un expediente de SIGTASA Auditorías | El actor guarda una acción sin fecha de inicio | La acción se guarda y el plan muestra "—" en la fecha de inicio |
+| CA-ACR-08-07 | RN-ACR-SA-22 | Un expediente En ejecución | El actor mira el plan | No hay botones Editar acción ni Retirar |
+
+### CU-ACR-09 · Designar el verificador de eficacia
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-09-01 | RN-ACR-25 | Un expediente de Calidad con acciones | El responsable designa un verificador que no ejecuta acciones y una fecha igual al último compromiso | Se guarda y se informa "Designación de eficacia guardada" |
+| CA-ACR-09-02 | RN-ACR-25 | Un verificador que ejecuta una acción del plan | El responsable guarda | Se muestra "El verificador debe ser distinto de todos los ejecutores del plan." |
+| CA-ACR-09-03 | RN-ACR-25 | Una fecha un día anterior al último compromiso | El responsable guarda | Se muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones." |
+| CA-ACR-09-04 | RN-ACR-25 | Un plan sin acciones | El responsable abre la designación | Se muestra "Registra las acciones antes de designar al verificador." |
+| CA-ACR-09-05 | RN-ACR-25 | Una designación existente y el plan aprobado | El coordinador modifica sin motivo | Se muestra "Registra el motivo del cambio." |
+| CA-ACR-09-06 | RN-ACR-25 | Una designación existente | El coordinador guarda los mismos datos | Se muestra "No se identificaron cambios en la designación." |
+| CA-ACR-09-07 | RN-ACR-25 | Una modificación válida | El coordinador guarda con motivo | El historial conserva el verificador y la fecha anteriores |
+| CA-ACR-09-08 | RN-ACR-25 | Un expediente de SIGTASA Auditorías | El actor mira el plan | No existe el panel de programación de eficacia; la designación ocurre en la SAC del origen |
+| CA-ACR-09-09 | RN-ACR-25 | Un expediente de Calidad Cerrado | El coordinador intenta modificar | Se muestra "La designación ya no puede modificarse desde el ACR." |
+
+### CU-ACR-10 · Enviar la propuesta
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-10-01 | RN-ACR-17 | Una propuesta completa | El responsable confirma el envío | El expediente pasa a Pendiente de aprobación y el historial registra "Propuesta enviada" |
+| CA-ACR-10-02 | RN-ACR-17 | Una causa no descartada sin acciones | El responsable intenta enviar | Se muestra "Completar la propuesta" con el detalle |
+| CA-ACR-10-03 | RN-ACR-17 | Un expediente de SHO con una acción sin fecha de inicio | El responsable intenta enviar | Se muestra "Completar la propuesta" |
+| CA-ACR-10-04 | RN-ACR-17 | Un expediente de Calidad sin designación de eficacia | El responsable intenta enviar | Se muestra "Completar programación de eficacia" |
+| CA-ACR-10-05 | RN-ACR-18 | Cambios sin guardar en el mapa | El responsable intenta enviar | Se muestra "Cambios del mapa sin guardar" |
+| CA-ACR-10-06 | RN-ACR-18 | Cambios sin guardar en las seis preguntas | El responsable intenta enviar | Se muestra "Análisis sin guardar" |
+| CA-ACR-10-07 | RN-ACR-19 | Un primer envío el 04/12 | El responsable envía | La fecha del primer envío es el 04/12 |
+| CA-ACR-10-08 | RN-ACR-19 | Una propuesta devuelta y reenviada el 08/12 | El responsable reenvía | La fecha del primer envío sigue siendo el 04/12 y la del último envío es el 08/12 |
+| CA-ACR-10-09 | RN-ACR-19 | Un envío realizado | El actor mira el Formato ACR | El formato queda de solo lectura y el coordinador recibe un aviso |
+
+### CU-ACR-11 · Revisar la propuesta
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-11-01 | RN-ACR-21, RN-ACR-22 | Un expediente Pendiente de aprobación | El coordinador aprueba | El expediente pasa a En ejecución, se registra aprobador y fecha, y se informa "Plan aprobado · ACR en ejecución" |
+| CA-ACR-11-02 | RN-ACR-21 | El coordinador es el responsable del análisis | Intenta aprobar | Se muestra "No puedes aprobar tu propio análisis." |
+| CA-ACR-11-03 | RN-ACR-21 | Un expediente ya aprobado por otra persona | El coordinador intenta aprobar | Se muestra "La propuesta ya fue procesada." |
+| CA-ACR-11-04 | RN-ACR-22 | Un plan con compromiso 20/12 | El coordinador aprueba | La fecha original de la acción es 20/12 |
+| CA-ACR-11-05 | RN-ACR-22 | Una acción de Calidad sin fecha de inicio | El coordinador aprueba | La aprobación no modifica la fecha de inicio, que sigue vacía |
+| CA-ACR-11-06 | RN-ACR-23 | Una propuesta pendiente | El coordinador devuelve con un motivo | El expediente pasa a Observado y el motivo es visible al responsable |
+| CA-ACR-11-07 | RN-ACR-23 | Una devolución sin motivo | El coordinador pulsa "Devolver propuesta" | Se muestra "Escribe el motivo de devolución." |
+| CA-ACR-11-08 | RN-ACR-24 | Un caso de Calidad que llegó del origen con el responsable asignado | El Coordinador ACR de Calidad revisa | Aprueba el Coordinador ACR de Calidad |
+| CA-ACR-11-09 | RN-ACR-24, RN-ACR-31 | Una persona con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local que asignó al responsable en el módulo | Revisa la propuesta | Aprueba con el perfil de Coordinador ACR y después puede revisar evidencias en el nivel Local |
+| CA-ACR-11-10 | RN-ACR-SA-21 | Un expediente de SHO con dos acciones | El coordinador aprueba | Se generan los controles `CTRL-<código ACR>-1` y `CTRL-<código ACR>-2` |
+| CA-ACR-11-11 | RN-ACR-SA-21 | Un expediente de un origen distinto de SHO | El coordinador aprueba | No se generan controles |
+
+### CU-ACR-12 · Mis pendientes y notificaciones
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-12-01 | RN-ACR-SA-23 | Un Responsable de acción con dos acciones en seguimiento y una completada | Abre Mis pendientes | Los contadores muestran 2 en seguimiento y 1 completada |
+| CA-ACR-12-02 | RN-ACR-SA-23 | Un Coordinador evaluador Local | Abre el menú | La pantalla se llama "Evidencias por revisar" y no tiene el filtro Mostrar |
+| CA-ACR-12-03 | RN-ACR-SA-23 | El filtro Origen = SHO | Aplica el filtro | Solo se listan acciones de SHO |
+| CA-ACR-12-04 | RN-ACR-30 | Un Coordinador ACR con un caso por asignar | Abre las notificaciones | Aparece "Nuevo ACR por asignar" con el botón Abrir |
+| CA-ACR-12-05 | RN-ACR-30 | Un Responsable de acción con una evidencia observada | Abre las notificaciones | Aparece "Evidencia observada" |
+| CA-ACR-12-06 | RN-ACR-30 | Un perfil sin tareas | Abre las notificaciones | Se muestra "Este perfil no tiene avisos pendientes." |
+
+### CU-ACR-13 · Cargar una evidencia
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-13-01 | RN-ACR-SA-05 | Una acción asignada al actor | Carga una descripción y un archivo | Se crea una evidencia En preparación y se informa "Evidencia guardada en preparación" |
+| CA-ACR-13-11 | RN-ACR-SA-26 | Una acción de Calidad sin fecha de inicio | El responsable carga su primera evidencia el 10/12 y la evidencia se aprueba el 15/12 | La fecha de inicio de la acción es el 10/12 |
+| CA-ACR-13-12 | RN-ACR-SA-26 | Una acción con fecha de inicio 05/12 | El responsable carga su primera evidencia el 10/12 | La fecha de inicio sigue siendo el 05/12 |
+| CA-ACR-13-02 | RN-ACR-SA-05 | Tres archivos | El actor los carga con una descripción | Se crean tres evidencias con el sufijo (1), (2) y (3) |
+| CA-ACR-13-03 | RN-ACR-SA-05 | Una descripción vacía | El actor guarda | Se muestra "Completa la descripción y selecciona al menos un archivo." |
+| CA-ACR-13-04 | RN-ACR-SA-05 | Un diálogo de guardar y enviar | El actor guarda | La evidencia queda Pendiente de revisión |
+| CA-ACR-13-05 | RN-ACR-SA-04 | Un expediente cuyo plan no está aprobado | El actor abre Evidencias | Se muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." |
+| CA-ACR-13-06 | RN-ACR-SA-04 | Una acción asignada a otra persona | El actor intenta cargar | No puede: el servidor rechaza |
+| CA-ACR-13-07 | RN-ACR-SA-04 | Una acción Completada | El actor busca el botón | No hay botón Cargar evidencia |
+| CA-ACR-13-08 | RN-ACR-SA-03 | Los cinco estados de evidencia | Se consulta la pestaña Evidencias | Se muestran En preparación, Pendiente de revisión, Observada, Aprobada y Presentada según corresponda |
+| CA-ACR-13-09 | RN-ACR-SA-01 | Una acción sin evidencias | Se consulta el plan | El progreso es Pendiente de evidencia |
+| CA-ACR-13-10 | RN-ACR-SA-01 | Una acción con una evidencia En preparación | Se consulta el plan | El progreso es Pendiente de envío |
+
+### CU-ACR-14 · Enviar una evidencia
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-14-01 | RN-ACR-SA-06 | Una evidencia En preparación de SIGTASA Calidad | El actor la envía | Queda Pendiente de revisión en el nivel Local y el diálogo indica "La primera revisión corresponde al nivel Local." |
+| CA-ACR-14-02 | RN-ACR-SA-06 | Una evidencia de un origen sin niveles | El actor la envía | Queda Presentada |
+| CA-ACR-14-03 | RN-ACR-SA-07 | Una evidencia de SHO | El actor la envía | El primer nivel es Higiene Ocupacional |
+| CA-ACR-14-04 | RN-ACR-SA-07 | Una evidencia de SIGTASA SSOMA | El actor la envía | El primer nivel es Revisión SSOMA |
+| CA-ACR-14-05 | RN-ACR-SA-07 | Una evidencia de SIGTASA Auditorías | El actor la envía | El primer nivel es Local y el segundo Corporativa |
+| CA-ACR-14-06 | RN-ACR-SA-06 | Un origen cuyas reglas de evaluación no están definidas | El actor intenta enviar | Se muestra "Revisión pendiente de definir" y la evidencia se conserva |
+
+### CU-ACR-15 · Revisar una evidencia
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-15-01 | RN-ACR-SA-08 | Una evidencia en nivel Local de Calidad | El evaluador Local aprueba | Pasa a Corporativa y se informa "Evidencia aprobada y derivada al siguiente nivel" |
+| CA-ACR-15-02 | RN-ACR-SA-08 | Una evidencia en nivel Corporativa | El evaluador Corporativa aprueba | Queda Aprobada y se informa "Evidencia aprobada" |
+| CA-ACR-15-03 | RN-ACR-SA-02 | Una acción con dos evidencias, una Aprobada y otra Pendiente de revisión | Se aprueba la segunda | La acción queda Completada con estado Finalizado |
+| CA-ACR-15-04 | RN-ACR-SA-02 | Una acción con una evidencia Aprobada y otra Observada | Se consulta el plan | La acción no está Completada |
+| CA-ACR-15-05 | RN-ACR-SA-09 | Un evaluador del nivel Corporativa y una evidencia en nivel Local | El evaluador intenta revisar | No puede revisar: no es su nivel |
+| CA-ACR-15-06 | RN-ACR-SA-09 | Una acción cuyo responsable es el propio evaluador | El evaluador intenta revisar | No puede revisar esa evidencia |
+| CA-ACR-15-07 | RN-ACR-SA-10 | Una evidencia Pendiente de revisión | El evaluador observa con un motivo | Queda Observada, vuelve al responsable y se informa "Evidencia observada" |
+| CA-ACR-15-08 | RN-ACR-SA-10 | Una observación sin motivo | El evaluador registra | Se muestra "Escribe el motivo de la observación." |
+| CA-ACR-15-09 | RN-ACR-SA-12 | Una evidencia con decisiones registradas | Se busca modificar una decisión | No existe operación para modificarla |
+| CA-ACR-15-10 | RN-ACR-SA-25 | La última acción pendiente de un plan | Se aprueba su última evidencia | Se informa "Evidencias completas · ACR cerrado automáticamente" |
+| CA-ACR-15-11 | RN-ACR-31, RN-ACR-SA-09 | Un usuario con los perfiles Coordinador ACR y Coordinador evaluador Local, y responsable de una acción | Intenta revisar la evidencia de esa acción | No puede: la separación de funciones aplica a la persona aunque tenga el perfil de evaluador |
+| CA-ACR-15-12 | RN-ACR-SA-07, RN-ACR-31 | Una persona con los perfiles Coordinador ACR de SHO y Coordinador evaluador · Higiene Ocupacional | Revisa una evidencia Pendiente de revisión de otra persona en SHO | Puede aprobarla u observarla en el nivel Higiene Ocupacional |
+| CA-ACR-15-13 | RN-ACR-SA-09 | Una persona con solo el perfil Coordinador ACR de SHO | Intenta revisar una evidencia | No puede: no tiene el perfil de evaluador del nivel Higiene Ocupacional |
+
+### CU-ACR-16 · Subsanar una evidencia
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-16-01 | RN-ACR-SA-11 | Una evidencia Observada por Corporativa | El responsable sube un archivo corregido | Se crea la versión 2, vuelve al nivel Local y se informa "Nueva versión enviada a revisión local" |
+| CA-ACR-16-02 | RN-ACR-SA-11 | Una subsanación sin archivo | El responsable intenta enviar | Se muestra "Selecciona un archivo y verifica la regla de revisión del origen." |
+| CA-ACR-16-03 | RN-ACR-SA-12 | Una evidencia con la versión 1 observada | Se consulta el detalle | La versión 1 y sus decisiones siguen visibles junto a la versión 2 |
+| CA-ACR-16-04 | RN-ACR-SA-04 | Una evidencia observada de otra persona | El actor busca el botón | No hay botón Subsanar |
+
+### CU-ACR-17 · Solicitar la reprogramación
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-17-01 | RN-ACR-SA-13 | Una acción con compromiso 20/12 | El responsable pide el 27/12 con sustento | Se registra la solicitud pendiente y se informa "Solicitud enviada al coordinador" |
+| CA-ACR-17-02 | RN-ACR-SA-13 | Una fecha propuesta igual o anterior a la vigente | El responsable envía | Se muestra "Indica una fecha posterior y el sustento." |
+| CA-ACR-17-03 | RN-ACR-SA-13 | Una solicitud pendiente | El responsable pulsa de nuevo "Solicitar reprogramación" | Se muestra "Solicitud en revisión" con el motivo |
+| CA-ACR-17-04 | RN-ACR-SA-13 | Una acción Completada | El actor busca el botón | No hay botón Solicitar reprogramación |
+
+### CU-ACR-18 · Evaluar la reprogramación
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-18-01 | RN-ACR-SA-14 | Una solicitud pendiente por el 27/12 | El coordinador aprueba con el 27/12 y un comentario | La fecha vigente pasa al 27/12, la original sigue siendo 20/12 y se informa "Decisión registrada" |
+| CA-ACR-18-02 | RN-ACR-SA-14 | Una solicitud pendiente | El coordinador rechaza con un comentario | La fecha vigente no cambia |
+| CA-ACR-18-03 | RN-ACR-SA-14 | Una decisión sin comentario | El coordinador registra | Se muestra "Registra el sustento de la decisión." |
+| CA-ACR-18-04 | RN-ACR-SA-14 | Una nueva fecha igual a la vigente | El coordinador aprueba | Se muestra "Indica una nueva fecha posterior a la vigente." |
+| CA-ACR-18-05 | RN-ACR-SA-14 | El coordinador es el solicitante | Intenta evaluar | Se muestra "No puedes evaluar tu propia solicitud." |
+| CA-ACR-18-06 | RN-ACR-SA-14, RN-ACR-IO-15 | Un expediente de Calidad con fecha de eficacia 31/12 | El coordinador aprueba el 05/01 | Se muestra "La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde." |
+| CA-ACR-18-07 | RN-ACR-SA-15 | Una solicitud pendiente y la última evidencia aprobada | La acción queda Completada | La solicitud pasa a cancelled |
+
+### CU-ACR-19 · Consultar el seguimiento
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-19-01 | RN-ACR-SA-01 | Un expediente cuyo plan no está aprobado | Se consulta el plan | El progreso es Plan por aprobar y no se muestran tarjetas |
+| CA-ACR-19-02 | RN-ACR-SA-16 | Un plan con 3 de 4 acciones completadas | Se consulta el plan | El avance es 75 % |
+| CA-ACR-19-03 | RN-ACR-SA-17 | Una acción completada cuya última evidencia se envió el 18/12 con compromiso 20/12 | Se consulta el plan | La fecha de cumplimiento es 18/12 y el estado es Completada en plazo |
+| CA-ACR-19-04 | RN-ACR-SA-17 | Una acción con compromiso hoy | Se consulta el plan durante el día | El estado es Vence hoy y no Vencida |
+| CA-ACR-19-05 | RN-ACR-SA-18 | Una acción no completada con compromiso ayer | Se consulta el plan | El estado es Vencida |
+| CA-ACR-19-06 | RN-ACR-SA-18 | Una acción completada con cumplimiento posterior al compromiso | Se consulta el plan | El estado es Completada fuera de plazo |
+| CA-ACR-19-07 | RN-ACR-SA-18 | Una acción completada sin fecha de envío en alguna evidencia | Se consulta el plan | El estado es Sin fecha de cumplimiento |
+| CA-ACR-19-08 | RN-ACR-SA-19 | Dos acciones exigibles, ambas Completadas, una en plazo y otra fuera de plazo | Se consulta el plan | La adherencia es 50 % |
+| CA-ACR-19-09 | RN-ACR-SA-19 | Una acción exigible Completada cuya evidencia no tiene fecha de envío | Se consulta el plan | La adherencia muestra "No aplica" |
+| CA-ACR-19-14 | RN-ACR-SA-19 | Una acción exigible vencida y no completada, y otra exigible cumplida en plazo | Se consulta el plan | La adherencia es 50 %: la vencida entra en el denominador y no suma al numerador |
+| CA-ACR-19-15 | RN-ACR-SA-19 | Tres acciones exigibles, todas vencidas y sin completar | Se consulta el plan | La adherencia es 0 % y no "No aplica" |
+| CA-ACR-19-10 | RN-ACR-SA-20 | Una acción cumplida 3 días después del compromiso | Se consulta el plan | El retraso es 3 días y el retraso acumulado suma los retrasos de todas las acciones |
+| CA-ACR-19-11 | RN-ACR-SA-20 | Una acción reprogramada | Se consulta el plan | La fecha original se muestra bajo la vigente y el retraso se mide contra la vigente |
+| CA-ACR-19-12 | RN-ACR-IO-17 | Un corte a las 00:30 UTC del día siguiente (19:30 hora de Lima) | Se consulta el plan | El corte usa la fecha de Lima |
+| CA-ACR-19-13 | RN-ACR-SA-02 | Una acción sin evidencias | Se consulta el plan | El estado de la acción es En proceso |
+
+### CU-ACR-20 · Cerrar el expediente y retornar el resultado
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-20-01 | RN-ACR-26 | Un plan con dos acciones y la segunda se completa | Se aprueba su última evidencia | El expediente pasa a Cerrado, se registra la fecha de cierre y el historial "ACR cerrado automáticamente" |
+| CA-ACR-20-02 | RN-ACR-26 | Un plan con una acción completada y otra pendiente | Se aprueba una evidencia de la primera | El expediente sigue En ejecución |
+| CA-ACR-20-03 | RN-ACR-26 | Un expediente Cerrado | Se intenta cargar una evidencia o editar el plan | La operación se rechaza |
+| CA-ACR-20-04 | RN-ACR-26, RN-ACR-IO-10 | Un expediente de Calidad con verificador designado | El expediente se cierra | No se espera la evaluación de eficacia y no se declara eficaz el hallazgo |
+| CA-ACR-20-05 | RN-ACR-01 | Un expediente En elaboración | Se intenta cerrar sin aprobar | No existe transición de En elaboración a Cerrado y se rechaza |
+| CA-ACR-20-06 | RN-ACR-IO-08 | Un expediente que se cierra | Se genera el retorno | Se registra el retorno con resultado Simulado |
+| CA-ACR-20-07 | RN-ACR-IO-09 | Un expediente de SIGTASA Auditorías | Se cierra | El historial registra "PAC completado · Retorno al origen simulado" |
+| CA-ACR-20-08 | RN-ACR-IO-09 | Un expediente de SIGTASA Calidad | Se cierra | El historial registra "Plan completado · Retorno a Calidad simulado" con verificador y fecha |
+| CA-ACR-20-09 | RN-ACR-IO-09 | Un expediente de SHO | Se cierra | El historial registra "Resultado de cierre disponible para SHO · Simulación" |
+| CA-ACR-20-10 | RN-ACR-IO-09, RN-ACR-IO-14 | Un expediente de SIGTASA SSOMA | Se cierra | El resultado queda vinculado al evento de incidente o accidente y no cierra el evento en el origen |
+| CA-ACR-20-11 | RN-ACR-IO-15 | Un expediente de SIGTASA Calidad con reprogramación de acciones | Se cierra | El módulo no impone al origen una regla de reprogramación nueva |
+| CA-ACR-20-12 | RN-ACR-IO-16 | Un expediente de SHO | Se cierra | Los controles vinculados quedan completados y el módulo no gestiona controles de SHO por separado |
+| CA-ACR-20-13 | RN-ACR-IO-10 | Una evaluación de eficacia no eficaz en Auditorías | El origen la registra | El expediente Cerrado del módulo no se reabre |
+
+### CU-ACR-21 · Consultar el historial e imprimir el formato
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-21-01 | RN-ACR-27 | Un expediente con eventos del 03/12 al 10/12 | Se abre el Historial | Se listan del 10/12 al 03/12 con etiqueta, nombre, fecha y comentario |
+| CA-ACR-21-02 | RN-ACR-27 | Cualquier perfil | Busca una operación para editar un evento | No existe |
+| CA-ACR-21-03 | RN-ACR-28 | Un usuario sin acceso al expediente | Intenta imprimir | No se imprime |
+| CA-ACR-21-04 | RN-ACR-27 | Un expediente Incidente o accidente | Se imprime | La hoja incluye el Anexo de incidentes y accidentes |
+
+### CU-ACR-22 · Vista en espejo
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-22-01 | RN-ACR-IO-11 | Un caso derivado por Auditorías con referencia HAL-2026-049 | Auditorías consulta por la referencia | Recibe el código ACR, el responsable, el estado, el plan, las evidencias y los resultados |
+| CA-ACR-22-02 | RN-ACR-IO-11 | Una referencia sin expediente | El origen consulta | Recibe que no existe un ACR para esa referencia |
+| CA-ACR-22-03 | RN-ACR-IO-05 | Una consulta del origen | El módulo responde | No devuelve datos propios del origen que el módulo no conserva |
+
+### Reglas transversales
+
+| Escenario | Regla | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-ACR-RT-01 | RT-05 | Un usuario con perfil sin permiso sobre el expediente | Llama directamente al servicio de aprobar | El servidor rechaza sin cambios aunque el botón estuviera oculto |
+| CA-ACR-RT-02 | RT-03 | Una fecha guardada en UTC | Se muestra en pantalla | Se muestra en la hora de Lima |
+| CA-ACR-RT-03 | RT-06 | Cualquier expediente | Se intenta modificar el historial | No existe operación para modificarlo |

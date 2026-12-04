@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> assign: Caso sin responsable
+  [*] --> draft: Caso con responsable
+  assign --> draft: Responsable asignado
+  draft --> draft: Responsable reasignado
+  draft --> review: Propuesta enviada
+  review --> observed: Propuesta devuelta
+  observed --> review: Propuesta reenviada
+  observed --> observed: Responsable reasignado
+  review --> running: Propuesta aprobada
+  running --> closed: Todas las acciones completas
+  closed --> [*]

@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph B1[BC01 Expediente ACR]
+    A1([Coordinador revisa la propuesta]) --> A2{¿Aprueba?}
+    A2 -- No --> A3[Devuelve con motivo: estado Observado]
+    A2 -- Sí --> A4[Estado En ejecución; registra aprobador y fecha]
+  end
+  subgraph B2[BC02 Seguimiento de acciones]
+    A5[Acciones en Pendiente de evidencia]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    A6{¿Origen SHO?}
+    A7[Genera un control por acción]
+  end
+  A4 --> A5 --> A6
+  A6 -- Sí --> A7 --> A8([Avisa a los responsables de acción])
+  A6 -- No --> A8

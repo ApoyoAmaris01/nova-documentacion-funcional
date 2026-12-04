@@ -1,0 +1,99 @@
+# Anexo A. Contratos de integración con los sistemas de origen
+
+Este anexo define a nivel funcional qué datos intercambian el módulo y los sistemas de origen. No fija protocolos ni formatos de mensaje. En esta versión el intercambio es simulado; los contratos quedan definidos para conectarlos después. [ACR-IC Q9] [ACR-FE Q5]
+
+## A.1 Operaciones
+
+| Operación | Quién la inicia | Quién responde | Reglas |
+|---|---|---|---|
+| Derivar caso | Sistema de origen | Módulo ACR | RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03 |
+| Consultar ACR vinculado | Sistema de origen | Módulo ACR | RN-ACR-IO-11 |
+| Comunicar resultado | Módulo ACR | Sistema de origen | RN-ACR-IO-08, RN-ACR-IO-09 |
+| Resolver usuario y perfil | Módulo ACR | Seguridad NOVA | RN-ACR-29 |
+| Buscar personas por nombre o cargo | Módulo ACR | Directorio de personas | RN-ACR-14 |
+
+## A.2 Contrato común de derivación
+
+| Campo | Tipo | Obligatorio | Descripción | Origen del dato en el módulo |
+|---|---|---|---|---|
+| sistema_origen | Texto: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías, SHO | Sí | Sistema que deriva el caso | Expediente.Sistema de origen |
+| referencia_origen | Texto, máximo 60 caracteres | Sí | Identificador del caso en el origen | Expediente.Referencia de origen |
+| titulo | Texto | Sí | Título del problema | Expediente.Título |
+| descripcion | Texto largo | Sí | Descripción del problema | Expediente.Descripción informada por el origen |
+| clasificacion | Texto | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
+| forma_registro | Texto | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
+| unidad_operativa | Texto | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
+| area_responsable | Texto | Sí | Área responsable | Expediente.Área responsable |
+| reportante | Texto | Sí | Quien reporta en el origen | Expediente.Reportante |
+| responsable | Texto (persona del directorio) | No | Responsable recibido del origen; en SHO es el responsable que SHO resolvió por área | Asignación |
+| contexto | Objeto con los campos del contexto del origen | No | Norma, auditoría o monitoreo según el origen | Contexto del origen |
+
+Campos del objeto contexto:
+
+| Origen | Campos |
+|---|---|
+| SIGTASA Calidad | norma_nombre, norma_version, norma_clausula, norma_proceso |
+| SIGTASA Auditorías | norma_nombre, norma_version, norma_clausula, norma_proceso, auditoria_codigo, auditoria_tipo |
+| SHO | monitoreo_agente, monitoreo_ges, monitoreo_riesgo, monitoreo_fecha, monitoreo_fecha_recepcion |
+| SIGTASA SSOMA | evento: referencia del incidente o accidente; anexo de incidentes y accidentes cuando aplica |
+
+Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
+
+Respuesta del módulo: código ACR, resultado (Expediente creado o Ya vinculado), estado y fecha de gatillado. [BITÁCORA TR-02]
+
+Ejemplos con datos ficticios:
+
+| Origen | referencia_origen | clasificacion | Responsable | Contexto |
+|---|---|---|---|---|
+| SIGTASA Auditorías | HAL-2026-049 | No conformidad Mayor | Sin responsable | Auditoría AUD-2026-033, tipo Interna, ISO 9001 versión 2015, cláusula 8.5.2 |
+| SIGTASA Calidad | CAL-2026-040 | No conformidad | Con responsable | ISO 9001 versión 2015, cláusula 8.6, Control y liberación de producto terminado |
+| SHO | MON-2026-109 | Monitoreo ocupacional | Predeterminado por área | Agente Polvo, GES Operarios de Almacén, riesgo Alto |
+| SIGTASA SSOMA | SSO-2026-042 | Incidente o accidente | Sin responsable | Evento de incidente o accidente SSO-2026-042 |
+
+[HTML V14]
+
+## A.3 Contrato de consulta del ACR vinculado (vista en espejo)
+
+| Elemento | Tipo | Descripción |
+|---|---|---|
+| Entrada: sistema_origen y referencia_origen | Texto | Identifican el caso |
+| Salida: codigo_acr | Texto | Código del expediente |
+| Salida: responsable | Texto | Responsable del ACR |
+| Salida: estado | Texto | Uno de los seis estados |
+| Salida: plan | Lista | Acciones con responsable, fecha compromiso vigente y original, y progreso |
+| Salida: evidencias | Lista | Evidencias con versión, estado y nivel |
+| Salida: resultados | Objeto | Avance, adherencia y fecha de cierre si el expediente está Cerrado |
+| Salida si no existe | Texto | Indicación de que no hay un ACR para esa referencia |
+
+## A.4 Contrato de comunicación del resultado
+
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| codigo_acr | Texto | Sí | Código del expediente cerrado |
+| sistema_origen y referencia_origen | Texto | Sí | Caso del origen |
+| estado | Texto | Sí | Cerrado |
+| fecha_cierre | Fecha | Sí | Fecha de cierre |
+| tipo_retorno | Texto | Sí | PAC completado, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento |
+| acciones | Lista | Sí | Acciones con su estado Completada y su fecha de cumplimiento |
+| verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación del plan |
+| controles | Lista de identificadores `CTRL-<código ACR>-<n>` | Solo SHO | Controles vinculados |
+
+Qué hace el origen con el resultado: [BITÁCORA AUD-05, CAL-04, SHO-05, SSO-04]
+
+| Origen | Acción del origen |
+|---|---|
+| SIGTASA Auditorías | Habilita en la SAC la designación del verificador y la fecha y el envío de la evaluación; la conclusión es única por PAC |
+| SIGTASA Calidad | Evalúa la eficacia por acción con el verificador designado; la conclusión y el reproceso permanecen en Calidad |
+| SHO | Gestiona la reprogramación del monitoreo en su propio sistema |
+| SIGTASA SSOMA | Vincula el resultado al evento de incidente o accidente para el informe y cierra el evento cuando las acciones y el informe están completos |
+
+## A.5 Contrato de usuario y perfil (Seguridad NOVA)
+
+| Elemento | Descripción | Estado |
+|---|---|---|
+| Identificador de usuario | Entero que identifica a la persona; es la referencia lógica `ms_usuarios.id` | Simulado |
+| Nombre visible | Nombre que se muestra junto al perfil | Simulado |
+| Perfiles efectivos | Uno o más perfiles del usuario en el módulo, que determinan visibilidad y operaciones; los permisos son la unión de los perfiles | Simulado con el selector "Simular perfil", que activa un perfil a la vez |
+| Alcance organizacional | Origen o nivel de revisión que el perfil puede ver | Simulado |
+
+Seguridad NOVA resuelve el acceso con el usuario, el perfil vigente, el rol vigente, el permiso vigente, la interfaz y la acción, con exclusiones y excepciones, y permite varias asignaciones de perfil por usuario. Se diferencia acceso general, alcance organizacional y asignación específica sobre el registro: el módulo valida las tres según la operación. [ESTÁNDAR FUNCIONAL NOVA §8] [ESTÁNDAR DATOS NOVA §9]

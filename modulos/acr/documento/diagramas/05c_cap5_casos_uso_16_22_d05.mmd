@@ -1,0 +1,11 @@
+flowchart TD
+  A([Responsable de acción solicita reprogramación]) --> B{¿Fecha posterior y sustento?}
+  B -- No --> X1([Indica una fecha posterior y el sustento.])
+  B -- Sí --> C[Registra solicitud pendiente y avisa al coordinador]
+  C --> D{¿El coordinador es el solicitante?}
+  D -- Sí --> X2([No puedes evaluar tu propia solicitud.])
+  D -- No --> E{¿Aprueba?}
+  E -- No --> F[Rechaza con comentario; fecha vigente sin cambio]
+  E -- Sí --> G{¿Origen Calidad y nueva fecha supera la eficacia?}
+  G -- Sí --> X3([La fecha no puede superar la fecha de eficacia vigente.])
+  G -- No --> H[Actualiza fecha vigente; conserva la original]

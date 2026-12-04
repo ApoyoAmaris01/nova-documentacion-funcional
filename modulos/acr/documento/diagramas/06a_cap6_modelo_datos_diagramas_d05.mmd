@@ -1,0 +1,55 @@
+classDiagram
+  class ExpedienteACR {
+    codigo
+    estado
+    fecha_gatillado
+    fecha_limite
+    responsable
+  }
+  class Asignacion
+  class AnalisisProblema
+  class NodoCausa {
+    nivel
+    texto
+  }
+  class RelacionCausa
+  class CausaRaiz {
+    numero
+    estado_validacion
+  }
+  class ProgramacionEficacia
+  class Accion {
+    plazo
+    tipo
+    fecha_compromiso
+  }
+  class ControlSHO
+  class Evidencia {
+    estado
+  }
+  class VersionEvidencia
+  class DecisionEvidencia
+  class Reprogramacion
+  class Origen {
+    plazo_dias
+  }
+  class NivelRevisionOrigen
+  class CasoRecibido
+  class RetornoOrigen
+  ExpedienteACR "1" --> "1" AnalisisProblema
+  ExpedienteACR "1" --> "N" Asignacion
+  ExpedienteACR "1" --> "N" NodoCausa
+  NodoCausa "N" --> "N" NodoCausa : RelacionCausa
+  NodoCausa "1" --> "0..1" CausaRaiz
+  ExpedienteACR "1" --> "0..1" ProgramacionEficacia
+  CausaRaiz "1" --> "N" Accion
+  ExpedienteACR "1" --> "N" Accion
+  Accion "1" --> "0..1" ControlSHO
+  Accion "1" --> "N" Evidencia
+  Evidencia "1" --> "N" VersionEvidencia
+  VersionEvidencia "1" --> "N" DecisionEvidencia
+  Accion "1" --> "N" Reprogramacion
+  Origen "1" --> "N" ExpedienteACR
+  Origen "1" --> "N" NivelRevisionOrigen
+  ExpedienteACR "1" --> "N" CasoRecibido
+  ExpedienteACR "1" --> "0..1" RetornoOrigen

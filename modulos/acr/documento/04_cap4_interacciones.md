@@ -1,0 +1,237 @@
+# 4. Interacciones entre dominios
+
+## 4.1 Casos de uso cross-domain
+
+### CU-CD-ACR-01 · Derivar un caso desde el origen y crear el expediente
+
+- **Dominios que participan:** Sistema de origen (EXT02), BC03 Integración con orígenes, BC01 Expediente ACR, Notificaciones (EXT04).
+- **Disparador:** el sistema de origen determina que una situación requiere análisis de causa raíz y envía el contrato común. [EVENTSTORMING #01]
+- **Secuencia de operaciones:**
+  1. El origen envía el contrato común con sistema de origen, referencia, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable.
+  2. BC03 valida el contrato (RN-ACR-IO-02) y busca la pareja sistema de origen y referencia (RN-ACR-IO-01).
+  3. Si la pareja ya existe, BC03 registra el caso recibido como Ya vinculado, no crea otro expediente y devuelve el expediente existente con su fecha de gatillado.
+  4. Si no existe, BC03 entrega el caso a BC01, que crea el expediente con el código `ACR-AAAA-NNN` y calcula la fecha límite (RN-ACR-IO-07).
+  5. Si llegó con responsable (en SHO, el responsable que SHO resolvió por área), BC01 deja el expediente En elaboración y registra la asignación; si no, lo deja Pendiente de asignación.
+  6. BC01 registra el evento del historial y EXT04 avisa al responsable o al Coordinador ACR.
+- **Datos intercambiados:** contrato común de derivación (Anexo A).
+- **Reglas que aplica:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-07, RN-ACR-IO-17.
+
+```mermaid
+flowchart TB
+  subgraph O[Sistema de origen]
+    O1([Detecta una situación que requiere ACR]) --> O2[Envía el contrato común]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    B31{¿Contrato válido?}
+    B32{¿Origen y referencia ya existen?}
+    B33[Registra caso recibido: Ya vinculado]
+    B34[Registra caso recibido: Expediente creado]
+  end
+  subgraph B1[BC01 Expediente ACR]
+    B11[Crea el expediente y calcula la fecha límite]
+    B12{¿Llegó con responsable?}
+    B13[Estado En elaboración]
+    B14[Estado Pendiente de asignación]
+    B15([Registra historial y avisa])
+  end
+  O2 --> B31
+  B31 -- No --> O3([Rechaza: Indica la referencia de origen.])
+  B31 -- Sí --> B32
+  B32 -- Sí --> B33 --> B16([Devuelve el expediente existente])
+  B32 -- No --> B34 --> B11 --> B12
+  B12 -- Sí --> B13 --> B15
+  B12 -- No --> B14 --> B15
+```
+
+### CU-CD-ACR-02 · Aprobar el plan y habilitar la ejecución
+
+- **Dominios que participan:** BC01, BC02, BC03 (solo en SHO para el control), Notificaciones.
+- **Disparador:** el Coordinador ACR aprueba la propuesta. [EVENTSTORMING #05]
+- **Secuencia de operaciones:**
+  1. BC01 valida que el aprobador no es el responsable del análisis y que el expediente está Pendiente de aprobación (RN-ACR-21).
+  2. BC01 pasa el expediente a En ejecución, registra aprobador y fecha y fija la fecha original de cada acción (RN-ACR-22).
+  3. BC01 entrega las acciones a BC02, que las deja en Pendiente de evidencia.
+  4. Si el origen es SHO, BC02 genera un control por acción con el identificador `CTRL-<código ACR>-<n.º de acción>` y BC03 lo vincula al Registro de Controles de SHO (simulado).
+  5. EXT04 avisa a cada Responsable de acción.
+- **Datos intercambiados:** plan aprobado (acciones, responsables, fechas compromiso).
+- **Reglas que aplica:** RN-ACR-21, RN-ACR-22, RN-ACR-24, RN-ACR-SA-21.
+
+```mermaid
+flowchart TB
+  subgraph B1[BC01 Expediente ACR]
+    A1([Coordinador revisa la propuesta]) --> A2{¿Aprueba?}
+    A2 -- No --> A3[Devuelve con motivo: estado Observado]
+    A2 -- Sí --> A4[Estado En ejecución; registra aprobador y fecha]
+  end
+  subgraph B2[BC02 Seguimiento de acciones]
+    A5[Acciones en Pendiente de evidencia]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    A6{¿Origen SHO?}
+    A7[Genera un control por acción]
+  end
+  A4 --> A5 --> A6
+  A6 -- Sí --> A7 --> A8([Avisa a los responsables de acción])
+  A6 -- No --> A8
+```
+
+### CU-CD-ACR-03 · Cerrar el expediente y retornar el resultado al origen
+
+- **Dominios que participan:** BC02, BC01, BC03, Sistema de origen.
+- **Disparador:** la última evidencia pendiente se aprueba en el último nivel de revisión. [EVENTSTORMING #08 a #10]
+- **Secuencia de operaciones:**
+  1. BC02 deja la acción Completada y registra el evento "Acción completada" (o "Control completado" en SHO).
+  2. BC02 informa a BC01 la acción completada (RN-ACR-SA-25).
+  3. BC01 comprueba que todas las acciones están Completadas y que hay al menos una (RN-ACR-26).
+  4. BC01 pasa el expediente a Cerrado, registra la fecha de cierre y el historial "ACR cerrado automáticamente".
+  5. BC03 genera el retorno según el origen (RN-ACR-IO-09) y lo registra como simulado.
+  6. El origen continúa su flujo: verificación de eficacia, informe, reprogramación del monitoreo u otro proceso propio.
+- **Datos intercambiados:** resultado de cierre (Anexo A).
+- **Reglas que aplica:** RN-ACR-SA-02, RN-ACR-SA-25, RN-ACR-26, RN-ACR-IO-08, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-14.
+
+```mermaid
+flowchart TB
+  subgraph B2[BC02 Seguimiento de acciones]
+    C1([Última evidencia aprobada en el último nivel]) --> C2[Acción Completada] --> C3[Informa a BC01]
+  end
+  subgraph B1[BC01 Expediente ACR]
+    C4{¿Todas las acciones completas?}
+    C5[Expediente Cerrado]
+  end
+  subgraph B3[BC03 Integración con orígenes]
+    C6[Genera retorno por origen]
+  end
+  subgraph O[Sistema de origen]
+    C7([Continúa su flujo y verifica la eficacia])
+  end
+  C3 --> C4
+  C4 -- No --> C8([Continúa el seguimiento])
+  C4 -- Sí --> C5 --> C6 --> C7
+```
+
+### CU-CD-ACR-04 · Reprogramar una acción con límite de eficacia
+
+- **Dominios que participan:** BC02, BC01 (programación de eficacia, solo Calidad), Notificaciones.
+- **Disparador:** el Responsable de acción solicita cambiar la fecha compromiso. [BITÁCORA FL-04]
+- **Secuencia de operaciones:**
+  1. BC02 valida que la acción no esté completada, que el expediente esté En ejecución y que no haya otra solicitud pendiente (RN-ACR-SA-13).
+  2. BC02 registra la solicitud y avisa al Coordinador ACR.
+  3. El Coordinador ACR evalúa; si es el solicitante, el módulo lo impide (RN-ACR-SA-14).
+  4. Si aprueba, BC02 comprueba que, en SIGTASA Calidad, la fecha nueva no supera la fecha de eficacia que BC01 conserva.
+  5. BC02 actualiza la fecha vigente y conserva la original.
+  6. Si el Coordinador ACR necesita una fecha mayor, modifica primero la programación de eficacia en BC01 y luego aprueba.
+- **Datos intercambiados:** fecha vigente, fecha propuesta, fecha de eficacia.
+- **Reglas que aplica:** RN-ACR-SA-13, RN-ACR-SA-14, RN-ACR-SA-15, RN-ACR-25, RN-ACR-IO-15.
+
+### CU-CD-ACR-05 · Derivar un incidente o accidente de SIGTASA SSOMA por Auditorías
+
+- **Dominios que participan:** SIGTASA SSOMA, SIGTASA Auditorías, BC03, BC01.
+- **Disparador:** SIGTASA SSOMA gestiona un incidente o accidente que requiere ACR. [BITÁCORA SSO-02]
+- **Secuencia de operaciones:**
+  1. SIGTASA SSOMA comunica el evento a SIGTASA Auditorías, que mantiene el vínculo con el evento original.
+  2. SIGTASA Auditorías gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen.
+  3. El módulo crea el expediente con el sistema de origen SIGTASA SSOMA y lo asigna al Coordinador ACR de SIGTASA SSOMA.
+  4. Al cerrar el expediente, el resultado retorna vinculado al evento de incidente o accidente para el informe.
+  5. El cierre del evento de incidente o accidente lo realiza SIGTASA SSOMA cuando están completos las acciones y el informe.
+- **Datos intercambiados:** contrato común y resultado de cierre vinculado al evento.
+- **Reglas que aplica:** RN-ACR-IO-12, RN-ACR-IO-14, RN-ACR-IO-09, RN-ACR-26.
+
+### CU-CD-ACR-06 · Designar y consultar la eficacia según el origen
+
+- **Dominios que participan:** BC01, BC03, SIGTASA Calidad, SIGTASA Auditorías, SHO, SIGTASA SSOMA.
+- **Disparador:** el plan llega al 100 % o se designa el verificador antes de enviar la propuesta (Calidad). [BITÁCORA FL-06, §12 Distribución de la eficacia]
+- **Secuencia de operaciones:**
+  1. Calidad: antes de enviar la propuesta, el Responsable del ACR designa un verificador y una fecha para todo el plan en el módulo (RN-ACR-25).
+  2. Al cerrar el expediente de Calidad, BC03 retorna plan, verificador, fecha y resultados; Calidad evalúa la eficacia por acción en su sistema.
+  3. Auditorías: al cerrar el expediente, BC03 retorna el PAC completado; Auditorías habilita en la SAC la designación del verificador y la fecha, y la conclusión de eficacia es única por PAC en Auditorías.
+  4. SHO y SIGTASA SSOMA: el módulo no generaliza una regla de eficacia; cada origen conserva su proceso propio.
+- **Reglas que aplica:** RN-ACR-25, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-15.
+
+| Sistema | Designación | Evaluación o conclusión |
+|---|---|---|
+| SIGTASA Auditorías | En la SAC, al completar el PAC | En Auditorías; conclusión única por PAC |
+| SIGTASA Calidad | En el módulo, un verificador y una fecha por plan | En Calidad; evaluación por acción |
+| SHO y SIGTASA SSOMA | No se generaliza una regla | Se conserva el proceso propio del origen |
+
+## 4.2 Coordinación y orquestación
+
+| Flujo | Orquestador | Tipo | Reintentos |
+|---|---|---|---|
+| Recepción de un caso derivado | BC03 | Síncrono: el origen recibe la confirmación del expediente creado o vinculado | El origen reenvía el mismo contrato; la clave sistema de origen más referencia garantiza que no se duplica |
+| Aprobación del plan hacia ejecución | BC01 | Síncrono dentro del módulo | No aplica |
+| Generación de controles de SHO | BC02 | Síncrono dentro de la aprobación | Reintento manual de soporte si el vínculo al origen falla; en esta versión es simulado |
+| Cierre del expediente | BC01, a partir de BC02 | Síncrono tras la última aprobación de evidencia | No aplica |
+| Retorno al origen | BC03 | Asíncrono respecto del cierre; registra el resultado | Política estándar adoptada: reintentos con espera creciente y tope ante fallos transitorios; alerta y reencolado manual por soporte ante fallos permanentes. Valores en el capítulo 8 |
+| Avisos a perfiles | EXT04 | Asíncrono | En esta versión se muestran en el módulo |
+
+[DEF. ANALISTA 03/12/2026 · Política estándar de reintentos]
+
+## 4.3 Fichas de integración por sistema de origen
+
+Cada ficha resume qué envía el origen (conexión), qué recibe el origen (retorno) y qué controles complementarios son propios del origen y se conservan. Las reglas que cambian por origen son parámetros del módulo; no se homologan. [BITÁCORA FL-01, FL-04, SHO-05, CAL-05, AUD-07]
+
+### 4.3.1 SIGTASA Auditorías
+
+| Aspecto | Definición | Fuente |
+|---|---|---|
+| Gatillador | Registro formal de un hallazgo de tipo no conformidad Menor, Mayor, Crítica o Seria. El caso se gatilla desde Auditorías. Las observaciones sin necesidad de análisis no entran. | BITÁCORA AUD-01 |
+| Referencia de origen | Código de hallazgo, por ejemplo `HAL-2026-049` | HTML V14 |
+| Formas de registro en el origen | Ejecución de auditoría, Registro manual, Carga masiva | HTML V14 |
+| Contexto que viaja | Identificador de auditoría, tipo de auditoría, norma, versión, cláusula y proceso | HTML V14 |
+| Responsable | Si el hallazgo trae responsable, se recibe; si no, se asigna en el módulo. La asignación no duplica el registro del hallazgo. | BITÁCORA AUD-02 |
+| Niveles de revisión de evidencias | Local y Corporativa; la evidencia no se completa hasta cumplir ambas aprobaciones | BITÁCORA AUD-04 |
+| Retorno al cerrar | PAC completado. Auditorías habilita en la SAC la designación del verificador y la fecha y el envío de la evaluación, cuando aplica. | BITÁCORA AUD-05 |
+| Eficacia | Una conclusión por PAC, en Auditorías. Si es no eficaz, Auditorías conserva el antecedente y habilita una versión sucesora vinculada (por ejemplo HA001-I, HA001-II). | BITÁCORA AUD-05, AUD-06 |
+| Reprogramación | Regla del origen: coordinador o propietario modifica la fecha con motivo obligatorio y contador de reprogramaciones desde cero. En el módulo, el Responsable de acción solicita y el Coordinador ACR decide, con límite en la fecha de eficacia cuando está designada. | BITÁCORA AUD-07 |
+| Controles complementarios del origen que se conservan | SAC y PAC, versionamiento del hallazgo, doble evaluación local y corporativa, contador de reprogramaciones | BITÁCORA AUD-03, AUD-04, AUD-06, AUD-07 |
+| Plazo de elaboración | 7 días calendario desde el gatillado; el origen documenta además 15 y 7 días, cuya aplicación exacta se valida en el Anexo B | DEF. ANALISTA 03/12/2026 |
+
+### 4.3.2 SIGTASA Calidad
+
+| Aspecto | Definición | Fuente |
+|---|---|---|
+| Gatillador | Hallazgo registrado en Calidad que requiere análisis, por ejemplo una no conformidad ISO 9001. El hallazgo se conserva en Calidad con responsable y contexto. | BITÁCORA CAL-01 |
+| Referencia de origen | Código de hallazgo, por ejemplo `CAL-2026-040` | HTML V14 |
+| Contexto que viaja | Norma, versión, cláusula y proceso | HTML V14 |
+| Responsable | Puede llegar con responsable asignado (por ejemplo por el Coordinador de Calidad) o asignarse en el módulo. | HTML V14; DEF. ANALISTA 03/12/2026 |
+| Aprobación del ACR | La da quien asignó al responsable, con el perfil de Coordinador ACR de Calidad. El Responsable Local de Calidad es una persona que tiene los perfiles de Coordinador ACR y de Coordinador evaluador Local. | DEF. ANALISTA 03/12/2026 |
+| Niveles de revisión de evidencias | Local y Corporativa | BITÁCORA CAL-02 |
+| Designación de eficacia | En el módulo, antes de enviar la propuesta: un verificador y una fecha para todo el plan. Se usa la versión V14 para esta designación, no el escenario V13. | BITÁCORA CAL-03 |
+| Retorno al cerrar | Plan completado con verificador, fecha de eficacia, plan y resultados. | BITÁCORA CAL-04; HTML V14 |
+| Eficacia | Calidad evalúa la eficacia por acción; la conclusión y el eventual reproceso permanecen en Calidad. Designar por plan y evaluar por acción son decisiones distintas. | BITÁCORA CAL-04 |
+| Reprogramación | Regla del origen: motivo, respaldo e historial, con restricciones respecto de la fecha de eficacia. En el módulo la nueva fecha no supera la fecha de eficacia vigente. | BITÁCORA CAL-05 |
+| Controles complementarios del origen que se conservan | SAC y plan de acciones de Calidad, tres niveles mínimos de porqué por rama según el documento funcional de Calidad (el módulo no impone esa regla al mapa), corte horario de las 17:00 | BITÁCORA CAL-01, CAL-05; HTML V14 |
+| Plazo de elaboración | 7 días calendario desde el gatillado; Calidad documenta 15 días con corte a las 17:00, validado en el Anexo B | DEF. ANALISTA 03/12/2026 |
+
+### 4.3.3 SHO
+
+| Aspecto | Definición | Fuente |
+|---|---|---|
+| Gatillador | Existencia de un Control de Alto Riesgo registrado en SHO. El caso llega desde el monitoreo ocupacional. No se amplía a nuevos gatilladores. | DOC-FE Q13; BITÁCORA SHO-06 |
+| Referencia de origen | Código de monitoreo, por ejemplo `MON-2026-109` | HTML V14 |
+| Contexto que viaja | Agente del monitoreo, GES, nivel de riesgo, fecha del monitoreo y fecha de recepción | HTML V14 |
+| Responsable | El contrato de SHO trae el responsable que SHO resolvió por área; el Coordinador ACR de SHO puede reasignarlo. Si no llega responsable, el Coordinador ACR de SHO asigna. El Líder de planta elabora el análisis. | EVENTSTORMING #02; ACR-FE Q12; DEF. ANALISTA 03/12/2026 |
+| Coordinación y evaluación | El Coordinador ACR de SHO coordina. Las evidencias las revisa el perfil Coordinador evaluador · Higiene Ocupacional, que un administrador de Seguridad puede asignar a la misma persona (RN-ACR-31). | ACR-FE Q12; DEF. ANALISTA 03/12/2026 |
+| Niveles de revisión de evidencias | Un nivel: Higiene Ocupacional | HTML V14 |
+| Controles | Cada acción del plan es un control; al aprobar el plan se genera `CTRL-<código ACR>-<n.º>` vinculado al Registro de Controles de SHO. El tipo de control es EPP, Administrativo, Ingeniería, Sustitución o Eliminación. La evidencia queda asociada al control. | BITÁCORA SHO-03; HTML V14 |
+| Retorno al cerrar | Resultado de cierre disponible para SHO. SHO gestiona la reprogramación del monitoreo en su propio sistema; el retorno no crea una segunda gestión del caso. | BITÁCORA SHO-05 |
+| Cierre del ACR | El ACR termina cuando todas las acciones o controles están cerrados y aprobados. No sigue reglas propias de SIGTASA. | DOC-FE Q30 |
+| Eficacia | No se generaliza una regla; se conserva el proceso propio de SHO. | BITÁCORA §12 |
+| Reprogramación | Regla del origen para el monitoreo; en el módulo, solicitud sustentada y decisión del Coordinador ACR de SHO. | BITÁCORA SHO-05 |
+| Controles complementarios del origen que se conservan | Diagnóstico ocupacional, gestión de monitoreos y sus decisiones operativas, administración de controles | BITÁCORA SHO-01, SHO-06, BK-04 |
+| Plazo de elaboración | 7 días calendario desde el gatillado | HTML V14 |
+
+### 4.3.4 SIGTASA SSOMA
+
+| Aspecto | Definición | Fuente |
+|---|---|---|
+| Gatillador | Incidente o accidente gestionado en SIGTASA SSOMA, que llega al módulo por SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen. No se incorporan gatilladores nuevos desde SALVA ni Gestor IPERC. | BITÁCORA SSO-02, SSO-06; DEF. ANALISTA 03/12/2026 |
+| Referencia de origen | Código del evento, por ejemplo `SSO-2026-042` | HTML V14 |
+| Contexto que viaja | Datos del Anexo de incidentes y accidentes cuando la clasificación es Incidente o accidente | HTML V14 |
+| Responsable | Asignado por el Coordinador ACR de SIGTASA SSOMA | HTML V14 |
+| Niveles de revisión de evidencias | Un nivel: Revisión SSOMA | HTML V14 |
+| Retorno al cerrar | Resultado del tratamiento vinculado al evento de incidente o accidente para el informe de investigación. No se duplica en el módulo la elaboración de datos generales, investigación, alerta ni lecciones aprendidas del origen. | BITÁCORA SSO-04 |
+| Cierre del evento en el origen | Para eventos de Seguridad el cierre del evento requiere las acciones y el informe completos; se diferencia del cierre del expediente ACR. | BITÁCORA SSO-05 |
+| Eficacia | El módulo no incluye evaluación de eficacia para SIGTASA SSOMA. | BITÁCORA §12; DEF. ANALISTA 03/12/2026 |
+| Reapertura | No existe un mecanismo general aprobado de reapertura excepcional. | BITÁCORA SSO-06 |
+| Plazo de elaboración | 7 días calendario desde el gatillado | ACR-FE Q17 |
