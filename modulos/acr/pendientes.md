@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los puntos 8 a 17 de la revisión V0.1 están resueltos (D-21 a D-35). El siguiente es el punto 18 (Mis pendientes del Coordinador ACR). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los puntos 8 a 17 de la revisión V0.1 están resueltos (D-21 a D-35). El siguiente es el punto 18 (¿el Coordinador ACR tiene la pantalla Mis pendientes?). Propuesta presentada al analista y sin confirmar: el Coordinador ACR no tiene la pantalla P02; sus pendientes están en la tarjeta y el filtro Mis pendientes de la bandeja (RN-ACR-32); si tiene también el perfil de Coordinador evaluador o de Responsable de acción, la ve por ese perfil; y participa en CU-ACR-12 solo por las notificaciones. Después siguen los puntos 19 a 26 en orden. Definiciones adoptadas del contrato de Calidad por confirmar: B-41 (entre ellas, el campo que hace de título del hallazgo). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
