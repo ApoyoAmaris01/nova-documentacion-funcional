@@ -52,6 +52,15 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-01-23 | RN-ACR-IO-12 | Un expediente de SIGTASA SSOMA que llegó por SIGTASA Auditorías | Un Coordinador ACR de SIGTASA Auditorías abre la bandeja | No ve ese expediente y no puede asignarlo ni aprobarlo |
 | CA-ACR-01-24 | RN-ACR-IO-19 | Un contrato de SIGTASA Calidad con clasificación No Conformidad | El origen envía el caso | El expediente conserva la clasificación recibida y no se mapea a otro catálogo |
 | CA-ACR-01-25 | RN-ACR-IO-19 | Un expediente cuya clasificación de origen no es Avería | Abre el Formato ACR | La sección Datos de avería está disponible igual que en cualquier otro expediente |
+| CA-ACR-01-26 | RN-ACR-IO-07 | Un hallazgo de Calidad registrado el 16/12/2026 a las 16:59 hora de Lima | Se crea el expediente | La fecha de gatillado es el 16/12/2026 y la fecha límite es el 31/12/2026 |
+| CA-ACR-01-27 | RN-ACR-IO-07 | Un hallazgo de Calidad registrado el 16/12/2026 a las 17:00 hora de Lima | Se crea el expediente | La fecha de gatillado es el 16/12/2026 |
+| CA-ACR-01-28 | RN-ACR-IO-07 | Un hallazgo de Calidad registrado el 16/12/2026 a las 17:01 hora de Lima | Se crea el expediente | La fecha de gatillado es el 17/12/2026 y la fecha límite es el 01/01/2027 |
+| CA-ACR-01-29 | RN-ACR-IO-20, RN-ACR-IO-03 | Un contrato de Calidad con el responsable del hallazgo | El origen envía el caso | El expediente nace En elaboración sin asignación adicional |
+| CA-ACR-01-30 | RN-ACR-IO-20, RN-ACR-IO-07 | Un expediente de Calidad En elaboración | Calidad comunica un nuevo responsable | Se registra el cambio en el historial de asignaciones como recibido del origen y no cambian la fecha de gatillado ni la fecha límite |
+| CA-ACR-01-31 | RN-ACR-IO-20 | Un expediente de Calidad En ejecución | Calidad comunica un nuevo responsable | Se rechaza con un error de contrato y se conserva el responsable vigente |
+| CA-ACR-01-32 | RN-ACR-IO-20, RN-ACR-IO-19 | Hallazgos de Calidad de clasificación No Conformidad Menor, Mayor, Crítica y Seria | El origen envía cada caso | Se crea un expediente por cada uno y se conserva la clasificación recibida |
+| CA-ACR-01-33 | RN-ACR-IO-20 | Un nuevo hallazgo de Calidad con referencia del antecedente de un expediente Cerrado | El origen envía el caso | Se crea un expediente nuevo con la referencia del antecedente y el expediente Cerrado no se reabre |
+| CA-ACR-01-34 | RN-ACR-IO-20 | Un hallazgo de Calidad de carga masiva | El origen envía el caso | El origen funcional del expediente es SIGTASA Calidad |
 | CA-ACR-01-16 | RN-ACR-IO-18, RN-ACR-IO-01 | Un expediente ya vinculado a la pareja origen y referencia | El origen reenvía el mismo contrato | No se asigna un número nuevo y el siguiente caso toma el número que correspondía |
 | CA-ACR-01-17 | RN-ACR-IO-18 | Dos casos de orígenes distintos que llegan a la vez | Se crean los expedientes | Cada uno recibe un código distinto y consecutivo |
 
@@ -186,15 +195,21 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 
 | Escenario | Regla | Dado | Cuando | Entonces |
 |---|---|---|---|---|
-| CA-ACR-09-01 | RN-ACR-25 | Un expediente de Calidad con acciones | El responsable designa un verificador que no ejecuta acciones y una fecha igual al último compromiso | Se guarda y se informa "Designación de eficacia guardada" |
-| CA-ACR-09-02 | RN-ACR-25 | Un verificador que ejecuta una acción del plan | El responsable guarda | Se muestra "El verificador debe ser distinto de todos los ejecutores del plan." |
-| CA-ACR-09-03 | RN-ACR-25 | Una fecha un día anterior al último compromiso | El responsable guarda | Se muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones." |
-| CA-ACR-09-04 | RN-ACR-25 | Un plan sin acciones | El responsable abre la designación | Se muestra "Registra las acciones antes de designar al verificador." |
-| CA-ACR-09-05 | RN-ACR-25 | Una designación existente y el plan aprobado | El coordinador modifica sin motivo | Se muestra "Registra el motivo del cambio." |
-| CA-ACR-09-06 | RN-ACR-25 | Una designación existente | El coordinador guarda los mismos datos | Se muestra "No se identificaron cambios en la designación." |
-| CA-ACR-09-07 | RN-ACR-25 | Una modificación válida | El coordinador guarda con motivo | El historial conserva el verificador y la fecha anteriores |
+| CA-ACR-09-01 | RN-ACR-25 | Un expediente de Calidad En ejecución con designación vigente | El Coordinador ACR de Calidad cambia el verificador por uno que no ejecuta acciones y la fecha por una igual al último compromiso vigente, con motivo | Se guarda y se informa "Designación de eficacia guardada" |
+| CA-ACR-09-02 | RN-ACR-25 | Un verificador que ejecuta una acción del plan | El coordinador guarda | Se muestra "El verificador debe ser distinto de todos los ejecutores del plan." y se conserva la designación vigente |
+| CA-ACR-09-03 | RN-ACR-25 | Una fecha un día anterior a la última fecha compromiso vigente | El coordinador guarda | Se muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones." |
+| CA-ACR-09-04 | RN-ACR-25 | Un plan sin acciones | El coordinador intenta guardar la designación | Se muestra "Registra las acciones antes de designar al verificador." |
+| CA-ACR-09-05 | RN-ACR-25 | Una designación existente y el plan En ejecución | El coordinador modifica sin motivo | Se muestra "Registra el motivo del cambio." |
+| CA-ACR-09-06 | RN-ACR-25 | Una designación existente | El coordinador guarda los mismos datos | Se muestra "No se identificaron cambios en la designación." y no se registra una modificación |
+| CA-ACR-09-07 | RN-ACR-25 | Una modificación válida | El coordinador guarda con motivo | El historial conserva los valores anteriores y los nuevos, el usuario, la fecha y el motivo |
 | CA-ACR-09-08 | RN-ACR-25 | Un expediente de SIGTASA Auditorías | El actor mira el plan | No existe el panel de programación de eficacia; la designación ocurre en la SAC del origen |
-| CA-ACR-09-09 | RN-ACR-25 | Un expediente de Calidad Cerrado | El coordinador intenta modificar | Se muestra "La designación ya no puede modificarse desde el ACR." |
+| CA-ACR-09-09 | RN-ACR-25 | Un diálogo de modificación abierto mientras el expediente pasa a Cerrado | El coordinador guarda | Se rechaza con "La designación ya no puede modificarse desde el ACR." y se conserva la designación vigente |
+| CA-ACR-09-10 | RN-ACR-25 | Un expediente de Calidad Cerrado | El coordinador abre el panel de eficacia | Ve la designación solo para consulta y no se ofrece "Modificar designación" |
+| CA-ACR-09-11 | RN-ACR-25 | Un Responsable del ACR asignado con el expediente En elaboración, Observado o Pendiente de aprobación | Abre el plan | No se ofrece designar ni modificar el verificador |
+| CA-ACR-09-12 | RN-ACR-25 | El Coordinador ACR global y un Coordinador ACR de SIGTASA Auditorías | Abren un expediente de Calidad | No se ofrece designar ni modificar el verificador |
+| CA-ACR-09-13 | RN-ACR-25 | Un Coordinador ACR de Calidad con expedientes Pendiente de asignación, En elaboración y Observado | Abre el plan | No se ofrece designar ni modificar el verificador |
+| CA-ACR-09-14 | RN-ACR-25 | Una modificación válida con el expediente En ejecución | El coordinador guarda | El expediente sigue En ejecución sin nueva aprobación y no cambian las fechas compromiso ni la fecha de presentación |
+| CA-ACR-09-15 | RN-ACR-25 | Un usuario habilitado del directorio que no integra el análisis y no ejecuta acciones | El coordinador lo elige como verificador | Se acepta |
 
 ### CU-ACR-10 · Enviar la propuesta
 
@@ -203,7 +218,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-10-01 | RN-ACR-17 | Una propuesta completa | El responsable confirma el envío | El expediente pasa a Pendiente de aprobación y el historial registra "Propuesta enviada" |
 | CA-ACR-10-02 | RN-ACR-17 | Una causa no descartada sin acciones | El responsable intenta enviar | Se muestra "Completar la propuesta" con el detalle |
 | CA-ACR-10-03 | RN-ACR-17 | Un expediente de SHO con una acción sin fecha de inicio | El responsable intenta enviar | Se muestra "Completar la propuesta" |
-| CA-ACR-10-04 | RN-ACR-17 | Un expediente de Calidad sin designación de eficacia | El responsable intenta enviar | Se muestra "Completar programación de eficacia" |
+| CA-ACR-10-04 | RN-ACR-17, RN-ACR-25 | Un expediente de Calidad sin designación de eficacia | El responsable envía la propuesta | Se envía y pasa a Pendiente de aprobación sin exigir verificador ni fecha |
 | CA-ACR-10-05 | RN-ACR-18 | Cambios sin guardar en el mapa | El responsable intenta enviar | Se muestra "Cambios del mapa sin guardar" |
 | CA-ACR-10-06 | RN-ACR-18 | Cambios sin guardar en las seis preguntas | El responsable intenta enviar | Se muestra "Análisis sin guardar" |
 | CA-ACR-10-07 | RN-ACR-19 | Un primer envío el 04/12 | El responsable envía | La fecha del primer envío es el 04/12 |
@@ -225,6 +240,13 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-11-09 | RN-ACR-24, RN-ACR-31 | Una persona con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local que asignó al responsable en el módulo | Revisa la propuesta | Aprueba con el perfil de Coordinador ACR y después puede revisar evidencias en el nivel Local |
 | CA-ACR-11-10 | RN-ACR-SA-21 | Un expediente de SHO con dos acciones | El coordinador aprueba | Se generan los controles `CTRL-<código ACR>-1` y `CTRL-<código ACR>-2` |
 | CA-ACR-11-11 | RN-ACR-SA-21 | Un expediente de un origen distinto de SHO | El coordinador aprueba | No se generan controles |
+| CA-ACR-11-12 | RN-ACR-25 | Un expediente de Calidad Pendiente de aprobación | El coordinador aprueba sin indicar el verificador | Se muestra "Completar programación de eficacia" con "Selecciona un verificador del directorio.", no se aprueba y el expediente sigue Pendiente de aprobación |
+| CA-ACR-11-13 | RN-ACR-25, RN-ACR-IO-21 | Un expediente de Calidad Pendiente de aprobación | El coordinador aprueba con un verificador válido y una fecha igual al último compromiso | El expediente pasa a En ejecución, se guarda la designación con el historial "Verificador de eficacia designado" y el plan aprobado queda disponible para Calidad |
+| CA-ACR-11-14 | RN-ACR-25 | Un verificador que ejecuta una acción del plan | El coordinador aprueba | Se muestra "El verificador debe ser distinto de todos los ejecutores del plan." y no se aprueba |
+| CA-ACR-11-15 | RN-ACR-25 | Una fecha de eficacia anterior al último compromiso | El coordinador aprueba | Se muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones." y no se aprueba |
+| CA-ACR-11-16 | RN-ACR-25, RN-ACR-23 | Un expediente de Calidad Pendiente de aprobación | El coordinador devuelve con un motivo sin indicar verificador | El expediente pasa a Observado, no se exige la designación y no se pone a disposición el plan aprobado |
+| CA-ACR-11-17 | RN-ACR-25 | Un expediente de SIGTASA Auditorías Pendiente de aprobación | El coordinador aprueba | No se pide verificador ni fecha de eficacia |
+| CA-ACR-11-18 | RN-ACR-IO-21 | Una aprobación ya puesta a disposición de Calidad | Se vuelve a poner a disposición la misma aprobación | No se registra otro retorno y Calidad no genera una segunda SAC |
 
 ### CU-ACR-12 · Mis pendientes y notificaciones
 
@@ -313,6 +335,8 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-18-05 | RN-ACR-SA-14 | El coordinador es el solicitante | Intenta evaluar | Se muestra "No puedes evaluar tu propia solicitud." |
 | CA-ACR-18-06 | RN-ACR-SA-14, RN-ACR-IO-15 | Un expediente de Calidad con fecha de eficacia 31/12 | El coordinador aprueba el 05/01 | Se muestra "La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde." |
 | CA-ACR-18-07 | RN-ACR-SA-15 | Una solicitud pendiente y la última evidencia aprobada | La acción queda Completada | La solicitud pasa a cancelled |
+| CA-ACR-18-08 | RN-ACR-SA-14, RN-ACR-25 | Un expediente de Calidad con fecha de eficacia 31/12 y una solicitud pendiente por el 05/01 | El coordinador modifica la designación al 10/01 con motivo y luego aprueba la solicitud | La reprogramación se aprueba y no cambian las fechas compromiso de las demás acciones |
+| CA-ACR-18-09 | RN-ACR-SA-14 | Una solicitud de reprogramación pendiente en un expediente de Calidad | Se consulta el plan | La fecha compromiso vigente y la fecha de eficacia no cambian y se conserva la fecha original |
 
 ### CU-ACR-19 · Consultar el seguimiento
 
@@ -358,6 +382,8 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-20-14 | RN-ACR-IO-10 | Un expediente de SIGTASA SSOMA con enfoque de Seguridad | Se cierra | No existe verificación de eficacia y el cierre del evento lo decide SIGTASA SSOMA |
 | CA-ACR-20-15 | RN-ACR-IO-10, RN-ACR-IO-09 | Un expediente de SIGTASA SSOMA con enfoque de Medio Ambiente | Se cierra | Los resultados quedan disponibles para SIGTASA Auditorías, que designa el verificador desde la SAC; el módulo no ofrece una pantalla de verificación de eficacia |
 | CA-ACR-20-16 | RN-ACR-IO-14 | Un expediente cuyo hallazgo sigue abierto en el origen | Se completan todas las acciones y se aprueban sus evidencias | El expediente pasa a Cerrado sin esperar el cierre del hallazgo, del evento ni la conclusión de eficacia |
+| CA-ACR-20-17 | RN-ACR-IO-21, RN-ACR-IO-09 | Un expediente de Calidad con la última evidencia aprobada | Se cierra | Se pone a disposición el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias y el verificador y la fecha vigentes, sin declarar eficacia ni cerrar el hallazgo |
+| CA-ACR-20-18 | RN-ACR-IO-21 | Un expediente de Calidad cuya designación se modificó en ejecución | Se cierra | El retorno trae el verificador y la fecha modificados |
 
 ### CU-ACR-21 · Consultar el historial e imprimir el formato
 
@@ -377,6 +403,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-22-03 | RN-ACR-IO-05 | Una consulta del origen | El módulo responde | No devuelve datos propios del origen que el módulo no conserva |
 | CA-ACR-22-04 | RN-ACR-IO-11, RN-ACR-IO-12 | Un expediente de SIGTASA SSOMA con el plan aprobado, referencia SSO-2026-042 | SIGTASA SSOMA consulta por el código del evento | Recibe el estado, las causas raíz, el plan y el avance y cumplimiento de las acciones; el expediente no se cierra por esa consulta |
 | CA-ACR-22-05 | RN-ACR-IO-11 | Un expediente de SIGTASA SSOMA aún sin el plan aprobado | SIGTASA SSOMA consulta por el código del evento | Recibe el estado y la lista de causas raíz vacía |
+| CA-ACR-22-06 | RN-ACR-IO-21 | Un expediente de Calidad En ejecución con reprogramaciones aprobadas | Calidad consulta por la referencia del hallazgo | Recibe estado, causas, acciones con responsables y fechas original y vigente, reprogramaciones aprobadas, evidencias, resultados de las evaluaciones local y corporativa, fechas efectivas de cumplimiento, avance, adherencia y el verificador y la fecha vigentes |
 
 ### Reglas transversales
 

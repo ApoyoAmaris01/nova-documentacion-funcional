@@ -29,7 +29,7 @@ El alcance del módulo permite:
 - Asignar y reasignar al Responsable del ACR.
 - Elaborar el formato ACR: información general, 5W + 1H, mapa de causas con niveles de porqué, causas raíz, medidas para cero fallas, validación opcional de la causa raíz y documentación complementaria opcional. [BITÁCORA MC-01 a MC-05]
 - Registrar el plan de acción con responsable, plazo de acción, tipo de acción, fechas de inicio y compromiso y, en SHO, tipo de control.
-- Designar un verificador y una fecha de eficacia para todo el plan, solo para SIGTASA Calidad. [BITÁCORA CAL-03]
+- Designar, por el Coordinador ACR de SIGTASA Calidad al aprobar el plan, un verificador y una fecha de eficacia para todo el plan, solo para SIGTASA Calidad. [BITÁCORA CAL-03; DEF. ANALISTA 04/12/2026]
 - Aprobar o devolver la propuesta, y habilitar la ejecución al aprobar.
 - Cargar, enviar, revisar, observar y subsanar evidencias por acción, con versionado.
 - Revisar evidencias por los niveles de cada origen: Local y Corporativa para SIGTASA SSOMA, SIGTASA Calidad y SIGTASA Auditorías, e Higiene Ocupacional para SHO.

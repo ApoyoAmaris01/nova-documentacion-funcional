@@ -43,7 +43,7 @@
 - **Actor:** Coordinador ACR de origen.
 - **Dominio:** BC02.
 - **Pantallas:** P04 Plan de acción, M11 Evaluar reprogramación.
-- **Reglas:** RN-ACR-SA-14, RN-ACR-SA-15, RN-ACR-IO-15.
+- **Reglas:** RN-ACR-SA-14, RN-ACR-SA-15, RN-ACR-IO-15, RN-ACR-25.
 - **Precondiciones:** la acción tiene una solicitud pendiente, no está Completada y el expediente está En ejecución; el actor no es el solicitante.
 - **Flujo principal:**
   1. El actor pulsa "Evaluar reprogramación" en la fila de la acción.
@@ -52,7 +52,9 @@
   4. El actor pulsa "Registrar decisión".
   5. El sistema conserva la fecha original, actualiza la fecha vigente si aprobó, guarda la decisión en el historial de reprogramaciones y registra "Reprogramación aprobada" o "Reprogramación rechazada" con el cambio de fechas.
   6. El sistema informa "Decisión registrada".
-- **Flujos alternativos:** FA-01 Aprobar con una fecha distinta de la propuesta. El actor modifica la nueva fecha antes de registrar.
+- **Flujos alternativos:**
+  - FA-01 Aprobar con una fecha distinta de la propuesta. El actor modifica la nueva fecha antes de registrar.
+  - FA-02 Fecha posterior a la de eficacia en Calidad. El Coordinador ACR de Calidad ajusta antes la designación con CU-ACR-09 y vuelve a evaluar; el ajuste no modifica las fechas compromiso.
 - **Flujos de excepción:**
   - FE-01 Solicitante evalúa su propia solicitud. El sistema informa "No puedes evaluar tu propia solicitud." y no abre el diálogo.
   - FE-02 Comentario vacío. El sistema muestra "Registra el sustento de la decisión.".
@@ -91,7 +93,7 @@
 - **Actor:** Sistema (disparado por la aprobación de la última evidencia pendiente).
 - **Dominio:** BC01, BC02 y BC03.
 - **Pantallas:** ninguna; el resultado se ve en P03 Detalle del ACR y en P06 Historial.
-- **Reglas:** RN-ACR-26, RN-ACR-SA-25, RN-ACR-IO-08, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-14, RN-ACR-IO-15, RN-ACR-IO-16.
+- **Reglas:** RN-ACR-26, RN-ACR-SA-25, RN-ACR-IO-08, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-14, RN-ACR-IO-15, RN-ACR-IO-16, RN-ACR-IO-21.
 - **Precondiciones:** el expediente está En ejecución y se aprobó una evidencia en el último nivel.
 - **Flujo principal:**
   1. El sistema deja la acción Completada cuando todas sus evidencias están Aprobadas.
@@ -103,6 +105,7 @@
   - FA-01 Quedan acciones pendientes. El sistema mantiene el expediente En ejecución y el avance refleja el porcentaje alcanzado.
   - FA-02 SIGTASA Auditorías. El aviso indica que Auditorías habilita en la SAC la designación del verificador, la fecha y el envío de la evaluación, que la conclusión es única por PAC y que el cierre del ACR no declara eficaz el hallazgo.
   - FA-03 SIGTASA SSOMA. El resultado queda vinculado al evento de incidente o accidente; el cierre del evento lo hace SIGTASA SSOMA.
+  - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias, y el verificador y la fecha de eficacia vigentes. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación.
 - **Flujos de excepción:** FE-01 Falla del retorno. El sistema responde con el error estándar, conserva el expediente Cerrado y deja el retorno para reintento manual de soporte.
 - **Postcondiciones:** el expediente está Cerrado y no admite cambios; el origen tiene el resultado disponible para continuar con su verificación de eficacia.
 - **Entidades involucradas:** Expediente ACR, Acción, Retorno al origen, Evento del historial.
@@ -129,11 +132,11 @@
 - **Actor:** Sistema de origen.
 - **Dominio:** BC03.
 - **Pantallas:** ninguna en el módulo; es una consulta conceptual del origen.
-- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11.
+- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11, RN-ACR-IO-21.
 - **Precondiciones:** el expediente fue derivado por ese origen.
 - **Flujo principal:**
   1. El origen consulta por su referencia de origen.
-  2. El sistema devuelve el código ACR, el responsable, el estado, las causas raíz del análisis aprobado, el plan, las evidencias y los resultados del expediente vinculado, incluidos el avance y el cumplimiento de las acciones.
+  2. El sistema devuelve el código ACR, el responsable, el estado, las causas raíz del análisis aprobado, el plan, las evidencias y los resultados del expediente vinculado, incluidos el avance y el cumplimiento de las acciones y, para SIGTASA Calidad, las reprogramaciones aprobadas, los resultados de las evaluaciones local y corporativa, las fechas efectivas de cumplimiento y el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
   3. El origen muestra esos datos en su propio sistema sin duplicar la gestión.
 - **Flujos alternativos:** FA-01 El origen consulta un expediente Cerrado y recibe también el resultado de cierre.
 - **Flujos de excepción:** FE-01 Referencia sin expediente vinculado. El sistema devuelve que no existe un ACR para esa referencia.
@@ -172,11 +175,7 @@ flowchart TD
   B -- Sí --> X1([Aviso: Cambios sin guardar])
   B -- No --> C{¿5W+1H, mapa, causas y acciones completos?}
   C -- No --> X2([Aviso: Completar la propuesta])
-  C -- Sí --> D{¿Origen SIGTASA Calidad?}
-  D -- Sí --> E{¿Designación de eficacia válida?}
-  E -- No --> X3([Aviso: Completar programación de eficacia])
-  E -- Sí --> F
-  D -- No --> F[Confirma el envío]
+  C -- Sí --> F[Confirma el envío]
   F --> G[Registra fecha de envío]
   G --> H[Estado Pendiente de aprobación]
   H --> I([Avisa al Coordinador ACR])
@@ -194,11 +193,15 @@ flowchart TD
   D -- Sí --> E[Estado Observado; avisa al responsable]
   C -- Sí --> F{¿Sigue Pendiente de aprobación?}
   F -- No --> X3([La propuesta ya fue procesada.])
-  F -- Sí --> G[Estado En ejecución; fija fechas originales]
+  F -- Sí --> F2{¿Origen Calidad?}
+  F2 -- Sí --> F3{¿Verificador y fecha de eficacia válidos?}
+  F3 -- No --> X4([Aviso: Completar programación de eficacia; no se aprueba])
+  F3 -- Sí --> G[Estado En ejecución; guarda la designación; fija fechas originales]
+  F2 -- No --> G
   G --> H{¿Origen SHO?}
   H -- Sí --> I[Genera un control por acción]
   H -- No --> J
-  I --> J([Avisa a los responsables de acción])
+  I --> J([Avisa a los responsables de acción; en Calidad pone a disposición el plan aprobado])
 ```
 
 ### CU-ACR-15 · Revisar una evidencia

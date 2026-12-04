@@ -48,7 +48,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | h_evidencias_decisiones | 30 | 150.000 | 1.500.000 | `bigint` |
 | h_reprogramaciones | 3 | 15.000 | 150.000 | `int` |
 | h_casos_recibidos | 2 | 10.000 | 100.000 | `bigint` |
-| h_retornos_origen | 1 | 5.000 | 50.000 | `bigint` |
+| h_retornos_origen | 2 | 10.000 | 100.000 | `bigint` |
 | config_origenes_niveles_revision | Fija | 6 | 6 | `int` |
 | Los 10 catálogos `cat_` | Fija | Entre 3 y 6 por catálogo, según sus datos iniciales; 4 en `cat_origenes` | Igual | `smallint` |
 
@@ -145,10 +145,13 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | expediente_id | int | No | Sí | No | FK a `ms_expedientes` | Expediente |
 | norma_nombre | nvarchar(100) | No | No | Sí | Solo Calidad y Auditorías, incluidos los casos de SIGTASA SSOMA que llegan por Auditorías | Norma, por ejemplo ISO 9001, ISO 45001 o ISO 14001 |
 | norma_version | nvarchar(30) | No | No | Sí | | Versión de la norma |
-| norma_clausula | nvarchar(30) | No | No | Sí | | Cláusula |
+| norma_clausula | nvarchar(30) | No | No | Sí | | Cláusula o requisito |
 | norma_proceso | nvarchar(200) | No | No | Sí | | Proceso |
-| auditoria_codigo | nvarchar(60) | No | No | Sí | Solo Auditorías | Identificador de auditoría |
+| auditoria_codigo | nvarchar(60) | No | No | Sí | Auditorías y, cuando corresponda, Calidad | Identificador o referencia de auditoría |
 | auditoria_tipo | nvarchar(100) | No | No | Sí | | Tipo de auditoría |
+| unidad_negocio | nvarchar(100) | No | No | Sí | Solo Calidad; nombre enviado por el origen | Unidad de negocio, instantánea del origen |
+| fuente_hallazgo | nvarchar(100) | No | No | Sí | Solo Calidad | Fuente del hallazgo en el origen |
+| referencia_antecedente | nvarchar(60) | No | No | Sí | Solo Calidad, cuando es un nuevo tratamiento | Referencia del hallazgo o expediente antecedente |
 | monitoreo_agente | nvarchar(100) | No | No | Sí | Solo SHO | Agente del monitoreo |
 | monitoreo_ges | nvarchar(200) | No | No | Sí | | Grupo de exposición similar |
 | monitoreo_riesgo | nvarchar(30) | No | No | Sí | | Nivel de riesgo |
@@ -323,15 +326,15 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### ms_programaciones_eficacia
 
-- **Propósito:** verificador y fecha de eficacia del plan, solo SIGTASA Calidad.
+- **Propósito:** verificador y fecha de eficacia del plan, solo SIGTASA Calidad. La crea el Coordinador ACR al aprobar el plan y la modifica en ejecución (RN-ACR-25).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | int | Sí | No | No | | Identificador interno |
 | expediente_id | int | No | Sí | No | FK a `ms_expedientes`; solo origen Calidad | Expediente |
-| verificador_id | bigint | No | No | No | Distinto de todos los responsables de acción | Verificador |
-| fecha_eficacia | date | No | No | No | Igual o posterior al último compromiso | Fecha de eficacia |
-| designado_por | bigint | No | No | No | | Quién designó |
+| verificador_id | bigint | No | No | No | Usuario habilitado del directorio; no necesita integrar el análisis; distinto de todos los responsables de acción | Verificador |
+| fecha_eficacia | date | No | No | No | Igual o posterior al último compromiso vigente | Fecha de eficacia |
+| designado_por | bigint | No | No | No | Coordinador ACR de Calidad | Quién designó |
 | fecha_designacion | date | No | No | No | | Fecha de designación |
 | verificador_original_id | bigint | No | No | Sí | | Verificador de la primera designación |
 | fecha_eficacia_original | date | No | No | Sí | | Fecha de la primera designación |
@@ -340,7 +343,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### h_programaciones_eficacia_cambios
 
-- **Propósito:** cambios de la designación con su motivo.
+- **Propósito:** cambios de la designación con su motivo. Los valores nuevos de cada cambio son los anteriores del cambio siguiente o, en el último, la designación vigente.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|

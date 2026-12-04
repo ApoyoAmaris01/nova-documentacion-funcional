@@ -1,30 +1,30 @@
-#### CU-ACR-09 · Designar el verificador de eficacia (SIGTASA Calidad)
-
-- **Actor:** Responsable del ACR (antes de la aprobación) y Coordinador ACR de SIGTASA Calidad (con el plan En ejecución).
+#### CU-ACR-09 · Designar y modificar el verificador de eficacia (SIGTASA Calidad)
+- **Actor:** Coordinador ACR de SIGTASA Calidad. El Responsable del ACR, el Coordinador ACR global y los coordinadores de otros orígenes no designan ni modifican.
 - **Dominio:** BC01.
-- **Pantallas:** P04 Plan de acción (panel Programación de verificación de eficacia), M12 Designar verificador de eficacia.
-- **Reglas:** RN-ACR-25, RN-ACR-IO-09, RN-ACR-IO-10.
-- **Precondiciones:** el origen es SIGTASA Calidad y el plan tiene al menos una acción.
-- **Flujo principal:**
-  1. El actor abre el panel Programación de verificación de eficacia y pulsa "Designar verificador" (o "Modificar designación" si ya existe).
-  2. El sistema muestra el diálogo con Verificador de eficacia (lista del directorio sin los ejecutores del plan), Fecha de eficacia (mínimo el último compromiso del plan) y, si corresponde, Motivo del cambio.
-  3. El actor elige el verificador, indica la fecha y pulsa "Guardar designación".
-  4. El sistema valida las reglas de la designación y guarda el verificador y la fecha para todo el plan.
-  5. El sistema registra el historial "Verificador de eficacia designado" o "Designación de eficacia modificada" con el cambio y informa "Designación de eficacia guardada".
+- **Pantallas:** M07 Revisar y aprobar propuesta (designación al aprobar), P04 Plan de acción (panel Programación de verificación de eficacia), M12 Designar o Modificar designación de eficacia.
+- **Reglas:** RN-ACR-25, RN-ACR-SA-14, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-21.
+- **Precondiciones:** el origen es SIGTASA Calidad y el plan tiene al menos una acción (RN-ACR-17). La designación inicial ocurre con el expediente Pendiente de aprobación, como parte de la aprobación (CU-ACR-11). La modificación ocurre con el expediente En ejecución.
+- **Flujo principal (modificación durante la ejecución):**
+  1. El actor abre el panel Programación de verificación de eficacia y pulsa "Modificar designación".
+  2. El sistema muestra el diálogo con Verificador de eficacia (usuarios habilitados del directorio, sin los ejecutores del plan), Fecha de eficacia (mínimo la última fecha compromiso vigente) y Motivo del cambio (obligatorio).
+  3. El actor elige el verificador, indica la fecha, escribe el motivo y pulsa "Guardar designación".
+  4. El sistema valida las reglas de la designación (RN-ACR-25).
+  5. El sistema guarda el verificador y la fecha vigentes, conserva en el historial de la designación los valores anteriores y los nuevos, el usuario, la fecha y el motivo, registra en el historial del expediente "Designación de eficacia modificada" e informa "Designación de eficacia guardada".
 - **Flujos alternativos:**
-  - FA-01 Modificación con el plan aprobado. El sistema exige el motivo del cambio y conserva el verificador y la fecha anteriores en el historial de la designación.
+  - FA-01 Designación inicial al aprobar. En CU-ACR-11 el sistema pide el verificador y la fecha sin motivo y los guarda con el historial "Verificador de eficacia designado".
   - FA-02 Plan completo. El panel muestra "Plan completado · disponible para Calidad" y el aviso de Retorno a SIGTASA Calidad.
+  - FA-03 Expediente Cerrado. El panel muestra la designación solo para consulta y no ofrece "Modificar designación".
+  - FA-04 Estado o perfil sin autorización. El panel no ofrece la designación ni la modificación.
 - **Flujos de excepción:**
-  - FE-01 Sin acciones. El sistema muestra "Registra las acciones antes de designar al verificador.".
+  - FE-01 Plan sin acciones. No ocurre en el flujo normal porque RN-ACR-17 exige acciones para enviar; si el plan no tiene acciones, el sistema muestra "Registra las acciones antes de designar al verificador." y no guarda.
   - FE-02 Verificador fuera del directorio o sin elegir. El sistema muestra "Selecciona un verificador del directorio.".
   - FE-03 Verificador que ejecuta una acción. El sistema muestra "El verificador debe ser distinto de todos los ejecutores del plan.".
-  - FE-04 Fecha anterior al último compromiso. El sistema muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones.".
+  - FE-04 Fecha anterior a la última fecha compromiso vigente. El sistema muestra "La fecha de eficacia debe ser igual o posterior al último compromiso de las acciones.".
   - FE-05 Motivo vacío en una modificación. El sistema muestra "Registra el motivo del cambio.".
-  - FE-06 Sin cambios. El sistema muestra "No se identificaron cambios en la designación.".
-  - FE-07 Designación ya cerrada. El sistema muestra "La designación ya no puede modificarse desde el ACR.".
-- **Postcondiciones:** el plan tiene un verificador y una fecha de eficacia vigentes; la evaluación de eficacia queda en Calidad.
+  - FE-06 Sin cambios. El sistema muestra "No se identificaron cambios en la designación." y no registra una modificación.
+  - FE-07 Cambio de estado o pérdida de autorización durante la operación. El sistema rechaza el guardado, conserva la designación vigente y muestra "La designación ya no puede modificarse desde el ACR.".
+- **Postcondiciones:** el plan tiene un verificador y una fecha de eficacia vigentes; la modificación no reabre ni vuelve a aprobar el ACR y no cambia las fechas compromiso ni la fecha de presentación; la verificación de eficacia queda en Calidad.
 - **Entidades involucradas:** Programación de eficacia, Acción, Evento del historial.
-
 #### CU-ACR-10 · Enviar la propuesta
 
 - **Actor:** Responsable del ACR.
@@ -36,45 +36,46 @@
   1. El actor pulsa "Enviar propuesta" (o "Reenviar propuesta" si fue devuelta).
   2. El sistema comprueba que no haya cambios sin guardar en el mapa, las causas, el análisis ni los complementos.
   3. El sistema comprueba la completitud: 5W + 1H y descripción guardados, mapa completo, al menos una causa no descartada, al menos una acción por cada causa no descartada con responsable y fecha y, en SHO, tipo de control e inicio.
-  4. En SIGTASA Calidad, el sistema comprueba que la designación de eficacia sea válida.
-  5. El sistema muestra el diálogo "Enviar propuesta": "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." El actor pulsa "Enviar propuesta".
-  6. El sistema registra la fecha de envío, fija la fecha del primer envío si es el primero, pasa el expediente a Pendiente de aprobación y registra el historial "Propuesta enviada".
-  7. El sistema avisa al Coordinador ACR del origen.
-- **Flujos alternativos:** FA-01 Reenvío tras una devolución. El sistema conserva la fecha del primer envío y limpia el motivo de devolución anterior al reenviar.
+  4. El sistema muestra el diálogo "Enviar propuesta": "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." El actor pulsa "Enviar propuesta".
+  5. El sistema registra la fecha de envío, fija la fecha del primer envío si es el primero, pasa el expediente a Pendiente de aprobación y registra el historial "Propuesta enviada".
+  6. El sistema avisa al Coordinador ACR del origen.
+- **Flujos alternativos:**
+  - FA-01 Reenvío tras una devolución. El sistema conserva la fecha del primer envío y limpia el motivo de devolución anterior al reenviar.
+  - FA-02 SIGTASA Calidad. El Responsable del ACR envía la propuesta sin designar al verificador; la designación la hace el Coordinador ACR de Calidad al aprobar (RN-ACR-25).
 - **Flujos de excepción:**
   - FE-01 Cambios del mapa sin guardar. El sistema muestra el diálogo "Cambios del mapa sin guardar" y no envía.
   - FE-02 Cambios de causas sin guardar. El sistema muestra "Cambios de causas sin guardar".
   - FE-03 Análisis sin guardar. El sistema muestra "Análisis sin guardar".
   - FE-04 Complementos sin guardar. El sistema muestra "Complementos sin guardar".
   - FE-05 Propuesta incompleta. El sistema muestra "Completar la propuesta" con el detalle de lo que falta.
-  - FE-06 Designación de eficacia inválida en Calidad. El sistema muestra "Completar programación de eficacia" con el motivo.
 - **Postcondiciones:** el expediente está Pendiente de aprobación y el análisis es de solo lectura.
 - **Entidades involucradas:** Expediente ACR, Envío de propuesta, Evento del historial.
 
 #### CU-ACR-11 · Revisar la propuesta: aprobar o devolver
 
-- **Actor:** Coordinador ACR de origen (quien asignó al responsable).
+- **Actor:** Coordinador ACR de origen (quien asignó al responsable). En SIGTASA Calidad, el Coordinador ACR de Calidad designa además el verificador de eficacia.
 - **Dominio:** BC01.
-- **Pantallas:** P03 Detalle del ACR, M07 Revisar y aprobar propuesta, M08 Devolver propuesta.
-- **Reglas:** RN-ACR-21, RN-ACR-22, RN-ACR-23, RN-ACR-24, RN-ACR-31, RN-ACR-SA-21.
+- **Pantallas:** P03 Detalle del ACR, M07 Revisar y aprobar propuesta (en Calidad con Verificador de eficacia y Fecha de eficacia), M08 Devolver propuesta.
+- **Reglas:** RN-ACR-21, RN-ACR-22, RN-ACR-23, RN-ACR-24, RN-ACR-25, RN-ACR-31, RN-ACR-SA-21, RN-ACR-IO-21.
 - **Precondiciones:** el expediente está Pendiente de aprobación y el actor no es el responsable del análisis.
 - **Flujo principal:**
   1. El actor abre la propuesta desde la bandeja con "Revisar propuesta".
   2. El sistema muestra el Formato ACR completo y el plan de acción en solo lectura.
-  3. El actor pulsa "Revisar propuesta" y, en el diálogo "Revisar y aprobar propuesta", pulsa "Aprobar y habilitar ejecución".
-  4. El sistema valida que el expediente siga Pendiente de aprobación, que el actor no sea el responsable y, en Calidad, que la designación de eficacia sea válida.
-  5. El sistema registra el aprobador y la fecha, fija la fecha original de cada acción, pasa el expediente a En ejecución y limpia el motivo de devolución.
+  3. El actor pulsa "Revisar propuesta" y, en el diálogo "Revisar y aprobar propuesta", completa en SIGTASA Calidad el Verificador de eficacia y la Fecha de eficacia, obligatorios para aprobar, y pulsa "Aprobar y habilitar ejecución".
+  4. El sistema valida que el expediente siga Pendiente de aprobación, que el actor no sea el responsable y, en Calidad, que la designación de eficacia sea válida (RN-ACR-25).
+  5. Solo si todas las validaciones se cumplen, el sistema registra el aprobador y la fecha, guarda en Calidad la designación con el historial "Verificador de eficacia designado", fija la fecha original de cada acción, pasa el expediente a En ejecución y limpia el motivo de devolución.
   6. En SHO, el sistema genera un control por acción y registra "Controles vinculados a SHO · Simulación".
   7. El sistema registra "Plan aprobado · Ejecución habilitada", muestra el panel Plan de acción e informa "Plan aprobado · ACR en ejecución".
+  8. En Calidad, el sistema pone a disposición de SIGTASA Calidad el plan aprobado con el verificador y la fecha de eficacia (RN-ACR-IO-21) y registra "Plan aprobado · Retorno a Calidad simulado".
 - **Flujos alternativos:**
-  - FA-01 Devolver. El actor pulsa "Devolver propuesta" en el diálogo; el sistema muestra "Devolver propuesta" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Devolver propuesta" el sistema pasa el expediente a Observado, guarda el motivo y avisa al responsable.
+  - FA-01 Devolver. El actor pulsa "Devolver propuesta" en el diálogo; el sistema muestra "Devolver propuesta" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Devolver propuesta" el sistema pasa el expediente a Observado, guarda el motivo y avisa al responsable. En Calidad no se exige la designación del verificador al devolver y la devolución no genera la puesta a disposición del plan.
 - **Flujos de excepción:**
   - FE-01 Propuesta ya procesada. El sistema muestra "La propuesta ya fue procesada.".
   - FE-02 Aprobador es el responsable. El sistema muestra "No puedes aprobar tu propio análisis.".
   - FE-03 Devolución sin motivo. El sistema muestra "Escribe el motivo de devolución.".
-  - FE-04 Designación de eficacia inválida en Calidad. El sistema muestra el motivo de la designación y no aprueba.
-- **Postcondiciones:** el expediente está En ejecución (aprobada) u Observado (devuelta); en SHO existen los controles vinculados.
-- **Entidades involucradas:** Decisión sobre la propuesta, Expediente ACR, Acción, Control SHO, Evento del historial.
+  - FE-04 Designación de eficacia inválida o incompleta en Calidad. El sistema muestra "Completar programación de eficacia" con el motivo de la designación (los mensajes de RN-ACR-25), no aprueba y deja el expediente Pendiente de aprobación.
+- **Postcondiciones:** el expediente está En ejecución (aprobada) u Observado (devuelta); en SHO existen los controles vinculados; en Calidad existe la designación del verificador y el plan aprobado está disponible para Calidad.
+- **Entidades involucradas:** Decisión sobre la propuesta, Expediente ACR, Acción, Control SHO, Programación de eficacia, Retorno al origen, Evento del historial.
 
 #### CU-ACR-12 · Consultar Mis pendientes y las notificaciones
 

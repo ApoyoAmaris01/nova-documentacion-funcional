@@ -200,7 +200,7 @@
 
 #### cat_origenes
 
-- **Propósito:** sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA, plazo de 5 días hábiles; 2 SIGTASA Calidad, 15 días calendario; 3 SIGTASA Auditorías, 15 días calendario; 4 SHO, 7 días calendario; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 04/12/2026]
+- **Propósito:** sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA, plazo de 5 días hábiles; 2 SIGTASA Calidad, 15 días calendario con corte a las 17:00; 3 SIGTASA Auditorías, 15 días calendario; 4 SHO, 7 días calendario; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -209,6 +209,7 @@
 | nombre | nvarchar(100) | No | Sí | No | | Nombre del sistema de origen |
 | plazo_elaboracion_dias | smallint | No | No | No | Mayor que 0 | Plazo de elaboración |
 | es_plazo_habil | bit | No | No | No | Default 0 | Días hábiles si es 1, calendario si es 0 |
+| hora_corte_plazo | time(0) | No | No | Sí | Nulo si el origen no tiene corte; 17:00 en SIGTASA Calidad | Hora de corte del plazo en la hora de Lima |
 | es_eficacia_designada_en_modulo | bit | No | No | No | Default 0 | Designa verificador desde el módulo |
 | es_genera_control_origen | bit | No | No | No | Default 0 | Genera control al aprobar |
 | es_activo | bit | No | No | No | Default 1 | Estado técnico |
@@ -251,20 +252,20 @@
 
 #### h_retornos_origen
 
-- **Propósito:** retorno del resultado al origen.
+- **Propósito:** retorno del resultado al origen: uno por tipo, al cerrar el expediente y, en SIGTASA Calidad, también al aprobar el plan.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
-| expediente_id | int | No | Sí | No | FK a `ms_expedientes` | Expediente |
+| expediente_id | int | No | UK1 | No | FK a `ms_expedientes` | Expediente |
 | origen_id | smallint | No | No | No | FK a `cat_origenes` | Origen |
-| tipo_retorno | nvarchar(60) | No | No | No | `CK`: `PAC_COMPLETADO` (PAC completado), `PLAN_COMPLETADO_CON_VERIFICADOR` (Plan completado con verificador), `RESULTADO_DE_CIERRE_DISPONIBLE` (Resultado de cierre disponible), `RESULTADO_VINCULADO_AL_EVENTO` (Resultado vinculado al evento) | Tipo de retorno |
+| tipo_retorno | nvarchar(60) | No | UK1 | No | `CK`: `PAC_COMPLETADO` (PAC completado), `PLAN_APROBADO_CON_VERIFICADOR` (Plan aprobado con verificador), `PLAN_COMPLETADO_CON_VERIFICADOR` (Plan completado con verificador), `RESULTADO_DE_CIERRE_DISPONIBLE` (Resultado de cierre disponible), `RESULTADO_VINCULADO_AL_EVENTO` (Resultado vinculado al evento) | Tipo de retorno |
 | verificador_id | bigint | No | No | Sí | Solo Calidad | Verificador comunicado |
 | fecha_eficacia | date | No | No | Sí | Solo Calidad | Fecha de eficacia comunicada |
 | resultado_envio | nvarchar(30) | No | No | No | `CK`: `SIMULADO` (Simulado) | Resultado del envío; otros valores se definen al conectar el origen |
 | retornado_el | datetime2(3) | No | No | No | UTC | Fecha y hora del retorno |
 
-- **Restricciones:** `PK_h_retornos_origen (id)`; `UQ_h_retornos_origen_expediente_id`; `FK_h_retornos_origen_ms_expedientes`; `FK_h_retornos_origen_cat_origenes`; `CK_h_retornos_origen_tipo_retorno`; `CK_h_retornos_origen_resultado_envio`; `CK_h_retornos_origen_actualizacion`.
+- **Restricciones:** `PK_h_retornos_origen (id)`; `UQ_h_retornos_origen_expediente_id_tipo_retorno`; `FK_h_retornos_origen_ms_expedientes`; `FK_h_retornos_origen_cat_origenes`; `CK_h_retornos_origen_tipo_retorno`; `CK_h_retornos_origen_resultado_envio`; `CK_h_retornos_origen_actualizacion`.
 - **Índices:** `IX_h_retornos_origen_origen_id (origen_id)`.
 - **Auditoría:** conserva los cuatro campos porque el resultado del envío cambia cuando se conecta el origen (B-35). El proceso de retorno escribe con su cuenta de servicio (B-31).
 

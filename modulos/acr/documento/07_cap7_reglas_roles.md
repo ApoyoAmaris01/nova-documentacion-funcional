@@ -32,7 +32,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-22 | La aprobación habilita la ejecución | Expediente ACR, Acción | Alta | CU-ACR-11 |
 | RN-ACR-23 | Devolución con motivo obligatorio | Decisión sobre la propuesta | Alta | CU-ACR-11 |
 | RN-ACR-24 | Aprueba quien asignó al responsable | Asignación, Decisión sobre la propuesta | Alta | CU-ACR-11 |
-| RN-ACR-25 | Programación de eficacia de SIGTASA Calidad | Programación de eficacia | Alta | CU-ACR-09 |
+| RN-ACR-25 | Programación de eficacia de SIGTASA Calidad: la designa el Coordinador ACR al aprobar y la modifica en ejecución | Programación de eficacia | Alta | CU-ACR-09, CU-ACR-10, CU-ACR-11 |
 | RN-ACR-26 | Cierre automático del expediente | Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
 | RN-ACR-27 | Historial inmutable | Evento del historial | Media | CU-ACR-21 |
 | RN-ACR-28 | Visibilidad por perfil | Expediente ACR | Alta | CU-ACR-02, CU-ACR-21 |
@@ -84,18 +84,20 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |
 | RN-ACR-IO-06 | Sin alta manual de observaciones | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-07 | Plazo de elaboración por origen funcional, en días calendario o hábiles | Origen, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-08 | Retorno del resultado al origen al cerrar | Retorno al origen | Alta | CU-ACR-20 |
+| RN-ACR-IO-08 | Retorno del resultado al origen al cerrar y, en Calidad, al aprobar el plan | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-09 | Contenido del retorno por origen | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-10 | La eficacia no se evalúa en el módulo ni condiciona el cierre; su aplicabilidad depende del origen funcional | Expediente ACR, Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-11 | Vista en espejo | Expediente ACR | Baja | CU-ACR-22 |
 | RN-ACR-IO-12 | SIGTASA SSOMA llega por SIGTASA Auditorías | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-13 | Clasificaciones de Auditorías que requieren ACR | Caso recibido | Media | CU-ACR-01 |
+| RN-ACR-IO-13 | Clasificaciones de Auditorías y Calidad que requieren ACR | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-14 | Cierre del ACR distinto del cierre del evento en SIGTASA SSOMA | Retorno al origen | Media | CU-ACR-20 |
 | RN-ACR-IO-15 | No se homologan las reglas particulares de cada origen | Origen | Alta | CU-ACR-18, CU-ACR-20 |
 | RN-ACR-IO-16 | Control de SHO vinculado y sin gestión independiente | Control SHO | Media | CU-ACR-20 |
 | RN-ACR-IO-17 | UTC y hora de Lima con corte diario | Todas las entidades con fecha | Alta | CU-ACR-01, CU-ACR-19 |
 | RN-ACR-IO-18 | Código del expediente consecutivo por año y común a los orígenes | Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-19 | Clasificación de origen conservada y sin efecto sobre las secciones del análisis | Caso recibido, Expediente ACR | Media | CU-ACR-01 |
+| RN-ACR-IO-20 | Contrato de entrada de SIGTASA Calidad | Caso recibido, Expediente ACR, Contexto del origen | Alta | CU-ACR-01 |
+| RN-ACR-IO-21 | Contrato de salida hacia SIGTASA Calidad por hitos | Retorno al origen, Programación de eficacia | Alta | CU-ACR-09, CU-ACR-11, CU-ACR-20, CU-ACR-22 |
 
 ### Reglas transversales
 
@@ -158,7 +160,8 @@ Cada permiso se expresa como par pantalla y acción. Sí significa permitido, No
 | P03 Enviar propuesta | No | No | Propio | No | No |
 | P03 Revisar propuesta (aprobar o devolver) | Origen | No | No | No | No |
 | P04 Agregar, editar o retirar acción | No | No | Propio | No | No |
-| P04 Designar verificador de eficacia (Calidad) | Origen | No | Propio | No | No |
+| P04 Modificar designación de eficacia en ejecución (Calidad) | Origen, solo Calidad | No | No | No | No |
+| P03 Aprobar con designación del verificador (Calidad) | Origen, solo Calidad | No | No | No | No |
 | P04 Solicitar reprogramación | No | No | Propio, si es responsable de la acción | Propio | No |
 | P04 Evaluar reprogramación | Origen | No | No | No | No |
 | P05 Cargar, enviar y subsanar evidencia | No | No | Propio, si es responsable de la acción | Propio | No |
@@ -168,6 +171,20 @@ Cada permiso se expresa como par pantalla y acción. Sí significa permitido, No
 | P02 Consultar Evidencias por revisar | No | No | No | No | Nivel |
 | P06 Consultar historial e imprimir | Origen | Sí | Propio | Propio | Nivel |
 | M13 Consultar notificaciones | Sí | Sí | Sí | Sí | Sí |
+
+#### Designación del verificador de eficacia por estado (SIGTASA Calidad)
+
+| Estado del expediente | Responsable del ACR asignado | Coordinador ACR de Calidad |
+|---|---|---|
+| Pendiente de asignación | No | No |
+| En elaboración | No | No |
+| Pendiente de aprobación | No | Sí, como parte de la aprobación |
+| Observado | No | No |
+| En ejecución | No | Sí, modifica con motivo |
+| Cerrado | No | No, solo consulta |
+
+El Coordinador ACR global y los coordinadores de otros orígenes no designan en ningún estado. [RN-ACR-25]
+
 
 [HTML V14] [RN-ACR-28]
 

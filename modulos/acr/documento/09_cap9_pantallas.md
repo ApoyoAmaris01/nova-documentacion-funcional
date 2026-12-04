@@ -42,7 +42,7 @@ El diseño de interfaz del módulo es el prototipo HTML `modulos/acr/fuentes/Mod
 | M09 | Agregar acción al plan o Editar acción | CU-ACR-08 |
 | M10 | Solicitar reprogramación | CU-ACR-17 |
 | M11 | Evaluar reprogramación | CU-ACR-18 |
-| M12 | Designar o Modificar designación de eficacia | CU-ACR-09 |
+| M12 | Modificar designación de eficacia; la designación inicial forma parte de M07 | CU-ACR-09, CU-ACR-11 |
 | M13 | Notificaciones pendientes | CU-ACR-12 |
 | M14 | Confirmaciones: Enviar propuesta, Enviar evidencia, Retirar acción, Solicitud en revisión y avisos de completar | CU-ACR-08, CU-ACR-10, CU-ACR-14, CU-ACR-17 |
 | M15 | Guía de presentación por perfil · V14 (solo prototipo) | No forma parte de la funcionalidad de producción |
@@ -122,7 +122,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 - **Acciones por fila:** Editar acción, Retirar (solo el responsable del ACR antes de aprobar), Solicitar reprogramación (responsable de la acción), Evaluar reprogramación (coordinador), Ver evidencias.
 - **Botón de panel:** Agregar acción.
 - **Avisos por origen:** Retorno a SIGTASA Auditorías · Simulación; Retorno a SIGTASA Calidad · Simulación; Controles vinculados en Registro de Controles de SHO · integración simulada.
-- **Panel Programación de verificación de eficacia (solo SIGTASA Calidad):** Verificador de eficacia, Fecha de eficacia, Último compromiso del plan, Estado y la acción Designar verificador o Modificar designación.
+- **Panel Programación de verificación de eficacia (solo SIGTASA Calidad):** Verificador de eficacia, Fecha de eficacia, Último compromiso del plan, Estado y la acción Modificar designación, que solo ve el Coordinador ACR de Calidad con el expediente En ejecución; en otros estados o perfiles el panel muestra solo la información.
 
 ### P05 · Detalle del ACR, pestaña Evidencias
 
@@ -150,12 +150,12 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 | M04 Observar evidencia | Motivo de la observación (obligatorio, 600) | Cancelar, Registrar observación | Evaluador del nivel actual |
 | M05 Subsanar evidencia | Descripción de la evidencia (obligatorio), Archivo corregido (obligatorio) | Cancelar, Enviar nueva versión | Responsable de la acción; evidencia Observada |
 | M06 Detalle de evidencia | Estado, acción, versiones y decisiones | Cerrar | Cualquier perfil con acceso |
-| M07 Revisar y aprobar propuesta | Botón Devolver propuesta | Cancelar, Aprobar y habilitar ejecución | Coordinador ACR; estado Pendiente de aprobación |
+| M07 Revisar y aprobar propuesta | Botón Devolver propuesta; en SIGTASA Calidad, Verificador de eficacia y Fecha de eficacia, obligatorios para aprobar y no para devolver | Cancelar, Aprobar y habilitar ejecución | Coordinador ACR; estado Pendiente de aprobación |
 | M08 Devolver propuesta | Motivo de la observación (obligatorio, 600) | Cancelar, Devolver propuesta | Coordinador ACR |
 | M09 Agregar acción al plan o Editar acción | Acción (220), Número de causa, Plazo de acción, Tipo de acción, Responsable, Fecha compromiso (Fecha de ejecución en SHO), Fecha de inicio (obligatoria solo en SHO), Estado de la acción (solo lectura), Tipo de control (solo SHO) | Cancelar, Guardar acción | Responsable del ACR; En elaboración u Observado |
 | M10 Solicitar reprogramación | Fecha propuesta, Motivo / sustento, Archivo de sustento (opcional) | Cancelar, Enviar solicitud | Responsable de la acción; expediente En ejecución |
 | M11 Evaluar reprogramación | Solicitante, Fecha vigente, Fecha propuesta, Decisión (Aprobar o Rechazar), Nueva fecha, Comentario de decisión | Cancelar, Registrar decisión | Coordinador ACR; no el solicitante |
-| M12 Designar o Modificar designación de eficacia | Verificador de eficacia, Fecha de eficacia, Motivo del cambio (cuando aplica), Último compromiso | Cancelar, Guardar designación | Responsable del ACR antes de aprobar o Coordinador ACR en ejecución; solo Calidad |
+| M12 Modificar designación de eficacia | Verificador de eficacia, Fecha de eficacia, Motivo del cambio (obligatorio), Último compromiso | Cancelar, Guardar designación | Coordinador ACR de Calidad; expediente En ejecución |
 | M13 Notificaciones pendientes | Lista de avisos con el botón Abrir | Cerrar | Todos los perfiles |
 | M14 Confirmaciones | Mensaje de la acción | Cancelar y botón de confirmación | Según la acción |
 

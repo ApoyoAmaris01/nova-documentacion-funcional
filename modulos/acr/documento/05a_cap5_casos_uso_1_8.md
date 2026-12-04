@@ -25,13 +25,13 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Sistema de origen (SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías o SHO).
 - **Dominio:** BC03.
 - **Pantallas:** ninguna; el resultado se ve en P01 Bandeja de ACR.
-- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18, RN-ACR-IO-19.
+- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18, RN-ACR-IO-19, RN-ACR-IO-20.
 - **Precondiciones:** el origen está activo en el catálogo; el contrato común incluye los ocho campos obligatorios.
 - **Flujo principal:**
-  1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable.
+  1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable; SIGTASA Calidad envía además la fecha y hora de registro, que es la base del plazo.
   2. El sistema valida que existan los ocho campos obligatorios (sistema de origen, referencia, título, descripción, clasificación, unidad operativa, área responsable y reportante) y que el sistema de origen exista.
   3. El sistema busca la pareja sistema de origen y referencia de origen.
-  4. El sistema crea el expediente con el código `ACR-AAAA-NNN` según RN-ACR-IO-18, fecha de gatillado igual a la fecha actual en Lima y fecha límite igual a la fecha de gatillado más el plazo del origen.
+  4. El sistema crea el expediente con el código `ACR-AAAA-NNN` según RN-ACR-IO-18, fecha de gatillado igual a la fecha base y fecha límite igual a la fecha de gatillado más el plazo del origen. La fecha base es la fecha actual en Lima o, en SIGTASA Calidad, la fecha de registro si la hora es hasta las 17:00 inclusive o el día siguiente si es posterior (RN-ACR-IO-07).
   5. Si el contrato trae responsable, el sistema deja el expediente En elaboración y registra "Responsable recibido del hallazgo"; si no, lo deja Pendiente de asignación y registra "ACR gatillado automáticamente sin responsable".
   6. El sistema registra el historial "ACR gatillado automáticamente" con la referencia de origen.
   7. El sistema avisa al responsable (si lo hay) o al Coordinador ACR del origen.
@@ -39,6 +39,8 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FA-01 Reenvío de un caso ya vinculado. En el paso 3 la pareja existe: el sistema no crea otro expediente, conserva la fecha de gatillado, registra el caso recibido como Ya vinculado e informa "Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado".
   - FA-02 Responsable resuelto por área en SHO. En el paso 5 el contrato de SHO trae el responsable que SHO determinó por área; el sistema lo registra como "Responsable predeterminado por área". Si SHO no envía responsable, aplica el flujo sin responsable.
   - FA-03 Caso de SIGTASA SSOMA por Auditorías. En el paso 1 el contrato llega desde SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen; el sistema continúa desde el paso 2 sin diferencias.
+  - FA-04 Caso de SIGTASA Calidad. El contrato trae el responsable del hallazgo y el sistema deja el expediente En elaboración sin asignación adicional; la clasificación se conserva como la envía Calidad y el origen funcional es SIGTASA Calidad cualquiera sea la forma de registro (RN-ACR-IO-20).
+  - FA-05 Cambio de responsable en SIGTASA Calidad. Con el expediente Pendiente de asignación, En elaboración u Observado, Calidad comunica el nuevo responsable; el sistema lo registra en el historial de asignaciones como recibido del origen, sin reiniciar el plazo ni cambiar la fecha de gatillado. Con el expediente Pendiente de aprobación, En ejecución o Cerrado, rechaza el cambio con un error de contrato y conserva el responsable vigente.
 - **Flujos de excepción:**
   - FE-01 Referencia vacía. En el paso 2 el sistema rechaza el contrato con "Indica la referencia de origen." y no crea expediente.
   - FE-05 Falta otro campo obligatorio. En el paso 2 el sistema rechaza el contrato con "Contrato incompleto: falta <campo>.", devuelve el error al origen y no crea expediente.

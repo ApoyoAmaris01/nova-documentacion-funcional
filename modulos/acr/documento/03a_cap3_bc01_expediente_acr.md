@@ -355,7 +355,7 @@ stateDiagram-v2
 
 #### Programación de eficacia
 
-**Definición:** designación de un verificador y una fecha de eficacia para todo el plan. Solo existe para SIGTASA Calidad. [BITÁCORA CAL-03]
+**Definición:** designación de un verificador y una fecha de eficacia para todo el plan. Solo existe para SIGTASA Calidad. La designa el Coordinador ACR de Calidad al aprobar el plan y la modifica durante la ejecución. [BITÁCORA CAL-03] [DEF. ANALISTA 04/12/2026]
 
 | Atributo | Tipo | Obligatorio | Origen del dato | Fuente |
 |---|---|---|---|---|
@@ -366,17 +366,17 @@ stateDiagram-v2
 | Fecha de designación | Fecha | Sí | Sistema | HTML V14 |
 | Verificador y fecha originales | Texto | No | Sistema | HTML V14 |
 
-Cambios posteriores se guardan en el historial de la programación con el verificador y la fecha anteriores, quién cambió, cuándo y el motivo. [HTML V14]
+Cambios posteriores se guardan en el historial de la programación con los valores anteriores y los nuevos, quién cambió, cuándo y el motivo. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 **Identificadores:** clave primaria interna; clave única `Expediente`.
 
 **Relaciones:** 1:1 con Expediente (solo Calidad).
 
-**Invariantes:** el verificador es distinto de todos los ejecutores del plan; la fecha es igual o posterior al último compromiso de las acciones; el motivo es obligatorio si ya hay una designación o el plan está aprobado (RN-ACR-25).
+**Invariantes:** el verificador es un usuario habilitado del directorio, no necesita ser integrante del análisis y es distinto de todos los ejecutores del plan; la fecha es igual o posterior a la última fecha compromiso vigente de las acciones; no existe antes de la aprobación; el motivo es obligatorio en toda modificación posterior (RN-ACR-25).
 
-**Ciclo de vida:** se crea al designar; se modifica con historial.
+**Ciclo de vida:** se crea al aprobar el plan (SIGTASA Calidad); se modifica en ejecución con historial y motivo; con el expediente Cerrado queda solo para consulta.
 
-**Operaciones clave:** designar, modificar.
+**Operaciones clave:** designar (al aprobar), modificar (en ejecución).
 
 #### Contexto del origen
 
@@ -387,6 +387,9 @@ Cambios posteriores se guardan en el historial de la programación con el verifi
 | Expediente | Referencia | Sí | Sistema | HTML V14 |
 | Norma | Texto (nombre, versión, cláusula, proceso) | No | Origen | HTML V14 |
 | Identificador de auditoría | Texto | No | Origen | HTML V14 |
+| Unidad de negocio | Texto | No | Origen | DEF. ANALISTA 04/12/2026 |
+| Fuente del hallazgo | Texto | No | Origen | DEF. ANALISTA 04/12/2026 |
+| Referencia del antecedente | Texto | No | Origen | DEF. ANALISTA 04/12/2026 |
 | Tipo de auditoría | Texto | No | Origen | HTML V14 |
 | Agente del monitoreo | Texto | No | Origen | HTML V14 |
 | Grupo de exposición similar (GES) | Texto | No | Origen | HTML V14 |
@@ -398,7 +401,7 @@ Cambios posteriores se guardan en el historial de la programación con el verifi
 
 **Relaciones:** 1:1 con Expediente.
 
-**Invariantes:** los datos de norma aplican a SIGTASA Calidad y SIGTASA Auditorías; los de auditoría a SIGTASA Auditorías; los de monitoreo a SHO. Los datos especializados adicionales se consultan en el origen. (RN-ACR-IO-05)
+**Invariantes:** los datos de norma aplican a SIGTASA Calidad y SIGTASA Auditorías; el identificador de auditoría (referencia de auditoría) y el tipo de auditoría, a SIGTASA Auditorías y, cuando corresponda, a SIGTASA Calidad; la unidad de negocio y la fuente del hallazgo, a SIGTASA Calidad; la referencia del antecedente, a un hallazgo de SIGTASA Calidad que es un nuevo tratamiento; los de monitoreo a SHO. Los datos especializados adicionales se consultan en el origen. (RN-ACR-IO-05)
 
 **Ciclo de vida:** se crea con el caso; es de solo lectura.
 
@@ -467,7 +470,7 @@ Textos de las seis preguntas del 5W + 1H: [HTML V14]
 | RN-ACR-14 | Los integrantes del análisis se eligen del directorio por nombre o cargo; si el texto no coincide, el sistema informa "Selecciona un nombre o cargo del directorio.". | Validación | HTML V14 | Firme |
 | RN-ACR-15 | La sección Datos de avería está disponible en todos los orígenes y es opcional. Se muestra contraída mientras no tiene información y expandida cuando ya tiene datos registrados. El Responsable del ACR la despliega y completa en los estados En elaboración y Observado. Sus datos se muestran en la consulta del expediente y en su impresión. No depende del sistema de origen ni de la clasificación de origen, y el módulo no exige que el origen envíe una clasificación Avería. El campo Efecto aparece solo en SHO. El módulo no tiene Anexo de incidentes y accidentes: la información propia del evento la gestiona SIGTASA SSOMA. | Política | HTML V14; BITÁCORA SHO-02; DEF. ANALISTA 04/12/2026 | Nuevo NOVA |
 | RN-ACR-16 | Una acción tiene descripción, causa, plazo de acción (Corto, Mediano o Largo), tipo de acción (Correctiva, Preventiva o Mejoramiento), responsable y fecha compromiso. La fecha de inicio es obligatoria solo en SHO y opcional en los demás orígenes (RN-ACR-SA-26); cuando existe, es igual o anterior a la fecha compromiso ("La fecha de ejecución debe ser igual o posterior a la de inicio."). En SHO la acción incluye el tipo de control (EPP, Administrativo, Ingeniería, Sustitución o Eliminación). Para registrar la primera acción debe existir al menos una causa ("Primero registra una causa"). | Validación | HTML V14; BITÁCORA TR-06 | Firme |
-| RN-ACR-17 | Para enviar la propuesta: el 5W + 1H y la descripción están guardados; el mapa tiene al menos un porqué conectado y todos los porqués tienen texto y conexión; existe al menos una causa no descartada; cada causa no descartada tiene al menos una acción; cada acción tiene responsable, fecha y causa existente; en SHO cada acción tiene tipo de control y fecha de inicio; en SIGTASA Calidad la designación de eficacia es válida. Si algo falta, el sistema muestra "Completar la propuesta" con el detalle. | Validación | HTML V14 | Firme |
+| RN-ACR-17 | Para enviar la propuesta: el 5W + 1H y la descripción están guardados; el mapa tiene al menos un porqué conectado y todos los porqués tienen texto y conexión; existe al menos una causa no descartada; cada causa no descartada tiene al menos una acción; cada acción tiene responsable, fecha y causa existente; en SHO cada acción tiene tipo de control y fecha de inicio; en SIGTASA Calidad no se exige la designación de eficacia para enviar, porque la hace el Coordinador ACR al aprobar (RN-ACR-25). Si algo falta, el sistema muestra "Completar la propuesta" con el detalle. | Validación | HTML V14 | Firme |
 | RN-ACR-18 | Los cambios sin guardar del mapa, de las causas, del análisis o de los complementos bloquean el envío con los avisos "Cambios del mapa sin guardar", "Cambios de causas sin guardar", "Análisis sin guardar" o "Complementos sin guardar". | Validación | HTML V14 | Firme |
 | RN-ACR-19 | Al enviar o reenviar, el expediente pasa a Pendiente de aprobación, se registra la fecha de envío y el primer envío fija la fecha del primer envío. Se avisa al Coordinador ACR del origen. | Política | HTML V14; EVENTSTORMING #04 | Firme |
 | RN-ACR-20 | El estado del plazo de presentación es: Dentro del plazo, Vence hoy, Vencido (sin primer envío y fecha límite anterior al corte), Presentado en plazo o Presentado fuera de plazo (según el primer envío frente a la fecha límite). Todo origen tiene plazo de elaboración mayor que 0 (RN-ACR-IO-07), por lo que no existe un estado sin plazo. | Cálculo | HTML V14 | Firme |
@@ -475,7 +478,7 @@ Textos de las seis preguntas del 5W + 1H: [HTML V14]
 | RN-ACR-22 | La aprobación pasa el expediente a En ejecución, registra aprobador y fecha, fija la fecha original de cada acción igual a su compromiso y habilita la ejecución. No modifica las fechas de inicio. En SHO genera un control por acción. | Política | HTML V14; EVENTSTORMING #05 | Firme |
 | RN-ACR-23 | La devolución exige un motivo ("Escribe el motivo de devolución."), pasa el expediente a Observado y deja el motivo visible al Responsable del ACR hasta el siguiente envío. | Validación | HTML V14 | Firme |
 | RN-ACR-24 | Aprueba el ACR quien asignó al Responsable del ACR, con el perfil de Coordinador ACR del origen. Si el origen deriva el caso con el responsable ya asignado, aprueba el Coordinador ACR del origen. Una misma persona puede tener los perfiles de Coordinador ACR y de Coordinador evaluador Local, como ocurre con el Responsable Local de SIGTASA Calidad y de SIGTASA Auditorías, que es una denominación de negocio y no un perfil del módulo (RN-ACR-31). | Política | DEF. ANALISTA 03/12/2026; BITÁCORA FL-01 | Nuevo NOVA |
-| RN-ACR-25 | La programación de eficacia de SIGTASA Calidad tiene un verificador y una fecha para todo el plan. El verificador pertenece al directorio y es distinto de todos los ejecutores; la fecha es igual o posterior al último compromiso del plan; hay al menos una acción registrada; el motivo es obligatorio si se modifica una designación o si el plan ya fue aprobado; no se acepta una modificación sin cambios; solo la modifica el Responsable del ACR antes de la aprobación o el Coordinador ACR con el plan En ejecución. | Validación | BITÁCORA CAL-03, CAL-04; HTML V14 | Firme |
+| RN-ACR-25 | La programación de eficacia de SIGTASA Calidad tiene un verificador y una fecha para todo el plan. Solo la designa y la modifica el Coordinador ACR de SIGTASA Calidad; el Responsable del ACR no la designa y envía la propuesta sin ella. La designación es obligatoria para aprobar: al aprobar, el sistema pide el verificador y la fecha y solo confirma la aprobación y habilita la ejecución del plan si la designación es válida; al devolver la propuesta no se exige. No se agrega un estado al expediente. Por estado: Pendiente de aprobación, el Coordinador ACR de Calidad designa como parte de la aprobación y no como operación independiente; En ejecución, el Coordinador ACR de Calidad modifica el verificador o la fecha con motivo; Pendiente de asignación, En elaboración, Observado y Cerrado, nadie designa ni modifica y no se muestran las opciones; el Responsable del ACR, el Coordinador ACR global y los coordinadores de otros orígenes no designan en ningún estado. Es válida si el verificador es un usuario habilitado del directorio, no necesita ser integrante del análisis y es distinto de todos los ejecutores del plan; si la fecha es igual o posterior a la última fecha compromiso vigente; y si el plan tiene al menos una acción. Toda modificación exige motivo, se rechaza si no cambia nada, conserva en el historial los valores anteriores y los nuevos, el usuario, la fecha y el motivo, y no reabre ni vuelve a aprobar el ACR, no cambia las fechas compromiso ni la fecha de presentación. Si durante la operación cambia el estado o se pierde una condición de autorización, el sistema rechaza el guardado, conserva la designación vigente y muestra "La designación ya no puede modificarse desde el ACR.". Con el expediente Cerrado la designación queda solo para consulta. El verificador distinto por acción es backlog. | Validación | BITÁCORA CAL-03, CAL-04; HTML V14; DEF. ANALISTA 04/12/2026 | Firme |
 | RN-ACR-26 | El expediente pasa a Cerrado automáticamente cuando todas las acciones están Completadas y existe al menos una acción. Se registra la fecha de cierre y se comunica el resultado al origen. El cierre no declara eficaz el hallazgo y no espera la verificación de eficacia. | Política | DEF. ANALISTA 03/12/2026 · Cierre del ACR; BITÁCORA FL-06, FL-07; EVENTSTORMING #09 | Nuevo NOVA |
 | RN-ACR-27 | El historial del expediente registra cada hecho con etiqueta, nombre, fecha y comentario, se lista del más reciente al más antiguo y no se modifica ni se elimina. | Política | HTML V14 | Firme |
 | RN-ACR-28 | Visibilidad: el Coordinador ACR global ve todos los expedientes; el Coordinador ACR de un origen ve los de su origen; el Responsable del ACR ve los que tiene asignados; el Responsable de acción ve los expedientes con plan aprobado y acciones asignadas a él; el Coordinador evaluador ve los expedientes con plan aprobado cuyo origen tiene su nivel de revisión. | Política | HTML V14 | Firme |
@@ -491,7 +494,7 @@ Textos de las seis preguntas del 5W + 1H: [HTML V14]
 | Expediente recibido | El origen deriva un caso | BC01, EXT04 | Se crea el expediente y se avisa al Coordinador ACR o al responsable | Código ACR, origen, referencia, responsable opcional |
 | Responsable asignado | Asignación o reasignación | BC01, EXT04 | El expediente queda En elaboración y se avisa al responsable | Código ACR, responsable, quién asigna |
 | Propuesta enviada | Envío del Responsable del ACR | BC01, EXT04 | El expediente queda Pendiente de aprobación | Código ACR, número de envío, fecha |
-| Propuesta aprobada | Aprobación | BC01, BC02, BC03 | El expediente queda En ejecución; en SHO se generan controles | Código ACR, aprobador, fecha, acciones |
+| Propuesta aprobada | Aprobación | BC01, BC02, BC03 | El expediente queda En ejecución; en SHO se generan controles; en Calidad se designa el verificador y se pone a disposición el plan aprobado | Código ACR, aprobador, fecha, acciones y, en Calidad, verificador y fecha de eficacia |
 | Propuesta devuelta | Devolución con motivo | BC01, EXT04 | El expediente queda Observado | Código ACR, motivo |
-| Verificador designado | Designación o modificación en Calidad | BC01, BC03 | Se registra la designación y se retorna al cierre | Código ACR, verificador, fecha |
+| Verificador designado | Designación al aprobar o modificación en ejecución en Calidad | BC01, BC03 | Se registra la designación y se comunica a Calidad con la aprobación y al cierre | Código ACR, verificador, fecha |
 | ACR cerrado | Todas las acciones completas | BC03 | El expediente queda Cerrado y se retorna el resultado | Código ACR, fecha de cierre, resultado |

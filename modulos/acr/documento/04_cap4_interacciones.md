@@ -141,10 +141,10 @@ flowchart TB
 ### CU-CD-ACR-06 · Designar y consultar la eficacia según el origen
 
 - **Dominios que participan:** BC01, BC03, SIGTASA Calidad, SIGTASA Auditorías, SHO, SIGTASA SSOMA.
-- **Disparador:** el plan llega al 100 % o se designa el verificador antes de enviar la propuesta (Calidad). [BITÁCORA FL-06, §12 Distribución de la eficacia]
+- **Disparador:** el Coordinador ACR de Calidad aprueba el plan, o el plan llega al 100 %. [BITÁCORA FL-06, §12 Distribución de la eficacia; DEF. ANALISTA 04/12/2026]
 - **Secuencia de operaciones:**
-  1. Calidad: antes de enviar la propuesta, el Responsable del ACR designa un verificador y una fecha para todo el plan en el módulo (RN-ACR-25).
-  2. Al cerrar el expediente de Calidad, BC03 retorna plan, verificador, fecha y resultados; Calidad evalúa la eficacia por acción en su sistema.
+  1. Calidad: el Responsable del ACR envía la propuesta sin designar al verificador. Al aprobar, el Coordinador ACR de Calidad designa un verificador y una fecha para todo el plan en el módulo (RN-ACR-25) y el módulo pone a disposición de Calidad el plan aprobado, con lo que Calidad genera una única SAC (RN-ACR-IO-21).
+  2. Al cerrar el expediente de Calidad, BC03 retorna plan, verificador y fecha vigentes y resultados; Calidad verifica la eficacia por acción en su sistema y gestiona el tratamiento posterior.
   3. Auditorías: al cerrar el expediente, BC03 retorna el PAC completado; Auditorías habilita en la SAC la designación del verificador y la fecha, y la conclusión de eficacia es única por PAC en Auditorías.
   4. SHO y SIGTASA SSOMA: el módulo no generaliza una regla de eficacia; cada origen conserva su proceso propio.
 - **Reglas que aplica:** RN-ACR-25, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-15.
@@ -152,7 +152,7 @@ flowchart TB
 | Sistema | Designación | Evaluación o conclusión |
 |---|---|---|
 | SIGTASA Auditorías | En la SAC, al completar el PAC | En Auditorías; conclusión única por PAC |
-| SIGTASA Calidad | En el módulo, un verificador y una fecha por plan | En Calidad; evaluación por acción |
+| SIGTASA Calidad | En el módulo, por el Coordinador ACR al aprobar el plan: un verificador y una fecha por plan | En Calidad; verificación por acción |
 | SHO y SIGTASA SSOMA | No se generaliza una regla | Se conserva el proceso propio del origen |
 
 ## 4.2 Coordinación y orquestación
@@ -164,6 +164,7 @@ flowchart TB
 | Generación de controles de SHO | BC02 | Síncrono dentro de la aprobación | Reintento manual de soporte si el vínculo al origen falla; en esta versión es simulado |
 | Cierre del expediente | BC01, a partir de BC02 | Síncrono tras la última aprobación de evidencia | No aplica |
 | Retorno al origen | BC03 | Asíncrono respecto del cierre; registra el resultado | Política estándar adoptada: reintentos con espera creciente y tope ante fallos transitorios; alerta y reencolado manual por soporte ante fallos permanentes. Valores en el capítulo 8 |
+| Comunicación de la aprobación (SIGTASA Calidad) | BC03 | Asíncrono respecto de la aprobación; registra el resultado | La misma política de reintentos; reiterar la misma aprobación no duplica registros |
 | Avisos a perfiles | EXT04 | Asíncrono | En esta versión se muestran en el módulo |
 
 [DEF. ANALISTA 03/12/2026 · Política estándar de reintentos]
@@ -193,19 +194,19 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 
 | Aspecto | Definición | Fuente |
 |---|---|---|
-| Gatillador | Hallazgo registrado en Calidad que requiere análisis, por ejemplo una no conformidad ISO 9001. El hallazgo se conserva en Calidad con responsable y contexto. | BITÁCORA CAL-01 |
+| Gatillador | Hallazgo registrado en Calidad que requiere ACR, por ejemplo una no conformidad ISO 9001, generado por una auditoría interna o externa, un registro manual, una carga masiva o el tratamiento posterior en Calidad. El hallazgo se conserva en Calidad con responsable y contexto, y el origen funcional siempre es SIGTASA Calidad. | BITÁCORA CAL-01; DEF. ANALISTA 04/12/2026 |
 | Referencia de origen | Código de hallazgo, por ejemplo `CAL-2026-040` | HTML V14 |
-| Contexto que viaja | Norma, versión, cláusula y proceso | HTML V14 |
-| Responsable | Puede llegar con responsable asignado (por ejemplo por el Coordinador de Calidad) o asignarse en el módulo. | HTML V14; DEF. ANALISTA 03/12/2026 |
+| Contexto que viaja | Fuente del hallazgo, forma de registro, norma, requisito, proceso, unidad de negocio, unidad operativa, área, referencia de auditoría y del antecedente cuando corresponden, y fecha y hora de registro; denominación y obligatoriedad por homologar (B-41) | DEF. ANALISTA 04/12/2026 |
+| Responsable | Llega con el responsable del hallazgo y el expediente nace En elaboración sin asignación adicional. Un cambio autorizado antes de la aprobación se mantiene sincronizado entre ambos sistemas, sin reiniciar el plazo; la aprobación bloquea la reasignación. | DEF. ANALISTA 04/12/2026 |
 | Aprobación del ACR | La da quien asignó al responsable, con el perfil de Coordinador ACR de Calidad. El Responsable Local de Calidad es una persona que tiene los perfiles de Coordinador ACR y de Coordinador evaluador Local. | DEF. ANALISTA 03/12/2026 |
 | Niveles de revisión de evidencias | Local y Corporativa | BITÁCORA CAL-02 |
-| Designación de eficacia | En el módulo, antes de enviar la propuesta: un verificador y una fecha para todo el plan. Se usa la versión V14 para esta designación, no el escenario V13. | BITÁCORA CAL-03 |
-| Retorno al cerrar | Plan completado con verificador, fecha de eficacia, plan y resultados. | BITÁCORA CAL-04; HTML V14 |
-| Eficacia | Calidad evalúa la eficacia por acción; la conclusión y el eventual reproceso permanecen en Calidad. Designar por plan y evaluar por acción son decisiones distintas. | BITÁCORA CAL-04 |
-| Reprogramación | Regla del origen: motivo, respaldo e historial, con restricciones respecto de la fecha de eficacia. En el módulo la nueva fecha no supera la fecha de eficacia vigente. | BITÁCORA CAL-05 |
-| Controles complementarios del origen que se conservan | SAC y plan de acciones de Calidad, tres niveles mínimos de porqué por rama según el documento funcional de Calidad (el módulo no impone esa regla al mapa), corte horario de las 17:00 | BITÁCORA CAL-01, CAL-05; HTML V14 |
-| Clasificación de origen | No Conformidad (RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
-| Plazo de elaboración | 15 días calendario desde el gatillado (RN-CAL-19 de su documento funcional); el corte de las 17:00 se valida en el Anexo B (B-38) | DEF. ANALISTA 04/12/2026 |
+| Designación de eficacia | La hace en el módulo el Coordinador ACR de Calidad al aprobar el plan, y la modifica con motivo durante la ejecución: un verificador y una fecha para todo el plan. El Responsable del ACR no la designa ni la necesita para enviar. | BITÁCORA CAL-03; DEF. ANALISTA 04/12/2026 |
+| Retorno por hitos | Al aprobar, el plan aprobado con verificador y fecha, para que Calidad genere una única SAC; en la ejecución, el seguimiento; al cerrar, plan completado, resultados y verificador y fecha vigentes (RN-ACR-IO-21). | BITÁCORA CAL-04; DEF. ANALISTA 04/12/2026 |
+| Eficacia | Calidad verifica la eficacia por acción, registra los resultados y concluye; el tratamiento posterior y un nuevo hallazgo permanecen en Calidad, y si requiere ACR llega como expediente nuevo con la referencia del antecedente. Designar por plan y verificar por acción son decisiones distintas; el verificador por acción es backlog. | BITÁCORA CAL-04; DEF. ANALISTA 04/12/2026 |
+| Reprogramación | Regla del origen: motivo, respaldo e historial, con restricciones respecto de la fecha de eficacia. En el módulo la nueva fecha no supera la fecha de eficacia vigente; si la requiere posterior, el Coordinador ACR de Calidad ajusta antes la programación de eficacia. | BITÁCORA CAL-05; DEF. ANALISTA 04/12/2026 |
+| Controles complementarios del origen que se conservan | SAC y plan de acciones de Calidad, tres niveles mínimos de porqué por rama según el documento funcional de Calidad (el módulo no impone esa regla al mapa), corte horario de las 17:00, conservado en el origen y aplicado en el módulo al plazo | BITÁCORA CAL-01, CAL-05; HTML V14 |
+| Clasificación de origen | No Conformidad Menor, Mayor, Crítica y Seria, conservadas como las envía Calidad; la Oportunidad de Mejora y las observaciones que no requieren ACR no generan expediente (RN-ACR-IO-19, RN-ACR-IO-20) | DEF. ANALISTA 04/12/2026 |
+| Plazo de elaboración | 15 días calendario desde la fecha base (RN-CAL-19 de su documento funcional); hasta las 17:00 inclusive es el mismo día y después, el siguiente; vence a las 23:59 (RN-ACR-IO-07) | DEF. ANALISTA 04/12/2026 |
 
 ### 4.3.3 SHO
 

@@ -7,8 +7,12 @@ flowchart TD
   D -- Sí --> E[Estado Observado; avisa al responsable]
   C -- Sí --> F{¿Sigue Pendiente de aprobación?}
   F -- No --> X3([La propuesta ya fue procesada.])
-  F -- Sí --> G[Estado En ejecución; fija fechas originales]
+  F -- Sí --> F2{¿Origen Calidad?}
+  F2 -- Sí --> F3{¿Verificador y fecha de eficacia válidos?}
+  F3 -- No --> X4([Aviso: Completar programación de eficacia; no se aprueba])
+  F3 -- Sí --> G[Estado En ejecución; guarda la designación; fija fechas originales]
+  F2 -- No --> G
   G --> H{¿Origen SHO?}
   H -- Sí --> I[Genera un control por acción]
   H -- No --> J
-  I --> J([Avisa a los responsables de acción])
+  I --> J([Avisa a los responsables de acción; en Calidad pone a disposición el plan aprobado])

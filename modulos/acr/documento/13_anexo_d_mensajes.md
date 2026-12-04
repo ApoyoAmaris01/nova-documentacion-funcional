@@ -36,7 +36,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Complementos sin guardar | Aviso | Al enviar la propuesta | RN-ACR-18 |
 | Guarda el análisis para conservar los cambios en los complementos. | Aviso | Al enviar la propuesta | RN-ACR-18 |
 | Completar la propuesta | Aviso | Al enviar la propuesta | RN-ACR-17 |
-| Completar programación de eficacia | Aviso | Al enviar la propuesta | RN-ACR-25 |
+| Completar programación de eficacia | Aviso | Al aprobar la propuesta (SIGTASA Calidad) | RN-ACR-25 |
 | La propuesta ya fue procesada. | Error | Aprobación | RN-ACR-21 |
 | No puedes aprobar tu propio análisis. | Error | Aprobación | RN-ACR-21 |
 | Escribe el motivo de devolución. | Error | Devolver propuesta | RN-ACR-23 |
@@ -96,6 +96,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Propuesta enviada | El responsable envía la propuesta |
 | Propuesta devuelta | El coordinador devuelve la propuesta |
 | Plan aprobado · Ejecución habilitada | El coordinador aprueba |
+| Plan aprobado · Retorno a Calidad simulado | Se pone a disposición de Calidad el plan aprobado (literal adoptado) |
 | Controles vinculados a SHO · Simulación | Se generan los controles de SHO |
 | Acción agregada | El responsable agrega una acción |
 | Acción actualizada | El responsable modifica una acción |

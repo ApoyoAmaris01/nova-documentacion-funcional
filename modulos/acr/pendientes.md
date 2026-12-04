@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los puntos 8 a 16 de la revisión V0.1 están resueltos (D-21 a D-32). El siguiente es el punto 17 (estados para designar el verificador). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los puntos 8 a 17 de la revisión V0.1 están resueltos (D-21 a D-35). El siguiente es el punto 18 (Mis pendientes del Coordinador ACR). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
@@ -12,7 +12,7 @@ Los puntos 8 a 16 de la revisión V0.1 están resueltos (D-21 a D-32). El siguie
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
 | PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
-| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 16 están resueltos y quedan 10 | Abierto |
+| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 17 están resueltos y quedan 9 | Abierto |
 
 ## Puntos no bloqueantes de la revisión V0.1
 
@@ -29,7 +29,7 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | 14 | Campos del Anexo de incidentes y accidentes | ¿Son 22 o 24 campos, y cuáles? | Resuelto 04/12/2026: el Anexo sale del alcance (D-26) |
 | 15 | Cambio manual del nivel de un porqué | ¿El actor puede cambiarlo a mano? Si no, ¿cuándo se muestra el mensaje? | Resuelto 04/12/2026 (D-31) |
 | 16 | Sustento de la validación de causa | ¿Una causa Descartada exige sustento? ¿Basta la evidencia sin sustento en una Verificada? | Resuelto 04/12/2026 (D-32) |
-| 17 | Estados para designar el verificador | ¿En qué estados lo designan o modifican el Responsable del ACR y el Coordinador? | Abierto |
+| 17 | Estados para designar el verificador | ¿En qué estados lo designan o modifican el Responsable del ACR y el Coordinador? | Resuelto 04/12/2026 (D-33) |
 | 18 | Mis pendientes del Coordinador ACR | ¿El Coordinador ACR tiene esa pantalla? | Abierto |
 | 19 | Botones por progreso de la acción | ¿Qué botones se muestran en cada progreso, en especial en Pendiente de envío? | Abierto |
 | 20 | Aviso "plazo referencial de ACR vencido" | ¿Cuándo se dispara y a qué perfil llega? | Abierto |

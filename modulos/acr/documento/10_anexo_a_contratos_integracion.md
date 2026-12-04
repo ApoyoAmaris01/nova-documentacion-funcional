@@ -9,6 +9,8 @@ Este anexo define a nivel funcional qué datos intercambian el módulo y los sis
 | Derivar caso | Sistema de origen | Módulo ACR | RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03 |
 | Consultar ACR vinculado | Sistema de origen | Módulo ACR | RN-ACR-IO-11 |
 | Comunicar resultado | Módulo ACR | Sistema de origen | RN-ACR-IO-08, RN-ACR-IO-09 |
+| Comunicar aprobación del plan | Módulo ACR | SIGTASA Calidad | RN-ACR-IO-21 |
+| Actualizar responsable | SIGTASA Calidad | Módulo ACR | RN-ACR-IO-20 |
 | Resolver usuario y perfil | Módulo ACR | Seguridad NOVA | RN-ACR-29 |
 | Buscar personas por nombre o cargo | Módulo ACR | Directorio de personas | RN-ACR-14 |
 
@@ -22,6 +24,7 @@ Este anexo define a nivel funcional qué datos intercambian el módulo y los sis
 | descripcion | Texto largo | Sí | Descripción del problema | Expediente.Descripción informada por el origen |
 | clasificacion | Texto | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
 | forma_registro | Texto | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
+| fecha_registro | Fecha y hora | No | Solo SIGTASA Calidad: fecha y hora de Lima del registro, base del plazo de elaboración; si falta, el módulo usa el instante de recepción (B-41) | Plazo del expediente |
 | unidad_operativa | Texto | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
 | area_responsable | Texto | Sí | Área responsable | Expediente.Área responsable |
 | reportante | Texto | Sí | Quien reporta en el origen | Expediente.Reportante |
@@ -32,7 +35,7 @@ Campos del objeto contexto:
 
 | Origen | Campos |
 |---|---|
-| SIGTASA Calidad | norma_nombre, norma_version, norma_clausula, norma_proceso |
+| SIGTASA Calidad | norma_nombre, norma_version, norma_clausula (requisito), norma_proceso (proceso), unidad_negocio, fuente_hallazgo, auditoria_codigo (referencia de auditoría, cuando corresponda), referencia_antecedente (cuando es un nuevo tratamiento) |
 | SIGTASA Auditorías | norma_nombre, norma_version, norma_clausula, norma_proceso, auditoria_codigo, auditoria_tipo |
 | SHO | monitoreo_agente, monitoreo_ges, monitoreo_riesgo, monitoreo_fecha, monitoreo_fecha_recepcion |
 | SIGTASA SSOMA | Sin campos de contexto propios confirmados: el código del evento viaja como `referencia_origen` y la norma del hallazgo (ISO 45001 o ISO 14001), como contexto del contrato de Auditorías (B-37). El módulo no recibe el anexo de incidentes y accidentes |
@@ -46,12 +49,30 @@ Ejemplos con datos ficticios:
 | Origen | referencia_origen | clasificacion | Responsable | Contexto |
 |---|---|---|---|---|
 | SIGTASA Auditorías | HAL-2026-049 | No conformidad Mayor | Sin responsable | Auditoría AUD-2026-033, tipo Interna, ISO 9001 versión 2015, cláusula 8.5.2 |
-| SIGTASA Calidad | CAL-2026-040 | No conformidad | Con responsable | ISO 9001 versión 2015, cláusula 8.6, Control y liberación de producto terminado |
+| SIGTASA Calidad | CAL-2026-040 | No Conformidad Menor | Con responsable | Auditoría interna, ISO 9001 versión 2015, requisito 8.6, proceso Control y liberación de producto terminado |
 | SHO | MON-2026-109 | Monitoreo ocupacional | Predeterminado por área | Agente Polvo, GES Operarios de Almacén, riesgo Alto |
 | SIGTASA SSOMA | SSO-2026-042 | Incidente/Accidente, sujeta a la confirmación del contrato (B-39) | Sin responsable | Evento SSO-2026-042; hallazgo en SIGTASA Auditorías bajo ISO 45001 |
 
 [HTML V14]
 
+### A.2.1 Información de entrada de SIGTASA Calidad
+Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria; la Oportunidad de Mejora y las observaciones que no requieren ACR no se envían. La denominación técnica, el tipo y la obligatoriedad se homologan con el contrato vigente de Calidad (B-41).
+| Información de Calidad | Campo del contrato | Dónde se guarda en el módulo |
+|---|---|---|
+| Identificador del hallazgo | referencia_origen | Expediente.Referencia de origen |
+| Clasificación | clasificacion | Expediente.Clasificación de origen |
+| Fuente del hallazgo | contexto.fuente_hallazgo | Contexto del origen |
+| Método de registro | forma_registro | Expediente.Forma de registro |
+| Norma, requisito y proceso | contexto.norma_nombre, norma_version, norma_clausula, norma_proceso | Contexto del origen |
+| Unidad de negocio | contexto.unidad_negocio | Contexto del origen, como texto |
+| Unidad operativa y área | unidad_operativa, area_responsable | Expediente |
+| Descripción | descripcion | Expediente.Descripción informada por el origen |
+| Responsable del ACR | responsable | Asignación |
+| Reportante | reportante | Expediente.Reportante |
+| Fecha de registro | fecha_registro | Base de la fecha de gatillado y del plazo (RN-ACR-IO-07) |
+| Fecha de vencimiento | No se guarda | La fecha límite la calcula el módulo (B-41) |
+| Referencia de auditoría | contexto.auditoria_codigo | Contexto del origen |
+| Referencia del antecedente | contexto.referencia_antecedente | Contexto del origen |
 ## A.3 Contrato de consulta del ACR vinculado (vista en espejo)
 
 | Elemento | Tipo | Descripción |
@@ -64,6 +85,11 @@ Ejemplos con datos ficticios:
 | Salida: plan | Lista | Acciones con responsable, fecha compromiso vigente y original, y progreso |
 | Salida: evidencias | Lista | Evidencias con versión, estado y nivel |
 | Salida: resultados | Objeto | Avance, adherencia y fecha de cierre si el expediente está Cerrado |
+| Salida: fecha_presentacion y cumplimiento_plazo | Fecha y Texto | Fecha del primer envío y estado del plazo de elaboración |
+| Salida: reprogramaciones | Lista | Reprogramaciones aprobadas por acción, con la fecha original y la vigente |
+| Salida: evaluaciones | Lista | Decisiones de las evaluaciones local y corporativa por evidencia |
+| Salida: fechas_cumplimiento | Lista | Fecha efectiva de cumplimiento de cada acción Completada |
+| Salida: verificador y fecha_eficacia | Texto y Fecha | Vigentes; solo SIGTASA Calidad |
 | Salida si no existe | Texto | Indicación de que no hay un ACR para esa referencia |
 
 ## A.4 Contrato de comunicación del resultado
@@ -74,17 +100,30 @@ Ejemplos con datos ficticios:
 | sistema_origen y referencia_origen | Texto | Sí | Caso del origen |
 | estado | Texto | Sí | Cerrado |
 | fecha_cierre | Fecha | Sí | Fecha de cierre |
-| tipo_retorno | Texto | Sí | PAC completado, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento |
+| tipo_retorno | Texto | Sí | PAC completado, Plan aprobado con verificador, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento |
 | acciones | Lista | Sí | Acciones con su estado Completada y su fecha de cumplimiento |
-| verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación del plan |
+| verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación vigente al cierre |
 | controles | Lista de identificadores `CTRL-<código ACR>-<n>` | Solo SHO | Controles vinculados |
 
+### A.4.1 Comunicación de la aprobación del plan (SIGTASA Calidad)
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| codigo_acr | Texto | Sí | Código del expediente |
+| sistema_origen y referencia_origen | Texto | Sí | Hallazgo de Calidad |
+| tipo_retorno | Texto | Sí | Plan aprobado con verificador |
+| aprobado_por y fecha_aprobacion | Texto y Fecha | Sí | Quién aprobó y cuándo |
+| causas | Lista | Sí | Causas raíz identificadas |
+| acciones | Lista | Sí | Acciones con su causa, descripción, tipo, responsable de ejecución y fecha compromiso |
+| verificador y fecha_eficacia | Texto y Fecha | Sí | Designación del plan |
+Un expediente devuelto no genera esta comunicación. Calidad genera una única SAC vinculada al plan aprobado y no una por acción. Reiterar la misma aprobación no crea otro registro en el módulo ni otra SAC. [DEF. ANALISTA 04/12/2026]
+### A.4.2 Actualización del responsable (SIGTASA Calidad)
+Calidad comunica el nuevo responsable (persona del directorio) de un hallazgo vinculado. El módulo lo acepta con el expediente Pendiente de asignación, En elaboración u Observado y lo rechaza con un error de contrato en los demás estados. Si el Coordinador ACR reasigna en el módulo, el responsable vigente queda disponible para Calidad en la consulta (A.3). El cambio no reinicia el plazo. [RN-ACR-IO-20]
 Qué hace el origen con el resultado: [BITÁCORA AUD-05, CAL-04, SHO-05, SSO-04]
 
 | Origen | Acción del origen |
 |---|---|
 | SIGTASA Auditorías | Habilita en la SAC la designación del verificador y la fecha y el envío de la evaluación; la conclusión es única por PAC |
-| SIGTASA Calidad | Evalúa la eficacia por acción con el verificador designado; la conclusión y el reproceso permanecen en Calidad |
+| SIGTASA Calidad | Con la aprobación genera una única SAC vinculada al plan; consulta el seguimiento; al cierre continúa con la verificación de eficacia por acción, registra los resultados, concluye y gestiona el tratamiento posterior, incluido un nuevo hallazgo con la referencia del antecedente |
 | SHO | Gestiona la reprogramación del monitoreo en su propio sistema |
 | SIGTASA SSOMA | Vincula el resultado al evento de incidente o accidente para el informe y cierra el evento cuando las acciones y el informe están completos |
 
