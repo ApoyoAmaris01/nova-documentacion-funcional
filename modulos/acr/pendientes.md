@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los puntos 8 a 14 de la revisión V0.1 están resueltos (D-21 a D-30). El siguiente es el punto 15 (cambio manual del nivel de un porqué). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los puntos 8 a 15 de la revisión V0.1 están resueltos (D-21 a D-31). El siguiente es el punto 16 (sustento de la validación de causa). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
@@ -12,7 +12,7 @@ Los puntos 8 a 14 de la revisión V0.1 están resueltos (D-21 a D-30). El siguie
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
 | PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
-| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 14 están resueltos y quedan 12 | Abierto |
+| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 15 están resueltos y quedan 11 | Abierto |
 
 ## Puntos no bloqueantes de la revisión V0.1
 
@@ -27,7 +27,7 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | 12 | Exportación por el Responsable de acción | ¿Puede exportar la bandeja? | Resuelto 04/12/2026 (D-25) |
 | 13 | Clasificaciones que activan secciones | ¿Qué valores activan la sección Avería y el Anexo de incidentes y accidentes? | Resuelto 04/12/2026 (D-26) |
 | 14 | Campos del Anexo de incidentes y accidentes | ¿Son 22 o 24 campos, y cuáles? | Resuelto 04/12/2026: el Anexo sale del alcance (D-26) |
-| 15 | Cambio manual del nivel de un porqué | ¿El actor puede cambiarlo a mano? Si no, ¿cuándo se muestra el mensaje? | Abierto |
+| 15 | Cambio manual del nivel de un porqué | ¿El actor puede cambiarlo a mano? Si no, ¿cuándo se muestra el mensaje? | Resuelto 04/12/2026 (D-31) |
 | 16 | Sustento de la validación de causa | ¿Una causa Descartada exige sustento? ¿Basta la evidencia sin sustento en una Verificada? | Abierto |
 | 17 | Estados para designar el verificador | ¿En qué estados lo designan o modifican el Responsable del ACR y el Coordinador? | Abierto |
 | 18 | Mis pendientes del Coordinador ACR | ¿El Coordinador ACR tiene esa pantalla? | Abierto |

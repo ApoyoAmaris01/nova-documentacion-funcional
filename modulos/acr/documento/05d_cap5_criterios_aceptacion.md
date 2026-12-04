@@ -138,13 +138,17 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-06-03 | RN-ACR-07 | Dos porqués donde A explica a B | El actor conecta B con A | Se muestra "Esta conexión formaría un ciclo causal. No es posible reubicar los niveles conservando todas esas relaciones." |
 | CA-ACR-06-04 | RN-ACR-07 | Un porqué | El actor intenta conectarlo consigo mismo | Se muestra "Selecciona otro porqué." |
 | CA-ACR-06-05 | RN-ACR-07 | Un porqué sin descripción | El actor guarda el análisis | Se muestra "Completa o elimina los porqués sin descripción antes de guardar." |
-| CA-ACR-06-06 | RN-ACR-08 | Un porqué de nivel 2 y otro de nivel 3 | El actor conecta el de nivel 3 como explicación del de nivel 2 | El de nivel 3 pasa a nivel 3 sin perder conexiones y se informa "Nivel actualizado; conexiones conservadas." |
+| CA-ACR-06-06 | RN-ACR-08 | Un porqué 3.1, un porqué 2.2 y un porqué que el 2.2 explica en el nivel 3, sin otros porqués en los niveles 4 y 5 | El actor conecta el 2.2 como explicación del 3.1 | El 2.2 pasa al nivel 4 con etiqueta 4.1, el porqué que explica pasa al nivel 5, no se pierde ninguna conexión y se informa "Nivel actualizado; conexiones conservadas." |
 | CA-ACR-06-07 | RN-ACR-08 | Una caja destino de nivel igual al del origen | El actor las conecta | La caja destino se reubica en el nivel siguiente al del origen |
 | CA-ACR-06-08 | RN-ACR-09 | Un mapa con tres hojas conectadas al problema | El actor guarda | Se listan tres causas raíz en la tabla de causas |
 | CA-ACR-06-09 | RN-ACR-09 | Una causa con validación Verificada | El actor cambia el texto de su caja | La validación vuelve a Por verificar |
 | CA-ACR-06-10 | RN-ACR-10 | Una causa con una acción vinculada | El actor intenta profundizarla | Se muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." |
 | CA-ACR-06-11 | RN-ACR-10 | Una causa con una acción vinculada | El actor intenta eliminar su caja | Se muestra "Retira o reasigna las acciones vinculadas antes de eliminar esta causa." |
 | CA-ACR-06-12 | RN-ACR-11 | Una causa en la tabla de causas | El actor marca Entrenamiento y Operación correcta | Se guardan esas dos marcas y las otras tres quedan sin marcar |
+| CA-ACR-06-13 | RN-ACR-08 | Un porqué de nivel 2 que explica a un porqué de nivel 3 | El actor cambia su nivel a 4 | El porqué pasa a nivel 4, el que explica pasa a nivel 5 y se informa "Nivel actualizado; conexiones conservadas." |
+| CA-ACR-06-14 | RN-ACR-08 | Un porqué de nivel 4 que explica a un efecto de nivel 3 | El actor cambia su nivel a 3 | Conserva el nivel 4 y se muestra "El nivel debe ser posterior a sus efectos relacionados." |
+| CA-ACR-06-15 | RN-ACR-08 | Un porqué que no está conectado al problema | El actor cambia su nivel a 1 | Conserva su nivel y se muestra "El nivel debe ser posterior a sus efectos relacionados." |
+| CA-ACR-06-16 | RN-ACR-08 | Dos porqués en el nivel 4, creados en ese orden, y un tercero que se reubica al nivel 4 | El actor conecta el tercero | Su etiqueta es 4.3 y los porqués que quedan en el nivel de origen se renumeran por orden de creación |
 
 ### CU-ACR-07 · Validar causas y documentar
 

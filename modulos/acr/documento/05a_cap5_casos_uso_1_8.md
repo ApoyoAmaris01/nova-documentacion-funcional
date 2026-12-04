@@ -155,13 +155,14 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   3. El actor escribe el texto del porqué y agrega porqués de nivel siguiente desde cada caja.
   4. El sistema identifica cada nivel con un color (niveles 1 a 5; desde el 6 los colores se repiten) y una etiqueta `nivel.orden`.
   5. Para relacionar un porqué con otro, el actor arrastra el conector derecho de una caja a la caja destino, o pulsa el conector y luego la caja destino.
-  6. El sistema reubica automáticamente el porqué destino si su nivel es igual o anterior al del origen, conserva sus conexiones e informa "Nivel actualizado; conexiones conservadas."
+  6. El sistema reubica automáticamente el porqué destino si su nivel es igual o anterior al del origen, reubica en cascada los porqués que ese porqué explica, conserva todas las conexiones, recalcula las etiquetas `nivel.orden` e informa "Nivel actualizado; conexiones conservadas."
   7. El sistema identifica los nodos terminales conectados al problema como causas raíz y los lista en la tabla Causas y medidas para cero fallas.
   8. El actor marca, por cada causa, las cinco medidas para cero fallas que aplican.
   9. El actor pulsa "Guardar análisis".
 - **Flujos alternativos:**
   - FA-01 Ampliar mapa. El actor pulsa "Ampliar mapa" para ver el mapa a pantalla más grande.
   - FA-02 Un porqué que explica varios efectos. El actor conecta una misma caja a varios efectos; el sistema la mantiene en el nivel posterior al más profundo de ellos.
+  - FA-03 Cambio manual de nivel. El actor cambia el nivel en el campo de nivel de la caja; si es igual o mayor que el mínimo de RN-ACR-08, el sistema aplica la reubicación en cascada del paso 6.
 - **Flujos de excepción:**
   - FE-01 Conexión repetida. El sistema muestra "La conexión ya existe.".
   - FE-02 Conexión que forma un ciclo. El sistema muestra "Esta conexión formaría un ciclo causal. No es posible reubicar los niveles conservando todas esas relaciones.".
@@ -169,7 +170,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FE-04 Profundizar o eliminar una causa con acción vinculada. El sistema muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." o "Retira o reasigna las acciones vinculadas antes de eliminar esta causa.".
   - FE-05 Porqués sin descripción al guardar. El sistema muestra "Completa o elimina los porqués sin descripción antes de guardar.".
   - FE-06 Causas con acciones que dejaron de ser terminales o quedaron desconectadas. El sistema muestra "Hay causas con acciones que ya no son terminales o están desconectadas. Revisa el mapa o las acciones." y no guarda.
-  - FE-07 Cambio de nivel que no es posterior a los efectos relacionados. El sistema muestra "El nivel debe ser posterior a sus efectos relacionados.".
+  - FE-07 Cambio manual de nivel menor que el mínimo. El sistema conserva el nivel actual de la caja y muestra "El nivel debe ser posterior a sus efectos relacionados.".
 - **Postcondiciones:** el mapa y la lista de causas quedan guardados; las acciones vinculadas conservan su causa.
 - **Entidades involucradas:** Nodo de causa, Relación de causa, Causa raíz.
 
