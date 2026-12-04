@@ -11,7 +11,8 @@ El módulo se construye primero; después cada sistema de origen se adapta para 
 | Versión del documento | 0.1, en revisión |
 | Revisión con la directriz | 26 puntos: 7 bloqueantes cerrados, 5 no bloqueantes resueltos (puntos 8 a 12) y 14 por cerrar (`revisiones/revision-directriz-v0.1.md`) |
 | Consistencia | 77 reglas, 22 casos de uso, 6 casos entre dominios, 221 escenarios; cada regla con caso de uso y escenario |
-| Modelo de datos | 34 tablas, propuesta pendiente de certificación del administrador de base de datos |
+| Modelo de datos | 34 tablas en el esquema `acr`, alineadas a los acuerdos del DBA del 04/12/2026 (estándar de datos v1.1); pendiente la certificación del administrador de base de datos (esquema, volúmenes y tratamiento de datos sensibles, B-29 a B-36) |
+| Dónde se retomó | Punto 13 de la revisión V0.1 (ver `pendientes.md`) |
 | Word | `documento/Documento_Funcional_Estructura_-_Modulo_ACR_v0_1.docx` con 16 diagramas |
 
 ## Fuentes

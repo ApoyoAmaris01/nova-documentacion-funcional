@@ -19,7 +19,7 @@ Repositorio documental de los Documentos Funcionales Estructura de los módulos 
 |---|---|
 | `directrices/guia-documento-funcional.md` | Cómo se produce el documento: estructura, identificadores, proceso, reglas duras y Definición de Done |
 | `directrices/estandar-funcional-nova.md` | Estándar de documentación funcional de NOVA |
-| `directrices/estandar-datos-nova.md` | Estándar de modelado de datos de NOVA |
+| `directrices/estandar-datos-nova.md` | Estándar de modelado de datos de NOVA (v1.1, con los acuerdos del administrador de base de datos del 04/12/2026) |
 | `directrices/estandar-ux-nova.md` | Reglas UX/UI del sistema de diseño NOVA (solo lectura) |
 | `directrices/lineamientos-tecnicos.md` | Datos, seguridad, contratos de integración, fechas y requisitos no funcionales |
 | `directrices/directriz-revision.md` | Directriz para revisar un documento y obtener lo que el área funcional debe responder |
