@@ -301,7 +301,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-13-05 | RN-ACR-SA-04 | Un expediente cuyo plan no está aprobado | El actor abre Evidencias | Se muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." |
 | CA-ACR-13-06 | RN-ACR-SA-04 | Una acción asignada a otra persona | El actor intenta cargar | No puede: el servidor rechaza |
 | CA-ACR-13-07 | RN-ACR-SA-04 | Una acción Completada | El actor busca el botón | No hay botón Cargar evidencia |
-| CA-ACR-13-08 | RN-ACR-SA-03 | Los cinco estados de evidencia | Se consulta la pestaña Evidencias | Se muestran En preparación, Pendiente de revisión, Observada, Aprobada y Presentada según corresponda |
+| CA-ACR-13-08 | RN-ACR-SA-03 | Los cuatro estados de evidencia | Se consulta la pestaña Evidencias | Se muestran En preparación, Pendiente de revisión, Observada y Aprobada según corresponda |
 | CA-ACR-13-09 | RN-ACR-SA-01 | Una acción sin evidencias | Se consulta el plan | El progreso es Pendiente de evidencia |
 | CA-ACR-13-10 | RN-ACR-SA-01 | Una acción con una evidencia En preparación | Se consulta el plan | El progreso es Pendiente de envío |
 
@@ -310,11 +310,10 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | Escenario | Regla | Dado | Cuando | Entonces |
 |---|---|---|---|---|
 | CA-ACR-14-01 | RN-ACR-SA-06 | Una evidencia En preparación de SIGTASA Calidad | El actor la envía | Queda Pendiente de revisión en el nivel Local y el diálogo indica "La primera revisión corresponde al nivel Local." |
-| CA-ACR-14-02 | RN-ACR-SA-06 | Una evidencia de un origen sin niveles | El actor la envía | Queda Presentada |
 | CA-ACR-14-03 | RN-ACR-SA-07 | Una evidencia de SHO | El actor la envía | El primer nivel es Higiene Ocupacional |
 | CA-ACR-14-04 | RN-ACR-SA-07 | Una evidencia de SIGTASA SSOMA | El actor la envía | El primer nivel es Local y el segundo es Corporativa |
 | CA-ACR-14-05 | RN-ACR-SA-07 | Una evidencia de SIGTASA Auditorías | El actor la envía | El primer nivel es Local y el segundo Corporativa |
-| CA-ACR-14-06 | RN-ACR-SA-06 | Un origen cuyas reglas de evaluación no están definidas | El actor intenta enviar | Se muestra "Revisión pendiente de definir" y la evidencia se conserva |
+| CA-ACR-14-07 | RN-ACR-SA-07, RN-ACR-SA-06 | Los cuatro orígenes del catálogo | Se consultan sus niveles de revisión | Cada origen tiene al menos un nivel y toda evidencia enviada queda Pendiente de revisión en su primer nivel |
 
 ### CU-ACR-15 · Revisar una evidencia
 

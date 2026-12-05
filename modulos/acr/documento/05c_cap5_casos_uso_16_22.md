@@ -13,7 +13,7 @@
   5. El sistema registra "Evidencia subsanada y reenviada" e informa "Nueva versión enviada a revisión <nivel>".
 - **Flujos alternativos:** FA-01 Ver detalle. El actor consulta las versiones y las observaciones antes de subsanar.
 - **Flujos de excepción:**
-  - FE-01 Sin archivo o sin niveles de revisión definidos. El sistema muestra "Selecciona un archivo y verifica la regla de revisión del origen." y no envía.
+  - FE-01 Sin archivo corregido. El sistema muestra "Selecciona un archivo y verifica la regla de revisión del origen." y no envía.
   - FE-02 Evidencia que no está Observada. El botón "Subsanar" no se muestra.
   - FE-03 Archivo corregido que supera el tamaño o tiene un formato no permitido. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB." o "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>.", no crea la versión y la evidencia sigue Observada.
 - **Postcondiciones:** la evidencia tiene una versión nueva Pendiente de revisión; las versiones anteriores permanecen consultables.

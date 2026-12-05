@@ -92,7 +92,7 @@ stateDiagram-v2
 |---|---|---|---|---|
 | Acción | Referencia | Sí | Usuario | HTML V14 |
 | Título (descripción de la evidencia) | Texto largo (máximo 1000 caracteres) | Sí | Usuario | HTML V14 |
-| Estado | Texto: En preparación, Pendiente de revisión, Observada, Aprobada, Presentada | Sí | Sistema | HTML V14 |
+| Estado | Texto: En preparación, Pendiente de revisión, Observada, Aprobada | Sí | Sistema | HTML V14 |
 | Nivel actual de revisión | Entero (posición del nivel) | No | Sistema | HTML V14 |
 
 **Identificadores:** clave primaria interna.
@@ -108,13 +108,12 @@ stateDiagram-v2
 | 1 | (ninguno) | En preparación | Evidencia guardada sin enviar | RN-ACR-SA-05 |
 | 1 | (ninguno) | Pendiente de revisión | Evidencia guardada y enviada | RN-ACR-SA-05 |
 | 2 | En preparación | Pendiente de revisión | Envío de la evidencia | RN-ACR-SA-06 |
-| 2 | En preparación | Presentada | Envío cuando el origen no tiene niveles de revisión | RN-ACR-SA-06 |
 | 3 | Pendiente de revisión | Pendiente de revisión | Aprobación de un nivel que no es el último | RN-ACR-SA-08 |
 | 3 | Pendiente de revisión | Aprobada | Aprobación del último nivel | RN-ACR-SA-08 |
 | 3 | Pendiente de revisión | Observada | Observación del evaluador | RN-ACR-SA-10 |
 | 4 | Observada | Pendiente de revisión | Subsanación con nueva versión | RN-ACR-SA-11 |
 
-Estados terminales: Aprobada y Presentada.
+Estado terminal: Aprobada.
 
 **Operaciones clave:** cargar, enviar, ver detalle, revisar, observar, subsanar.
 
@@ -218,11 +217,11 @@ Estados terminales: approved, rejected y cancelled.
 |---|---|---|---|---|
 | RN-ACR-SA-01 | El progreso de una acción se deriva de sus evidencias con esta prioridad: Plan por aprobar (el expediente no tiene plan aprobado); Evidencia observada (alguna evidencia Observada); Pendiente de envío (alguna En preparación); En revisión (alguna Pendiente de revisión); Completada (hay evidencias y todas Aprobadas); en otro caso, Pendiente de evidencia. | Cálculo | HTML V14 | Firme |
 | RN-ACR-SA-02 | Una acción se completa solo cuando tiene al menos una evidencia y todas sus evidencias están Aprobadas. El estado de la acción es En proceso hasta entonces y Finalizado al completarse. | Cálculo | HTML V14; EVENTSTORMING #08 | Firme |
-| RN-ACR-SA-03 | Las evidencias tienen cinco estados: En preparación, Pendiente de revisión, Observada, Aprobada y Presentada. | Política | HTML V14 | Firme |
+| RN-ACR-SA-03 | Las evidencias tienen cuatro estados: En preparación, Pendiente de revisión, Observada y Aprobada. | Política | HTML V14 | Firme |
 | RN-ACR-SA-04 | Carga, envía y subsana evidencias solo el Responsable de la acción asignado, cuando el expediente está En ejecución y la acción no está Completada. El Responsable del ACR puede cumplir este rol cuando se le asigna una acción. | Validación | HTML V14; BITÁCORA FL-02 | Firme |
 | RN-ACR-SA-05 | Para cargar una evidencia se requieren la acción, la descripción (máximo 1000 caracteres) y al menos un archivo ("Completa la descripción y selecciona al menos un archivo."). Cada archivo genera una evidencia; si se cargan varios, el título lleva el sufijo (n). La evidencia queda En preparación, o Pendiente de revisión si se elige guardar y enviar. | Validación | HTML V14 | Firme |
-| RN-ACR-SA-06 | Al enviar una evidencia En preparación se registra la fecha de envío y pasa a Pendiente de revisión en el primer nivel del origen. Si el origen no define niveles, la evidencia queda Presentada. | Política | HTML V14; EVENTSTORMING #06 | Firme |
-| RN-ACR-SA-07 | Niveles de revisión por origen: SIGTASA SSOMA, dos niveles (Local y Corporativa), tanto en eventos de Seguridad como de Medio Ambiente; SIGTASA Calidad, dos niveles (Local y Corporativa); SIGTASA Auditorías, dos niveles (Local y Corporativa); SHO, un nivel (Higiene Ocupacional). Cada nivel lo revisa el perfil Coordinador evaluador de ese nivel; en SHO es Coordinador evaluador · Higiene Ocupacional, que la persona que coordina SHO puede tener asignado junto al de Coordinador ACR (RN-ACR-31). | Política | HTML V14; BITÁCORA AUD-04, CAL-02; DEF. ANALISTA 04/12/2026 | Firme |
+| RN-ACR-SA-06 | Al enviar una evidencia En preparación se registra la fecha de envío y pasa a Pendiente de revisión en el primer nivel del origen. Todo origen activo tiene al menos un nivel de revisión (RN-ACR-SA-07), por lo que toda evidencia enviada pasa a revisión y una acción solo se completa con sus evidencias Aprobadas (RN-ACR-SA-02). | Política | HTML V14; EVENTSTORMING #06; DEF. ANALISTA 04/12/2026 | Firme |
+| RN-ACR-SA-07 | Niveles de revisión por origen: SIGTASA SSOMA, dos niveles (Local y Corporativa), tanto en eventos de Seguridad como de Medio Ambiente; SIGTASA Calidad, dos niveles (Local y Corporativa); SIGTASA Auditorías, dos niveles (Local y Corporativa); SHO, un nivel (Higiene Ocupacional). Todo origen activo tiene al menos un nivel de revisión. Cada nivel lo revisa el perfil Coordinador evaluador de ese nivel; en SHO es Coordinador evaluador · Higiene Ocupacional, que la persona que coordina SHO puede tener asignado junto al de Coordinador ACR (RN-ACR-31). | Política | HTML V14; BITÁCORA AUD-04, CAL-02; DEF. ANALISTA 04/12/2026 | Firme |
 | RN-ACR-SA-08 | Un evaluador aprueba la evidencia en su nivel. La aprobación pasa la evidencia al nivel siguiente; la aprobación del último nivel la deja Aprobada. Cuando todas las evidencias de la acción están Aprobadas, la acción queda Completada. | Política | HTML V14; EVENTSTORMING #07 | Firme |
 | RN-ACR-SA-09 | Revisa una evidencia solo el Coordinador evaluador del nivel actual, con el expediente En ejecución y la evidencia Pendiente de revisión, y nunca la evidencia de una acción cuyo responsable es el propio evaluador. | Validación | HTML V14 | Firme |
 | RN-ACR-SA-10 | Observar una evidencia exige un motivo de hasta 600 caracteres ("Escribe el motivo de la observación."). La evidencia queda Observada, vuelve al responsable de esa acción y no reinicia el análisis completo. El historial registra "Evidencia observada · <nivel>". | Validación | HTML V14; BITÁCORA FL-03 | Firme |

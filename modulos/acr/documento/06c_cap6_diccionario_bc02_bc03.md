@@ -51,7 +51,7 @@
 
 #### cat_estados_evidencia
 
-- **Propósito:** estados de la evidencia. Datos iniciales: 1 draft En preparación; 2 review Pendiente de revisión; 3 observed Observada; 4 approved Aprobada; 5 presented Presentada. [HTML V14]
+- **Propósito:** estados de la evidencia. Datos iniciales: 1 draft En preparación; 2 review Pendiente de revisión; 3 observed Observada; 4 approved Aprobada. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -227,6 +227,7 @@
 | nivel_revision_id | smallint | No | No | No | FK a `cat_niveles_revision` | Nivel |
 | orden | smallint | No | UK1 | No | Consecutivo desde 1 | Posición |
 
+- **Invariante:** todo origen activo tiene al menos un nivel; se valida en la aplicación porque cruza dos tablas (RN-ACR-SA-07).
 - **Datos iniciales:** SIGTASA SSOMA, 1 Local y 2 Corporativa; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.
 - **Restricciones:** `PK_config_origenes_niveles_revision (id)`; `UQ_config_origenes_niveles_revision_origen_id_orden`; `FK_config_origenes_niveles_revision_cat_origenes`; `FK_config_origenes_niveles_revision_cat_niveles_revision`; `CK_config_origenes_niveles_revision_orden (orden >= 1)`; `CK_config_origenes_niveles_revision_actualizacion`.
 - **Índices:** `IX_config_origenes_niveles_revision_nivel_revision_id (nivel_revision_id)`.

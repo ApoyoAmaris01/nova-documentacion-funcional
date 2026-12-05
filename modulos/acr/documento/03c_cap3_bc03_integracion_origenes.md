@@ -58,7 +58,7 @@ Valores iniciales: SIGTASA SSOMA, 1 Local y 2 Corporativa; SIGTASA Calidad, 1 Lo
 
 **Relaciones:** N:1 con Origen.
 
-**Invariantes:** el orden es consecutivo desde 1 dentro de cada origen (RN-ACR-SA-07).
+**Invariantes:** el orden es consecutivo desde 1 dentro de cada origen y todo origen activo tiene al menos un nivel de revisión (RN-ACR-SA-07).
 
 **Ciclo de vida:** catálogo.
 

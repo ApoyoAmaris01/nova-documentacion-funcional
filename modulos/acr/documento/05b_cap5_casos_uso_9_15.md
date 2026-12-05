@@ -140,12 +140,10 @@
   1. El actor pulsa "Enviar" en la fila de la evidencia.
   2. El sistema muestra el diálogo "Enviar evidencia": "Se registrará la entrega de «<título>». La primera revisión corresponde al nivel <nivel>.".
   3. El actor pulsa "Enviar evidencia".
-  4. El sistema registra la fecha de envío, pasa la evidencia a Pendiente de revisión en el primer nivel (o a Presentada si el origen no tiene niveles) y registra "Evidencia enviada".
+  4. El sistema registra la fecha de envío, pasa la evidencia a Pendiente de revisión en el primer nivel y registra "Evidencia enviada".
   5. El sistema informa "Evidencia enviada" y avisa al Coordinador evaluador del primer nivel.
-- **Flujos alternativos:** FA-01 Origen sin niveles de revisión. La evidencia queda Presentada y no se avisa a evaluadores.
 - **Flujos de excepción:**
-  - FE-01 Niveles de revisión no definidos para el origen. El sistema guarda la evidencia, muestra "Revisión pendiente de definir" con la indicación de confirmar las reglas de evaluación de ese origen y no envía.
-  - FE-02 Evidencia que no está En preparación. El botón "Enviar" no se muestra.
+  - FE-01 Evidencia que no está En preparación. El botón "Enviar" no se muestra.
 - **Postcondiciones:** la evidencia espera la revisión del primer nivel; la acción queda En revisión.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Nivel de revisión del origen, Evento del historial.
 

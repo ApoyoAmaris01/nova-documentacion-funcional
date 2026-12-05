@@ -51,7 +51,6 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | El archivo «<nombre>» supera el tamaño máximo de <P-04> MB. | Error | Cargar evidencia, Subsanar evidencia, Solicitar reprogramación y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
 | El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>. | Error | Ídem (literal adoptado) | RN-ACR-SA-28 |
 | Se pueden cargar hasta <P-05> archivos por vez. | Error | Cargar evidencia y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
-| Revisión pendiente de definir | Aviso | Enviar evidencia | RN-ACR-SA-06 |
 | Escribe el motivo de la observación. | Error | Observar evidencia | RN-ACR-SA-10 |
 | Selecciona un archivo y verifica la regla de revisión del origen. | Error | Subsanar evidencia | RN-ACR-SA-11 |
 | Indica una fecha posterior y el sustento. | Error | Solicitar reprogramación | RN-ACR-SA-13 |
