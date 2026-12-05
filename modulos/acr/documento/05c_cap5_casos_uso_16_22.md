@@ -76,7 +76,7 @@
   1. El actor abre la pestaña "Plan de acción".
   2. El sistema muestra cuatro tarjetas: Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con el corte del día en hora de Lima.
   3. El sistema muestra la tabla del plan con N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (con la fecha original si cambió), Estado acción, Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
-  4. El sistema muestra, bajo cada plazo, la fecha de cumplimiento, los días de retraso y la marca "Reprogramación solicitada" cuando corresponde.
+  4. El sistema muestra, bajo cada plazo, la fecha de cumplimiento, los días de retraso solo si son mayores que 0 y la marca "Reprogramación solicitada" cuando corresponde. La tarjeta Retraso acumulado muestra la suma de esos retrasos, el mayor retraso y el número de acciones con retraso (RN-ACR-SA-20).
   5. El actor pulsa "Ver evidencias" para abrir la pestaña Evidencias filtrada por la acción. El Responsable de acción ve todas las acciones del plan y los indicadores del plan completo, pero el botón "Ver evidencias" aparece solo en las filas de sus acciones (RN-ACR-28).
 - **Flujos alternativos:**
   - FA-01 Plan sin aprobar. El sistema no muestra tarjetas ni plazos; el progreso es "Plan por aprobar".

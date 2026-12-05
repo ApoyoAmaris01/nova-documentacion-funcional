@@ -390,6 +390,13 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-19-21 | RN-ACR-28 | El mismo plan | El Responsable de acción mira las filas | "Ver evidencias" y "Solicitar reprogramación" aparecen solo en las dos acciones suyas |
 | CA-ACR-19-22 | RN-ACR-28 | El mismo plan | El Responsable de acción abre la pestaña Evidencias | Ve solo las evidencias de sus dos acciones |
 | CA-ACR-19-23 | RN-ACR-28 | Un Responsable de acción sin acciones en un expediente con plan aprobado | Abre la bandeja | No ve ese expediente |
+| CA-ACR-19-24 | RN-ACR-SA-20 | Una acción completada el 18/12 con compromiso el 20/12 | Se consulta el plan | El retraso es 0, no se muestra "día(s) de retraso" y no suma al acumulado |
+| CA-ACR-19-25 | RN-ACR-SA-20 | Una acción completada el 20/12 con compromiso el 20/12 | Se consulta el plan | El retraso es 0 y no suma al acumulado |
+| CA-ACR-19-26 | RN-ACR-SA-20 | Una acción no completada con compromiso futuro o con compromiso hoy | Se consulta el plan | El retraso es 0, no se muestra y no suma al acumulado |
+| CA-ACR-19-27 | RN-ACR-SA-20 | Una acción no completada con compromiso 4 días antes del corte | Se consulta el plan | El retraso es 4 días y suma 4 al acumulado |
+| CA-ACR-19-28 | RN-ACR-SA-20 | Una acción completada sin fecha de cumplimiento | Se consulta el plan | El retraso queda sin calcular, no se muestra y no suma al acumulado |
+| CA-ACR-19-29 | RN-ACR-SA-20 | Un plan sin aprobar | Se consulta el plan | No se muestran retrasos ni tarjetas |
+| CA-ACR-19-30 | RN-ACR-SA-20 | Tres acciones con retrasos de 3, 4 y 0 días | Se consulta el plan | El retraso acumulado es 7 días, el mayor retraso es 4 días y hay 2 acciones con retraso |
 | CA-ACR-19-10 | RN-ACR-SA-20 | Una acción cumplida 3 días después del compromiso | Se consulta el plan | El retraso es 3 días y el retraso acumulado suma los retrasos de todas las acciones |
 | CA-ACR-19-11 | RN-ACR-SA-20 | Una acción reprogramada | Se consulta el plan | La fecha original se muestra bajo la vigente y el retraso se mide contra la vigente |
 | CA-ACR-19-12 | RN-ACR-IO-17 | Un corte a las 00:30 UTC del día siguiente (19:30 hora de Lima) | Se consulta el plan | El corte usa la fecha de Lima |
