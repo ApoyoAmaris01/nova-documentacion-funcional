@@ -12,6 +12,8 @@ Repositorio documental de los Documentos Funcionales Estructura de los módulos 
 | `modulos/_plantilla/` | Estructura para empezar un módulo nuevo |
 | `herramientas/` | Generador del Word con diagramas y verificador de consistencia |
 | `.kiro/steering/` | Reglas que Kiro carga siempre al trabajar en este repositorio |
+| `AGENTS.md` | Instrucciones únicas para cualquier asistente de IA (Codex, GitHub Copilot, Claude); incluye el estado del módulo ACR y cómo retomar |
+| `CLAUDE.md` y `.github/copilot-instructions.md` | Apuntan a `AGENTS.md` para Claude y GitHub Copilot |
 
 ## Directrices
 
