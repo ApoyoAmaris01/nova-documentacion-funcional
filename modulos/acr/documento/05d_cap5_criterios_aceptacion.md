@@ -424,6 +424,12 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-20-16 | RN-ACR-IO-14 | Un expediente cuyo hallazgo sigue abierto en el origen | Se completan todas las acciones y se aprueban sus evidencias | El expediente pasa a Cerrado sin esperar el cierre del hallazgo, del evento ni la conclusión de eficacia |
 | CA-ACR-20-17 | RN-ACR-IO-21, RN-ACR-IO-09 | Un expediente de Calidad con la última evidencia aprobada | Se cierra | Se pone a disposición el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias y el verificador y la fecha vigentes, sin declarar eficacia ni cerrar el hallazgo |
 | CA-ACR-20-18 | RN-ACR-IO-21 | Un expediente de Calidad cuya designación se modificó en ejecución | Se cierra | El retorno trae el verificador y la fecha modificados |
+| CA-ACR-20-19 | RNF-ACR-14 | Un origen conectado que falla en el primer intento del retorno y responde en el tercer reintento | Se cierra el expediente | El sistema reintenta con esperas de 1 y 2 minutos, registra el retorno y no muestra ningún mensaje a los usuarios |
+| CA-ACR-20-20 | RNF-ACR-14 | Un origen conectado que falla en todos los intentos | Se cierra el expediente | Tras el quinto reintento, con espera de 16 minutos, se envía la alerta a soporte, el retorno queda pendiente de reencolado y el expediente sigue Cerrado |
+| CA-ACR-20-21 | RNF-ACR-14 | Un origen que rechaza el retorno de forma permanente | Se cierra el expediente | No hay reintentos automáticos, se envía la alerta a soporte y el expediente sigue Cerrado |
+| CA-ACR-20-22 | RNF-ACR-26 | Un retorno pendiente de reencolado | Soporte lo reencola y el origen responde | Se registra el retorno y el expediente no cambia |
+| CA-ACR-20-23 | RNF-ACR-14, RNF-ACR-27 | Una falla del retorno al cerrarse el expediente | El evaluador que aprobó la última evidencia mira la pantalla | No ve un mensaje de error y el expediente aparece Cerrado |
+| CA-ACR-20-24 | RNF-ACR-14, RN-ACR-IO-21 | Una falla de la comunicación de la aprobación hacia Calidad | El coordinador aprueba el plan | La aprobación se mantiene, el expediente queda En ejecución, se aplica la política de reintentos y el coordinador no ve un mensaje de error |
 
 ### CU-ACR-21 · Consultar el historial e imprimir el formato
 

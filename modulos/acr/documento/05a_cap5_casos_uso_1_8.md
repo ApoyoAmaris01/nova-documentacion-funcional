@@ -11,7 +11,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 | Sesión y perfil | El usuario actúa con un perfil efectivo. En esta versión el perfil se elige con el selector "Simular perfil" y el nombre del perfil se muestra junto al nombre de la persona. | HTML V14; RN-ACR-29 |
 | Permisos | Cada operación valida perfil, origen y estado en el servidor. Si el perfil no puede ver un expediente, no se abre y el sistema vuelve a la bandeja. | RN-ACR-28; RT-05 |
 | Campo obligatorio vacío | El formulario no se guarda y el campo se marca como inválido. Los campos obligatorios muestran "(obligatorio)" en su etiqueta. | HTML V14 |
-| Error del servidor | "Error al procesar su solicitud. Intente nuevamente." Los datos ingresados se conservan. | DEF. ANALISTA 03/12/2026 |
+| Error del servidor | "Error al procesar su solicitud. Intente nuevamente." Los datos ingresados se conservan. Aplica a las operaciones que inicia un usuario; las fallas del retorno al origen y de la comunicación de la aprobación, cuyo actor es el sistema, no lo muestran (RNF-ACR-14). | DEF. ANALISTA 03/12/2026 |
 | Paginación | La bandeja muestra 5 u 8 casos por página, con botones Anterior, Siguiente y números de página. | HTML V14 |
 | Estado vacío | "Aún no hay casos" si el perfil no tiene casos; "No encontramos casos" si el filtro no devuelve resultados. | HTML V14 |
 | Confirmaciones | Las acciones que cambian el estado (enviar propuesta, enviar evidencia, retirar acción) piden confirmación con los botones Cancelar y el de la acción. | HTML V14 |

@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los puntos 8 a 25 de la revisión V0.1 están resueltos (D-21 a D-42). El siguiente y último es el punto 26 (reintentos del retorno y a quién se le muestra el error); después se hace la segunda revisión completa (V0.2) con un revisor independiente y se atienden los pendientes de prioridad alta (PA-01 a PA-03). Definiciones adoptadas del contrato de Calidad por confirmar: B-41 (entre ellas, el campo que hace de título del hallazgo). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). Sigue la segunda revisión completa con un revisor independiente (V0.2) y los pendientes de prioridad alta PA-01 a PA-03 (guía de adaptación por origen, contrato de integración cerrado y validación con los dueños de cada origen). Definiciones adoptadas por confirmar con los dueños: B-37 a B-42 (contratos de SIGTASA SSOMA y SIGTASA Calidad, plazos, límites de archivos). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
@@ -12,7 +12,7 @@ Los puntos 8 a 25 de la revisión V0.1 están resueltos (D-21 a D-42). El siguie
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
 | PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
-| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 25 están resueltos y queda 1 | Abierto |
+| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los 19 puntos (8 a 26) están resueltos | Resuelto 04/12/2026 |
 
 ## Puntos no bloqueantes de la revisión V0.1
 
@@ -38,7 +38,7 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | 23 | Origen sin niveles de revisión | ¿La evidencia queda Presentada o no se envía? ¿Cómo se completa la acción? | Resuelto 04/12/2026 (D-40) |
 | 24 | Plan de acción del Responsable de acción | ¿Ve todas las acciones del plan o solo las suyas? | Resuelto 04/12/2026 (D-41) |
 | 25 | Retraso de acciones cumplidas antes o no vencidas | ¿Qué retraso se muestra y cuánto aporta al acumulado? | Resuelto 04/12/2026 (D-42) |
-| 26 | Falla del retorno al origen | ¿Hay reintentos automáticos antes del manual? ¿A quién se muestra el error? | Abierto |
+| 26 | Falla del retorno al origen | ¿Hay reintentos automáticos antes del manual? ¿A quién se muestra el error? | Resuelto 04/12/2026 (D-43) |
 
 ## Prioridad media · Profundidad al nivel de Vales
 

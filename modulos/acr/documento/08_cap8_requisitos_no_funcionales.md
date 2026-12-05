@@ -31,7 +31,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 |---|---|---|---|
 | RNF-ACR-12 | La recepción de un caso responde al origen en el tiempo de referencia | Percentil 95 en menos de P-08 segundos | P-08 |
 | RNF-ACR-13 | La recepción es idempotente: el reenvío de la misma pareja origen y referencia no crea otro expediente aunque ambos lleguen a la vez | Se prueba con dos solicitudes simultáneas | Ninguno |
-| RNF-ACR-14 | El retorno al origen aplica reintentos con espera creciente y tope ante fallos transitorios, y alerta y permite el reencolado manual por soporte ante fallos permanentes | Se prueba con un destino que falla y otro que se recupera | P-13, P-14, P-15 |
+| RNF-ACR-14 | El retorno al origen y la comunicación de la aprobación a SIGTASA Calidad aplican reintentos automáticos con espera creciente y tope ante fallos transitorios, y alerta y reencolado manual por soporte ante fallos permanentes o reintentos agotados; el expediente no cambia de estado y ningún usuario ve un mensaje de error | Se prueba con un destino que falla y otro que se recupera | P-13, P-14, P-15 |
 | RNF-ACR-15 | El contrato común de derivación y el de retorno son versionados; un cambio incompatible exige una versión nueva | Se prueba con un contrato de la versión anterior | Ninguno |
 
 ## 8.2 Transversales
@@ -61,7 +61,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | RNF-ACR-24 | El módulo está disponible en el horario laboral de la operación con la disponibilidad de referencia | Medición mensual | P-09 |
 | RNF-ACR-25 | Soporte puede ajustar el plazo de elaboración y los niveles de revisión de cada origen sin publicar una versión nueva | Se prueba el cambio de un parámetro y su efecto solo en los expedientes nuevos | Ninguno |
 | RNF-ACR-26 | El soporte puede reencolar un retorno al origen que falló | Se prueba el reencolado | Ninguno |
-| RNF-ACR-27 | Los errores del servidor muestran "Error al procesar su solicitud. Intente nuevamente." y conservan los datos ingresados | Se prueba con un fallo simulado | Ninguno |
+| RNF-ACR-27 | Los errores del servidor en operaciones iniciadas por un usuario muestran "Error al procesar su solicitud. Intente nuevamente." y conservan los datos ingresados | Se prueba con un fallo simulado | Ninguno |
 
 ### Usabilidad, accesibilidad y compatibilidad
 

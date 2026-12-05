@@ -109,7 +109,9 @@
   - FA-02 SIGTASA Auditorías. El aviso indica que Auditorías habilita en la SAC la designación del verificador, la fecha y el envío de la evaluación, que la conclusión es única por PAC y que el cierre del ACR no declara eficaz el hallazgo.
   - FA-03 SIGTASA SSOMA. El resultado queda vinculado al evento de incidente o accidente; el cierre del evento lo hace SIGTASA SSOMA.
   - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias, y el verificador y la fecha de eficacia vigentes. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación.
-- **Flujos de excepción:** FE-01 Falla del retorno. El sistema responde con el error estándar, conserva el expediente Cerrado y deja el retorno para reintento manual de soporte.
+- **Flujos de excepción:**
+  - FE-01 Falla transitoria del retorno. El sistema conserva el expediente Cerrado y reintenta automáticamente hasta 5 veces, con esperas de 1, 2, 4, 8 y 16 minutos (P-13, P-14); si un reintento funciona, registra el retorno y su historial. No muestra ningún mensaje a los usuarios, porque el actor es el sistema.
+  - FE-02 Falla permanente o reintentos agotados. El sistema envía la alerta a soporte (P-15), conserva el expediente Cerrado y deja el retorno pendiente de reencolado manual por soporte (RNF-ACR-26). Ningún perfil del módulo ve un mensaje de error.
 - **Postcondiciones:** el expediente está Cerrado y no admite cambios; el origen tiene el resultado disponible para continuar con su verificación de eficacia.
 - **Entidades involucradas:** Expediente ACR, Acción, Retorno al origen, Evento del historial.
 
