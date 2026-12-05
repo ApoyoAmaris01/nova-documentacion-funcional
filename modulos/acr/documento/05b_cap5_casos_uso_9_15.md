@@ -79,19 +79,23 @@
 
 #### CU-ACR-12 · Consultar Mis pendientes y las notificaciones
 
-- **Actor:** Responsable de acción, Coordinador evaluador, Coordinador ACR de origen, Responsable del ACR.
+- **Actor:** Responsable de acción, Responsable del ACR y Coordinador evaluador (pantalla Mis pendientes o Evidencias por revisar); todos los perfiles, incluido el Coordinador ACR de origen y el global (notificaciones).
 - **Dominio:** BC02 (Mis pendientes) y BC01 (notificaciones).
 - **Pantallas:** P02 Mis pendientes o Evidencias por revisar, M13 Notificaciones pendientes.
 - **Reglas:** RN-ACR-SA-23, RN-ACR-30.
-- **Precondiciones:** el usuario tiene un perfil efectivo.
+- **Precondiciones:** el usuario tiene un perfil efectivo. La pantalla Mis pendientes existe solo para quien tiene acciones asignadas o un nivel de revisión; el Coordinador ACR de origen y el global no la tienen y atienden sus pendientes en la bandeja (RN-ACR-32).
 - **Flujo principal:**
-  1. El actor abre "Mis pendientes" en el menú (para el Coordinador evaluador la pantalla se llama "Evidencias por revisar").
+  1. El actor abre "Mis pendientes" en el menú (para el Coordinador evaluador la pantalla se llama "Evidencias por revisar"). El menú no ofrece esa entrada a un usuario que solo tiene el perfil de Coordinador ACR.
   2. El sistema muestra tres contadores informativos que no filtran: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
   3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
   4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
   5. El actor pulsa el botón de la fila: "Cargar evidencia", "Subsanar evidencia", "Ver seguimiento" o "Revisar evidencia", según el progreso.
   6. El actor pulsa el indicador de notificaciones de la barra superior; el sistema muestra el diálogo "Notificaciones pendientes" con las tareas y avisos del perfil y el botón "Abrir" de cada uno.
-- **Flujos alternativos:** FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17. FA-02 "Ver ACR" abre el expediente.
+- **Flujos alternativos:**
+  - FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17.
+  - FA-02 "Ver ACR" abre el expediente.
+  - FA-03 Solo notificaciones. Un usuario con solo el perfil de Coordinador ACR realiza únicamente el paso 6: abre las notificaciones desde la barra superior y sus tareas pendientes de expedientes están en la bandeja.
+  - FA-04 Varios perfiles. Un usuario con el perfil de Coordinador ACR y también el de Coordinador evaluador o el de Responsable de acción ve la pantalla por ese segundo perfil (RN-ACR-31).
 - **Flujos de excepción:**
   - FE-01 Sin resultados. El sistema muestra "Sin resultados para esta vista" con la sugerencia de consultar los demás orígenes o cambiar el filtro.
   - FE-02 Sin avisos. El sistema muestra "Este perfil no tiene avisos pendientes.".

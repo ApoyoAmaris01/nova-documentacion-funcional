@@ -259,6 +259,10 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-12-04 | RN-ACR-30 | Un Coordinador ACR con un caso por asignar | Abre las notificaciones | Aparece "Nuevo ACR por asignar" con el botón Abrir |
 | CA-ACR-12-05 | RN-ACR-30 | Un Responsable de acción con una evidencia observada | Abre las notificaciones | Aparece "Evidencia observada" |
 | CA-ACR-12-06 | RN-ACR-30 | Un perfil sin tareas | Abre las notificaciones | Se muestra "Este perfil no tiene avisos pendientes." |
+| CA-ACR-12-08 | RN-ACR-SA-23, RN-ACR-32 | Un usuario con solo el perfil de Coordinador ACR de Calidad | Abre el menú | No ve la entrada Mis pendientes y sus expedientes pendientes están en la bandeja |
+| CA-ACR-12-09 | RN-ACR-SA-23, RN-ACR-31 | Un usuario con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local | Abre el menú | Ve la entrada Evidencias por revisar por su perfil de evaluador |
+| CA-ACR-12-10 | RN-ACR-30 | El Coordinador ACR global | Abre las notificaciones | Se muestran sus avisos, o "Este perfil no tiene avisos pendientes." si no tiene |
+| CA-ACR-12-11 | RN-ACR-SA-23 | Un Responsable del ACR con acciones asignadas | Abre el menú | Ve la entrada Mis pendientes con sus acciones |
 
 ### CU-ACR-13 · Cargar una evidencia
 
