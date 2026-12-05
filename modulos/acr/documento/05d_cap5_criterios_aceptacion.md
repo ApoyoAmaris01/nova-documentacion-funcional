@@ -386,6 +386,10 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-19-17 | RN-ACR-SA-19 | Un plan cuyas acciones tienen todas compromiso futuro | Se consulta el plan | La adherencia muestra "No aplica" y no 0 % ni 100 % |
 | CA-ACR-19-18 | RN-ACR-SA-17 | Una acción con una evidencia observada o pendiente de aprobación | Se consulta el plan | La acción no está Completada para el avance ni para la adherencia |
 | CA-ACR-19-19 | RN-ACR-SA-17 | Una acción con solicitud de reprogramación pendiente | Se consulta el plan | La fecha compromiso vigente no cambia y la adherencia usa esa fecha |
+| CA-ACR-19-20 | RN-ACR-28 | Un plan de cuatro acciones, dos asignadas al actor y dos a otra persona | El Responsable de acción abre Plan de acción | Ve las cuatro acciones con sus responsables y fechas y los indicadores del plan completo |
+| CA-ACR-19-21 | RN-ACR-28 | El mismo plan | El Responsable de acción mira las filas | "Ver evidencias" y "Solicitar reprogramación" aparecen solo en las dos acciones suyas |
+| CA-ACR-19-22 | RN-ACR-28 | El mismo plan | El Responsable de acción abre la pestaña Evidencias | Ve solo las evidencias de sus dos acciones |
+| CA-ACR-19-23 | RN-ACR-28 | Un Responsable de acción sin acciones en un expediente con plan aprobado | Abre la bandeja | No ve ese expediente |
 | CA-ACR-19-10 | RN-ACR-SA-20 | Una acción cumplida 3 días después del compromiso | Se consulta el plan | El retraso es 3 días y el retraso acumulado suma los retrasos de todas las acciones |
 | CA-ACR-19-11 | RN-ACR-SA-20 | Una acción reprogramada | Se consulta el plan | La fecha original se muestra bajo la vigente y el retraso se mide contra la vigente |
 | CA-ACR-19-12 | RN-ACR-IO-17 | Un corte a las 00:30 UTC del día siguiente (19:30 hora de Lima) | Se consulta el plan | El corte usa la fecha de Lima |

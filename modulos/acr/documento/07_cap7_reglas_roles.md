@@ -195,12 +195,12 @@ El Coordinador ACR global y los coordinadores de otros orígenes no designan en 
 |---|---|---|---|---|---|
 | Datos comunes del expediente | Sí (su origen) | Sí | Sí (asignados) | Sí (con plan aprobado) | Sí (con plan aprobado, su nivel) |
 | Formato ACR completo | Sí | Sí | Sí | Sí, en solo lectura | Sí, en solo lectura |
-| Plan de acción | Sí | Sí | Sí | Sí | Sí |
+| Plan de acción | Sí | Sí | Sí | Sí, todas las acciones del plan y sus indicadores, en solo lectura salvo sus propias acciones | Sí |
 | Evidencias y sus versiones | Sí | Sí | Sí | Solo de sus acciones | Sí, las de su nivel |
 | Historial | Sí | Sí | Sí | Sí | Sí |
 | Indicadores de avance y adherencia | Sí | Sí | Sí | Sí | Sí |
 
-El Responsable de acción no ve las evidencias de acciones de otras personas: el sistema filtra las acciones y las evidencias a las asignadas. [HTML V14]
+El Responsable de acción ve todas las acciones del plan, con sus responsables y fechas, y los cuatro indicadores del plan completo, pero solo opera las acciones que tiene asignadas: "Ver evidencias" y "Solicitar reprogramación" aparecen solo en esas filas. No ve las evidencias de acciones de otras personas: el sistema filtra las evidencias de la pestaña Evidencias y las acciones de Mis pendientes a las asignadas. [HTML V14] [DEF. ANALISTA 04/12/2026]
 
 ### 7.2.3 Auditoría y convención de claves
 

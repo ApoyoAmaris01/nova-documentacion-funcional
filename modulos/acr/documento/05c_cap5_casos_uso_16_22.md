@@ -77,9 +77,10 @@
   2. El sistema muestra cuatro tarjetas: Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con el corte del día en hora de Lima.
   3. El sistema muestra la tabla del plan con N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (con la fecha original si cambió), Estado acción, Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
   4. El sistema muestra, bajo cada plazo, la fecha de cumplimiento, los días de retraso y la marca "Reprogramación solicitada" cuando corresponde.
-  5. El actor pulsa "Ver evidencias" para abrir la pestaña Evidencias filtrada por la acción.
+  5. El actor pulsa "Ver evidencias" para abrir la pestaña Evidencias filtrada por la acción. El Responsable de acción ve todas las acciones del plan y los indicadores del plan completo, pero el botón "Ver evidencias" aparece solo en las filas de sus acciones (RN-ACR-28).
 - **Flujos alternativos:**
   - FA-01 Plan sin aprobar. El sistema no muestra tarjetas ni plazos; el progreso es "Plan por aprobar".
+  - FA-03 Responsable de acción. El sistema muestra todas las acciones del plan en solo lectura y las opciones de operación solo en las filas de las acciones que tiene asignadas.
   - FA-02 Retorno al origen simulado. En SIGTASA Auditorías se muestra "Retorno a SIGTASA Auditorías · Simulación"; en SIGTASA Calidad, "Retorno a SIGTASA Calidad · Simulación"; en SHO, "Controles vinculados en Registro de Controles de SHO · integración simulada".
 - **Flujos de excepción:**
   - FE-01 Responsable de acción sin acciones en el expediente. El sistema no le muestra el expediente.

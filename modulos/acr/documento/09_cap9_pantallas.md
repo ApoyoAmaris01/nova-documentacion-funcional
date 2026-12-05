@@ -119,7 +119,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 - **Objetivo:** registrar el plan y dar seguimiento a sus acciones.
 - **Tarjetas de seguimiento:** Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con la nota del corte y las definiciones.
 - **Tabla del plan:** N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (y Original si cambió), Estado acción (y progreso), Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
-- **Acciones por fila:** Editar acción, Retirar (solo el responsable del ACR antes de aprobar), Solicitar reprogramación (responsable de la acción), Evaluar reprogramación (coordinador), Ver evidencias.
+- **Acciones por fila:** Editar acción, Retirar (solo el responsable del ACR antes de aprobar), Solicitar reprogramación (responsable de la acción), Evaluar reprogramación (coordinador), Ver evidencias. El Responsable de acción ve todas las filas del plan en solo lectura y los botones Ver evidencias y Solicitar reprogramación solo en sus propias acciones.
 - **Botón de panel:** Agregar acción.
 - **Avisos por origen:** Retorno a SIGTASA Auditorías · Simulación; Retorno a SIGTASA Calidad · Simulación; Controles vinculados en Registro de Controles de SHO · integración simulada.
 - **Panel Programación de verificación de eficacia (solo SIGTASA Calidad):** Verificador de eficacia, Fecha de eficacia, Último compromiso del plan, Estado y la acción Modificar designación, que solo ve el Coordinador ACR de Calidad con el expediente En ejecución; en otros estados o perfiles el panel muestra solo la información.
