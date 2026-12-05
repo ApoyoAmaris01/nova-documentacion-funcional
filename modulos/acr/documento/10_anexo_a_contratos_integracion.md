@@ -103,6 +103,8 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | tipo_retorno | Texto | Sí | PAC completado, Plan aprobado con verificador, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento |
 | acciones | Lista | Sí | Acciones con su estado Completada y su fecha de cumplimiento |
 | verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación vigente al cierre |
+| evidencias | Lista | Solo SIGTASA Calidad | Evidencias de las acciones con su versión, estado y nivel |
+| resultados | Objeto | Solo SIGTASA Calidad | Avance, adherencia, fecha de cierre y resultados de las evaluaciones local y corporativa |
 | controles | Lista de identificadores `CTRL-<código ACR>-<n>` | Solo SHO | Controles vinculados |
 
 ### A.4.1 Comunicación de la aprobación del plan (SIGTASA Calidad)

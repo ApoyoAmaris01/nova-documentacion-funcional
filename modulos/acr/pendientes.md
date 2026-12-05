@@ -3,7 +3,40 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). Sigue la segunda revisión completa con un revisor independiente (V0.2) y los pendientes de prioridad alta PA-01 a PA-03 (guía de adaptación por origen, contrato de integración cerrado y validación con los dueños de cada origen). Definiciones adoptadas por confirmar con los dueños: B-37 a B-42 (contratos de SIGTASA SSOMA y SIGTASA Calidad, plazos, límites de archivos). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). La segunda revisión completa (V0.2) se hizo con tres revisores independientes y dejó 28 puntos en `revisiones/revision-directriz-v0.2.md`: 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 que eran errores de redacción (D-44, B-43) y quedan 25 por decidir con el analista: primero los 4 bloqueantes, uno a uno, y después los no bloqueantes agrupados por tema. Después se atienden PA-01 a PA-03. Definiciones adoptadas por confirmar con los dueños: B-37 a B-43. Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+
+## Puntos de la revisión V0.2
+Detalle con citas en `revisiones/revision-directriz-v0.2.md`; la numeración es la de esa revisión.
+| N.º | Tema | Bloqueante | Estado |
+|---|---|---|---|
+| 1 | Cómo identifica el contrato al responsable y qué pasa si no está en el directorio | Sí | Abierto |
+| 2 | Quién aprueba cuando hay varios Coordinadores ACR y a quién se avisa al enviar | Sí | Abierto |
+| 3 | Dónde y cómo se obtienen los cuatro indicadores por origen y su período | Sí | Abierto |
+| 4 | SIGTASA SSOMA: consulta y retorno directos o por Auditorías, y el caso de Medio Ambiente | Sí | Abierto |
+| 5 | Clasificación fuera de la lista en Auditorías o Calidad | No | Abierto |
+| 6 | Fechas de asignación cuando el responsable llega del origen | No | Abierto |
+| 7 | Calidad comunica responsable con el expediente Pendiente de asignación | No | Abierto |
+| 8 | Origen inexistente o inactivo y longitudes excedidas en el contrato | No | Abierto |
+| 9 | Orden de la bandeja y del archivo exportado | No | Abierto |
+| 10 | Campos que recorre Buscar ACR | No | Abierto |
+| 11 | Autoasignación del Coordinador ACR | No | Abierto |
+| 12 | Hechos del historial al guardar el análisis y al retirar una acción | No | Abierto |
+| 13 | Texto que genera el botón Generar descripción desde 5W + 1H | No | Abierto |
+| 14 | Eliminar o desconectar un porqué y los porqués que explica | No | Abierto |
+| 15 | Qué retira al desactivar la validación de una causa | No | Abierto |
+| 16 | Condiciones de la fecha compromiso de una acción | No | Abierto |
+| 17 | Campo Estado del panel de eficacia | No | Abierto |
+| 18 | Fecha de inicio del análisis como requisito de envío | No | Corregido (D-44, B-43) |
+| 19 | Qué cuentan los contadores de Mis pendientes | No | Abierto |
+| 20 | Destino del botón Abrir de cada aviso | No | Abierto |
+| 21 | Límite por fecha de eficacia en Auditorías | No | Abierto |
+| 22 | Botón Evaluar reprogramación cuando el solicitante es el coordinador | No | Abierto |
+| 23 | Fallos transitorios y permanentes del retorno | No | Abierto |
+| 24 | Canal y contenido de la alerta a soporte | No | Abierto |
+| 25 | Esperas del escenario de reintentos | No | Corregido (D-44) |
+| 26 | Contenido del retorno de cierre a Calidad | No | Corregido (D-44, B-43) |
+| 27 | Datos de la consulta por origen | No | Abierto |
+| 28 | Versión de los contratos | No | Abierto |
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
@@ -55,6 +88,6 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | ID | Tema | Estado |
 |---|---|---|
 | PB-01 | Contrastar las fuentes que faltan: transcripciones de reuniones, presentación de alcance, documento funcional y DBML de Calidad | Abierto |
-| PB-02 | Nueva revisión con la directriz sobre la V0.2 y verificación de consistencia | Abierto |
+| PB-02 | Nueva revisión con la directriz sobre la V0.2 y verificación de consistencia | Hecha el 04/12/2026: 28 puntos en `revisiones/revision-directriz-v0.2.md`; falta cerrarlos y repetirla |
 | PB-03 | Formato final: estilos NOVA en el Word, PDF, estados con nombre visible en los diagramas | Abierto |
 | PB-04 | Ronda de aprobaciones (Owner, Líder Técnica, Arquitecto, Jefe de Aplicaciones) y certificación del modelo por el administrador de base de datos | Abierto |

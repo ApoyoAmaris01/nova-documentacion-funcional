@@ -35,7 +35,7 @@
 - **Flujo principal:**
   1. El actor pulsa "Enviar propuesta" (o "Reenviar propuesta" si fue devuelta).
   2. El sistema comprueba que no haya cambios sin guardar en el mapa, las causas, el análisis ni los complementos.
-  3. El sistema comprueba la completitud: 5W + 1H y descripción guardados, mapa completo, al menos una causa no descartada, al menos una acción por cada causa no descartada con responsable y fecha y, en SHO, tipo de control e inicio.
+  3. El sistema comprueba la completitud: 5W + 1H y descripción guardados, fecha de inicio del análisis registrada, mapa completo, al menos una causa no descartada, al menos una acción por cada causa no descartada con responsable y fecha y, en SHO, tipo de control e inicio.
   4. El sistema muestra el diálogo "Enviar propuesta": "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." El actor pulsa "Enviar propuesta".
   5. El sistema registra la fecha de envío, fija la fecha del primer envío si es el primero, pasa el expediente a Pendiente de aprobación y registra el historial "Propuesta enviada".
   6. El sistema avisa al Coordinador ACR del origen.
