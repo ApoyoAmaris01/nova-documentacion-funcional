@@ -181,7 +181,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Responsable del ACR.
 - **Dominio:** BC01.
 - **Pantallas:** P03 Detalle del ACR (tarjeta de causa en el mapa y panel Complementos metodológicos).
-- **Reglas:** RN-ACR-12, RN-ACR-13.
+- **Reglas:** RN-ACR-12, RN-ACR-13, RN-ACR-SA-28.
 - **Precondiciones:** el actor puede editar el análisis y existe al menos una causa raíz.
 - **Flujo principal:**
   1. En la tarjeta de una causa raíz el actor marca "Validar causa raíz".
@@ -196,6 +196,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Flujos de excepción:**
   - FE-01 Causa Verificada o Descartada sin sustento, referencia ni documento. El sistema muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." y no guarda.
   - FE-02 Descartar una causa con acciones. El sistema muestra "Reasigna las acciones vinculadas antes de descartar una causa." y no cambia el estado.
+  - FE-03 Documento de validación o de documentación complementaria que supera el tamaño, tiene un formato no permitido o excede el máximo por carga. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB.", "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." o "Se pueden cargar hasta <P-05> archivos por vez." y no guarda el análisis hasta que el actor quite el archivo.
 - **Postcondiciones:** la validación y la documentación quedan guardadas; no se evalúa la eficacia.
 - **Entidades involucradas:** Causa raíz, Documento complementario, Análisis del problema.
 

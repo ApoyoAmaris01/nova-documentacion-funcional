@@ -109,7 +109,7 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P05 Evidencias, M02 Cargar evidencia.
-- **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26.
+- **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26, RN-ACR-SA-28.
 - **Precondiciones:** el expediente está En ejecución y el actor tiene una acción asignada no completada.
 - **Flujo principal:**
   1. El actor abre la pestaña Evidencias y pulsa "Cargar evidencia" o, en Mis pendientes, pulsa "Cargar evidencia" en la fila de una acción en Pendiente de evidencia, que abre el diálogo con envío directo.
@@ -123,6 +123,9 @@
   - FE-01 Descripción vacía o sin archivo. El sistema muestra "Completa la descripción y selecciona al menos un archivo." y no guarda.
   - FE-02 Acción completada o expediente no En ejecución. El botón "Cargar evidencia" no se muestra y el servidor rechaza la operación.
   - FE-03 Plan sin aprobar. La pestaña muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias.".
+  - FE-04 Archivo que supera el tamaño máximo. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB.", no crea ninguna evidencia y conserva el diálogo con lo ingresado.
+  - FE-05 Archivo con un formato no permitido. El sistema muestra "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." y rechaza toda la carga.
+  - FE-06 Más archivos que el máximo por carga. El sistema muestra "Se pueden cargar hasta <P-05> archivos por vez." y rechaza toda la carga.
 - **Postcondiciones:** la acción pasa a Pendiente de envío (o En revisión si se envió); el historial queda registrado.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Acción, Evento del historial.
 

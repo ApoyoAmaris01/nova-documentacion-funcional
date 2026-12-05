@@ -72,6 +72,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-SA-25 | La acción completada se informa al expediente | Acción, Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
 | RN-ACR-SA-26 | Fecha de inicio de la acción, obligatoria solo en SHO y completada con la primera carga de evidencia | Acción | Media | CU-ACR-08, CU-ACR-13 |
 | RN-ACR-SA-27 | Cuatro indicadores informativos calculados por vista y exportación, sin metas | Expediente ACR, Acción | Media | CU-ACR-03 |
+| RN-ACR-SA-28 | Límites de tamaño, formato y cantidad de los archivos que se cargan, con rechazo completo | Evidencia, Versión de evidencia, Reprogramación, Documento complementario | Media | CU-ACR-07, CU-ACR-13, CU-ACR-16, CU-ACR-17 |
 
 ### Dominio BC03 · Integración con orígenes
 

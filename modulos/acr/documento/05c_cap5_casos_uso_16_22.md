@@ -3,7 +3,7 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P05 Evidencias, P02 Mis pendientes, M05 Subsanar evidencia, M06 Detalle de evidencia.
-- **Reglas:** RN-ACR-SA-04, RN-ACR-SA-11, RN-ACR-SA-12.
+- **Reglas:** RN-ACR-SA-04, RN-ACR-SA-11, RN-ACR-SA-12, RN-ACR-SA-28.
 - **Precondiciones:** la evidencia está Observada, la acción es del actor y el expediente está En ejecución.
 - **Flujo principal:**
   1. El actor pulsa "Subsanar" (o "Subsanar evidencia" en Mis pendientes).
@@ -15,6 +15,7 @@
 - **Flujos de excepción:**
   - FE-01 Sin archivo o sin niveles de revisión definidos. El sistema muestra "Selecciona un archivo y verifica la regla de revisión del origen." y no envía.
   - FE-02 Evidencia que no está Observada. El botón "Subsanar" no se muestra.
+  - FE-03 Archivo corregido que supera el tamaño o tiene un formato no permitido. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB." o "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>.", no crea la versión y la evidencia sigue Observada.
 - **Postcondiciones:** la evidencia tiene una versión nueva Pendiente de revisión; las versiones anteriores permanecen consultables.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Decisión sobre la evidencia, Evento del historial.
 
@@ -23,7 +24,7 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P04 Plan de acción, P02 Mis pendientes, M10 Solicitar reprogramación.
-- **Reglas:** RN-ACR-SA-13.
+- **Reglas:** RN-ACR-SA-13, RN-ACR-SA-28.
 - **Precondiciones:** el expediente está En ejecución y la acción del actor no está Completada.
 - **Flujo principal:**
   1. El actor pulsa "Solicitar reprogramación" en la fila de la acción.
@@ -35,6 +36,7 @@
 - **Flujos de excepción:**
   - FE-01 Fecha no posterior o sustento vacío. El sistema muestra "Indica una fecha posterior y el sustento." y no registra.
   - FE-02 Acción completada o expediente no En ejecución. El botón no se muestra.
+  - FE-03 Archivo de sustento que supera el tamaño o tiene un formato no permitido. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB." o "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." y no registra la solicitud.
 - **Postcondiciones:** la acción tiene una solicitud pendiente y la fecha vigente no cambia.
 - **Entidades involucradas:** Reprogramación, Acción, Evento del historial.
 

@@ -177,6 +177,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-07-12 | RN-ACR-09 | Un porqué P que explica una causa X Descartada y otra causa Y no descartada | El actor guarda | P no es causa raíz; Y sigue siéndolo |
 | CA-ACR-07-13 | RN-ACR-10, RN-ACR-12 | Un porqué P que es causa raíz con una acción porque X está Descartada | El actor devuelve X a Por verificar | Se muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." y X sigue Descartada |
 | CA-ACR-07-14 | RN-ACR-17 | Todas las causas Descartadas y ninguna otra causa raíz | El responsable intenta enviar la propuesta | Se muestra "Completar la propuesta" con el detalle |
+| CA-ACR-07-15 | RN-ACR-SA-28 | Un documento de validación de 26 MB | El actor guarda el análisis | Se muestra el mensaje de tamaño y no se guarda el análisis hasta que quite el archivo |
 
 ### CU-ACR-08 · Registrar el plan de acción
 
@@ -291,6 +292,12 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-13-03 | RN-ACR-SA-05 | Una descripción vacía | El actor guarda | Se muestra "Completa la descripción y selecciona al menos un archivo." |
 | CA-ACR-13-04 | RN-ACR-SA-05 | Un diálogo de guardar y enviar abierto desde Mis pendientes | El actor guarda | La evidencia queda Pendiente de revisión |
 | CA-ACR-13-13 | RN-ACR-SA-05 | El botón "Cargar evidencia" de la pestaña Evidencias | El actor lo pulsa y guarda | El diálogo tiene "Guardar evidencia" y la evidencia queda En preparación |
+| CA-ACR-13-14 | RN-ACR-SA-28 | Un archivo de 26 MB | El actor guarda la carga | Se muestra "El archivo «<nombre>» supera el tamaño máximo de 25 MB." y no se crea ninguna evidencia |
+| CA-ACR-13-15 | RN-ACR-SA-28 | Un archivo ZIP | El actor guarda la carga | Se muestra "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: PDF, DOCX, XLSX, JPG, PNG." y no se crea ninguna evidencia |
+| CA-ACR-13-16 | RN-ACR-SA-28 | Once archivos válidos | El actor guarda la carga | Se muestra "Se pueden cargar hasta 10 archivos por vez." y no se crea ninguna evidencia |
+| CA-ACR-13-17 | RN-ACR-SA-28 | Tres archivos válidos y uno que supera el tamaño | El actor guarda la carga | No se crea ninguna evidencia, el diálogo sigue abierto con la descripción y la selección, y el actor puede quitar el archivo inválido y guardar |
+| CA-ACR-13-18 | RN-ACR-SA-28 | Diez archivos de exactamente 25 MB en formato PDF | El actor guarda la carga | Se crean diez evidencias con el sufijo (1) a (10) |
+| CA-ACR-13-19 | RN-ACR-SA-28, RN-ACR-SA-05 | Una descripción vacía y un archivo que supera el tamaño | El actor guarda la carga | Se muestra primero "Completa la descripción y selecciona al menos un archivo." |
 | CA-ACR-13-05 | RN-ACR-SA-04 | Un expediente cuyo plan no está aprobado | El actor abre Evidencias | Se muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." |
 | CA-ACR-13-06 | RN-ACR-SA-04 | Una acción asignada a otra persona | El actor intenta cargar | No puede: el servidor rechaza |
 | CA-ACR-13-07 | RN-ACR-SA-04 | Una acción Completada | El actor busca el botón | No hay botón Cargar evidencia |
@@ -335,6 +342,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-16-02 | RN-ACR-SA-11 | Una subsanación sin archivo | El responsable intenta enviar | Se muestra "Selecciona un archivo y verifica la regla de revisión del origen." |
 | CA-ACR-16-03 | RN-ACR-SA-12 | Una evidencia con la versión 1 observada | Se consulta el detalle | La versión 1 y sus decisiones siguen visibles junto a la versión 2 |
 | CA-ACR-16-04 | RN-ACR-SA-04 | Una evidencia observada de otra persona | El actor busca el botón | No hay botón Subsanar |
+| CA-ACR-16-05 | RN-ACR-SA-28 | Una evidencia Observada y un archivo corregido de 26 MB | El actor envía la nueva versión | Se muestra el mensaje de tamaño, no se crea la versión y la evidencia sigue Observada |
 
 ### CU-ACR-17 · Solicitar la reprogramación
 
@@ -344,6 +352,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-17-02 | RN-ACR-SA-13 | Una fecha propuesta igual o anterior a la vigente | El responsable envía | Se muestra "Indica una fecha posterior y el sustento." |
 | CA-ACR-17-03 | RN-ACR-SA-13 | Una solicitud pendiente | El responsable pulsa de nuevo "Solicitar reprogramación" | Se muestra "Solicitud en revisión" con el motivo |
 | CA-ACR-17-04 | RN-ACR-SA-13 | Una acción Completada | El actor busca el botón | No hay botón Solicitar reprogramación |
+| CA-ACR-17-05 | RN-ACR-SA-28 | Una solicitud con un archivo de sustento en formato no permitido | El actor envía la solicitud | Se muestra el mensaje de formato y no se registra la solicitud |
 
 ### CU-ACR-18 · Evaluar la reprogramación
 

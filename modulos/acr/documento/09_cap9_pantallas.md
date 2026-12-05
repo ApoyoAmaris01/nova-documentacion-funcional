@@ -145,7 +145,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 | Diálogo | Campos | Botones | Condición de habilitación |
 |---|---|---|---|
 | M01 Asignar ACR o Reasignar responsable | Responsable del ACR (obligatorio) | Cancelar, Asignar ACR | Coordinador ACR del origen; estado Pendiente de asignación, En elaboración u Observado |
-| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple) | Cancelar, Guardar evidencia (desde la pestaña Evidencias) o Guardar y enviar a revisión (desde Mis pendientes) | Responsable de acción; expediente En ejecución |
+| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple; límites de RN-ACR-SA-28) | Cancelar, Guardar evidencia (desde la pestaña Evidencias) o Guardar y enviar a revisión (desde Mis pendientes) | Responsable de acción; expediente En ejecución |
 | M03 Revisar evidencia · <nivel> | Estado, acción, versiones con descripción, archivo, fecha y decisiones | Cancelar, Observar evidencia, Aprobar evidencia | Evaluador del nivel actual |
 | M04 Observar evidencia | Motivo de la observación (obligatorio, 600) | Cancelar, Registrar observación | Evaluador del nivel actual |
 | M05 Subsanar evidencia | Descripción de la evidencia (obligatorio), Archivo corregido (obligatorio) | Cancelar, Enviar nueva versión | Responsable de la acción; evidencia Observada |

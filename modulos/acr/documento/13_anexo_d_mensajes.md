@@ -48,6 +48,9 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | No se identificaron cambios en la designación. | Error | Designación de eficacia | RN-ACR-25 |
 | La designación ya no puede modificarse desde el ACR. | Error | Designación de eficacia | RN-ACR-25 |
 | Completa la descripción y selecciona al menos un archivo. | Error | Cargar evidencia | RN-ACR-SA-05 |
+| El archivo «<nombre>» supera el tamaño máximo de <P-04> MB. | Error | Cargar evidencia, Subsanar evidencia, Solicitar reprogramación y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
+| El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>. | Error | Ídem (literal adoptado) | RN-ACR-SA-28 |
+| Se pueden cargar hasta <P-05> archivos por vez. | Error | Cargar evidencia y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
 | Revisión pendiente de definir | Aviso | Enviar evidencia | RN-ACR-SA-06 |
 | Escribe el motivo de la observación. | Error | Observar evidencia | RN-ACR-SA-10 |
 | Selecciona un archivo y verifica la regla de revisión del origen. | Error | Subsanar evidencia | RN-ACR-SA-11 |

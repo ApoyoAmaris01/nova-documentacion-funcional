@@ -22,7 +22,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | RNF-ACR-07 | Mis pendientes se muestra en el tiempo de referencia con todas las acciones del Responsable de acción | Percentil 95 en menos de P-01 segundos para hasta P-12 acciones asignadas | P-01, P-12 |
 | RNF-ACR-08 | Dos evaluadores que revisan a la vez la misma evidencia: solo se registra la primera decisión; la segunda se rechaza porque la evidencia ya no está Pendiente de revisión en su nivel | Se prueba con dos solicitudes simultáneas | Ninguno |
 | RNF-ACR-09 | El cálculo de avance, adherencia y retraso se obtiene con las vistas de consulta y no se almacena | Se prueba que los indicadores coinciden con los escenarios de CU-ACR-19 | Ninguno |
-| RNF-ACR-10 | Cada archivo de evidencia respeta el tamaño y los formatos permitidos y se almacena con su versión | Se prueban archivos en el límite y fuera de él | P-04, P-05, P-06 |
+| RNF-ACR-10 | Cada archivo que se carga en el módulo respeta el tamaño y los formatos permitidos y cada carga respeta el máximo de archivos; si no, se rechaza toda la carga con el motivo (RN-ACR-SA-28); los archivos válidos se almacenan con su versión | Se prueban archivos en el límite y fuera de él | P-04, P-05, P-06 |
 | RNF-ACR-11 | El corte diario de plazos usa la hora de Lima y vence la fecha compromiso al terminar el día | Se prueba con cortes alrededor de medianoche UTC y hora de Lima | P-07 |
 
 ### BC03 Integración con orígenes
@@ -78,7 +78,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | ID | Requisito | Valor o condición de prueba | Parámetro |
 |---|---|---|---|
 | RNF-ACR-33 | El módulo se dimensiona para el volumen de referencia y crece sin cambios de diseño hasta diez veces ese volumen | Prueba de carga con el volumen de referencia | P-10, P-12, P-16 |
-| RNF-ACR-34 | El almacenamiento de archivos es un servicio con límites de tamaño, cantidad y formato por evidencia; el prototipo solo guarda el nombre | Se prueban archivos en el límite | P-04, P-05, P-06 |
+| RNF-ACR-34 | El almacenamiento de archivos es un servicio con límites de tamaño y formato por archivo y de cantidad por carga; el prototipo solo guarda el nombre | Se prueban archivos en el límite | P-04, P-05, P-06 |
 | RNF-ACR-35 | La exportación a Excel de la bandeja se completa en el tiempo de referencia hasta el volumen de referencia | Se prueba la exportación con el volumen de referencia | P-17 |
 
 ## 8.3 Condiciones de prueba
@@ -94,8 +94,8 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | P-01 Tiempo de respuesta de listas (percentil 95) | 3 segundos | Líder Técnica | RNF-ACR-01, RNF-ACR-07 |
 | P-02 Tiempo de respuesta del detalle del expediente | 3 segundos | Líder Técnica | RNF-ACR-02 |
 | P-03 Tiempo de respuesta al guardar el análisis | 5 segundos | Líder Técnica | RNF-ACR-03 |
-| P-04 Tamaño máximo por archivo de evidencia | 25 MB | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
-| P-05 Máximo de archivos por evidencia | 10 | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
+| P-04 Tamaño máximo por archivo | 25 MB | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
+| P-05 Máximo de archivos por carga | 10 | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
 | P-06 Formatos permitidos | PDF, DOCX, XLSX, JPG, PNG | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
 | P-07 Corte diario de plazos | 00:00 hora de Lima | Soporte | RN-ACR-SA-17, RNF-ACR-11 |
 | P-08 Tiempo de respuesta de la recepción de un caso | 2 segundos | Arquitecto de software | RNF-ACR-12 |
