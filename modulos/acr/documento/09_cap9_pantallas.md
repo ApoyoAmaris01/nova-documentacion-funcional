@@ -90,7 +90,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 - **Objetivo:** atender las acciones asignadas o las evidencias del nivel de revisión.
 - **Actor:** Responsable de acción, Responsable del ACR, Coordinador evaluador. El Coordinador ACR de origen y el global no tienen esta pantalla; sus pendientes están en la bandeja P01.
 - **Contenido:** tres contadores informativos que no filtran; filtros Origen y Mostrar (En seguimiento, Completadas, Todas las acciones; no aplica al evaluador); tabla con Acción o control, Expediente, Origen, Fecha compromiso, Cumplimiento de plazo, Seguimiento y Acceso.
-- **Acciones por fila:** Cargar evidencia, Subsanar evidencia, Ver seguimiento, Revisar evidencia, Solicitar reprogramación y Ver ACR.
+- **Acciones por fila:** botón principal según el progreso de la acción (Pendiente de evidencia, Cargar evidencia con envío directo; Evidencia observada, Subsanar evidencia; Pendiente de envío, En revisión y Completada, Ver seguimiento; evaluador, Revisar evidencia), Solicitar reprogramación (solo si el actor puede gestionar la acción) y Ver ACR (siempre). Las acciones de planes sin aprobar no se listan.
 - **Estado vacío:** "Sin resultados para esta vista".
 
 ### P03 · Detalle del ACR, pestaña Formato ACR
@@ -145,7 +145,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 | Diálogo | Campos | Botones | Condición de habilitación |
 |---|---|---|---|
 | M01 Asignar ACR o Reasignar responsable | Responsable del ACR (obligatorio) | Cancelar, Asignar ACR | Coordinador ACR del origen; estado Pendiente de asignación, En elaboración u Observado |
-| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple) | Cancelar, Guardar evidencia o Guardar y enviar a revisión | Responsable de acción; expediente En ejecución |
+| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple) | Cancelar, Guardar evidencia (desde la pestaña Evidencias) o Guardar y enviar a revisión (desde Mis pendientes) | Responsable de acción; expediente En ejecución |
 | M03 Revisar evidencia · <nivel> | Estado, acción, versiones con descripción, archivo, fecha y decisiones | Cancelar, Observar evidencia, Aprobar evidencia | Evaluador del nivel actual |
 | M04 Observar evidencia | Motivo de la observación (obligatorio, 600) | Cancelar, Registrar observación | Evaluador del nivel actual |
 | M05 Subsanar evidencia | Descripción de la evidencia (obligatorio), Archivo corregido (obligatorio) | Cancelar, Enviar nueva versión | Responsable de la acción; evidencia Observada |

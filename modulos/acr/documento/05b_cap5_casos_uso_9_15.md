@@ -89,10 +89,10 @@
   2. El sistema muestra tres contadores informativos que no filtran: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
   3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
   4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
-  5. El actor pulsa el botón de la fila: "Cargar evidencia", "Subsanar evidencia", "Ver seguimiento" o "Revisar evidencia", según el progreso.
+  5. El actor pulsa el botón de la fila según el progreso de la acción (RN-ACR-SA-23): "Cargar evidencia" en Pendiente de evidencia, "Subsanar evidencia" en Evidencia observada, "Ver seguimiento" en Pendiente de envío, En revisión y Completada, y "Revisar evidencia" para el evaluador. En Pendiente de envío el envío se hace desde la pestaña Evidencias (CU-ACR-14).
   6. El actor pulsa el indicador de notificaciones de la barra superior; el sistema muestra el diálogo "Notificaciones pendientes" con las tareas y avisos del perfil y el botón "Abrir" de cada uno.
 - **Flujos alternativos:**
-  - FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17.
+  - FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17; aparece solo si el actor puede gestionar la acción y no en una acción Completada ni para el evaluador.
   - FA-02 "Ver ACR" abre el expediente.
   - FA-03 Solo notificaciones. Un usuario con solo el perfil de Coordinador ACR realiza únicamente el paso 6: abre las notificaciones desde la barra superior y sus tareas pendientes de expedientes están en la bandeja.
   - FA-04 Varios perfiles. Un usuario con el perfil de Coordinador ACR y también el de Coordinador evaluador o el de Responsable de acción ve la pantalla por ese segundo perfil (RN-ACR-31).
@@ -112,13 +112,13 @@
 - **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26.
 - **Precondiciones:** el expediente está En ejecución y el actor tiene una acción asignada no completada.
 - **Flujo principal:**
-  1. El actor abre la pestaña Evidencias (o pulsa "Cargar evidencia" en Mis pendientes) y pulsa "Cargar evidencia".
+  1. El actor abre la pestaña Evidencias y pulsa "Cargar evidencia" o, en Mis pendientes, pulsa "Cargar evidencia" en la fila de una acción en Pendiente de evidencia, que abre el diálogo con envío directo.
   2. El sistema muestra el diálogo con Acción del plan, Descripción de la evidencia (obligatoria, máximo 1000 caracteres) y Archivos de sustento (obligatorio, múltiple). En SHO la descripción indica que el archivo se asocia al control vinculado.
-  3. El actor completa los datos y pulsa "Guardar evidencia".
+  3. El actor completa los datos y pulsa "Guardar evidencia" (desde la pestaña Evidencias).
   4. El sistema crea una evidencia En preparación por cada archivo (con sufijo (n) si son varios) y registra el historial "Evidencia registrada".
   5. Si la acción no tiene fecha de inicio, el sistema la completa con la fecha de esta primera carga.
   6. El sistema informa "Evidencia guardada en preparación".
-- **Flujos alternativos:** FA-01 Guardar y enviar. Cuando el diálogo se abre con envío directo, el botón dice "Guardar y enviar a revisión", la evidencia queda Pendiente de revisión y el sistema informa "Evidencia enviada a revisión".
+- **Flujos alternativos:** FA-01 Guardar y enviar. El diálogo se abre con envío directo solo desde el botón "Cargar evidencia" de Mis pendientes, que usa quien tiene la acción asignada (el Responsable de acción o el Responsable del ACR con una acción asignada); en él el botón dice "Guardar y enviar a revisión", la evidencia queda Pendiente de revisión y el sistema informa "Evidencia enviada a revisión".
 - **Flujos de excepción:**
   - FE-01 Descripción vacía o sin archivo. El sistema muestra "Completa la descripción y selecciona al menos un archivo." y no guarda.
   - FE-02 Acción completada o expediente no En ejecución. El botón "Cargar evidencia" no se muestra y el servidor rechaza la operación.

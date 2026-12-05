@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (04/12/2026)
-Los puntos 8 a 18 de la revisión V0.1 están resueltos (D-21 a D-36). El siguiente es el punto 19 (qué botones se muestran en cada progreso de la acción). Definiciones adoptadas del contrato de Calidad por confirmar: B-41 (entre ellas, el campo que hace de título del hallazgo). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los puntos 8 a 19 y 21 de la revisión V0.1 están resueltos (D-21 a D-37). El siguiente es el punto 20 (aviso de plazo referencial de ACR vencido); después siguen el 22 a 26. Definiciones adoptadas del contrato de Calidad por confirmar: B-41 (entre ellas, el campo que hace de título del hallazgo). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
@@ -12,7 +12,7 @@ Los puntos 8 a 18 de la revisión V0.1 están resueltos (D-21 a D-36). El siguie
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
 | PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
-| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 18 están resueltos y quedan 8 | Abierto |
+| PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los puntos 8 a 19 y 21 están resueltos y quedan 6 | Abierto |
 
 ## Puntos no bloqueantes de la revisión V0.1
 
@@ -31,9 +31,9 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | 16 | Sustento de la validación de causa | ¿Una causa Descartada exige sustento? ¿Basta la evidencia sin sustento en una Verificada? | Resuelto 04/12/2026 (D-32) |
 | 17 | Estados para designar el verificador | ¿En qué estados lo designan o modifican el Responsable del ACR y el Coordinador? | Resuelto 04/12/2026 (D-33) |
 | 18 | Mis pendientes del Coordinador ACR | ¿El Coordinador ACR tiene esa pantalla? | Resuelto 04/12/2026 (D-36) |
-| 19 | Botones por progreso de la acción | ¿Qué botones se muestran en cada progreso, en especial en Pendiente de envío? | Abierto |
+| 19 | Botones por progreso de la acción | ¿Qué botones se muestran en cada progreso, en especial en Pendiente de envío? | Resuelto 04/12/2026 (D-37) |
 | 20 | Aviso "plazo referencial de ACR vencido" | ¿Cuándo se dispara y a qué perfil llega? | Abierto |
-| 21 | Carga de evidencia con envío directo | ¿Desde qué botón o pantalla se abre y quién la usa? | Abierto |
+| 21 | Carga de evidencia con envío directo | ¿Desde qué botón o pantalla se abre y quién la usa? | Resuelto 04/12/2026 (D-37) |
 | 22 | Límites de archivos de evidencia | ¿Se rechaza toda la carga o solo el archivo inválido? ¿Qué ve el usuario? | Abierto |
 | 23 | Origen sin niveles de revisión | ¿La evidencia queda Presentada o no se envía? ¿Cómo se completa la acción? | Abierto |
 | 24 | Plan de acción del Responsable de acción | ¿Ve todas las acciones del plan o solo las suyas? | Abierto |

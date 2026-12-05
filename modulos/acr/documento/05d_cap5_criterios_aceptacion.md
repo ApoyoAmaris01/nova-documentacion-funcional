@@ -263,6 +263,15 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-12-09 | RN-ACR-SA-23, RN-ACR-31 | Un usuario con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local | Abre el menú | Ve la entrada Evidencias por revisar por su perfil de evaluador |
 | CA-ACR-12-10 | RN-ACR-30 | El Coordinador ACR global | Abre las notificaciones | Se muestran sus avisos, o "Este perfil no tiene avisos pendientes." si no tiene |
 | CA-ACR-12-11 | RN-ACR-SA-23 | Un Responsable del ACR con acciones asignadas | Abre el menú | Ve la entrada Mis pendientes con sus acciones |
+| CA-ACR-12-12 | RN-ACR-SA-23 | Una acción en Pendiente de evidencia de un expediente En ejecución, asignada al actor | Abre Mis pendientes | La fila tiene "Cargar evidencia", "Solicitar reprogramación" y "Ver ACR" |
+| CA-ACR-12-13 | RN-ACR-SA-23 | Una acción en Pendiente de envío | Abre Mis pendientes | La fila tiene "Ver seguimiento", "Solicitar reprogramación" y "Ver ACR", y no tiene un botón "Enviar" |
+| CA-ACR-12-14 | RN-ACR-SA-23 | Una acción En revisión | Abre Mis pendientes | La fila tiene "Ver seguimiento", "Solicitar reprogramación" y "Ver ACR" |
+| CA-ACR-12-15 | RN-ACR-SA-23 | Una acción con evidencia Observada | Abre Mis pendientes | La fila tiene "Subsanar evidencia", "Solicitar reprogramación" y "Ver ACR" |
+| CA-ACR-12-16 | RN-ACR-SA-23 | Una acción Completada, con el filtro Mostrar en Completadas | Abre Mis pendientes | La fila tiene "Ver seguimiento" y "Ver ACR", y no tiene "Solicitar reprogramación" |
+| CA-ACR-12-17 | RN-ACR-SA-23 | Un plan sin aprobar con acciones asignadas al actor | Abre Mis pendientes | Las acciones de ese plan no se listan |
+| CA-ACR-12-18 | RN-ACR-SA-23 | Un Coordinador evaluador Local con una evidencia por revisar | Abre Evidencias por revisar | La fila tiene "Revisar evidencia" y "Ver ACR", y no tiene "Solicitar reprogramación" |
+| CA-ACR-12-19 | RN-ACR-SA-23 | Una acción en Pendiente de evidencia | El actor pulsa "Cargar evidencia" en la fila | Se abre el expediente en Evidencias filtrado por la acción y el diálogo con el botón "Guardar y enviar a revisión" |
+| CA-ACR-12-20 | RN-ACR-SA-23 | Una acción en Pendiente de envío | El actor pulsa "Ver seguimiento" | Se abre el expediente en Evidencias filtrado por la acción, donde está "Enviar" en la fila de la evidencia |
 
 ### CU-ACR-13 · Cargar una evidencia
 
@@ -273,7 +282,8 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-13-12 | RN-ACR-SA-26 | Una acción con fecha de inicio 05/12 | El responsable carga su primera evidencia el 10/12 | La fecha de inicio sigue siendo el 05/12 |
 | CA-ACR-13-02 | RN-ACR-SA-05 | Tres archivos | El actor los carga con una descripción | Se crean tres evidencias con el sufijo (1), (2) y (3) |
 | CA-ACR-13-03 | RN-ACR-SA-05 | Una descripción vacía | El actor guarda | Se muestra "Completa la descripción y selecciona al menos un archivo." |
-| CA-ACR-13-04 | RN-ACR-SA-05 | Un diálogo de guardar y enviar | El actor guarda | La evidencia queda Pendiente de revisión |
+| CA-ACR-13-04 | RN-ACR-SA-05 | Un diálogo de guardar y enviar abierto desde Mis pendientes | El actor guarda | La evidencia queda Pendiente de revisión |
+| CA-ACR-13-13 | RN-ACR-SA-05 | El botón "Cargar evidencia" de la pestaña Evidencias | El actor lo pulsa y guarda | El diálogo tiene "Guardar evidencia" y la evidencia queda En preparación |
 | CA-ACR-13-05 | RN-ACR-SA-04 | Un expediente cuyo plan no está aprobado | El actor abre Evidencias | Se muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." |
 | CA-ACR-13-06 | RN-ACR-SA-04 | Una acción asignada a otra persona | El actor intenta cargar | No puede: el servidor rechaza |
 | CA-ACR-13-07 | RN-ACR-SA-04 | Una acción Completada | El actor busca el botón | No hay botón Cargar evidencia |
