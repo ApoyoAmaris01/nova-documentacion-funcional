@@ -272,6 +272,13 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-12-18 | RN-ACR-SA-23 | Un Coordinador evaluador Local con una evidencia por revisar | Abre Evidencias por revisar | La fila tiene "Revisar evidencia" y "Ver ACR", y no tiene "Solicitar reprogramación" |
 | CA-ACR-12-19 | RN-ACR-SA-23 | Una acción en Pendiente de evidencia | El actor pulsa "Cargar evidencia" en la fila | Se abre el expediente en Evidencias filtrado por la acción y el diálogo con el botón "Guardar y enviar a revisión" |
 | CA-ACR-12-20 | RN-ACR-SA-23 | Una acción en Pendiente de envío | El actor pulsa "Ver seguimiento" | Se abre el expediente en Evidencias filtrado por la acción, donde está "Enviar" en la fila de la evidencia |
+| CA-ACR-12-21 | RN-ACR-30, RN-ACR-20 | Un expediente En elaboración sin primer envío y con la fecha límite de ayer | El Responsable del ACR asignado abre las notificaciones | Aparece "Plazo de ACR vencido" con el botón Abrir |
+| CA-ACR-12-22 | RN-ACR-30, RN-ACR-20 | El mismo expediente | El Coordinador ACR del origen abre las notificaciones | Aparece "Plazo de ACR vencido" con el botón Abrir |
+| CA-ACR-12-23 | RN-ACR-30 | Un expediente Pendiente de asignación sin primer envío y con la fecha límite de ayer | El Coordinador ACR del origen abre las notificaciones | Aparece "Plazo de ACR vencido" |
+| CA-ACR-12-24 | RN-ACR-30 | El mismo expediente Vencido | Abre las notificaciones el Coordinador ACR global, un Coordinador ACR de otro origen, el Responsable de acción o el Coordinador evaluador | No aparece "Plazo de ACR vencido" |
+| CA-ACR-12-25 | RN-ACR-30, RN-ACR-20 | Un expediente cuya fecha límite es hoy y sin primer envío | El Responsable del ACR abre las notificaciones | No aparece "Plazo de ACR vencido" porque el estado es Vence hoy |
+| CA-ACR-12-26 | RN-ACR-30 | Un expediente Vencido | El Responsable del ACR envía la propuesta por primera vez | El aviso "Plazo de ACR vencido" desaparece de las notificaciones |
+| CA-ACR-12-27 | RN-ACR-30 | Un expediente con primer envío posterior a la fecha límite | Los perfiles abren las notificaciones | No aparece "Plazo de ACR vencido" porque ya tiene primer envío |
 
 ### CU-ACR-13 · Cargar una evidencia
 

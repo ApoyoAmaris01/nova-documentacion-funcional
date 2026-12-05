@@ -154,3 +154,19 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Carga, envía o subsana evidencias de las acciones que tienes asignadas. | Subtítulo de Evidencias del responsable |
 | Consulta la evidencia, su versión y las revisiones aplicables. | Subtítulo de Evidencias de los demás perfiles |
 | Sin acciones exigibles al corte | Tarjeta de adherencia sin acciones exigibles |
+
+## D.5 Avisos de las notificaciones
+Etiquetas del diálogo "Notificaciones pendientes" (RN-ACR-30). Los literales son los del prototipo V14, salvo "Plazo de ACR vencido", que quita la palabra "referencial" del prototipo (literal adoptado).
+
+| Literal | Aviso |
+|---|---|
+| Nuevo ACR por asignar | Expediente Pendiente de asignación, para el Coordinador ACR del origen |
+| Propuesta pendiente de aprobación | Expediente Pendiente de aprobación, para el Coordinador ACR del origen |
+| Plazo de ACR vencido | Estado del plazo de presentación Vencido, para el Responsable del ACR asignado y el Coordinador ACR del origen |
+| ACR asignado para elaborar | Expediente En elaboración, para el Responsable del ACR |
+| Propuesta devuelta | Expediente Observado, para el Responsable del ACR |
+| Reprogramación pendiente de evaluación | Solicitud pendiente, para el Coordinador ACR del origen |
+| Evidencia por revisar | Evidencia Pendiente de revisión en su nivel, para el Coordinador evaluador |
+| Pendiente de evidencia | Acción sin evidencia, para el Responsable de la acción |
+| Pendiente de envío | Evidencia En preparación, para el Responsable de la acción |
+| Evidencia observada | Evidencia Observada, para el Responsable de la acción |
