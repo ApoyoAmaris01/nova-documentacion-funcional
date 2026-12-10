@@ -7,8 +7,8 @@ Este anexo define a nivel funcional qué datos intercambian el módulo y los sis
 | Operación | Quién la inicia | Quién responde | Reglas |
 |---|---|---|---|
 | Derivar caso | Sistema de origen | Módulo ACR | RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03 |
-| Consultar ACR vinculado | Sistema de origen | Módulo ACR | RN-ACR-IO-11 |
-| Comunicar resultado | Módulo ACR | Sistema de origen | RN-ACR-IO-08, RN-ACR-IO-09 |
+| Consultar ACR vinculado | Sistema de origen; Auditorías en nombre de SSOMA | Módulo ACR | RN-ACR-IO-11, RN-ACR-IO-12 |
+| Comunicar resultado | Módulo ACR | Sistema de origen; Auditorías si el origen funcional es SSOMA | RN-ACR-IO-08, RN-ACR-IO-09 |
 | Comunicar aprobación del plan | Módulo ACR | SIGTASA Calidad | RN-ACR-IO-21 |
 | Actualizar responsable | SIGTASA Calidad | Módulo ACR | RN-ACR-IO-20 |
 | Resolver usuario y perfil | Módulo ACR | Seguridad NOVA | RN-ACR-29 |
@@ -23,13 +23,16 @@ Este anexo define a nivel funcional qué datos intercambian el módulo y los sis
 | titulo | Texto | Sí | Título del problema | Expediente.Título |
 | descripcion | Texto largo | Sí | Descripción del problema | Expediente.Descripción informada por el origen |
 | clasificacion | Texto | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
+| enfoque | Texto (CALIDAD, MEDIO_AMBIENTE, SEGURIDAD_Y_SALUD) | No | Enfoque informado por el origen; si falta se resuelve por RN-ACR-IO-22 | Expediente.enfoque_id |
 | forma_registro | Texto | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
 | fecha_registro | Fecha y hora | No | Solo SIGTASA Calidad: fecha y hora de Lima del registro, base del plazo de elaboración; si falta, el módulo usa el instante de recepción (B-41) | Plazo del expediente |
 | unidad_operativa | Texto | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
 | area_responsable | Texto | Sí | Área responsable | Expediente.Área responsable |
 | reportante | Texto | Sí | Quien reporta en el origen | Expediente.Reportante |
-| responsable | Texto (persona del directorio) | No | Responsable recibido del origen; en SHO es el responsable que SHO resolvió por área | Asignación |
+| responsable | Entero de 64 bits (`seguridad.ms_usuario.id`) | No | Identificador del usuario habilitado recibido del origen; en SHO es el responsable que SHO resolvió por área | Expediente.responsable_id y Asignación |
 | contexto | Objeto con los campos del contexto del origen | No | Norma, auditoría o monitoreo según el origen | Contexto del origen |
+
+El enfoque se determina por RN-ACR-IO-22: Calidad y SHO tienen correspondencia fija; SSOMA y Auditorías informan el enfoque o su norma permite resolverlo conforme a la correspondencia conocida. Si no se puede determinar, el expediente se conserva con enfoque nulo.
 
 Campos del objeto contexto:
 
@@ -39,6 +42,8 @@ Campos del objeto contexto:
 | SIGTASA Auditorías | norma_nombre, norma_version, norma_clausula, norma_proceso, auditoria_codigo, auditoria_tipo |
 | SHO | monitoreo_agente, monitoreo_ges, monitoreo_riesgo, monitoreo_fecha, monitoreo_fecha_recepcion |
 | SIGTASA SSOMA | Sin campos de contexto propios confirmados: el código del evento viaja como `referencia_origen` y la norma del hallazgo (ISO 45001 o ISO 14001), como contexto del contrato de Auditorías (B-37). El módulo no recibe el anexo de incidentes y accidentes |
+
+El responsable es opcional. Si falta o el identificador no corresponde a un usuario habilitado, se crea el expediente Pendiente de asignación, sin responsable vinculado, y se avisa al Coordinador ACR del origen. Si el identificador informado es inválido y el resto del contrato es válido, se acepta la recepción y se devuelve el código y estado del expediente con el motivo "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03, DECISIÓN D-45).
 
 Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
 
@@ -67,7 +72,7 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | Unidad de negocio | contexto.unidad_negocio | Contexto del origen, como texto |
 | Unidad operativa y área | unidad_operativa, area_responsable | Expediente |
 | Descripción | descripcion | Expediente.Descripción informada por el origen |
-| Responsable del ACR | responsable | Asignación |
+| Responsable del ACR | responsable (identificador de Seguridad NOVA) | Expediente.responsable_id y Asignación |
 | Reportante | reportante | Expediente.Reportante |
 | Fecha de registro | fecha_registro | Base de la fecha de gatillado y del plazo (RN-ACR-IO-07) |
 | Fecha de vencimiento | No se guarda | La fecha límite la calcula el módulo (B-41) |
@@ -77,9 +82,10 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 
 | Elemento | Tipo | Descripción |
 |---|---|---|
-| Entrada: sistema_origen y referencia_origen | Texto | Identifican el caso |
+| Entrada: sistema_origen y referencia_origen | Texto | Identifican el caso; para SSOMA, Auditorías consulta con SIGTASA SSOMA y el código del evento |
 | Salida: codigo_acr | Texto | Código del expediente |
-| Salida: responsable | Texto | Responsable del ACR |
+| Salida: responsable | Texto | Nombre visible del Responsable del ACR | 
+| Salida: responsable_id | Entero de 64 bits | Identificador de Seguridad NOVA del responsable vigente; nulo sin asignación |
 | Salida: estado | Texto | Uno de los seis estados |
 | Salida: causas | Lista | Causas raíz del análisis aprobado; vacía mientras el expediente no tiene el plan aprobado |
 | Salida: plan | Lista | Acciones con responsable, fecha compromiso vigente y original, y progreso |
@@ -91,6 +97,8 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | Salida: fechas_cumplimiento | Lista | Fecha efectiva de cumplimiento de cada acción Completada |
 | Salida: verificador y fecha_eficacia | Texto y Fecha | Vigentes; solo SIGTASA Calidad |
 | Salida si no existe | Texto | Indicación de que no hay un ACR para esa referencia |
+
+Para SIGTASA SSOMA, el consumo de la consulta es indirecto mediante SIGTASA Auditorías. En Medio Ambiente, la funcionalidad de verificación de eficacia de Auditorías puede consultar el hallazgo y los datos del expediente vinculado (causas, plan y resultados); la interfaz definitiva corresponde a la adecuación funcional de Auditorías.
 
 ## A.4 Contrato de comunicación del resultado
 
@@ -119,15 +127,15 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | verificador y fecha_eficacia | Texto y Fecha | Sí | Designación del plan |
 Un expediente devuelto no genera esta comunicación. Calidad genera una única SAC vinculada al plan aprobado y no una por acción. Reiterar la misma aprobación no crea otro registro en el módulo ni otra SAC. [DEF. ANALISTA 04/12/2026]
 ### A.4.2 Actualización del responsable (SIGTASA Calidad)
-Calidad comunica el nuevo responsable (persona del directorio) de un hallazgo vinculado. El módulo lo acepta con el expediente Pendiente de asignación, En elaboración u Observado y lo rechaza con un error de contrato en los demás estados. Si el Coordinador ACR reasigna en el módulo, el responsable vigente queda disponible para Calidad en la consulta (A.3). El cambio no reinicia el plazo. [RN-ACR-IO-20]
+Calidad comunica el nuevo responsable mediante el campo `responsable` (identificador de Seguridad NOVA) de un hallazgo vinculado. El módulo acepta el cambio si el expediente está Pendiente de asignación, En elaboración u Observado y el identificador corresponde a un usuario habilitado. Si falta o es inválido, devuelve "Responsable no válido: actualización rechazada." y conserva el responsable vigente, si existe. Rechaza el cambio con un error de contrato en los demás estados. Si el Coordinador ACR reasigna en el módulo, el responsable vigente queda disponible para Calidad en la consulta (A.3). El cambio no reinicia el plazo. [RN-ACR-IO-20]
 Qué hace el origen con el resultado: [BITÁCORA AUD-05, CAL-04, SHO-05, SSO-04]
 
 | Origen | Acción del origen |
 |---|---|
-| SIGTASA Auditorías | Habilita en la SAC la designación del verificador y la fecha y el envío de la evaluación; la conclusión es única por PAC |
+| SIGTASA Auditorías | Habilita la designación del verificador y la fecha y el envío de la evaluación en su funcionalidad de verificación de eficacia; la conclusión es única por PAC |
 | SIGTASA Calidad | Con la aprobación genera una única SAC vinculada al plan; consulta el seguimiento; al cierre continúa con la verificación de eficacia por acción, registra los resultados, concluye y gestiona el tratamiento posterior, incluido un nuevo hallazgo con la referencia del antecedente |
 | SHO | Gestiona la reprogramación del monitoreo en su propio sistema |
-| SIGTASA SSOMA | Vincula el resultado al evento de incidente o accidente para el informe y cierra el evento cuando las acciones y el informe están completos |
+| SIGTASA SSOMA | Auditorías recibe Resultado vinculado al evento con el origen funcional SIGTASA SSOMA y el código del evento; lo pone a disposición de SSOMA para el informe y, en Medio Ambiente, para su propia verificación de eficacia. SSOMA conserva la gestión y cierre del evento |
 
 ## A.5 Contrato de usuario y perfil (Seguridad NOVA)
 

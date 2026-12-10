@@ -32,6 +32,7 @@ Notación: los diagramas usan pata de gallo. `||` significa uno y solo uno, `o|`
 ```mermaid
 erDiagram
   cat_origenes ||--o{ ms_expedientes : "origina N expedientes"
+  cat_enfoques o|--o{ ms_expedientes : "clasifica N expedientes"
   cat_estados_expediente ||--o{ ms_expedientes : "clasifica N expedientes"
   ms_expedientes ||--|| ms_analisis : "tiene un análisis"
   ms_expedientes ||--o| ms_contextos_origen : "tiene un contexto"
@@ -45,6 +46,7 @@ erDiagram
     int id PK
     varchar codigo UK
     smallint origen_id FK
+    smallint enfoque_id FK
     varchar referencia_origen UK
     smallint estado_expediente_id FK
     bigint responsable_id
@@ -56,7 +58,7 @@ erDiagram
   }
 ```
 
-Texto de apoyo: el expediente pertenece a un origen y a un estado; tiene un análisis, un contexto de origen opcional y una programación de eficacia solo en SIGTASA Calidad; registra asignaciones, envíos, decisiones y eventos del historial. La pareja `origen_id` más `referencia_origen` es única (UK1).
+Texto de apoyo: el expediente pertenece a un origen y a un estado, y puede tener un enfoque; tiene un análisis, un contexto de origen opcional y una programación de eficacia solo en SIGTASA Calidad; registra asignaciones, envíos, decisiones y eventos del historial. La pareja `origen_id` más `referencia_origen` es única (UK1).
 
 ### 6.1.2 BC01 Expediente ACR, figura (b): análisis, mapa de causas y causas raíz
 
@@ -111,11 +113,13 @@ erDiagram
 classDiagram
   class ExpedienteACR {
     codigo
+    enfoque
     estado
     fecha_gatillado
     fecha_limite
     responsable
   }
+  class Enfoque
   class Asignacion
   class AnalisisProblema
   class NodoCausa {
@@ -159,6 +163,7 @@ classDiagram
   Evidencia "1" --> "N" VersionEvidencia
   VersionEvidencia "1" --> "N" DecisionEvidencia
   Accion "1" --> "N" Reprogramacion
+  Enfoque "0..1" --> "N" ExpedienteACR
   Origen "1" --> "N" ExpedienteACR
   Origen "1" --> "N" NivelRevisionOrigen
   ExpedienteACR "1" --> "N" CasoRecibido

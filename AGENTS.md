@@ -104,19 +104,18 @@ Los puntos bloqueantes se validan con el analista uno a uno. Los no bloqueantes 
 
 ## 9. Estado del módulo ACR (04/12/2026)
 
-- Documento V0.1, en revisión. 81 reglas, 22 casos de uso, 6 casos entre dominios y 319 escenarios.
-- Modelo de datos: 34 tablas en el esquema `acr`, alineadas al estándar del DBA. Falta la certificación del DBA.
+- Documento V0.1, en revisión. 83 reglas, 22 casos de uso, 6 casos entre dominios y 348 escenarios.
+- Modelo de datos: 35 tablas en el esquema `acr`, alineadas al estándar del DBA. Falta la certificación del DBA.
 - Cuatro orígenes: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías y SHO. SIGTASA SSOMA llega por SIGTASA Auditorías y es el origen funcional de sus expedientes. La integración directa de SSOMA con el módulo es backlog (BK-03) y el analista consulta con el Owner si pasa a decisión tomada.
 - Revisión V0.1: 7 bloqueantes y 19 no bloqueantes resueltos (decisiones D-11 a D-17 y D-21 a D-43).
-- Revisión V0.2 hecha el 04/12/2026: 28 puntos en `modulos/acr/revisiones/revision-directriz-v0.2.md`. Hay 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 (D-44, B-43) y quedan 25 por decidir. Su estado está en `modulos/acr/pendientes.md`, sección "Puntos de la revisión V0.2".
+- Revisión V0.2 hecha el 04/12/2026: 28 puntos en `modulos/acr/revisiones/revision-directriz-v0.2.md`. Hay 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 (D-44, B-43), se resolvieron los cuatro bloqueantes (D-45 a D-48, 10/12/2026) y quedan 21 no bloqueantes por decidir. Su estado está en `modulos/acr/pendientes.md`, sección "Puntos de la revisión V0.2".
 
 ### Siguientes pasos, en orden
 
-1. Resolver los 4 puntos bloqueantes de la V0.2, uno a uno con el analista: identificación del responsable en el contrato, quién aprueba con varios Coordinadores ACR, dónde se obtienen los indicadores por origen y la consulta y el retorno de SIGTASA SSOMA.
-2. Resolver los 21 no bloqueantes restantes de la V0.2, agrupados por tema.
-3. Repetir la revisión independiente sobre el documento corregido, hasta que no queden bloqueantes ni no bloqueantes.
-4. Pendientes de prioridad alta (`pendientes.md`): PA-01 guía de adaptación por origen, PA-02 contrato de integración cerrado campo por campo, PA-03 validación con los dueños de cada origen.
-5. Mejoras de profundidad respecto a Vales (PM-01 a PM-05) y cierre de versión (PB-01 a PB-04).
+1. Resolver los 21 no bloqueantes restantes de la V0.2, agrupados por tema.
+2. Repetir la revisión independiente sobre el documento corregido, hasta que no queden bloqueantes ni no bloqueantes.
+3. Pendientes de prioridad alta (`pendientes.md`): PA-01 guía de adaptación por origen, PA-02 contrato de integración cerrado campo por campo, PA-03 validación con los dueños de cada origen.
+4. Mejoras de profundidad respecto a Vales (PM-01 a PM-05) y cierre de versión (PB-01 a PB-04).
 
 ### Dependencias de terceros, ya registradas en el Anexo B
 
@@ -130,7 +129,7 @@ Los puntos bloqueantes se validan con el analista uno a uno. Los no bloqueantes 
 
 Pega esto al inicio de una sesión nueva:
 
-> Lee `AGENTS.md` completo, luego `modulos/acr/decisiones.md` y la sección "Dónde se retomó" y "Puntos de la revisión V0.2" de `modulos/acr/pendientes.md`. Retoma en el punto bloqueante 1 de la revisión V0.2. Presenta la cita del documento, lo que hace el prototipo, la recomendación y una sola pregunta. No modifiques archivos hasta que el analista confirme.
+> Lee `AGENTS.md` completo, luego `modulos/acr/decisiones.md` y la sección "Dónde se retomó" y "Puntos de la revisión V0.2" de `modulos/acr/pendientes.md`. Retoma en los puntos no bloqueantes de la revisión V0.2, agrupados por tema. Presenta la cita del documento, lo que hace el prototipo, la recomendación y una sola pregunta. No modifiques archivos hasta que el analista confirme.
 
 ## 11. Trampas conocidas
 

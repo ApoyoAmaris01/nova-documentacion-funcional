@@ -1,3 +1,16 @@
+#### cat_enfoques
+
+- **Propósito:** dimensión transversal de consulta. Datos iniciales: 1 CALIDAD (Calidad); 2 MEDIO_AMBIENTE (Medio Ambiente); 3 SEGURIDAD_Y_SALUD (Seguridad y Salud). El valor nulo del expediente se muestra como Sin enfoque informado y no constituye una categoría. [DECISIÓN D-47]
+
+| Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
+|---|---|---|---|---|---|---|
+| id | smallint | Sí | No | No | Identificadores fijos | Identificador |
+| codigo | nvarchar(30) | No | Sí | No | | Código contractual |
+| nombre | nvarchar(100) | No | No | No | | Nombre visible |
+| es_activo | bit | No | No | No | Default 1 | Estado técnico |
+
+- **Restricciones:** `PK_cat_enfoques (id)`; `UQ_cat_enfoques_codigo`; `CK_cat_enfoques_actualizacion`.
+
 #### cat_estados_expediente
 
 - **Propósito:** estados de flujo del expediente, separados del estado técnico. Datos iniciales: 1 assign Pendiente de asignación; 2 draft En elaboración; 3 review Pendiente de aprobación; 4 observed Observado; 5 running En ejecución; 6 closed Cerrado. [HTML V14] [ESTÁNDAR DATOS NOVA §8]
@@ -277,9 +290,9 @@ Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR D
 | Vista | Qué devuelve | Reglas |
 |---|---|---|
 | vw_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
-| vw_indicadores_plan | Por expediente: avance, adherencia, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
-| vw_bandeja | Por expediente: datos de la bandeja, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
-| vw_indicadores_origen | Por origen y período de gatillado: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
+| vw_indicadores_plan | Por expediente: avance, adherencia, total de acciones del plan aprobado, acciones completadas, acciones exigibles al corte, acciones exigibles cumplidas en plazo, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
+| vw_bandeja | Por expediente: datos de la bandeja, enfoque, unidad, área, fecha de gatillado, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
+| vw_indicadores_origen | Por origen, enfoque y período de gatillado, aplicando el ámbito y filtros de consulta: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
 | vw_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
 | vw_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |
 
@@ -302,8 +315,8 @@ Las vistas usan la fecha de corte de la hora de Lima: la fecha UTC del servidor 
 
 | Naturaleza | Tablas |
 |---|---|
-| Catálogos (`cat_`) | 10: origenes, estados_expediente, estados_validacion_causa, medidas_cero_fallas, tipos_accion, plazos_accion, tipos_control_sho, estados_evidencia, estados_reprogramacion, niveles_revision |
+| Catálogos (`cat_`) | 11: origenes, enfoques, estados_expediente, estados_validacion_causa, medidas_cero_fallas, tipos_accion, plazos_accion, tipos_control_sho, estados_evidencia, estados_reprogramacion, niveles_revision |
 | Maestras y registros (`ms_`) | 10: expedientes, analisis, contextos_origen, causas_nodos, causas_raiz, documentos, programaciones_eficacia, acciones, controles_sho, evidencias |
 | Configuración (`config_`) | 4: analisis_integrantes, causas_relaciones, causas_medidas, origenes_niveles_revision |
 | Históricos (`h_`) | 10: asignaciones, envios_propuestas, decisiones_propuestas, programaciones_eficacia_cambios, eventos_expediente, casos_recibidos, retornos_origen, evidencias_versiones, evidencias_decisiones, reprogramaciones |
-| Total | 34 tablas |
+| Total | 35 tablas |

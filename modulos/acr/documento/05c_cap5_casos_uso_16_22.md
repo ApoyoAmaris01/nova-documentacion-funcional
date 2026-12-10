@@ -106,8 +106,8 @@
   5. El sistema muestra el aviso de cierre en el detalle del expediente.
 - **Flujos alternativos:**
   - FA-01 Quedan acciones pendientes. El sistema mantiene el expediente En ejecución y el avance refleja el porcentaje alcanzado.
-  - FA-02 SIGTASA Auditorías. El aviso indica que Auditorías habilita en la SAC la designación del verificador, la fecha y el envío de la evaluación, que la conclusión es única por PAC y que el cierre del ACR no declara eficaz el hallazgo.
-  - FA-03 SIGTASA SSOMA. El resultado queda vinculado al evento de incidente o accidente; el cierre del evento lo hace SIGTASA SSOMA.
+  - FA-02 SIGTASA Auditorías. El aviso indica que Auditorías habilita en su funcionalidad de verificación de eficacia la designación del verificador, la fecha y el envío de la evaluación, que la conclusión es única por PAC y que el cierre del ACR no declara eficaz el hallazgo.
+  - FA-03 SIGTASA SSOMA. El sistema envía a SIGTASA Auditorías un único retorno Resultado vinculado al evento, conservando SIGTASA SSOMA como origen y la referencia del evento. Auditorías lo pone a disposición de SIGTASA SSOMA y, para Medio Ambiente, lo utiliza en su funcionalidad de verificación de eficacia. El cierre del evento lo hace SIGTASA SSOMA.
   - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias, y el verificador y la fecha de eficacia vigentes. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación.
 - **Flujos de excepción:**
   - FE-01 Falla transitoria del retorno. El sistema conserva el expediente Cerrado y reintenta automáticamente hasta 5 veces, con esperas de 1, 2, 4, 8 y 16 minutos (P-13, P-14); si un reintento funciona, registra el retorno y su historial. No muestra ningún mensaje a los usuarios, porque el actor es el sistema.
@@ -137,12 +137,12 @@
 - **Actor:** Sistema de origen.
 - **Dominio:** BC03.
 - **Pantallas:** ninguna en el módulo; es una consulta conceptual del origen.
-- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11, RN-ACR-IO-21.
-- **Precondiciones:** el expediente fue derivado por ese origen.
+- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11, RN-ACR-IO-12, RN-ACR-IO-21.
+- **Precondiciones:** el expediente fue derivado por ese origen o por SIGTASA Auditorías en nombre de SIGTASA SSOMA según RN-ACR-IO-12.
 - **Flujo principal:**
-  1. El origen consulta por su referencia de origen.
+  1. El origen consulta por la pareja sistema de origen y referencia de origen. Para SSOMA, SIGTASA Auditorías consulta con SIGTASA SSOMA y el código del evento.
   2. El sistema devuelve el código ACR, el responsable, el estado, las causas raíz del análisis aprobado, el plan, las evidencias y los resultados del expediente vinculado, incluidos el avance y el cumplimiento de las acciones y, para SIGTASA Calidad, las reprogramaciones aprobadas, los resultados de las evaluaciones local y corporativa, las fechas efectivas de cumplimiento y el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
-  3. El origen muestra esos datos en su propio sistema sin duplicar la gestión.
+  3. El origen muestra esos datos en su propio sistema sin duplicar la gestión. Para SSOMA, Auditorías pone los datos a disposición de SSOMA; los casos ambientales completados quedan disponibles para la funcionalidad de verificación de eficacia de Auditorías.
 - **Flujos alternativos:** FA-01 El origen consulta un expediente Cerrado y recibe también el resultado de cierre.
 - **Flujos de excepción:** FE-01 Referencia sin expediente vinculado. El sistema devuelve que no existe un ACR para esa referencia.
 - **Postcondiciones:** ninguna modificación.
@@ -183,7 +183,7 @@ flowchart TD
   C -- Sí --> F[Confirma el envío]
   F --> G[Registra fecha de envío]
   G --> H[Estado Pendiente de aprobación]
-  H --> I([Avisa al Coordinador ACR])
+  H --> I([Avisa a coordinadores habilitados según RN-ACR-24])
 ```
 
 ### CU-ACR-11 · Revisar la propuesta
@@ -192,7 +192,9 @@ flowchart TD
 flowchart TD
   A([Coordinador abre la propuesta]) --> B{¿Es su propio análisis?}
   B -- Sí --> X1([No puedes aprobar tu propio análisis.])
-  B -- No --> C{¿Aprueba?}
+  B -- No --> B2{¿Habilitado según RN-ACR-24 y propuesta pendiente?}
+  B2 -- No --> X5([Rechaza la operación])
+  B2 -- Sí --> C{¿Aprueba?}
   C -- No --> D{¿Escribió el motivo?}
   D -- No --> X2([Escribe el motivo de devolución.])
   D -- Sí --> E[Estado Observado; avisa al responsable]

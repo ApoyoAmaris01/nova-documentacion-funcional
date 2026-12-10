@@ -8,6 +8,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 |---|---|---|---|
 | Indica la referencia de origen. | Error | Contrato de derivación; simulación de recepción | RN-ACR-IO-02 |
 | Contrato incompleto: falta <campo>. | Error | Respuesta al origen (literal adoptado) | RN-ACR-IO-02 |
+| Responsable no válido: actualización rechazada. | Error | Respuesta a SIGTASA Calidad (literal adoptado) | RN-ACR-IO-20 |
 | Selecciona un responsable válido. | Error | Diálogo de asignación | RN-ACR-02 |
 | Selecciona un responsable diferente. | Error | Diálogo de asignación | RN-ACR-02 |
 | Completa las preguntas del 5W + 1H. | Error | Al guardar el análisis | RN-ACR-05 |
@@ -38,7 +39,9 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Completar la propuesta | Aviso | Al enviar la propuesta | RN-ACR-17 |
 | Completar programación de eficacia | Aviso | Al aprobar la propuesta (SIGTASA Calidad) | RN-ACR-25 |
 | La propuesta ya fue procesada. | Error | Aprobación | RN-ACR-21 |
-| No puedes aprobar tu propio análisis. | Error | Aprobación | RN-ACR-21 |
+| La fecha Desde debe ser igual o anterior a la fecha Hasta. | Error | Búsqueda con rango invertido (literal adoptado) | RN-ACR-33 |
+| No puedes aprobar tu propio análisis. | Error | Revisión de propuesta propia | RN-ACR-21 |
+| No tienes autorización para revisar esta propuesta. | Error | Aprobación o devolución sin autorización vigente (literal adoptado) | RN-ACR-24 |
 | Escribe el motivo de devolución. | Error | Devolver propuesta | RN-ACR-23 |
 | Registra las acciones antes de designar al verificador. | Error | Designación de eficacia | RN-ACR-25 |
 | Selecciona un verificador del directorio. | Error | Designación de eficacia | RN-ACR-25 |
@@ -83,6 +86,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Decisión registrada | Confirmación | Evaluar reprogramación | RN-ACR-SA-14 |
 | Bandeja exportada a Excel | Confirmación | Exportar a Excel | RN-ACR-SA-24 |
 | Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado | Confirmación | Recepción de un caso ya vinculado | RN-ACR-IO-01 |
+| Responsable no válido: expediente pendiente de asignación. | Confirmación | Respuesta al origen con expediente creado (literal adoptado) | RN-ACR-IO-03 |
 
 ## D.3 Etiquetas del historial
 
@@ -90,7 +94,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 |---|---|
 | Caso recibido | Se recibe un caso con datos de la bandeja |
 | ACR gatillado automáticamente | Un origen gatilla un caso |
-| ACR gatillado automáticamente sin responsable | Un origen gatilla un caso sin responsable |
+| ACR gatillado automáticamente sin responsable | Un origen gatilla un caso sin responsable válido |
 | Responsable recibido del hallazgo | El origen entrega el responsable |
 | Responsable predeterminado por área | SHO entrega el responsable predeterminado |
 | ACR asignado | El coordinador asigna |
@@ -125,7 +129,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Literal | Dónde |
 |---|---|
 | Asignar ACR / Reasignar responsable | Título del diálogo de asignación |
-| Enviar propuesta | Título del diálogo de envío: "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." |
+| Enviar propuesta | Título del diálogo de envío: "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación."; con varios, "<Lista de coordinadores ACR> recibirán un aviso y la propuesta aparecerá entre sus pendientes de aprobación."; sin coordinador habilitado, "La propuesta quedará pendiente de aprobación." (dos últimos literales adoptados, RN-ACR-24) |
 | Revisar y aprobar propuesta | Título del diálogo de aprobación; descripción "La aprobación habilita las acciones y el envío de sus evidencias." (en SHO "La aprobación habilita la ejecución y genera en la demo un control por acción.") |
 | Devolver propuesta | Título del diálogo de devolución; descripción "El motivo de devolución quedará visible para el responsable del ACR." |
 | Motivo de devolución | Aviso en el detalle del expediente observado |
@@ -163,7 +167,7 @@ Etiquetas del diálogo "Notificaciones pendientes" (RN-ACR-30). Los literales so
 | Literal | Aviso |
 |---|---|
 | Nuevo ACR por asignar | Expediente Pendiente de asignación, para el Coordinador ACR del origen |
-| Propuesta pendiente de aprobación | Expediente Pendiente de aprobación, para el Coordinador ACR del origen |
+| Propuesta pendiente de aprobación | Expediente Pendiente de aprobación, para los coordinadores habilitados según RN-ACR-24 |
 | Plazo de ACR vencido | Estado del plazo de presentación Vencido, para el Responsable del ACR asignado y el Coordinador ACR del origen |
 | ACR asignado para elaborar | Expediente En elaboración, para el Responsable del ACR |
 | Propuesta devuelta | Expediente Observado, para el Responsable del ACR |

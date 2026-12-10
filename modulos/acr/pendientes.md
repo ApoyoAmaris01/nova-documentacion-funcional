@@ -2,17 +2,17 @@
 
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
-## Dónde se retomó (04/12/2026)
-Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). La segunda revisión completa (V0.2) se hizo con tres revisores independientes y dejó 28 puntos en `revisiones/revision-directriz-v0.2.md`: 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 que eran errores de redacción (D-44, B-43) y quedan 25 por decidir con el analista: primero los 4 bloqueantes, uno a uno, y después los no bloqueantes agrupados por tema. Después se atienden PA-01 a PA-03. Definiciones adoptadas por confirmar con los dueños: B-37 a B-43. Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+## Dónde se retomó (10/12/2026)
+Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). La segunda revisión completa (V0.2) se hizo con tres revisores independientes y dejó 28 puntos en `revisiones/revision-directriz-v0.2.md`: 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 que eran errores de redacción (D-44, B-43) y el 10/12/2026 se resolvieron los cuatro bloqueantes (D-45 a D-48); quedan 21 puntos no bloqueantes por decidir con el analista, agrupados por tema. Después se atienden PA-01 a PA-03. Definiciones adoptadas por confirmar con los dueños: B-37 a B-47. Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Puntos de la revisión V0.2
 Detalle con citas en `revisiones/revision-directriz-v0.2.md`; la numeración es la de esa revisión.
 | N.º | Tema | Bloqueante | Estado |
 |---|---|---|---|
-| 1 | Cómo identifica el contrato al responsable y qué pasa si no está en el directorio | Sí | Abierto |
-| 2 | Quién aprueba cuando hay varios Coordinadores ACR y a quién se avisa al enviar | Sí | Abierto |
-| 3 | Dónde y cómo se obtienen los cuatro indicadores por origen y su período | Sí | Abierto |
-| 4 | SIGTASA SSOMA: consulta y retorno directos o por Auditorías, y el caso de Medio Ambiente | Sí | Abierto |
+| 1 | Cómo identifica el contrato al responsable y qué pasa si no está en el directorio | Sí | RESUELTO (D-45) |
+| 2 | Quién aprueba cuando hay varios Coordinadores ACR y a quién se avisa al enviar | Sí | RESUELTO (D-46) |
+| 3 | Dónde y cómo se obtienen los cuatro indicadores por origen y su período | Sí | RESUELTO (D-47) |
+| 4 | SIGTASA SSOMA: consulta y retorno directos o por Auditorías, y el caso de Medio Ambiente | Sí | RESUELTO (D-48) |
 | 5 | Clasificación fuera de la lista en Auditorías o Calidad | No | Abierto |
 | 6 | Fechas de asignación cuando el responsable llega del origen | No | Abierto |
 | 7 | Calidad comunica responsable con el expediente Pendiente de asignación | No | Abierto |

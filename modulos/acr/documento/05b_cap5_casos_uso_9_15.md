@@ -30,15 +30,15 @@
 - **Actor:** Responsable del ACR.
 - **Dominio:** BC01.
 - **Pantallas:** P03 Detalle del ACR, M14 Confirmación y avisos de envío.
-- **Reglas:** RN-ACR-17, RN-ACR-18, RN-ACR-19, RN-ACR-20, RN-ACR-25.
+- **Reglas:** RN-ACR-17, RN-ACR-18, RN-ACR-19, RN-ACR-20, RN-ACR-24, RN-ACR-25.
 - **Precondiciones:** el actor es el responsable asignado y el expediente está En elaboración u Observado.
 - **Flujo principal:**
   1. El actor pulsa "Enviar propuesta" (o "Reenviar propuesta" si fue devuelta).
   2. El sistema comprueba que no haya cambios sin guardar en el mapa, las causas, el análisis ni los complementos.
   3. El sistema comprueba la completitud: 5W + 1H y descripción guardados, fecha de inicio del análisis registrada, mapa completo, al menos una causa no descartada, al menos una acción por cada causa no descartada con responsable y fecha y, en SHO, tipo de control e inicio.
-  4. El sistema muestra el diálogo "Enviar propuesta": "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación." El actor pulsa "Enviar propuesta".
+  4. El sistema muestra el diálogo "Enviar propuesta" con los coordinadores habilitados según RN-ACR-24: si es uno, "<Coordinador ACR> recibirá un aviso y la propuesta aparecerá entre sus pendientes de aprobación."; si son varios, "<Lista de coordinadores ACR> recibirán un aviso y la propuesta aparecerá entre sus pendientes de aprobación."; si no hay ninguno, "La propuesta quedará pendiente de aprobación.". El actor pulsa "Enviar propuesta".
   5. El sistema registra la fecha de envío, fija la fecha del primer envío si es el primero, pasa el expediente a Pendiente de aprobación y registra el historial "Propuesta enviada".
-  6. El sistema avisa al Coordinador ACR del origen.
+  6. El sistema avisa a los coordinadores habilitados según RN-ACR-24, resueltos al confirmar el envío. La bandeja y las notificaciones reflejan la autorización vigente mientras la propuesta esté Pendiente de aprobación.
 - **Flujos alternativos:**
   - FA-01 Reenvío tras una devolución. El sistema conserva la fecha del primer envío y limpia el motivo de devolución anterior al reenviar.
   - FA-02 SIGTASA Calidad. El Responsable del ACR envía la propuesta sin designar al verificador; la designación la hace el Coordinador ACR de Calidad al aprobar (RN-ACR-25).
@@ -53,25 +53,26 @@
 
 #### CU-ACR-11 · Revisar la propuesta: aprobar o devolver
 
-- **Actor:** Coordinador ACR de origen (quien asignó al responsable). En SIGTASA Calidad, el Coordinador ACR de Calidad designa además el verificador de eficacia.
+- **Actor:** Coordinador ACR de origen habilitado según RN-ACR-24. En SIGTASA Calidad, el Coordinador ACR de Calidad designa además el verificador de eficacia.
 - **Dominio:** BC01.
 - **Pantallas:** P03 Detalle del ACR, M07 Revisar y aprobar propuesta (en Calidad con Verificador de eficacia y Fecha de eficacia), M08 Devolver propuesta.
 - **Reglas:** RN-ACR-21, RN-ACR-22, RN-ACR-23, RN-ACR-24, RN-ACR-25, RN-ACR-31, RN-ACR-SA-21, RN-ACR-IO-21.
-- **Precondiciones:** el expediente está Pendiente de aprobación y el actor no es el responsable del análisis.
+- **Precondiciones:** el expediente está Pendiente de aprobación y el actor está habilitado según RN-ACR-24 y no es el responsable del análisis.
 - **Flujo principal:**
   1. El actor abre la propuesta desde la bandeja con "Revisar propuesta".
   2. El sistema muestra el Formato ACR completo y el plan de acción en solo lectura.
   3. El actor pulsa "Revisar propuesta" y, en el diálogo "Revisar y aprobar propuesta", completa en SIGTASA Calidad el Verificador de eficacia y la Fecha de eficacia, obligatorios para aprobar, y pulsa "Aprobar y habilitar ejecución".
-  4. El sistema valida que el expediente siga Pendiente de aprobación, que el actor no sea el responsable y, en Calidad, que la designación de eficacia sea válida (RN-ACR-25).
+  4. El sistema valida que el expediente siga Pendiente de aprobación, que el actor esté habilitado según RN-ACR-24, que no sea el responsable y, en Calidad, que la designación de eficacia sea válida (RN-ACR-25).
   5. Solo si todas las validaciones se cumplen, el sistema registra el aprobador y la fecha, guarda en Calidad la designación con el historial "Verificador de eficacia designado", fija la fecha original de cada acción, pasa el expediente a En ejecución y limpia el motivo de devolución.
   6. En SHO, el sistema genera un control por acción y registra "Controles vinculados a SHO · Simulación".
   7. El sistema registra "Plan aprobado · Ejecución habilitada", muestra el panel Plan de acción e informa "Plan aprobado · ACR en ejecución".
   8. En Calidad, el sistema pone a disposición de SIGTASA Calidad el plan aprobado con el verificador y la fecha de eficacia (RN-ACR-IO-21) y registra "Plan aprobado · Retorno a Calidad simulado".
 - **Flujos alternativos:**
-  - FA-01 Devolver. El actor pulsa "Devolver propuesta" en el diálogo; el sistema muestra "Devolver propuesta" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Devolver propuesta" el sistema pasa el expediente a Observado, guarda el motivo y avisa al responsable. En Calidad no se exige la designación del verificador al devolver y la devolución no genera la puesta a disposición del plan.
+  - FA-01 Devolver. El actor pulsa "Devolver propuesta" en el diálogo; el sistema muestra "Devolver propuesta" con el campo Motivo de la observación (obligatorio, máximo 600 caracteres); al pulsar "Devolver propuesta" el sistema vuelve a validar el estado Pendiente de aprobación, la autorización según RN-ACR-24 y que el actor no sea el responsable; solo si se cumplen pasa el expediente a Observado, guarda el motivo y avisa al responsable. En Calidad no se exige la designación del verificador al devolver y la devolución no genera la puesta a disposición del plan.
 - **Flujos de excepción:**
   - FE-01 Propuesta ya procesada. El sistema muestra "La propuesta ya fue procesada.".
   - FE-02 Aprobador es el responsable. El sistema muestra "No puedes aprobar tu propio análisis.".
+  - FE-05 Actor sin autorización vigente. El sistema muestra "No tienes autorización para revisar esta propuesta.", rechaza la aprobación o devolución y conserva el expediente.
   - FE-03 Devolución sin motivo. El sistema muestra "Escribe el motivo de devolución.".
   - FE-04 Designación de eficacia inválida o incompleta en Calidad. El sistema muestra "Completar programación de eficacia" con el motivo de la designación (los mensajes de RN-ACR-25), no aprueba y deja el expediente Pendiente de aprobación.
 - **Postcondiciones:** el expediente está En ejecución (aprobada) u Observado (devuelta); en SHO existen los controles vinculados; en Calidad existe la designación del verificador y el plan aprobado está disponible para Calidad.

@@ -11,10 +11,11 @@
   2. BC03 valida el contrato (RN-ACR-IO-02) y busca la pareja sistema de origen y referencia (RN-ACR-IO-01).
   3. Si la pareja ya existe, BC03 registra el caso recibido como Ya vinculado, no crea otro expediente y devuelve el expediente existente con su fecha de gatillado.
   4. Si no existe, BC03 entrega el caso a BC01, que crea el expediente con el código `ACR-AAAA-NNN` y calcula la fecha límite (RN-ACR-IO-07).
-  5. Si llegó con responsable (en SHO, el responsable que SHO resolvió por área), BC01 deja el expediente En elaboración y registra la asignación; si no, lo deja Pendiente de asignación.
+  4a. BC03 determina el enfoque según RN-ACR-IO-22 y BC01 lo conserva en el expediente.
+  5. BC03 valida el identificador del responsable en Seguridad NOVA (en SHO, el responsable que SHO resolvió por área). Si es válido, BC01 deja el expediente En elaboración y registra la asignación; si falta o es inválido, lo deja Pendiente de asignación sin responsable vinculado. En caso de identificador inválido, BC03 devuelve el motivo al origen (RN-ACR-IO-03).
   6. BC01 registra el evento del historial y EXT04 avisa al responsable o al Coordinador ACR.
 - **Datos intercambiados:** contrato común de derivación (Anexo A).
-- **Reglas que aplica:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-07, RN-ACR-IO-17.
+- **Reglas que aplica:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-07, RN-ACR-IO-17, RN-ACR-IO-22.
 
 ```mermaid
 flowchart TB
@@ -29,7 +30,7 @@ flowchart TB
   end
   subgraph B1[BC01 Expediente ACR]
     B11[Crea el expediente y calcula la fecha límite]
-    B12{¿Llegó con responsable?}
+    B12{¿Responsable válido?}
     B13[Estado En elaboración]
     B14[Estado Pendiente de asignación]
     B15([Registra historial y avisa])
@@ -48,7 +49,7 @@ flowchart TB
 - **Dominios que participan:** BC01, BC02, BC03 (solo en SHO para el control), Notificaciones.
 - **Disparador:** el Coordinador ACR aprueba la propuesta. [EVENTSTORMING #05]
 - **Secuencia de operaciones:**
-  1. BC01 valida que el aprobador no es el responsable del análisis y que el expediente está Pendiente de aprobación (RN-ACR-21).
+  1. BC01 valida que el aprobador está habilitado según RN-ACR-24, no es el responsable del análisis y que el expediente está Pendiente de aprobación (RN-ACR-21).
   2. BC01 pasa el expediente a En ejecución, registra aprobador y fecha y fija la fecha original de cada acción (RN-ACR-22).
   3. BC01 entrega las acciones a BC02, que las deja en Pendiente de evidencia.
   4. Si el origen es SHO, BC02 genera un control por acción con el identificador `CTRL-<código ACR>-<n.º de acción>` y BC03 lo vincula al Registro de Controles de SHO (simulado).
@@ -131,10 +132,10 @@ flowchart TB
   1. El evento que requiere ACR genera en SIGTASA Auditorías un hallazgo bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente). El hallazgo conserva el vínculo con el evento original; su clasificación contractual está pendiente (B-39).
   2. SIGTASA Auditorías, mediante su flujo de tratamiento de hallazgos, gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen y el código del evento como referencia de origen.
   3. El módulo crea el expediente con el sistema de origen SIGTASA SSOMA y lo asigna al Coordinador ACR de SIGTASA SSOMA.
-  4. SIGTASA SSOMA consulta el ACR asociado al evento por el código del evento: estado, avance, causas raíz del análisis aprobado, plan y avance y cumplimiento de las acciones.
-  5. Al cerrar el expediente, el resultado retorna vinculado al evento de incidente o accidente para el informe.
+  4. SIGTASA SSOMA consulta mediante SIGTASA Auditorías el ACR asociado al evento por la pareja SIGTASA SSOMA y código del evento: estado, avance, causas raíz del análisis aprobado, plan y avance y cumplimiento de las acciones.
+  5. Al cerrar el expediente, el módulo comunica a SIGTASA Auditorías un único retorno Resultado vinculado al evento para ambos enfoques; Auditorías lo pone a disposición de SIGTASA SSOMA para el informe y, en Medio Ambiente, para su propia verificación de eficacia.
   6. El Informe de Investigación lo elabora SIGTASA SSOMA para el enfoque de Seguridad y Salud en el Trabajo; en Medio Ambiente se mantiene el flujo de Lecciones Aprendidas del origen. SIGTASA SSOMA cierra el evento cuando están completos las acciones y el informe.
-  7. Con enfoque de Seguridad no hay verificación de eficacia. Con enfoque de Medio Ambiente, SIGTASA Auditorías continúa con la SAC para designar el verificador y ejecutar la verificación de eficacia (RN-ACR-IO-10).
+  7. Con enfoque de Seguridad no hay verificación de eficacia. Con enfoque de Medio Ambiente, SIGTASA Auditorías continúa con su funcionalidad de verificación de eficacia, consultando el hallazgo, causas y plan de acción completado (RN-ACR-IO-10).
 - **Datos intercambiados:** contrato común, consulta del ACR asociado al evento y resultado de cierre vinculado al evento.
 - **Reglas que aplica:** RN-ACR-IO-12, RN-ACR-IO-14, RN-ACR-IO-09, RN-ACR-26.
 
@@ -145,15 +146,17 @@ flowchart TB
 - **Secuencia de operaciones:**
   1. Calidad: el Responsable del ACR envía la propuesta sin designar al verificador. Al aprobar, el Coordinador ACR de Calidad designa un verificador y una fecha para todo el plan en el módulo (RN-ACR-25) y el módulo pone a disposición de Calidad el plan aprobado, con lo que Calidad genera una única SAC (RN-ACR-IO-21).
   2. Al cerrar el expediente de Calidad, BC03 retorna plan, verificador y fecha vigentes y resultados; Calidad verifica la eficacia por acción en su sistema y gestiona el tratamiento posterior.
-  3. Auditorías: al cerrar el expediente, BC03 retorna el PAC completado; Auditorías habilita en la SAC la designación del verificador y la fecha, y la conclusión de eficacia es única por PAC en Auditorías.
-  4. SHO y SIGTASA SSOMA: el módulo no generaliza una regla de eficacia; cada origen conserva su proceso propio.
+  3. Auditorías: al cerrar el expediente, BC03 retorna el PAC completado; Auditorías habilita en su funcionalidad de verificación de eficacia la designación del verificador y la fecha, y la conclusión de eficacia es única por PAC en Auditorías.
+  4. SIGTASA SSOMA: para Medio Ambiente, el resultado recibido por Auditorías habilita su funcionalidad de verificación de eficacia; para Seguridad y Salud no aplica. SHO conserva su proceso propio.
 - **Reglas que aplica:** RN-ACR-25, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-15.
 
 | Sistema | Designación | Evaluación o conclusión |
 |---|---|---|
-| SIGTASA Auditorías | En la SAC, al completar el PAC | En Auditorías; conclusión única por PAC |
+| SIGTASA Auditorías | En la funcionalidad de verificación de eficacia, al completar el PAC | En Auditorías; conclusión única por PAC |
 | SIGTASA Calidad | En el módulo, por el Coordinador ACR al aprobar el plan: un verificador y una fecha por plan | En Calidad; verificación por acción |
-| SHO y SIGTASA SSOMA | No se generaliza una regla | Se conserva el proceso propio del origen |
+| SIGTASA SSOMA · Medio Ambiente | En la funcionalidad de verificación de eficacia de Auditorías | En Auditorías, a partir del hallazgo y del ACR completado |
+| SIGTASA SSOMA · Seguridad y Salud | No aplica | No aplica |
+| SHO | No se contempla en el alcance vigente | Se conserva el proceso propio del origen |
 
 ## 4.2 Coordinación y orquestación
 
@@ -181,9 +184,9 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Referencia de origen | Código de hallazgo, por ejemplo `HAL-2026-049` | HTML V14 |
 | Formas de registro en el origen | Ejecución de auditoría, Registro manual, Carga masiva | HTML V14 |
 | Contexto que viaja | Identificador de auditoría, tipo de auditoría, norma, versión, cláusula y proceso | HTML V14 |
-| Responsable | Si el hallazgo trae responsable, se recibe; si no, se asigna en el módulo. La asignación no duplica el registro del hallazgo. | BITÁCORA AUD-02 |
+| Responsable | Si el hallazgo trae un responsable válido, se recibe; si falta o es inválido, se asigna en el módulo (RN-ACR-IO-03). La asignación no duplica el registro del hallazgo. | BITÁCORA AUD-02 |
 | Niveles de revisión de evidencias | Local y Corporativa; la evidencia no se completa hasta cumplir ambas aprobaciones | BITÁCORA AUD-04 |
-| Retorno al cerrar | PAC completado. Auditorías habilita en la SAC la designación del verificador y la fecha y el envío de la evaluación, cuando aplica. | BITÁCORA AUD-05 |
+| Retorno al cerrar | PAC completado. Auditorías habilita en su funcionalidad de verificación de eficacia la designación del verificador y la fecha y el envío de la evaluación, cuando aplica. | BITÁCORA AUD-05 |
 | Eficacia | Una conclusión por PAC, en Auditorías. Si es no eficaz, Auditorías conserva el antecedente y habilita una versión sucesora vinculada (por ejemplo HA001-I, HA001-II). | BITÁCORA AUD-05, AUD-06 |
 | Reprogramación | Regla del origen: coordinador o propietario modifica la fecha con motivo obligatorio y contador de reprogramaciones desde cero. En el módulo, el Responsable de acción solicita y el Coordinador ACR decide, con límite en la fecha de eficacia cuando está designada. | BITÁCORA AUD-07 |
 | Controles complementarios del origen que se conservan | SAC y PAC, versionamiento del hallazgo, doble evaluación local y corporativa, contador de reprogramaciones | BITÁCORA AUD-03, AUD-04, AUD-06, AUD-07 |
@@ -197,8 +200,8 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Gatillador | Hallazgo registrado en Calidad que requiere ACR, por ejemplo una no conformidad ISO 9001, generado por una auditoría interna o externa, un registro manual, una carga masiva o el tratamiento posterior en Calidad. El hallazgo se conserva en Calidad con responsable y contexto, y el origen funcional siempre es SIGTASA Calidad. | BITÁCORA CAL-01; DEF. ANALISTA 04/12/2026 |
 | Referencia de origen | Código de hallazgo, por ejemplo `CAL-2026-040` | HTML V14 |
 | Contexto que viaja | Fuente del hallazgo, forma de registro, norma, requisito, proceso, unidad de negocio, unidad operativa, área, referencia de auditoría y del antecedente cuando corresponden, y fecha y hora de registro; denominación y obligatoriedad por homologar (B-41) | DEF. ANALISTA 04/12/2026 |
-| Responsable | Llega con el responsable del hallazgo y el expediente nace En elaboración sin asignación adicional. Un cambio autorizado antes de la aprobación se mantiene sincronizado entre ambos sistemas, sin reiniciar el plazo; la aprobación bloquea la reasignación. | DEF. ANALISTA 04/12/2026 |
-| Aprobación del ACR | La da quien asignó al responsable, con el perfil de Coordinador ACR de Calidad. El Responsable Local de Calidad es una persona que tiene los perfiles de Coordinador ACR y de Coordinador evaluador Local. | DEF. ANALISTA 03/12/2026 |
+| Responsable | Llega con el identificador del responsable del hallazgo. Si es válido, el expediente nace En elaboración sin asignación adicional; si falta o es inválido, aplica RN-ACR-IO-03. Un cambio autorizado antes de la aprobación se mantiene sincronizado entre ambos sistemas, sin reiniciar el plazo. Una actualización con identificador inválido se rechaza y conserva la asignación vigente; la aprobación bloquea la reasignación. | DEF. ANALISTA 04/12/2026 |
+| Aprobación del ACR | La da el Coordinador ACR de Calidad habilitado según RN-ACR-24, con prioridad a quien realizó la última asignación en el módulo y con las excepciones de esa regla. El Responsable Local de Calidad es una persona que tiene los perfiles de Coordinador ACR y de Coordinador evaluador Local. | DEF. ANALISTA 03/12/2026 |
 | Niveles de revisión de evidencias | Local y Corporativa | BITÁCORA CAL-02 |
 | Designación de eficacia | La hace en el módulo el Coordinador ACR de Calidad al aprobar el plan, y la modifica con motivo durante la ejecución: un verificador y una fecha para todo el plan. El Responsable del ACR no la designa ni la necesita para enviar. | BITÁCORA CAL-03; DEF. ANALISTA 04/12/2026 |
 | Retorno por hitos | Al aprobar, el plan aprobado con verificador y fecha, para que Calidad genere una única SAC; en la ejecución, el seguimiento; al cerrar, plan completado, resultados y verificador y fecha vigentes (RN-ACR-IO-21). | BITÁCORA CAL-04; DEF. ANALISTA 04/12/2026 |
@@ -215,7 +218,7 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Gatillador | Existencia de un Control de Alto Riesgo registrado en SHO. El caso llega desde el monitoreo ocupacional. No se amplía a nuevos gatilladores. | DOC-FE Q13; BITÁCORA SHO-06 |
 | Referencia de origen | Código de monitoreo, por ejemplo `MON-2026-109` | HTML V14 |
 | Contexto que viaja | Agente del monitoreo, GES, nivel de riesgo, fecha del monitoreo y fecha de recepción | HTML V14 |
-| Responsable | El contrato de SHO trae el responsable que SHO resolvió por área; el Coordinador ACR de SHO puede reasignarlo. Si no llega responsable, el Coordinador ACR de SHO asigna. El Líder de planta elabora el análisis. | EVENTSTORMING #02; ACR-FE Q12; DEF. ANALISTA 03/12/2026 |
+| Responsable | El contrato de SHO trae el responsable que SHO resolvió por área; el Coordinador ACR de SHO puede reasignarlo. Si no llega un responsable válido, el Coordinador ACR de SHO asigna (RN-ACR-IO-03). El Líder de planta elabora el análisis. | EVENTSTORMING #02; ACR-FE Q12; DEF. ANALISTA 03/12/2026 |
 | Coordinación y evaluación | El Coordinador ACR de SHO coordina. Las evidencias las revisa el perfil Coordinador evaluador · Higiene Ocupacional, que un administrador de Seguridad puede asignar a la misma persona (RN-ACR-31). | ACR-FE Q12; DEF. ANALISTA 03/12/2026 |
 | Niveles de revisión de evidencias | Un nivel: Higiene Ocupacional | HTML V14 |
 | Controles | Cada acción del plan es un control; al aprobar el plan se genera `CTRL-<código ACR>-<n.º>` vinculado al Registro de Controles de SHO. El tipo de control es EPP, Administrativo, Ingeniería, Sustitución o Eliminación. La evidencia queda asociada al control. | BITÁCORA SHO-03; HTML V14 |
@@ -235,11 +238,11 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Clasificación de origen | Incidente/Accidente, sujeta a la confirmación del contrato vigente (B-39; RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
 | Referencia de origen | Código del evento, por ejemplo `SSO-2026-042` | HTML V14 |
 | Contexto que viaja | Ningún campo de contexto propio confirmado. El código del evento viaja como referencia de origen y la norma del hallazgo, como contexto del contrato de Auditorías (B-37). El módulo no recibe ni guarda el anexo de incidentes y accidentes. | DEF. ANALISTA 04/12/2026 |
-| Consulta desde el origen | SIGTASA SSOMA consulta el ACR asociado al evento según RN-ACR-IO-11. La integración directa de SIGTASA SSOMA con el módulo es backlog (BK-03). | DEF. ANALISTA 04/12/2026 |
+| Consulta desde el origen | SIGTASA SSOMA consulta el ACR asociado al evento mediante SIGTASA Auditorías según RN-ACR-IO-11. La integración directa de SIGTASA SSOMA con el módulo es backlog (BK-03). | DEF. ANALISTA 04/12/2026 |
 | Responsable | Asignado por el Coordinador ACR de SIGTASA SSOMA; un Coordinador ACR de SIGTASA Auditorías no gestiona el expediente (RN-ACR-IO-12) | HTML V14; DEF. ANALISTA 04/12/2026 |
 | Niveles de revisión de evidencias | Dos niveles: Local y Corporativa | DEF. ANALISTA 04/12/2026 |
-| Retorno al cerrar | Resultado del tratamiento vinculado al evento de incidente o accidente para el informe de investigación. No se duplica en el módulo la elaboración de datos generales, investigación, alerta ni lecciones aprendidas del origen. | BITÁCORA SSO-04 |
+| Retorno al cerrar | Resultado del tratamiento vinculado al evento de incidente o accidente, comunicado a Auditorías para su disponibilidad en SSOMA y, en Medio Ambiente, para la verificación de eficacia en Auditorías. No se duplica en el módulo la elaboración de datos generales, investigación, alerta ni lecciones aprendidas del origen. | BITÁCORA SSO-04 |
 | Cierre del evento en el origen | Para eventos de Seguridad el cierre del evento requiere las acciones y el informe completos; se diferencia del cierre del expediente ACR. | BITÁCORA SSO-05 |
-| Eficacia | Seguridad (ISO 45001): no aplica. Medio Ambiente (ISO 14001): la SAC de SIGTASA Auditorías designa el verificador y SIGTASA Auditorías ejecuta la verificación; el plazo de tres meses de la minuta de Medio Ambiente se contrasta con Auditorías (B-40). El módulo no tiene interfaz de eficacia para SIGTASA SSOMA. | BITÁCORA §12; DEF. ANALISTA 04/12/2026 |
+| Eficacia | Seguridad (ISO 45001): no aplica. Medio Ambiente (ISO 14001): SIGTASA Auditorías designa el verificador y ejecuta la verificación en su funcionalidad correspondiente, consultando el hallazgo, las causas y el plan de acción completado; el plazo de tres meses de la minuta de Medio Ambiente se contrasta con Auditorías (B-40). El módulo no tiene interfaz de eficacia para SIGTASA SSOMA. | BITÁCORA §12; DEF. ANALISTA 04/12/2026 |
 | Reapertura | No existe un mecanismo general aprobado de reapertura excepcional. | BITÁCORA SSO-06 |
 | Plazo de elaboración | 5 días hábiles desde el gatillado, en eventos de Seguridad y de Medio Ambiente (RN-ACR-IO-07; B-38) | DEF. ANALISTA 04/12/2026 |

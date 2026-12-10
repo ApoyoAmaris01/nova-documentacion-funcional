@@ -78,9 +78,15 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 | Sistema de origen | Lista (Todos los autorizados y los orígenes permitidos al perfil) | No | Catálogo | Editable |
 | Estado | Lista (Todos los estados, Mis pendientes y los seis estados) | No | Catálogo | Editable |
 | Responsable del ACR | Lista (Todos los responsables, Sin asignar y los responsables) | No | Directorio | Editable |
+| Enfoque | Lista (Todos, Calidad, Medio Ambiente, Seguridad y Salud, Sin enfoque informado) | No | Catálogo y expediente | Editable |
+| Unidad operativa | Lista de unidades de expedientes visibles | No | Expediente | Editable |
+| Área responsable | Lista de áreas de expedientes visibles, acotada por Unidad operativa | No | Expediente | Editable |
+| Período de gatillado | Fecha Desde / Hasta (dd/mm/aaaa, extremos inclusivos) | No | Expediente | Editable |
+| Cumplimiento del plazo de presentación | Lista (Todos y los cinco estados de RN-ACR-20) | No | Vista de bandeja | Editable |
 
-- **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos).
-- **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
+- **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos; una hoja con 22 columnas). El usuario puede configurar qué filtros muestra, consultar y retirar criterios activos y restablecer la distribución predeterminada según RN-ACR-33. La distribución visual sigue UX-08.2 a UX-08.6; la personalización de filtros es una decisión funcional D-47.
+- **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Enfoque, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
+- **Personalización de columnas:** botón "Columnas" con contador; selector con visibilidad, orden, una columna fija a elección, Aplicar y Restablecer; alternativas accesibles al arrastre, cabeceras y celdas alineadas. Acceso al detalle permanece disponible (UX-08.13 y UX-09.1 a UX-09.10). El orden de datos y el archivo Excel no cambian por personalizar la tabla.
 - **Paginación:** "Mostrar 5 u 8 de N casos", "Mostrando a–b de N casos", botones Anterior, números y Siguiente.
 - **Estados vacíos:** "Aún no hay casos" y "No encontramos casos".
 - **Pie:** "Datos ficticios para la validación por perfil · Actualizado el <fecha y hora>".
@@ -165,7 +171,7 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 |---|---|---|
 | Asignar ACR | El perfil coordina el origen y el estado es Pendiente de asignación | RN-ACR-02 |
 | Reasignar responsable | El perfil coordina el origen y el estado es En elaboración u Observado | RN-ACR-02 |
-| Revisar propuesta | El perfil coordina el origen y el estado es Pendiente de aprobación | RN-ACR-21 |
+| Revisar propuesta | El usuario está habilitado según RN-ACR-24 y el estado es Pendiente de aprobación; los demás usuarios con visibilidad acceden en solo lectura | RN-ACR-21, RN-ACR-24 |
 | Enviar propuesta o Reenviar propuesta | El perfil es el responsable asignado y el estado es En elaboración u Observado | RN-ACR-04, RN-ACR-19 |
 | Guardar análisis | El perfil puede editar el Formato ACR | RN-ACR-04 |
 | Agregar acción, Editar acción, Retirar | El perfil puede editar el Formato ACR | RN-ACR-SA-22 |

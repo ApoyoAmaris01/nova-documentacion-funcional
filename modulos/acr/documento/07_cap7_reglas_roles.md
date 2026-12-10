@@ -31,7 +31,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-21 | Quién revisa la propuesta | Decisión sobre la propuesta | Alta | CU-ACR-11 |
 | RN-ACR-22 | La aprobación habilita la ejecución | Expediente ACR, Acción | Alta | CU-ACR-11 |
 | RN-ACR-23 | Devolución con motivo obligatorio | Decisión sobre la propuesta | Alta | CU-ACR-11 |
-| RN-ACR-24 | Aprueba quien asignó al responsable | Asignación, Decisión sobre la propuesta | Alta | CU-ACR-11 |
+| RN-ACR-24 | Revisión por último coordinador asignador habilitado o por coordinadores autorizados del origen | Asignación, Decisión sobre la propuesta | Alta | CU-ACR-10, CU-ACR-11 |
 | RN-ACR-25 | Programación de eficacia de SIGTASA Calidad: la designa el Coordinador ACR al aprobar y la modifica en ejecución | Programación de eficacia | Alta | CU-ACR-09, CU-ACR-10, CU-ACR-11 |
 | RN-ACR-26 | Cierre automático del expediente | Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
 | RN-ACR-27 | Historial inmutable | Evento del historial | Media | CU-ACR-21 |
@@ -40,6 +40,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-30 | Avisos por perfil | Expediente ACR, Acción, Evidencia | Media | CU-ACR-12 |
 | RN-ACR-31 | Un usuario puede tener más de un perfil; permisos efectivos como unión; separación de funciones por persona | Seguridad NOVA | Alta | CU-ACR-02, CU-ACR-11, CU-ACR-15 |
 | RN-ACR-32 | Mis pendientes y tarjetas de la bandeja por perfil | Expediente ACR | Media | CU-ACR-02, CU-ACR-12 |
+| RN-ACR-33 | Filtros y columnas configurables de la bandeja, período de gatillado inclusivo | Expediente ACR, Enfoque | Media | CU-ACR-02, CU-ACR-03 |
 
 ### Dominio BC02 · Seguimiento de acciones
 
@@ -80,7 +81,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 |---|---|---|---|---|
 | RN-ACR-IO-01 | Idempotencia por sistema de origen y referencia | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-02 | Datos obligatorios del contrato común | Caso recibido | Alta | CU-ACR-01 |
-| RN-ACR-IO-03 | Caso con o sin responsable | Expediente ACR, Asignación | Alta | CU-ACR-01 |
+| RN-ACR-IO-03 | Recepción por identificador de usuario válido o asignación pendiente | Expediente ACR, Asignación | Alta | CU-ACR-01 |
 | RN-ACR-IO-04 | Responsable predeterminado por área en SHO | Asignación | Media | CU-ACR-01 |
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |
 | RN-ACR-IO-06 | Sin alta manual de observaciones | Caso recibido | Media | CU-ACR-01 |
@@ -99,6 +100,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-IO-19 | Clasificación de origen conservada y sin efecto sobre las secciones del análisis | Caso recibido, Expediente ACR | Media | CU-ACR-01 |
 | RN-ACR-IO-20 | Contrato de entrada de SIGTASA Calidad | Caso recibido, Expediente ACR, Contexto del origen | Alta | CU-ACR-01 |
 | RN-ACR-IO-21 | Contrato de salida hacia SIGTASA Calidad por hitos | Retorno al origen, Programación de eficacia | Alta | CU-ACR-09, CU-ACR-11, CU-ACR-20, CU-ACR-22 |
+| RN-ACR-IO-22 | Enfoque transversal según contrato u origen y norma | Expediente ACR, Enfoque, Caso recibido | Alta | CU-ACR-01 |
 
 ### Reglas transversales
 
@@ -159,10 +161,10 @@ Cada permiso se expresa como par pantalla y acción. Sí significa permitido, No
 | P03 Asignar o reasignar responsable | Origen | No | No | No | No |
 | P03 Editar el Formato ACR | No | No | Propio | No | No |
 | P03 Enviar propuesta | No | No | Propio | No | No |
-| P03 Revisar propuesta (aprobar o devolver) | Origen | No | No | No | No |
+| P03 Revisar propuesta (aprobar o devolver) | Origen, según RN-ACR-24 | No | No | No | No |
 | P04 Agregar, editar o retirar acción | No | No | Propio | No | No |
 | P04 Modificar designación de eficacia en ejecución (Calidad) | Origen, solo Calidad | No | No | No | No |
-| P03 Aprobar con designación del verificador (Calidad) | Origen, solo Calidad | No | No | No | No |
+| P03 Aprobar con designación del verificador (Calidad) | Origen, solo Calidad, según RN-ACR-24 | No | No | No | No |
 | P04 Solicitar reprogramación | No | No | Propio, si es responsable de la acción | Propio | No |
 | P04 Evaluar reprogramación | Origen | No | No | No | No |
 | P05 Cargar, enviar y subsanar evidencia | No | No | Propio, si es responsable de la acción | Propio | No |

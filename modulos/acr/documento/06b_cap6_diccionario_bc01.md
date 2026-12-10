@@ -50,7 +50,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | h_casos_recibidos | 2 | 10.000 | 100.000 | `bigint` |
 | h_retornos_origen | 2 | 10.000 | 100.000 | `bigint` |
 | config_origenes_niveles_revision | Fija | 6 | 6 | `int` |
-| Los 10 catálogos `cat_` | Fija | Entre 3 y 6 por catálogo, según sus datos iniciales; 4 en `cat_origenes` | Igual | `smallint` |
+| Los 11 catálogos `cat_` | Fija | Entre 3 y 6 por catálogo, según sus datos iniciales; 4 en `cat_origenes` | Igual | `smallint` |
 
 `int` admite 2.147.483.647 filas, muy por encima de cualquier tabla del módulo. Se usa `bigint` en los históricos de eventos, de integración y de evidencias (`h_eventos_expediente`, `h_casos_recibidos`, `h_retornos_origen`, `h_evidencias_versiones`, `h_evidencias_decisiones`) porque son los que más crecen y cambiar después una clave `int` a `bigint` obliga a recrear claves foráneas e índices. Las claves foráneas llevan el mismo tipo que la clave que referencian.
 
@@ -68,6 +68,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | id | int | Sí | No | No | | Identificador interno |
 | codigo | nvarchar(30) | No | Sí | No | Formato `ACR-AAAA-NNN`, con NNN de tres o más dígitos (RN-ACR-IO-18) | Código de negocio |
 | origen_id | smallint | No | UK1 | No | FK a `cat_origenes` | Sistema de origen |
+| enfoque_id | smallint | No | No | Sí | FK a `cat_enfoques`; nulo si no se determina según RN-ACR-IO-22 | Enfoque transversal |
 | referencia_origen | nvarchar(60) | No | UK1 | No | No vacío | Referencia del caso en el origen |
 | titulo | nvarchar(200) | No | No | No | No vacío | Título del problema |
 | descripcion_origen | nvarchar(max) | No | No | No | No vacío | Descripción informada por el origen |
@@ -80,7 +81,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | plazo_elaboracion_dias | smallint | No | No | No | Mayor que 0 | Plazo con el que nació el expediente |
 | es_plazo_habil | bit | No | No | No | Default 0 | Unidad del plazo con el que nació el expediente: días hábiles si es 1, calendario si es 0 |
 | estado_expediente_id | smallint | No | No | No | FK a `cat_estados_expediente` | Estado del expediente |
-| responsable_id | bigint | No | No | Sí | Obligatorio desde En elaboración | Responsable del ACR (referencia lógica a `seguridad.ms_usuario.id`) |
+| responsable_id | bigint | No | No | Sí | Obligatorio desde En elaboración; al recibir o asignar se valida usuario habilitado; si el identificador de alta es inválido queda nulo (RN-ACR-IO-03) | Responsable del ACR (referencia lógica a `seguridad.ms_usuario.id`) |
 | fecha_primera_asignacion | date | No | No | Sí | | Primera asignación |
 | fecha_ultima_asignacion | date | No | No | Sí | | Última asignación |
 | fecha_primer_envio | date | No | No | Sí | | Primer envío de propuesta |
@@ -90,8 +91,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | fecha_aprobacion | date | No | No | Sí | Obligatorio desde En ejecución | Fecha de aprobación |
 | fecha_cierre | date | No | No | Sí | Obligatorio si Cerrado | Fecha de cierre |
 
-- **Restricciones:** `PK_ms_expedientes (id)`; `UQ_ms_expedientes_codigo (codigo)`; `UQ_ms_expedientes_origen_id_referencia_origen (origen_id, referencia_origen)`; `FK_ms_expedientes_cat_origenes`; `FK_ms_expedientes_cat_estados_expediente`; `CK_ms_expedientes_plazo_elaboracion_dias (plazo_elaboracion_dias > 0)`; `CK_ms_expedientes_responsable (estado_expediente_id = 1 OR responsable_id IS NOT NULL)`; `CK_ms_expedientes_aprobacion` (aprobado_por y fecha_aprobacion se informan juntos); `CK_ms_expedientes_aprobacion_estado (estado_expediente_id NOT IN (5, 6) OR aprobado_por IS NOT NULL)`; `CK_ms_expedientes_cierre (estado_expediente_id <> 6 OR fecha_cierre IS NOT NULL)`; `CK_ms_expedientes_actualizacion`.
-- **Índices:** `IX_ms_expedientes_estado_expediente_id (estado_expediente_id, origen_id)` para la bandeja; `IX_ms_expedientes_responsable_id (responsable_id)`.
+- **Restricciones:** `PK_ms_expedientes (id)`; `UQ_ms_expedientes_codigo (codigo)`; `UQ_ms_expedientes_origen_id_referencia_origen (origen_id, referencia_origen)`; `FK_ms_expedientes_cat_origenes`; `FK_ms_expedientes_cat_enfoques`; `FK_ms_expedientes_cat_estados_expediente`; `CK_ms_expedientes_plazo_elaboracion_dias (plazo_elaboracion_dias > 0)`; `CK_ms_expedientes_responsable (estado_expediente_id = 1 OR responsable_id IS NOT NULL)`; `CK_ms_expedientes_aprobacion` (aprobado_por y fecha_aprobacion se informan juntos); `CK_ms_expedientes_aprobacion_estado (estado_expediente_id NOT IN (5, 6) OR aprobado_por IS NOT NULL)`; `CK_ms_expedientes_cierre (estado_expediente_id <> 6 OR fecha_cierre IS NOT NULL)`; `CK_ms_expedientes_actualizacion`.
+- **Índices:** `IX_ms_expedientes_estado_expediente_id (estado_expediente_id, origen_id)` para la bandeja; `IX_ms_expedientes_responsable_id (responsable_id)`; `IX_ms_expedientes_enfoque_id (enfoque_id)`.
 
 #### ms_analisis
 
@@ -171,9 +172,9 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | expediente_id | int | No | No | No | FK a `ms_expedientes` | Expediente |
 | responsable_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Responsable asignado |
 | responsable_anterior_id | bigint | No | No | Sí | Distinto de `responsable_id` | Responsable anterior |
-| asignado_por | bigint | No | No | No | Cuenta de servicio del proceso de recepción si lo entrega el origen | Quién asigna |
+| asignado_por | bigint | No | No | No | Cuenta de servicio del proceso de recepción si lo entrega el origen; para asignaciones en el módulo identifica al coordinador que asignó | Quién asigna |
 | via_asignacion | nvarchar(30) | No | No | No | `CK`: `RECIBIDO_DEL_ORIGEN` (Recibido del origen), `ASIGNADO_EN_EL_MODULO` (Asignado en el módulo), `PREDETERMINADO_POR_AREA` (Predeterminado por área) | Vía de asignación |
-| fecha_asignacion | date | No | No | No | | Fecha de asignación |
+| fecha_asignacion | date | No | No | No | El último registro creado determina la asignación vigente si coinciden las fechas (RN-ACR-24) | Fecha de asignación |
 
 - **Restricciones:** `PK_h_asignaciones (id)`; `FK_h_asignaciones_ms_expedientes`; `CK_h_asignaciones_via_asignacion`; `CK_h_asignaciones_distinto (responsable_anterior_id IS NULL OR responsable_anterior_id <> responsable_id)`.
 - **Auditoría:** tabla de solo inserción; lleva únicamente `creado_por` y `creado_el`.
