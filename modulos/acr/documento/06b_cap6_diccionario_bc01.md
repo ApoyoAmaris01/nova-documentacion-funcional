@@ -82,8 +82,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | es_plazo_habil | bit | No | No | No | Default 0 | Unidad del plazo con el que nació el expediente: días hábiles si es 1, calendario si es 0 |
 | estado_expediente_id | smallint | No | No | No | FK a `cat_estados_expediente` | Estado del expediente |
 | responsable_id | bigint | No | No | Sí | Obligatorio desde En elaboración; al recibir o asignar se valida usuario habilitado; si el identificador de alta es inválido queda nulo (RN-ACR-IO-03) | Responsable del ACR (referencia lógica a `seguridad.ms_usuario.id`) |
-| fecha_primera_asignacion | date | No | No | Sí | | Primera asignación |
-| fecha_ultima_asignacion | date | No | No | Sí | | Última asignación |
+| fecha_primera_asignacion | date | No | No | Sí | RN-ACR-03 | Fecha de Lima en que ACR registra la primera asignación válida; nula antes de esa asignación |
+| fecha_ultima_asignacion | date | No | No | Sí | RN-ACR-03 | Fecha de Lima en que ACR registra la primera asignación válida o el último cambio de responsable; nula antes de la primera asignación |
 | fecha_primer_envio | date | No | No | Sí | | Primer envío de propuesta |
 | fecha_ultimo_envio | date | No | No | Sí | | Último envío de propuesta |
 | motivo_devolucion | nvarchar(600) | No | No | Sí | Obligatorio al devolver | Motivo vigente de devolución |
@@ -235,8 +235,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | descripcion_causa | nvarchar(max) | No | No | No | No vacío | Texto de la causa |
 | es_validacion_habilitada | bit | No | No | No | Default 0 | Validación habilitada |
 | estado_validacion_causa_id | smallint | No | No | No | FK a `cat_estados_validacion_causa`; default Por verificar | Estado de validación |
-| sustento_validacion | nvarchar(max) | No | No | Sí | Verificada o Descartada exige al menos uno de sustento, referencia de evidencia o documento; se valida en la aplicación porque los documentos están en otra tabla (RN-ACR-12) | Sustento |
-| evidencia_diagnostico | nvarchar(max) | No | No | Sí | Ver `sustento_validacion` | Referencia de evidencia de diagnóstico |
+| sustento_validacion | nvarchar(max) | No | No | Sí | Verificada o Descartada exige al menos uno de sustento, referencia de evidencia o documento; se valida en la aplicación porque los documentos están en otra tabla (RN-ACR-12) | Sustento escrito; queda nulo al desactivar la validación |
+| evidencia_diagnostico | nvarchar(max) | No | No | Sí | Ver `sustento_validacion` | Referencia de evidencia de diagnóstico; queda nula al desactivar la validación (RN-ACR-12) |
 
 - **Restricciones:** `PK_ms_causas_raiz (id)`; `UQ_ms_causas_raiz_expediente_id_numero_causa`; `FK_ms_causas_raiz_ms_expedientes`; `FK_ms_causas_raiz_ms_causas_nodos`; `FK_ms_causas_raiz_cat_estados_validacion_causa`; `CK_ms_causas_raiz_numero_causa (numero_causa >= 1)`; `CK_ms_causas_raiz_actualizacion`.
 - **Índices:** `IX_ms_causas_raiz_causa_nodo_id (causa_nodo_id)`; `IX_ms_causas_raiz_estado_validacion_causa_id (estado_validacion_causa_id)`.
@@ -288,7 +288,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | id | int | Sí | No | No | | Identificador interno |
 | expediente_id | int | No | No | No | FK a `ms_expedientes` | Expediente |
 | causa_raiz_id | int | No | No | Sí | FK a `ms_causas_raiz`; solo para validación de causa | Causa respaldada |
-| tipo_documento | nvarchar(30) | No | No | No | `CK`: `DOCUMENTACION_COMPLEMENTARIA` (Documentación complementaria), `VALIDACION_DE_CAUSA` (Validación de causa) | Tipo de documento |
+| tipo_documento | nvarchar(30) | No | No | No | `CK`: `DOCUMENTACION_COMPLEMENTARIA` (Documentación complementaria), `VALIDACION_DE_CAUSA` (Validación de causa) | Al desactivar la validación se retiran solo los adjuntos `VALIDACION_DE_CAUSA` vinculados a esa causa (RN-ACR-12) |
 | nombre_archivo | nvarchar(200) | No | No | No | No vacío | Nombre del archivo |
 
 - **Restricciones:** `PK_ms_documentos (id)`; `FK_ms_documentos_ms_expedientes`; `FK_ms_documentos_ms_causas_raiz`; `CK_ms_documentos_tipo_documento`; `CK_ms_documentos_causa (tipo_documento <> 'VALIDACION_DE_CAUSA' OR causa_raiz_id IS NOT NULL)`; `CK_ms_documentos_actualizacion`.
@@ -327,7 +327,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### ms_programaciones_eficacia
 
-- **Propósito:** verificador y fecha de eficacia del plan, solo SIGTASA Calidad. La crea el Coordinador ACR al aprobar el plan y la modifica en ejecución (RN-ACR-25).
+- **Propósito:** verificador y fecha de eficacia del plan, solo SIGTASA Calidad. La crea el Coordinador ACR al aprobar el plan y la modifica en ejecución (RN-ACR-25). El estado mostrado en el panel se calcula al consultar y no tiene columna.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|

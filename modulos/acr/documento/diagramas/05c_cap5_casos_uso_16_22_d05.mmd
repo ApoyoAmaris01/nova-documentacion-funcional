@@ -3,7 +3,7 @@ flowchart TD
   B -- No --> X1([Indica una fecha posterior y el sustento.])
   B -- Sí --> C[Registra solicitud pendiente y avisa al coordinador]
   C --> D{¿El coordinador es el solicitante?}
-  D -- Sí --> X2([No puedes evaluar tu propia solicitud.])
+  D -- Sí --> X2([El servidor rechaza el intento: No puedes evaluar tu propia solicitud.])
   D -- No --> E{¿Aprueba?}
   E -- No --> F[Rechaza con comentario; fecha vigente sin cambio]
   E -- Sí --> G{¿Origen Calidad y nueva fecha supera la eficacia?}

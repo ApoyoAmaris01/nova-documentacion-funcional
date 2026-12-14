@@ -1,7 +1,7 @@
 stateDiagram-v2
   [*] --> assign: Caso sin responsable
   [*] --> draft: Caso con responsable
-  assign --> draft: Responsable asignado
+  assign --> draft: Responsable asignado en el módulo o informado por Calidad
   draft --> draft: Responsable reasignado
   draft --> review: Propuesta enviada
   review --> observed: Propuesta devuelta

@@ -8,9 +8,13 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 |---|---|---|---|
 | Indica la referencia de origen. | Error | Contrato de derivación; simulación de recepción | RN-ACR-IO-02 |
 | Contrato incompleto: falta <campo>. | Error | Respuesta al origen (literal adoptado) | RN-ACR-IO-02 |
+| Sistema de origen no registrado. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |
+| Sistema de origen inactivo. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |
+| El campo <campo> supera el máximo de <máximo> caracteres. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |
 | Responsable no válido: actualización rechazada. | Error | Respuesta a SIGTASA Calidad (literal adoptado) | RN-ACR-IO-20 |
 | Selecciona un responsable válido. | Error | Diálogo de asignación | RN-ACR-02 |
 | Selecciona un responsable diferente. | Error | Diálogo de asignación | RN-ACR-02 |
+| No puedes asignarte este expediente sin autorización para elaborarlo y otro coordinador habilitado para revisarlo. | Error | Diálogo de asignación (literal adoptado) | RN-ACR-02 |
 | Completa las preguntas del 5W + 1H. | Error | Al guardar el análisis | RN-ACR-05 |
 | Selecciona un nombre o cargo del directorio. | Error | Integrantes del análisis | RN-ACR-14 |
 | Selecciona otro porqué. | Error | Mapa de causas | RN-ACR-07 |
@@ -20,7 +24,10 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | El nivel debe ser posterior a sus efectos relacionados. | Error | Mapa de causas | RN-ACR-08 |
 | Retira o reasigna la acción vinculada antes de profundizar esta causa. | Error | Mapa de causas | RN-ACR-10 |
 | Retira o reasigna las acciones vinculadas antes de eliminar esta causa. | Error | Mapa de causas | RN-ACR-10 |
-| Conserva las causas que tienen acciones vinculadas. | Error | Mapa de causas | RN-ACR-10 |
+| ¿Eliminar el porqué y sus conexiones? | Confirmación | Al solicitar la eliminación de un porqué | RN-ACR-07 |
+| Sin conexión al problema | Indicador | Porqué sin ruta al problema en el borrador del mapa | RN-ACR-07 |
+| Conserva las causas que tienen acciones vinculadas. | Error | Al guardar el análisis si una acción apunta a una causa ausente de la tabla resultante | RN-ACR-10 |
+| ¿Desactivar la validación y retirar su sustento registrado? | Confirmación | Al desactivar la validación de una causa; comprende el texto, la referencia de evidencia y los adjuntos de esa validación | RN-ACR-12 |
 | Hay causas con acciones que ya no son terminales o están desconectadas. Revisa el mapa o las acciones. | Error | Al guardar el análisis | RN-ACR-10 |
 | Registra el sustento o evidencia de las causas verificadas o descartadas. | Error | Al guardar el análisis (literal adoptado) | RN-ACR-12 |
 | Reasigna las acciones vinculadas antes de descartar una causa. | Error | Validación de causa | RN-ACR-12 |
@@ -58,7 +65,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Selecciona un archivo y verifica la regla de revisión del origen. | Error | Subsanar evidencia | RN-ACR-SA-11 |
 | Indica una fecha posterior y el sustento. | Error | Solicitar reprogramación | RN-ACR-SA-13 |
 | Solicitud en revisión | Aviso | Solicitar reprogramación | RN-ACR-SA-13 |
-| No puedes evaluar tu propia solicitud. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
+| No puedes evaluar tu propia solicitud. | Error | Rechazo del servidor al intentar abrir o registrar la evaluación de una solicitud propia; el solicitante no ve el botón | RN-ACR-SA-14 |
 | Registra el sustento de la decisión. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
 | Indica una nueva fecha posterior a la vigente. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
 | La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
@@ -69,11 +76,20 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Literal | Tipo | Dónde se muestra | Regla |
 |---|---|---|---|
 | Análisis guardado | Confirmación | Guardar análisis | RN-ACR-05 |
+| ¿Reemplazar la descripción actual por las respuestas del 5W + 1H? | Confirmación | Generar descripción desde 5W + 1H con una descripción existente | RN-ACR-06 |
 | Nivel actualizado; conexiones conservadas. | Confirmación | Mapa de causas | RN-ACR-08 |
 | Acción guardada | Confirmación | Diálogo de acción | RN-ACR-16 |
 | Acción retirada | Confirmación | Plan de acción | RN-ACR-SA-22 |
 | Plan aprobado · ACR en ejecución | Confirmación | Aprobación | RN-ACR-22 |
 | Designación de eficacia guardada | Confirmación | Designación de eficacia | RN-ACR-25 |
+| Estado de la designación | Etiqueta | Panel de programación de eficacia de SIGTASA Calidad (literal adoptado) | RN-ACR-25 |
+| Pendiente de designación o ajuste | Valor informativo | Panel de SIGTASA Calidad si falta una designación válida (literal adoptado) | RN-ACR-25 |
+| Designación registrada | Valor informativo | Panel de SIGTASA Calidad si la designación vigente es válida | RN-ACR-25 |
+| Acciones en seguimiento | Etiqueta | Contador de acciones asignadas no completadas en Mis pendientes | RN-ACR-SA-23 |
+| Acciones completadas | Etiqueta | Contador de acciones asignadas completadas en Mis pendientes | RN-ACR-SA-23 |
+| Orígenes con pendientes | Etiqueta | Contador de orígenes distintos con alguna acción en seguimiento o evidencia por revisar, según la vista | RN-ACR-SA-23 |
+| Evidencias por revisar | Etiqueta | Contador de evidencias pendientes que puede revisar el evaluador en su nivel | RN-ACR-SA-23 |
+| Expedientes | Etiqueta | Contador de expedientes distintos con alguna evidencia por revisar por el evaluador | RN-ACR-SA-23 |
 | Evidencia guardada en preparación | Confirmación | Cargar evidencia | RN-ACR-SA-05 |
 | Evidencia enviada a revisión | Confirmación | Cargar evidencia con envío | RN-ACR-SA-05 |
 | Evidencia enviada | Confirmación | Enviar evidencia | RN-ACR-SA-06 |
@@ -105,6 +121,8 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Plan aprobado · Retorno a Calidad simulado | Se pone a disposición de Calidad el plan aprobado (literal adoptado) |
 | Controles vinculados a SHO · Simulación | Se generan los controles de SHO |
 | Acción agregada | El responsable agrega una acción |
+| Análisis guardado | El Responsable del ACR guarda el análisis correctamente |
+| Acción retirada | El Responsable del ACR confirma el retiro y se completa; el comentario contiene la descripción de la acción |
 | Acción actualizada | El responsable modifica una acción |
 | Verificador de eficacia designado | Se designa el verificador |
 | Designación de eficacia modificada | Se modifica la designación |
@@ -164,15 +182,15 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 ## D.5 Avisos de las notificaciones
 Etiquetas del diálogo "Notificaciones pendientes" (RN-ACR-30). Los literales son los del prototipo V14, salvo "Plazo de ACR vencido", que quita la palabra "referencial" del prototipo (literal adoptado).
 
-| Literal | Aviso |
-|---|---|
-| Nuevo ACR por asignar | Expediente Pendiente de asignación, para el Coordinador ACR del origen |
-| Propuesta pendiente de aprobación | Expediente Pendiente de aprobación, para los coordinadores habilitados según RN-ACR-24 |
-| Plazo de ACR vencido | Estado del plazo de presentación Vencido, para el Responsable del ACR asignado y el Coordinador ACR del origen |
-| ACR asignado para elaborar | Expediente En elaboración, para el Responsable del ACR |
-| Propuesta devuelta | Expediente Observado, para el Responsable del ACR |
-| Reprogramación pendiente de evaluación | Solicitud pendiente, para el Coordinador ACR del origen |
-| Evidencia por revisar | Evidencia Pendiente de revisión en su nivel, para el Coordinador evaluador |
-| Pendiente de evidencia | Acción sin evidencia, para el Responsable de la acción |
-| Pendiente de envío | Evidencia En preparación, para el Responsable de la acción |
-| Evidencia observada | Evidencia Observada, para el Responsable de la acción |
+| Literal | Aviso | Destino de Abrir |
+|---|---|---|
+| Nuevo ACR por asignar | Expediente Pendiente de asignación, para el Coordinador ACR del origen | Formato ACR (P03), sin filtro |
+| Propuesta pendiente de aprobación | Expediente Pendiente de aprobación, para los coordinadores habilitados según RN-ACR-24 | Formato ACR (P03), sin filtro |
+| Plazo de ACR vencido | Estado del plazo de presentación Vencido, para el Responsable del ACR asignado y el Coordinador ACR del origen | Formato ACR (P03), sin filtro |
+| ACR asignado para elaborar | Expediente En elaboración, para el Responsable del ACR | Formato ACR (P03), sin filtro |
+| Propuesta devuelta | Expediente Observado, para el Responsable del ACR | Formato ACR (P03), sin filtro |
+| Reprogramación pendiente de evaluación | Solicitud pendiente, para el Coordinador ACR del origen | Plan de acción (P04), sin filtro, con las opciones de evaluación de las filas que correspondan |
+| Evidencia por revisar | Evidencia Pendiente de revisión en su nivel, para el Coordinador evaluador | Evidencias (P05), filtrada por acción, con el diálogo de revisión de la evidencia del aviso si sigue habilitado |
+| Pendiente de evidencia | Acción sin evidencia, para el Responsable de la acción | Evidencias (P05), filtrada por acción, sin diálogo automático |
+| Pendiente de envío | Evidencia En preparación, para el Responsable de la acción | Evidencias (P05), filtrada por acción, sin diálogo automático |
+| Evidencia observada | Evidencia Observada, para el Responsable de la acción | Evidencias (P05), filtrada por acción, con el diálogo de subsanación si la evidencia sigue Observada y el usuario puede gestionarla |

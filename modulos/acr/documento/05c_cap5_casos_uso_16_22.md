@@ -57,8 +57,9 @@
 - **Flujos alternativos:**
   - FA-01 Aprobar con una fecha distinta de la propuesta. El actor modifica la nueva fecha antes de registrar.
   - FA-02 Fecha posterior a la de eficacia en Calidad. El Coordinador ACR de Calidad ajusta antes la designación con CU-ACR-09 y vuelve a evaluar; el ajuste no modifica las fechas compromiso.
+  - FA-03 SIGTASA Auditorías. Al aprobar, ACR exige una fecha posterior al compromiso vigente y aplica las demás validaciones comunes. No solicita, consulta ni aplica una fecha de eficacia de Auditorías (RN-ACR-SA-14).
 - **Flujos de excepción:**
-  - FE-01 Solicitante evalúa su propia solicitud. El sistema informa "No puedes evaluar tu propia solicitud." y no abre el diálogo.
+  - FE-01 El solicitante también es coordinador. Puede consultar la solicitud, pero no ve "Evaluar reprogramación". Si intenta abrir o registrar la evaluación por otra vía, el servidor rechaza la operación con "No puedes evaluar tu propia solicitud.", sin mostrar el diálogo ni modificar la solicitud.
   - FE-02 Comentario vacío. El sistema muestra "Registra el sustento de la decisión.".
   - FE-03 Nueva fecha no posterior a la vigente. El sistema muestra "Indica una nueva fecha posterior a la vigente.".
   - FE-04 Nueva fecha mayor que la fecha de eficacia (SIGTASA Calidad). El sistema muestra "La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde.".
@@ -110,8 +111,8 @@
   - FA-03 SIGTASA SSOMA. El sistema envía a SIGTASA Auditorías un único retorno Resultado vinculado al evento, conservando SIGTASA SSOMA como origen y la referencia del evento. Auditorías lo pone a disposición de SIGTASA SSOMA y, para Medio Ambiente, lo utiliza en su funcionalidad de verificación de eficacia. El cierre del evento lo hace SIGTASA SSOMA.
   - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias, y el verificador y la fecha de eficacia vigentes. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación.
 - **Flujos de excepción:**
-  - FE-01 Falla transitoria del retorno. El sistema conserva el expediente Cerrado y reintenta automáticamente hasta 5 veces, con esperas de 1, 2, 4, 8 y 16 minutos (P-13, P-14); si un reintento funciona, registra el retorno y su historial. No muestra ningún mensaje a los usuarios, porque el actor es el sistema.
-  - FE-02 Falla permanente o reintentos agotados. El sistema envía la alerta a soporte (P-15), conserva el expediente Cerrado y deja el retorno pendiente de reencolado manual por soporte (RNF-ACR-26). Ningún perfil del módulo ve un mensaje de error.
+  - FE-01 Falla transitoria del retorno: tiempo de respuesta agotado, conexión interrumpida o receptor temporalmente indisponible. El sistema conserva el expediente Cerrado y reintenta con la misma identificación del hito hasta 5 veces, con esperas de 1, 2, 4, 8 y 16 minutos (P-13, P-14). Si recibe la confirmación, registra el retorno y su historial sin duplicar el efecto en el receptor. No muestra ningún mensaje a los usuarios.
+  - FE-02 Falla permanente o reintentos agotados. El sistema no reintenta automáticamente un rechazo que requiere corregir los datos, la versión del contrato o los permisos. Si el fallo es permanente o se agotan los reintentos, genera el reporte de P-15 para consulta restringida de soporte, sin envío automático, conserva el expediente Cerrado y deja el retorno pendiente de reencolado manual tras atender la causa (RNF-ACR-26). Ningún perfil del módulo ve un mensaje de error.
 - **Postcondiciones:** el expediente está Cerrado y no admite cambios; el origen tiene el resultado disponible para continuar con su verificación de eficacia.
 - **Entidades involucradas:** Expediente ACR, Acción, Retorno al origen, Evento del historial.
 
@@ -137,14 +138,16 @@
 - **Actor:** Sistema de origen.
 - **Dominio:** BC03.
 - **Pantallas:** ninguna en el módulo; es una consulta conceptual del origen.
-- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11, RN-ACR-IO-12, RN-ACR-IO-21.
+- **Reglas:** RN-ACR-IO-05, RN-ACR-IO-11, RN-ACR-IO-12, RN-ACR-IO-21, RNF-ACR-15.
 - **Precondiciones:** el expediente fue derivado por ese origen o por SIGTASA Auditorías en nombre de SIGTASA SSOMA según RN-ACR-IO-12.
 - **Flujo principal:**
   1. El origen consulta por la pareja sistema de origen y referencia de origen. Para SSOMA, SIGTASA Auditorías consulta con SIGTASA SSOMA y el código del evento.
-  2. El sistema devuelve el código ACR, el responsable, el estado, las causas raíz del análisis aprobado, el plan, las evidencias y los resultados del expediente vinculado, incluidos el avance y el cumplimiento de las acciones y, para SIGTASA Calidad, las reprogramaciones aprobadas, los resultados de las evaluaciones local y corporativa, las fechas efectivas de cumplimiento y el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
+  2. El sistema devuelve los datos del expediente vinculado según el origen funcional y el estado (Anexo A.3). Para SHO aplica la vista de controles y plazo, sin evidencias ni archivos. Para Calidad, Auditorías y SSOMA aplica el alcance básico, con resumen de evidencias sin archivos desde la aprobación. Para Calidad y Auditorías incluye las reprogramaciones aprobadas, los resultados de las evaluaciones local y corporativa y las fechas efectivas de cumplimiento; solo Calidad consulta el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
   3. El origen muestra esos datos en su propio sistema sin duplicar la gestión. Para SSOMA, Auditorías pone los datos a disposición de SSOMA; los casos ambientales completados quedan disponibles para la funcionalidad de verificación de eficacia de Auditorías.
 - **Flujos alternativos:** FA-01 El origen consulta un expediente Cerrado y recibe también el resultado de cierre.
-- **Flujos de excepción:** FE-01 Referencia sin expediente vinculado. El sistema devuelve que no existe un ACR para esa referencia.
+- **Flujos de excepción:**
+  - FE-01 Referencia sin expediente vinculado. El sistema devuelve que no existe un ACR para esa referencia.
+  - FE-02 Consulta incompatible con el contrato vigente. ACR informa al emisor el motivo, sin devolver datos del expediente ni modificarlo. No exige un campo de versión (RNF-ACR-15).
 - **Postcondiciones:** ninguna modificación.
 - **Entidades involucradas:** Expediente ACR, Causa raíz, Acción, Evidencia, Retorno al origen.
 
@@ -238,7 +241,7 @@ flowchart TD
   B -- No --> X1([Indica una fecha posterior y el sustento.])
   B -- Sí --> C[Registra solicitud pendiente y avisa al coordinador]
   C --> D{¿El coordinador es el solicitante?}
-  D -- Sí --> X2([No puedes evaluar tu propia solicitud.])
+  D -- Sí --> X2([El servidor rechaza el intento: No puedes evaluar tu propia solicitud.])
   D -- No --> E{¿Aprueba?}
   E -- No --> F[Rechaza con comentario; fecha vigente sin cambio]
   E -- Sí --> G{¿Origen Calidad y nueva fecha supera la eficacia?}

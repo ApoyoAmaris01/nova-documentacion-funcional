@@ -9,17 +9,17 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | ID | Descripción | Entidades afectadas | Prioridad | Casos de uso |
 |---|---|---|---|---|
 | RN-ACR-01 | Seis estados del expediente y transiciones permitidas | Expediente ACR | Alta | CU-ACR-04, CU-ACR-10, CU-ACR-11, CU-ACR-20 |
-| RN-ACR-02 | Asignación y reasignación del Responsable del ACR | Expediente ACR, Asignación | Alta | CU-ACR-04 |
-| RN-ACR-03 | Primera y última asignación; el plazo no se reinicia | Expediente ACR | Media | CU-ACR-04 |
+| RN-ACR-02 | Asignación y reasignación; autoasignación solo con autorización para elaborar y otro coordinador habilitado para revisar | Expediente ACR, Asignación | Alta | CU-ACR-04 |
+| RN-ACR-03 | Primera y última asignación según la fecha de registro en ACR; el plazo no se reinicia | Expediente ACR | Media | CU-ACR-01, CU-ACR-04 |
 | RN-ACR-04 | Edición del análisis solo por el responsable asignado en En elaboración u Observado | Análisis del problema | Alta | CU-ACR-05 |
 | RN-ACR-05 | 5W + 1H completo para guardar | Análisis del problema | Alta | CU-ACR-05 |
-| RN-ACR-06 | Descripción del problema (fenómeno) | Análisis del problema | Media | CU-ACR-05 |
-| RN-ACR-07 | Validez del mapa de causas | Nodo de causa, Relación de causa | Alta | CU-ACR-06 |
+| RN-ACR-06 | Descripción del problema manual o generada en orden fijo a partir de las respuestas disponibles, con confirmación antes de reemplazar | Análisis del problema | Media | CU-ACR-05 |
+| RN-ACR-07 | Mapa conectado al guardar; eliminación y desconexión de porqués sin borrado en cascada | Nodo de causa, Relación de causa | Alta | CU-ACR-06 |
 | RN-ACR-08 | Reubicación automática de niveles | Nodo de causa | Media | CU-ACR-06 |
 | RN-ACR-09 | Identificación y conservación de causas raíz | Causa raíz, Nodo de causa | Alta | CU-ACR-06 |
-| RN-ACR-10 | Causa con acción vinculada no se profundiza ni se elimina | Causa raíz, Acción | Alta | CU-ACR-06, CU-ACR-08 |
+| RN-ACR-10 | No se profundiza ni elimina directamente una causa con acciones; el guardado exige conservar sus vínculos válidos | Causa raíz, Acción | Alta | CU-ACR-06, CU-ACR-08 |
 | RN-ACR-11 | Cinco medidas para cero fallas por causa | Causa raíz | Media | CU-ACR-06 |
-| RN-ACR-12 | Validación opcional de la causa raíz | Causa raíz | Media | CU-ACR-07 |
+| RN-ACR-12 | Validación opcional; al desactivarla se retiran el sustento escrito, la referencia de evidencia y los adjuntos de esa validación | Causa raíz | Media | CU-ACR-07 |
 | RN-ACR-13 | Documentación complementaria opcional | Documento complementario | Baja | CU-ACR-07 |
 | RN-ACR-14 | Integrantes del análisis tomados del directorio | Integrante del análisis | Media | CU-ACR-05 |
 | RN-ACR-15 | Datos de avería opcionales en todos los orígenes y efecto de SHO | Análisis del problema | Baja | CU-ACR-05 |
@@ -32,15 +32,15 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-22 | La aprobación habilita la ejecución | Expediente ACR, Acción | Alta | CU-ACR-11 |
 | RN-ACR-23 | Devolución con motivo obligatorio | Decisión sobre la propuesta | Alta | CU-ACR-11 |
 | RN-ACR-24 | Revisión por último coordinador asignador habilitado o por coordinadores autorizados del origen | Asignación, Decisión sobre la propuesta | Alta | CU-ACR-10, CU-ACR-11 |
-| RN-ACR-25 | Programación de eficacia de SIGTASA Calidad: la designa el Coordinador ACR al aprobar y la modifica en ejecución | Programación de eficacia | Alta | CU-ACR-09, CU-ACR-10, CU-ACR-11 |
+| RN-ACR-25 | Programación de eficacia de SIGTASA Calidad: la designa el Coordinador ACR al aprobar, la modifica en ejecución y el panel calcula el estado de la designación sin guardarlo | Programación de eficacia | Alta | CU-ACR-09, CU-ACR-10, CU-ACR-11 |
 | RN-ACR-26 | Cierre automático del expediente | Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
-| RN-ACR-27 | Historial inmutable | Evento del historial | Media | CU-ACR-21 |
+| RN-ACR-27 | Historial inmutable; registro del guardado de análisis y del retiro de acciones completados | Evento del historial | Media | CU-ACR-05, CU-ACR-08, CU-ACR-21 |
 | RN-ACR-28 | Visibilidad por perfil | Expediente ACR | Alta | CU-ACR-02, CU-ACR-21 |
 | RN-ACR-29 | Perfiles simulados e ilustrativos | Seguridad NOVA | Media | CU-ACR-02 |
-| RN-ACR-30 | Avisos por perfil | Expediente ACR, Acción, Evidencia | Media | CU-ACR-12 |
+| RN-ACR-30 | Avisos por perfil y acceso al destino de cada aviso sin ejecutar la tarea | Expediente ACR, Acción, Evidencia, Reprogramación | Media | CU-ACR-12 |
 | RN-ACR-31 | Un usuario puede tener más de un perfil; permisos efectivos como unión; separación de funciones por persona | Seguridad NOVA | Alta | CU-ACR-02, CU-ACR-11, CU-ACR-15 |
 | RN-ACR-32 | Mis pendientes y tarjetas de la bandeja por perfil | Expediente ACR | Media | CU-ACR-02, CU-ACR-12 |
-| RN-ACR-33 | Filtros y columnas configurables de la bandeja, período de gatillado inclusivo | Expediente ACR, Enfoque | Media | CU-ACR-02, CU-ACR-03 |
+| RN-ACR-33 | Búsqueda por código, título o referencia de origen; filtros y columnas configurables, período inclusivo y orden descendente por gatillado y consecutivo | Expediente ACR, Enfoque | Media | CU-ACR-02, CU-ACR-03 |
 
 ### Dominio BC02 · Seguimiento de acciones
 
@@ -59,7 +59,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-SA-11 | Subsanación con nueva versión | Versión de evidencia | Alta | CU-ACR-16 |
 | RN-ACR-SA-12 | Versiones y decisiones inmutables | Versión de evidencia, Decisión sobre la evidencia | Media | CU-ACR-15, CU-ACR-16 |
 | RN-ACR-SA-13 | Solicitud de reprogramación | Reprogramación | Alta | CU-ACR-17 |
-| RN-ACR-SA-14 | Evaluación de la reprogramación | Reprogramación, Acción | Alta | CU-ACR-18 |
+| RN-ACR-SA-14 | Evaluación de la reprogramación por un coordinador distinto del solicitante; fecha posterior al compromiso vigente y límite de eficacia solo en SIGTASA Calidad | Reprogramación, Acción | Alta | CU-ACR-18 |
 | RN-ACR-SA-15 | Cancelación de la solicitud al completar la acción | Reprogramación | Media | CU-ACR-15, CU-ACR-18 |
 | RN-ACR-SA-16 | Avance del plan | Acción | Alta | CU-ACR-02, CU-ACR-19 |
 | RN-ACR-SA-17 | Fecha de cumplimiento y vencimiento al fin del día | Acción | Media | CU-ACR-19 |
@@ -68,7 +68,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-SA-20 | Retraso y retraso acumulado | Acción | Media | CU-ACR-19 |
 | RN-ACR-SA-21 | Control de SHO por acción | Control SHO | Alta | CU-ACR-11 |
 | RN-ACR-SA-22 | Edición del plan antes de la aprobación | Acción | Alta | CU-ACR-08 |
-| RN-ACR-SA-23 | Mis pendientes y Evidencias por revisar | Acción, Evidencia | Media | CU-ACR-12 |
+| RN-ACR-SA-23 | Mis pendientes y Evidencias por revisar: contadores por perfil, sin duplicar orígenes ni expedientes e independientes de los filtros de la tabla | Acción, Evidencia | Media | CU-ACR-12 |
 | RN-ACR-SA-24 | Exportación a Excel | Expediente ACR | Baja | CU-ACR-03 |
 | RN-ACR-SA-25 | La acción completada se informa al expediente | Acción, Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
 | RN-ACR-SA-26 | Fecha de inicio de la acción, obligatoria solo en SHO y completada con la primera carga de evidencia | Acción | Media | CU-ACR-08, CU-ACR-13 |
@@ -80,25 +80,25 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | ID | Descripción | Entidades afectadas | Prioridad | Casos de uso |
 |---|---|---|---|---|
 | RN-ACR-IO-01 | Idempotencia por sistema de origen y referencia | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-02 | Datos obligatorios del contrato común | Caso recibido | Alta | CU-ACR-01 |
+| RN-ACR-IO-02 | Datos obligatorios, origen registrado y activo, y límites del contrato común sin truncamiento | Caso recibido | Alta | CU-ACR-01 |
 | RN-ACR-IO-03 | Recepción por identificador de usuario válido o asignación pendiente | Expediente ACR, Asignación | Alta | CU-ACR-01 |
 | RN-ACR-IO-04 | Responsable predeterminado por área en SHO | Asignación | Media | CU-ACR-01 |
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |
 | RN-ACR-IO-06 | Sin alta manual de observaciones | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-07 | Plazo de elaboración por origen funcional, en días calendario o hábiles | Origen, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-08 | Retorno del resultado al origen al cerrar y, en Calidad, al aprobar el plan | Retorno al origen | Alta | CU-ACR-20 |
+| RN-ACR-IO-08 | Retorno del resultado al cerrar y comunicación de la aprobación a Calidad; reporte de fallos para consulta restringida de soporte, sin aviso a perfiles del módulo | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-09 | Contenido del retorno por origen | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-10 | La eficacia no se evalúa en el módulo ni condiciona el cierre; su aplicabilidad depende del origen funcional | Expediente ACR, Retorno al origen | Alta | CU-ACR-20 |
-| RN-ACR-IO-11 | Vista en espejo | Expediente ACR | Baja | CU-ACR-22 |
+| RN-ACR-IO-11 | Espejo de solo lectura por origen: detalle adicional para Calidad y Auditorías, designación solo para Calidad, alcance básico para SSOMA y vista de controles sin evidencias para SHO | Expediente ACR, Acción, Evidencia, Control SHO | Baja | CU-ACR-22 |
 | RN-ACR-IO-12 | SIGTASA SSOMA llega por SIGTASA Auditorías | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-13 | Clasificaciones de Auditorías y Calidad que requieren ACR | Caso recibido | Media | CU-ACR-01 |
+| RN-ACR-IO-13 | El origen decide qué deriva; ACR no reevalúa la elegibilidad según la clasificación | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-14 | Cierre del ACR distinto del cierre del evento en SIGTASA SSOMA | Retorno al origen | Media | CU-ACR-20 |
 | RN-ACR-IO-15 | No se homologan las reglas particulares de cada origen | Origen | Alta | CU-ACR-18, CU-ACR-20 |
 | RN-ACR-IO-16 | Control de SHO vinculado y sin gestión independiente | Control SHO | Media | CU-ACR-20 |
 | RN-ACR-IO-17 | UTC y hora de Lima con corte diario | Todas las entidades con fecha | Alta | CU-ACR-01, CU-ACR-19 |
 | RN-ACR-IO-18 | Código del expediente consecutivo por año y común a los orígenes | Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-19 | Clasificación de origen conservada y sin efecto sobre las secciones del análisis | Caso recibido, Expediente ACR | Media | CU-ACR-01 |
-| RN-ACR-IO-20 | Contrato de entrada de SIGTASA Calidad | Caso recibido, Expediente ACR, Contexto del origen | Alta | CU-ACR-01 |
+| RN-ACR-IO-20 | Entrada de Calidad; la primera asignación válida pasa a En elaboración y avisa al responsable | Caso recibido, Expediente ACR, Contexto del origen | Alta | CU-ACR-01 |
 | RN-ACR-IO-21 | Contrato de salida hacia SIGTASA Calidad por hitos | Retorno al origen, Programación de eficacia | Alta | CU-ACR-09, CU-ACR-11, CU-ACR-20, CU-ACR-22 |
 | RN-ACR-IO-22 | Enfoque transversal según contrato u origen y norma | Expediente ACR, Enfoque, Caso recibido | Alta | CU-ACR-01 |
 
@@ -220,7 +220,7 @@ El Responsable de acción ve todas las acciones del plan, con sus responsables y
 | Análisis del problema | Las seis preguntas del 5W + 1H están completas para guardar; el fin de avería no es anterior al inicio | RN-ACR-05 |
 | Relación de causa | No hay conexiones repetidas, consigo mismo ni cíclicas | RN-ACR-07 |
 | Causa raíz | Una causa Verificada tiene sustento o evidencia | RN-ACR-12 |
-| Acción | La fecha de inicio, cuando existe, es menor o igual a la fecha compromiso; en SHO tiene fecha de inicio y tipo de control | RN-ACR-16, RN-ACR-SA-26 |
+| Acción | Al crear o editar, el compromiso es igual o posterior al inicio informado y no se limita por el expediente ni por la fecha actual. El inicio automático puede ser posterior; en SHO se exige inicio y tipo de control | RN-ACR-16, RN-ACR-SA-26 |
 | Evidencia | La descripción no excede 1000 caracteres y tiene al menos un archivo | RN-ACR-SA-05 |
 | Decisión sobre la evidencia | El comentario es obligatorio si se observa | RN-ACR-SA-10 |
 | Reprogramación | La fecha propuesta es posterior a la vigente; una pendiente por acción | RN-ACR-SA-13 |

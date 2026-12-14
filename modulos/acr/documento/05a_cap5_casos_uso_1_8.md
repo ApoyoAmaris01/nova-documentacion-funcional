@@ -25,15 +25,15 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Sistema de origen (SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías o SHO).
 - **Dominio:** BC03.
 - **Pantallas:** ninguna; el resultado se ve en P01 Bandeja de ACR.
-- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18, RN-ACR-IO-19, RN-ACR-IO-20, RN-ACR-IO-22.
+- **Reglas:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-05, RN-ACR-IO-06, RN-ACR-IO-07, RN-ACR-IO-12, RN-ACR-IO-13, RN-ACR-IO-17, RN-ACR-IO-18, RN-ACR-IO-19, RN-ACR-IO-20, RN-ACR-IO-22, RNF-ACR-15.
 - **Precondiciones:** el origen está activo en el catálogo; el contrato común incluye los ocho campos obligatorios.
 - **Flujo principal:**
   1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable; SIGTASA Calidad envía además la fecha y hora de registro, que es la base del plazo.
-  2. El sistema valida que existan los ocho campos obligatorios (sistema de origen, referencia, título, descripción, clasificación, unidad operativa, área responsable y reportante) y que el sistema de origen exista.
+  2. El sistema valida los ocho campos obligatorios (sistema de origen, referencia, título, descripción, clasificación, unidad operativa, área responsable y reportante), que el origen esté registrado y activo y que se respeten los límites de longitud del Anexo A.2. No rechaza una clasificación por estar fuera de los criterios de derivación del origen (RN-ACR-IO-13).
   3. El sistema busca la pareja sistema de origen y referencia de origen.
   4. El sistema crea el expediente con el código `ACR-AAAA-NNN` según RN-ACR-IO-18, fecha de gatillado igual a la fecha base y fecha límite igual a la fecha de gatillado más el plazo del origen. La fecha base es la fecha actual en Lima o, en SIGTASA Calidad, la fecha de registro si la hora es hasta las 17:00 inclusive o el día siguiente si es posterior (RN-ACR-IO-07).
   4a. El sistema determina y conserva el enfoque del expediente según RN-ACR-IO-22.
-  5. Si el contrato trae el identificador del responsable, el sistema comprueba que corresponda a un usuario habilitado de Seguridad NOVA. Si es válido, deja el expediente En elaboración y registra "Responsable recibido del hallazgo"; si falta o es inválido, lo deja Pendiente de asignación sin responsable vinculado y registra "ACR gatillado automáticamente sin responsable". Si el identificador informado es inválido, la recepción se acepta y se responde al origen "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03).
+  5. Si el contrato trae el identificador del responsable, el sistema comprueba que corresponda a un usuario habilitado de Seguridad NOVA. Si es válido, deja el expediente En elaboración, registra las fechas de primera y última asignación según RN-ACR-03 y registra "Responsable recibido del hallazgo"; si falta o es inválido, lo deja Pendiente de asignación sin responsable vinculado ni fechas de asignación y registra "ACR gatillado automáticamente sin responsable". Si el identificador informado es inválido, la recepción se acepta y se responde al origen "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03).
   6. El sistema registra el historial "ACR gatillado automáticamente" con la referencia de origen.
   7. El sistema avisa al responsable (si lo hay) o al Coordinador ACR del origen.
 - **Flujos alternativos:**
@@ -41,11 +41,13 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FA-02 Responsable resuelto por área en SHO. En el paso 5 el contrato de SHO trae el responsable que SHO determinó por área; si el identificador es válido, el sistema lo registra como "Responsable predeterminado por área". Si SHO no envía un responsable válido, aplica el flujo del paso 5 sin responsable vinculado.
   - FA-03 Caso de SIGTASA SSOMA por Auditorías. En el paso 1 el contrato llega desde SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen; el sistema continúa desde el paso 2 sin diferencias.
   - FA-04 Caso de SIGTASA Calidad. El contrato trae el identificador del responsable del hallazgo y el sistema aplica el paso 5; si es válido, deja el expediente En elaboración sin asignación adicional; la clasificación se conserva como la envía Calidad y el origen funcional es SIGTASA Calidad cualquiera sea la forma de registro (RN-ACR-IO-20).
-  - FA-05 Cambio de responsable en SIGTASA Calidad. Con el expediente Pendiente de asignación, En elaboración u Observado, Calidad comunica el identificador del nuevo responsable; el sistema valida que corresponda a un usuario habilitado y, si es válido, lo registra en el historial de asignaciones como recibido del origen, sin reiniciar el plazo ni cambiar la fecha de gatillado. Si el identificador falta o es inválido, rechaza la actualización con "Responsable no válido: actualización rechazada." y conserva el responsable vigente, si existe. Con el expediente Pendiente de aprobación, En ejecución o Cerrado, rechaza el cambio con un error de contrato y conserva el responsable vigente.
+  - FA-05 Cambio de responsable en SIGTASA Calidad. Con el expediente Pendiente de asignación, En elaboración u Observado, Calidad comunica el identificador del nuevo responsable; el sistema valida que corresponda a un usuario habilitado y, si es válido, lo registra en el historial de asignaciones como recibido del origen y actualiza las fechas según RN-ACR-03, sin reiniciar el plazo ni cambiar la fecha de gatillado. Si estaba Pendiente de asignación, pasa a En elaboración y muestra al nuevo responsable el aviso "ACR asignado para elaborar" (RN-ACR-IO-20 y RN-ACR-30). Si el identificador falta o es inválido, rechaza la actualización con "Responsable no válido: actualización rechazada." y conserva el responsable vigente, si existe. Con el expediente Pendiente de aprobación, En ejecución o Cerrado, rechaza el cambio con un error de contrato y conserva el responsable vigente.
 - **Flujos de excepción:**
   - FE-01 Referencia vacía. En el paso 2 el sistema rechaza el contrato con "Indica la referencia de origen." y no crea expediente.
   - FE-05 Falta otro campo obligatorio. En el paso 2 el sistema rechaza el contrato con "Contrato incompleto: falta <campo>.", devuelve el error al origen y no crea expediente.
-  - FE-02 Sistema de origen inexistente o inactivo. En el paso 2 el sistema rechaza el contrato y devuelve un error de contrato al origen.
+  - FE-02 Sistema de origen inexistente o inactivo. En el paso 2 el sistema rechaza el contrato sin crear expediente y devuelve al emisor «Sistema de origen no registrado.» o «Sistema de origen inactivo.», según corresponda.
+  - FE-06 Longitud excedida. En el paso 2 el sistema rechaza el contrato sin crear expediente ni truncar datos y devuelve al emisor «El campo <campo> supera el máximo de <máximo> caracteres.».
+  - FE-07 Derivación incompatible con el contrato vigente. ACR informa al emisor el motivo y no crea ni modifica un expediente. La ausencia de un campo de versión no es por sí sola motivo de rechazo (RNF-ACR-15).
   - FE-03 Observación sin necesidad de análisis. El origen no la deriva; el módulo no ofrece alta manual de observaciones.
   - FE-04 Error del servidor. El sistema responde "Error al procesar su solicitud. Intente nuevamente." y el origen reenvía el mismo contrato sin riesgo de duplicado.
 - **Postcondiciones:** existe un expediente por la pareja origen y referencia, con estado En elaboración o Pendiente de asignación, historial registrado y aviso emitido.
@@ -64,8 +66,8 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   1. El actor abre "Bandeja de ACR" en el menú Gestión de casos (para el Responsable del ACR el título es "Mis ACR").
   2. El sistema muestra el perfil ("<nombre> · <perfil>"), las tarjetas de resumen pulsables (Pendientes de asignación, Pendientes de aprobación, En ejecución y Cerrados; para los perfiles que no son Coordinador ACR, Mis pendientes en lugar de Pendientes de asignación, según RN-ACR-32) y el formulario de búsqueda.
   3. El sistema aplica el filtro inicial: el origen del Coordinador ACR; para el resto, el estado Mis pendientes.
-  4. El sistema lista los casos visibles con ID ACR, fecha de gatillado, fecha de vencimiento y estado del plazo, caso de origen, sistema de origen, enfoque, área responsable y unidad, responsable del ACR, estado, avance, adherencia y el botón de acceso.
-  5. El actor filtra por Buscar ACR (código, asunto u origen, sin distinguir mayúsculas ni tildes), Sistema de origen, Estado (incluye Mis pendientes), Responsable del ACR, Enfoque, Unidad operativa, Área responsable, Período de gatillado (Desde y Hasta) y Cumplimiento del plazo de presentación, y pulsa Buscar. El sistema aplica los criterios combinados según RN-ACR-33.
+  4. El sistema ordena los casos visibles por fecha de gatillado, de la más reciente a la más antigua, y, para una misma fecha, por consecutivo numérico ACR de mayor a menor, antes de paginar (RN-ACR-33). Lista el código ACR, fecha de gatillado, fecha de vencimiento y estado del plazo, caso de origen, sistema de origen, enfoque, área responsable y unidad, responsable del ACR, estado, avance, adherencia y el botón de acceso.
+  5. El actor filtra por Buscar ACR (coincidencia parcial por código ACR, título del expediente o referencia de origen, sin distinguir mayúsculas ni tildes), Sistema de origen, Estado (incluye Mis pendientes), Responsable del ACR, Enfoque, Unidad operativa, Área responsable, Período de gatillado (Desde y Hasta) y Cumplimiento del plazo de presentación, y pulsa Buscar. El sistema aplica los criterios combinados según RN-ACR-33.
   6. El actor pulsa el botón de acceso: Asignar, Revisar propuesta, Elaborar ACR o Ver ACR, según su rol y el estado del caso. Para Revisar propuesta se aplica RN-ACR-24; un coordinador con visibilidad pero sin autorización para revisar accede mediante Ver ACR.
 - **Flujos alternativos:**
   - FA-01 Limpiar filtros. El sistema restablece el filtro inicial del perfil.
@@ -90,7 +92,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Precondiciones:** la bandeja tiene al menos un caso que cumple el filtro.
 - **Flujo principal:**
   1. El actor pulsa "Exportar a Excel".
-  2. El sistema genera un archivo Excel de una única hoja, con una fila por cada expediente visible que cumple todos los filtros vigentes y las 22 columnas fijas de RN-ACR-SA-24, independientemente de la página y la configuración de columnas de la bandeja. La hoja contiene los recuentos necesarios para reproducir los indicadores de RN-ACR-SA-27.
+  2. El sistema genera un archivo Excel de una única hoja, con una fila por cada expediente visible que cumple todos los filtros vigentes, en el mismo orden de la bandeja (RN-ACR-33), y las 22 columnas fijas de RN-ACR-SA-24, independientemente de la página y la configuración de columnas de la bandeja. La hoja contiene los recuentos necesarios para reproducir los indicadores de RN-ACR-SA-27.
   3. El navegador descarga el archivo y el sistema informa "Bandeja exportada a Excel".
 - **Flujos alternativos:** FA-01 Con filtros activos, el archivo contiene solo los casos filtrados. FA-02 El archivo nunca contiene expedientes que el perfil del actor no ve en su bandeja (RN-ACR-28); el Responsable de acción exporta solo los expedientes con plan aprobado y acciones asignadas a él.
 - **Flujos de excepción:** FE-01 Sin casos, el botón Exportar a Excel está deshabilitado.
@@ -106,9 +108,9 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Precondiciones:** el expediente es de un origen que el actor coordina y su estado es Pendiente de asignación, En elaboración u Observado.
 - **Flujo principal:**
   1. El actor abre el expediente y pulsa "Asignar ACR" (o "Reasignar responsable" si ya tiene responsable).
-  2. El sistema muestra el diálogo "Asignar ACR" o "Reasignar responsable" con la lista de responsables válidos.
+  2. El sistema muestra el diálogo "Asignar ACR" o "Reasignar responsable" con la lista de responsables válidos. El actor solo aparece como candidato si cumple las condiciones de autoasignación de RN-ACR-02.
   3. El actor elige al responsable y pulsa "Asignar ACR".
-  4. El sistema valida que el responsable pertenezca al directorio y sea distinto del actual.
+  4. El sistema valida que el responsable pertenezca al directorio y sea distinto del actual. En una autoasignación, vuelve a validar en el servidor la autorización del actor para elaborar y que exista otro coordinador autorizado del mismo origen para revisar. Si no se cumplen ambas condiciones, rechaza la operación sin cambiar el responsable y muestra "No puedes asignarte este expediente sin autorización para elaborarlo y otro coordinador habilitado para revisarlo.".
   5. El sistema registra el responsable, la fecha de primera asignación (si no existía) y la fecha de última asignación.
   6. El sistema pasa el expediente a En elaboración (si estaba Pendiente de asignación) o conserva su estado (En elaboración u Observado), registra el historial "ACR asignado" o "Responsable reasignado" con el cambio y avisa al nuevo responsable.
 - **Flujos alternativos:** FA-01 Reasignación. El historial muestra "<responsable anterior> → <responsable nuevo>".
@@ -133,10 +135,10 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   3. El actor completa Tema, Zona, Fecha de inicio del análisis, Equipo o máquina, Código SAP del equipo y Otra pérdida, y marca Cero defectos, Cero accidentes o Cero averías si corresponde.
   4. El actor agrega los integrantes del análisis buscando por nombre o cargo y pulsando "Agregar".
   5. El actor responde las seis preguntas del 5W + 1H.
-  6. El actor pulsa "Generar descripción desde 5W + 1H" o escribe la descripción del problema (fenómeno) y las acciones inmediatas.
+  6. El actor pulsa "Generar descripción desde 5W + 1H" para completar la descripción editable con las respuestas disponibles según RN-ACR-06, o la escribe a mano. Si ya existe una descripción, el módulo pregunta "¿Reemplazar la descripción actual por las respuestas del 5W + 1H?" y solo la reemplaza si el actor confirma. El actor registra las acciones inmediatas en su campo.
   7. El actor puede desplegar y completar la sección Datos de avería, que está contraída mientras no tiene información; si el origen es SHO, puede registrar el Efecto.
   8. El actor pulsa "Guardar análisis".
-  9. El sistema valida el 5W + 1H, guarda el análisis y informa "Análisis guardado".
+  9. El sistema valida el 5W + 1H, guarda el análisis, registra el hecho "Análisis guardado" en el historial con el actor y la fecha e informa "Análisis guardado" (RN-ACR-27).
 - **Flujos alternativos:**
   - FA-01 Retirar integrante. El actor retira a un integrante de la lista antes de guardar.
   - FA-02 Cargar ejemplo de análisis (solo prototipo). En los casos de demostración el botón "Cargar ejemplo de análisis" completa el análisis; no forma parte de la funcionalidad de producción.
@@ -168,6 +170,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FA-01 Ampliar mapa. El actor pulsa "Ampliar mapa" para ver el mapa a pantalla más grande.
   - FA-02 Un porqué que explica varios efectos. El actor conecta una misma caja a varios efectos; el sistema la mantiene en el nivel posterior al más profundo de ellos.
   - FA-03 Cambio manual de nivel. El actor cambia el nivel en el campo de nivel de la caja; si es igual o mayor que el mínimo de RN-ACR-08, el sistema aplica la reubicación en cascada del paso 6.
+  - FA-04 Eliminar o desconectar. Si el actor elimina una caja, el módulo pide "¿Eliminar el porqué y sus conexiones?" y, al confirmar, elimina solo esa caja y sus conexiones. Si quita una conexión, elimina solo el enlace elegido. Los otros porqués se conservan; el módulo marca "Sin conexión al problema" en los que pierden todas sus rutas al problema (RN-ACR-07 y RN-ACR-10).
 - **Flujos de excepción:**
   - FE-01 Conexión repetida. El sistema muestra "La conexión ya existe.".
   - FE-02 Conexión que forma un ciclo. El sistema muestra "Esta conexión formaría un ciclo causal. No es posible reubicar los niveles conservando todas esas relaciones.".
@@ -175,6 +178,8 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FE-04 Profundizar o eliminar una causa con acción vinculada. El sistema muestra "Retira o reasigna la acción vinculada antes de profundizar esta causa." o "Retira o reasigna las acciones vinculadas antes de eliminar esta causa.".
   - FE-05 Porqués sin descripción al guardar. El sistema muestra "Completa o elimina los porqués sin descripción antes de guardar.".
   - FE-06 Causas con acciones que dejaron de ser terminales o quedaron desconectadas. El sistema muestra "Hay causas con acciones que ya no son terminales o están desconectadas. Revisa el mapa o las acciones." y no guarda.
+  - FE-08 Acción vinculada a una causa ausente. Al guardar, si una acción sigue vinculada a una causa que no está en la tabla resultante, el sistema muestra "Conserva las causas que tienen acciones vinculadas." y no guarda.
+  - FE-09 Porqués desconectados. Al guardar, si quedan porqués sin ruta al problema, se conserva el borrador con la marca "Sin conexión al problema" y no se guarda hasta reconectarlos o retirarlos expresamente.
   - FE-07 Cambio manual de nivel menor que el mínimo. El sistema conserva el nivel actual de la caja y muestra "El nivel debe ser posterior a sus efectos relacionados.".
 - **Postcondiciones:** el mapa y la lista de causas quedan guardados; las acciones vinculadas conservan su causa.
 - **Entidades involucradas:** Nodo de causa, Relación de causa, Causa raíz.
@@ -194,7 +199,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   5. El actor pulsa "Guardar análisis".
   6. El sistema valida y guarda; las causas Descartadas se conservan, dejan de exigir acciones y el porqué que solo explica causas Descartadas pasa a ser causa raíz (RN-ACR-09).
 - **Flujos alternativos:**
-  - FA-01 Desactivar la validación. El sistema pide confirmación "¿Desactivar la validación y retirar su sustento registrado?"; si el actor acepta, la validación vuelve a Por verificar sin sustento.
+  - FA-01 Desactivar la validación. El sistema pide confirmación "¿Desactivar la validación y retirar su sustento registrado?". Si el actor acepta y RN-ACR-10 lo permite, la causa vuelve a Por verificar y se retiran el sustento escrito, la referencia de evidencia y los documentos adjuntos de su validación, sin afectar las evidencias del plan ni la documentación complementaria. Si cancela o se bloquea el cambio, se conservan el estado y todos los datos.
   - FA-02 Retirar archivos. El actor retira los archivos guardados con la casilla "Retirar documentos guardados" o con el botón × de cada archivo.
 - **Flujos de excepción:**
   - FE-01 Causa Verificada o Descartada sin sustento, referencia ni documento. El sistema muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." y no guarda.
@@ -215,10 +220,10 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   2. El sistema muestra el diálogo "Agregar acción al plan".
   3. El actor escribe la acción (hasta 220 caracteres), elige el número de causa, el plazo de acción (Corto, Mediano o Largo), el tipo de acción (Correctiva, Preventiva o Mejoramiento), el responsable y la fecha compromiso. La fecha de inicio es opcional, salvo en SHO donde es obligatoria, y si no se indica se completa con la fecha de la primera carga de evidencia. En SHO elige también el tipo de control.
   4. El actor pulsa "Guardar acción".
-  5. El sistema valida las fechas, guarda la acción con estado En proceso y registra el historial "Acción agregada".
+  5. El sistema valida la fecha de compromiso según RN-ACR-16: si se informa el inicio, el compromiso debe ser igual o posterior; no se compara con la fecha actual ni con las fechas del expediente. Guarda la acción con estado En proceso y registra el historial "Acción agregada".
 - **Flujos alternativos:**
   - FA-01 Editar acción. El actor pulsa "Editar acción", modifica los campos y guarda; el historial registra "Acción actualizada".
-  - FA-02 Retirar acción. El actor pulsa "Retirar" y confirma en "Retirar acción"; el sistema informa "Acción retirada".
+  - FA-02 Retirar acción. El actor pulsa "Retirar" y confirma en "Retirar acción". Al completar el retiro, el sistema registra "Acción retirada" en el historial con el actor, la fecha y la descripción de la acción e informa "Acción retirada" (RN-ACR-27). Si se cancela o no se completa el retiro, no se registra ese hecho.
 - **Flujos de excepción:**
   - FE-01 Sin causas registradas. El sistema muestra "Primero registra una causa" con la indicación de guardar las causas en el Formato ACR.
   - FE-02 Descripción vacía. El sistema muestra "Completa la descripción de la acción.".

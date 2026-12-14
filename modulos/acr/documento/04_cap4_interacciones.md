@@ -132,7 +132,7 @@ flowchart TB
   1. El evento que requiere ACR genera en SIGTASA Auditorías un hallazgo bajo ISO 45001 (Seguridad y Salud en el Trabajo) o ISO 14001 (Medio Ambiente). El hallazgo conserva el vínculo con el evento original; su clasificación contractual está pendiente (B-39).
   2. SIGTASA Auditorías, mediante su flujo de tratamiento de hallazgos, gatilla el ACR enviando el contrato común con SIGTASA SSOMA como sistema de origen y el código del evento como referencia de origen.
   3. El módulo crea el expediente con el sistema de origen SIGTASA SSOMA y lo asigna al Coordinador ACR de SIGTASA SSOMA.
-  4. SIGTASA SSOMA consulta mediante SIGTASA Auditorías el ACR asociado al evento por la pareja SIGTASA SSOMA y código del evento: estado, avance, causas raíz del análisis aprobado, plan y avance y cumplimiento de las acciones.
+  4. SIGTASA SSOMA consulta mediante SIGTASA Auditorías el alcance básico del ACR asociado al evento, por la pareja SIGTASA SSOMA y código del evento (RN-ACR-IO-11 y Anexo A.3). No recibe el detalle adicional que Auditorías consulta para sus propios hallazgos.
   5. Al cerrar el expediente, el módulo comunica a SIGTASA Auditorías un único retorno Resultado vinculado al evento para ambos enfoques; Auditorías lo pone a disposición de SIGTASA SSOMA para el informe y, en Medio Ambiente, para su propia verificación de eficacia.
   6. El Informe de Investigación lo elabora SIGTASA SSOMA para el enfoque de Seguridad y Salud en el Trabajo; en Medio Ambiente se mantiene el flujo de Lecciones Aprendidas del origen. SIGTASA SSOMA cierra el evento cuando están completos las acciones y el informe.
   7. Con enfoque de Seguridad no hay verificación de eficacia. Con enfoque de Medio Ambiente, SIGTASA Auditorías continúa con su funcionalidad de verificación de eficacia, consultando el hallazgo, causas y plan de acción completado (RN-ACR-IO-10).
@@ -170,6 +170,8 @@ flowchart TB
 | Comunicación de la aprobación (SIGTASA Calidad) | BC03 | Asíncrono respecto de la aprobación; registra el resultado | La misma política de reintentos; reiterar la misma aprobación no duplica registros |
 | Avisos a perfiles | EXT04 | Asíncrono | En esta versión se muestran en el módulo |
 
+El reporte de fallos de comunicación para soporte (P-15) es independiente de los avisos a perfiles. ACR genera un archivo de texto para consulta restringida; no lo publica en las notificaciones del módulo ni lo envía a otro sistema. [DEF. ANALISTA 14/12/2026]
+
 [DEF. ANALISTA 03/12/2026 · Política estándar de reintentos]
 
 ## 4.3 Fichas de integración por sistema de origen
@@ -188,7 +190,7 @@ Cada ficha resume qué envía el origen (conexión), qué recibe el origen (reto
 | Niveles de revisión de evidencias | Local y Corporativa; la evidencia no se completa hasta cumplir ambas aprobaciones | BITÁCORA AUD-04 |
 | Retorno al cerrar | PAC completado. Auditorías habilita en su funcionalidad de verificación de eficacia la designación del verificador y la fecha y el envío de la evaluación, cuando aplica. | BITÁCORA AUD-05 |
 | Eficacia | Una conclusión por PAC, en Auditorías. Si es no eficaz, Auditorías conserva el antecedente y habilita una versión sucesora vinculada (por ejemplo HA001-I, HA001-II). | BITÁCORA AUD-05, AUD-06 |
-| Reprogramación | Regla del origen: coordinador o propietario modifica la fecha con motivo obligatorio y contador de reprogramaciones desde cero. En el módulo, el Responsable de acción solicita y el Coordinador ACR decide, con límite en la fecha de eficacia cuando está designada. | BITÁCORA AUD-07 |
+| Reprogramación | Regla del origen: coordinador o propietario modifica la fecha con motivo obligatorio y contador de reprogramaciones desde cero. En ACR, el Responsable de acción solicita y el Coordinador ACR decide. La nueva fecha aprobada debe ser posterior al compromiso vigente; ACR no solicita, consulta ni aplica una fecha de eficacia de Auditorías. | BITÁCORA AUD-07; DEF. ANALISTA 14/12/2026; DECISIÓN D-65 |
 | Controles complementarios del origen que se conservan | SAC y PAC, versionamiento del hallazgo, doble evaluación local y corporativa, contador de reprogramaciones | BITÁCORA AUD-03, AUD-04, AUD-06, AUD-07 |
 | Clasificación de origen | No Conformidad Menor, Mayor, Crítica y Seria, conservadas como las envía el origen (RN-ACR-IO-19) | DEF. ANALISTA 04/12/2026 |
 | Plazo de elaboración | 15 días calendario desde el gatillado (RN-ACR-IO-07) | DEF. ANALISTA 04/12/2026 |

@@ -2,6 +2,34 @@
 
 Este anexo define a nivel funcional qué datos intercambian el módulo y los sistemas de origen. No fija protocolos ni formatos de mensaje. En esta versión el intercambio es simulado; los contratos quedan definidos para conectarlos después. [ACR-IC Q9] [ACR-FE Q5]
 
+## A.0 Plantilla de ficha de contrato funcional por origen
+
+Se completa una ficha por origen funcional. Se reutilizan los campos comunes de A.2 y se documenta cómo los aporta cada origen, sin copiar el contrato común. Si interviene otro sistema, se distingue el origen funcional del sistema que efectivamente envía o recibe. Los métodos entre paréntesis indican la intención del intercambio; Arquitectura define el protocolo, las rutas, el formato y la autenticación.
+
+| Dato de cabecera | Qué registrar |
+|---|---|
+| Origen funcional e interlocutor | Dueño del caso y sistema con el que ACR intercambia datos, si son distintos |
+| Fuentes y validación | Documento, diccionario o estructura de ejemplo anonimizada que acredite los datos de ambos lados; rol que valida la ficha |
+| Versión y estado | Versión funcional vigente acordada entre ambas partes, fecha de entrada en vigor y alcance real, simulado o por construir |
+
+La versión es un dato de la ficha, no un campo obligatorio del mensaje. La derivación, la consulta y la comunicación de hitos se procesan con el contrato vigente. ACR y la contraparte acuerdan el alcance y la entrada en vigor de cualquier cambio antes de aplicarlo; un cambio incompatible requiere una versión nueva. Si el intercambio no es compatible con el contrato admitido, el receptor informa el motivo sin crear ni modificar registros de negocio. En las comunicaciones iniciadas por ACR no se reintenta automáticamente ese rechazo (RNF-ACR-14 y RNF-ACR-15). [DEF. ANALISTA 14/12/2026]
+
+| Operación | Qué debe quedar definido |
+|---|---|
+| **Derivación (POST del origen a ACR)** | Hecho que genera el envío; campos que ACR requiere y campo real del origen que aporta cada dato; clave del caso y comportamiento ante reenvíos; respuesta por creación, vinculación existente o rechazo y qué hace el origen con ella |
+| **Consulta para el espejo (GET del origen a ACR)** | Identificadores de consulta, alcance permitido, datos visibles por estado y respuesta ante un expediente no vinculado; el origen consulta sin modificar el expediente ni disparar su flujo |
+| **Comunicación de hitos (POST de ACR al receptor)** | Una ficha de operación por hito que el receptor deba procesar: condición de emisión, datos que necesita, registro que vincula o actualiza, acción que ejecuta y qué permanece bajo gestión de ACR. El contrato de cada receptor define la identificación del hito, la forma de confirmación y los códigos de respuesta. Los reenvíos conservan la identificación y no duplican el efecto; los fallos y reintentos siguen RNF-ACR-14 |
+
+**Mapa de datos por operación.** Se usa una fila por campo de la solicitud, respuesta o notificación, según corresponda. Si el mismo dato cambia de nombre, representación funcional o catálogo entre sistemas, se registra la correspondencia explícita.
+
+| Mensaje | Campo real del emisor | Campo del receptor y uso o destino | Tipo, límites y valores | Obligatorio, opcional o condicional | Transformación o comportamiento si falta o es inválido | Fuente |
+|---|---|---|---|---|---|---|
+| Solicitud, respuesta o notificación | Nombre en el sistema que aporta el dato | Nombre y dato que se guarda, se muestra o se usa en una regla | Tipo funcional, unidad, longitud, catálogo o zona horaria, según corresponda | Condición de obligatoriedad y tratamiento de nulos | Correspondencia entre valores, rechazo, advertencia u otro tratamiento documentado | Referencia verificable de ambos lados |
+
+**Resultados por operación.** Registrar por cada resultado la condición que lo produce, los datos de respuesta, el efecto en cada sistema y qué hace el emisor a continuación. Cuando corresponda, incluir rechazo con su motivo y literal, reenvío del mismo caso o hito, ausencia de expediente, versión incompatible y fallos transitorios o permanentes. Los mensajes visibles al usuario se referencian en el Anexo D.
+
+**Criterio de cierre.** La ficha se valida con el dueño del origen antes de darla por cerrada. Se contrasta el mapeo con ejemplos ficticios de éxito y rechazo, se comprueba que cada hito tenga una acción definida en el receptor y se vinculan las reglas y escenarios aplicables. Las correspondencias sin fuente no se dan por confirmadas: se registran en el Anexo B con la definición adoptada, si existe, y el rol que debe validarlas.
+
 ## A.1 Operaciones
 
 | Operación | Quién la inicia | Quién responde | Reglas |
@@ -20,17 +48,19 @@ Este anexo define a nivel funcional qué datos intercambian el módulo y los sis
 |---|---|---|---|---|
 | sistema_origen | Texto: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías, SHO | Sí | Sistema que deriva el caso | Expediente.Sistema de origen |
 | referencia_origen | Texto, máximo 60 caracteres | Sí | Identificador del caso en el origen | Expediente.Referencia de origen |
-| titulo | Texto | Sí | Título del problema | Expediente.Título |
+| titulo | Texto, máximo 200 caracteres | Sí | Título del problema | Expediente.Título |
 | descripcion | Texto largo | Sí | Descripción del problema | Expediente.Descripción informada por el origen |
-| clasificacion | Texto | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
+| clasificacion | Texto, máximo 100 caracteres | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
 | enfoque | Texto (CALIDAD, MEDIO_AMBIENTE, SEGURIDAD_Y_SALUD) | No | Enfoque informado por el origen; si falta se resuelve por RN-ACR-IO-22 | Expediente.enfoque_id |
 | forma_registro | Texto | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
 | fecha_registro | Fecha y hora | No | Solo SIGTASA Calidad: fecha y hora de Lima del registro, base del plazo de elaboración; si falta, el módulo usa el instante de recepción (B-41) | Plazo del expediente |
-| unidad_operativa | Texto | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
-| area_responsable | Texto | Sí | Área responsable | Expediente.Área responsable |
-| reportante | Texto | Sí | Quien reporta en el origen | Expediente.Reportante |
+| unidad_operativa | Texto, máximo 100 caracteres | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
+| area_responsable | Texto, máximo 100 caracteres | Sí | Área responsable | Expediente.Área responsable |
+| reportante | Texto, máximo 100 caracteres | Sí | Quien reporta en el origen | Expediente.Reportante |
 | responsable | Entero de 64 bits (`seguridad.ms_usuario.id`) | No | Identificador del usuario habilitado recibido del origen; en SHO es el responsable que SHO resolvió por área | Expediente.responsable_id y Asignación |
 | contexto | Objeto con los campos del contexto del origen | No | Norma, auditoría o monitoreo según el origen | Contexto del origen |
+
+La decisión de derivar pertenece al origen. El módulo exige que se informe la clasificación, la conserva tal como se recibe y no la compara con una lista de casos elegibles (RN-ACR-IO-13). Si llega un responsable válido, las fechas de asignación se registran según RN-ACR-03; el origen no envía esas fechas.
 
 El enfoque se determina por RN-ACR-IO-22: Calidad y SHO tienen correspondencia fija; SSOMA y Auditorías informan el enfoque o su norma permite resolverlo conforme a la correspondencia conocida. Si no se puede determinar, el expediente se conserva con enfoque nulo.
 
@@ -46,6 +76,8 @@ Campos del objeto contexto:
 El responsable es opcional. Si falta o el identificador no corresponde a un usuario habilitado, se crea el expediente Pendiente de asignación, sin responsable vinculado, y se avisa al Coordinador ACR del origen. Si el identificador informado es inválido y el resto del contrato es válido, se acepta la recepción y se devuelve el código y estado del expediente con el motivo "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03, DECISIÓN D-45).
 
 Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
+
+Si el origen informado no está registrado o está inactivo, o si un campo supera su máximo, el módulo devuelve al emisor el motivo específico del Anexo D y no crea expediente ni trunca datos. El emisor debe corregir el envío o coordinar la habilitación del origen, según corresponda, antes de reenviar. [RN-ACR-IO-02] [DEF. ANALISTA 14/12/2026]
 
 Respuesta del módulo: código ACR, resultado (Expediente creado o Ya vinculado), estado y fecha de gatillado. [BITÁCORA TR-02]
 
@@ -80,6 +112,8 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | Referencia del antecedente | contexto.referencia_antecedente | Contexto del origen |
 ## A.3 Contrato de consulta del ACR vinculado (vista en espejo)
 
+La tabla define la consulta de Calidad, Auditorías y SSOMA. El alcance se determina por el origen funcional del expediente, no por el sistema que hace la consulta. Para SHO, aplica exclusivamente el alcance descrito después de la tabla. La consulta no reemplaza la comunicación de hitos del Anexo A.4.
+
 | Elemento | Tipo | Descripción |
 |---|---|---|
 | Entrada: sistema_origen y referencia_origen | Texto | Identifican el caso; para SSOMA, Auditorías consulta con SIGTASA SSOMA y el código del evento |
@@ -88,15 +122,26 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | Salida: responsable_id | Entero de 64 bits | Identificador de Seguridad NOVA del responsable vigente; nulo sin asignación |
 | Salida: estado | Texto | Uno de los seis estados |
 | Salida: causas | Lista | Causas raíz del análisis aprobado; vacía mientras el expediente no tiene el plan aprobado |
-| Salida: plan | Lista | Acciones con responsable, fecha compromiso vigente y original, y progreso |
-| Salida: evidencias | Lista | Evidencias con versión, estado y nivel |
-| Salida: resultados | Objeto | Avance, adherencia y fecha de cierre si el expediente está Cerrado |
-| Salida: fecha_presentacion y cumplimiento_plazo | Fecha y Texto | Fecha del primer envío y estado del plazo de elaboración |
-| Salida: reprogramaciones | Lista | Reprogramaciones aprobadas por acción, con la fecha original y la vigente |
-| Salida: evaluaciones | Lista | Decisiones de las evaluaciones local y corporativa por evidencia |
-| Salida: fechas_cumplimiento | Lista | Fecha efectiva de cumplimiento de cada acción Completada |
+| Salida: plan | Lista | Desde la aprobación: acciones con responsable, fechas compromiso vigente y original, y progreso |
+| Salida: evidencias | Lista | Desde la aprobación: resumen con versión, estado y nivel; no incluye archivos |
+| Salida: resultados | Objeto | Desde la aprobación: avance y cumplimiento de acciones, incluida la adherencia. Si el expediente está Cerrado, también incluye el resultado y la fecha de cierre |
+| Salida: fecha_presentacion y cumplimiento_plazo | Fecha y Texto | Fecha del primer envío y estado del plazo de elaboración; SIGTASA Calidad (RN-ACR-IO-21) |
+| Salida: reprogramaciones | Lista | Solo Calidad y Auditorías: reprogramaciones aprobadas por acción, con la fecha original y la vigente |
+| Salida: evaluaciones | Lista | Solo Calidad y Auditorías: decisiones local y corporativa por evidencia |
+| Salida: fechas_cumplimiento | Lista | Solo Calidad y Auditorías: fecha efectiva de cumplimiento de cada acción Completada |
 | Salida: verificador y fecha_eficacia | Texto y Fecha | Vigentes; solo SIGTASA Calidad |
 | Salida si no existe | Texto | Indicación de que no hay un ACR para esa referencia |
+
+**Alcance de SHO · Higiene Ocupacional (D-69).** SHO consulta directamente por el origen funcional SHO y la referencia de origen. El código ACR recibido identifica el vínculo en SHO. [DEF. ANALISTA 14/12/2026]
+
+| Disponible desde | Datos de consulta |
+|---|---|
+| Creación del expediente | Código ACR, estado y fecha límite de presentación calculada por ACR (RN-ACR-IO-07) |
+| Asignación | Responsable vigente; sin valor mientras no esté asignado |
+| Plan aprobado | Código de cada control vinculado a una acción, compromiso vigente y progreso. Las causas raíz aprobadas son opcionales |
+| Cierre | Resultado y fecha de cierre |
+
+No se devuelven evidencias ni archivos. Consultar el expediente no crea controles ni inicia la reprogramación del monitoreo; la comunicación de hitos se define por separado.
 
 Para SIGTASA SSOMA, el consumo de la consulta es indirecto mediante SIGTASA Auditorías. En Medio Ambiente, la funcionalidad de verificación de eficacia de Auditorías puede consultar el hallazgo y los datos del expediente vinculado (causas, plan y resultados); la interfaz definitiva corresponde a la adecuación funcional de Auditorías.
 
@@ -128,6 +173,8 @@ Para SIGTASA SSOMA, el consumo de la consulta es indirecto mediante SIGTASA Audi
 Un expediente devuelto no genera esta comunicación. Calidad genera una única SAC vinculada al plan aprobado y no una por acción. Reiterar la misma aprobación no crea otro registro en el módulo ni otra SAC. [DEF. ANALISTA 04/12/2026]
 ### A.4.2 Actualización del responsable (SIGTASA Calidad)
 Calidad comunica el nuevo responsable mediante el campo `responsable` (identificador de Seguridad NOVA) de un hallazgo vinculado. El módulo acepta el cambio si el expediente está Pendiente de asignación, En elaboración u Observado y el identificador corresponde a un usuario habilitado. Si falta o es inválido, devuelve "Responsable no válido: actualización rechazada." y conserva el responsable vigente, si existe. Rechaza el cambio con un error de contrato en los demás estados. Si el Coordinador ACR reasigna en el módulo, el responsable vigente queda disponible para Calidad en la consulta (A.3). El cambio no reinicia el plazo. [RN-ACR-IO-20]
+Si el expediente estaba Pendiente de asignación y la actualización es válida, queda En elaboración. El módulo registra ambas fechas según RN-ACR-03 y muestra al nuevo responsable el aviso «ACR asignado para elaborar». La actualización no cambia el gatillado ni el plazo. [RN-ACR-IO-20] [DEF. ANALISTA 10/12/2026]
+
 Qué hace el origen con el resultado: [BITÁCORA AUD-05, CAL-04, SHO-05, SSO-04]
 
 | Origen | Acción del origen |

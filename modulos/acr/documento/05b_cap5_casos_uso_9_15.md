@@ -2,6 +2,7 @@
 - **Actor:** Coordinador ACR de SIGTASA Calidad. El Responsable del ACR, el Coordinador ACR global y los coordinadores de otros orígenes no designan ni modifican.
 - **Dominio:** BC01.
 - **Pantallas:** M07 Revisar y aprobar propuesta (designación al aprobar), P04 Plan de acción (panel Programación de verificación de eficacia), M12 Designar o Modificar designación de eficacia.
+- **Consulta del panel:** P04 muestra el estado calculado de la designación según RN-ACR-25, también cuando el expediente está Cerrado y la designación es de solo lectura. No muestra el resultado de eficacia ni la recepción del retorno.
 - **Reglas:** RN-ACR-25, RN-ACR-SA-14, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-21.
 - **Precondiciones:** el origen es SIGTASA Calidad y el plan tiene al menos una acción (RN-ACR-17). La designación inicial ocurre con el expediente Pendiente de aprobación, como parte de la aprobación (CU-ACR-11). La modificación ocurre con el expediente En ejecución.
 - **Flujo principal (modificación durante la ejecución):**
@@ -12,7 +13,7 @@
   5. El sistema guarda el verificador y la fecha vigentes, conserva en el historial de la designación los valores anteriores y los nuevos, el usuario, la fecha y el motivo, registra en el historial del expediente "Designación de eficacia modificada" e informa "Designación de eficacia guardada".
 - **Flujos alternativos:**
   - FA-01 Designación inicial al aprobar. En CU-ACR-11 el sistema pide el verificador y la fecha sin motivo y los guarda con el historial "Verificador de eficacia designado".
-  - FA-02 Plan completo. El panel muestra "Plan completado · disponible para Calidad" y el aviso de Retorno a SIGTASA Calidad.
+  - FA-02 Expediente Cerrado. La designación queda solo para consulta y el panel mantiene el valor de "Estado de la designación" calculado según RN-ACR-25. Este campo no indica recepción del retorno ni resultado de eficacia.
   - FA-03 Expediente Cerrado. El panel muestra la designación solo para consulta y no ofrece "Modificar designación".
   - FA-04 Estado o perfil sin autorización. El panel no ofrece la designación ni la modificación.
 - **Flujos de excepción:**
@@ -87,11 +88,12 @@
 - **Precondiciones:** el usuario tiene un perfil efectivo. La pantalla Mis pendientes existe solo para quien tiene acciones asignadas o un nivel de revisión; el Coordinador ACR de origen y el global no la tienen y atienden sus pendientes en la bandeja (RN-ACR-32).
 - **Flujo principal:**
   1. El actor abre "Mis pendientes" en el menú (para el Coordinador evaluador la pantalla se llama "Evidencias por revisar"). El menú no ofrece esa entrada a un usuario que solo tiene el perfil de Coordinador ACR.
-  2. El sistema muestra tres contadores informativos que no filtran: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes).
+  2. El sistema muestra los tres contadores de RN-ACR-SA-23 por perfil: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes). Cuenta orígenes y expedientes distintos, y los filtros de la tabla no cambian esos valores.
   3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
   4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
   5. El actor pulsa el botón de la fila según el progreso de la acción (RN-ACR-SA-23): "Cargar evidencia" en Pendiente de evidencia, "Subsanar evidencia" en Evidencia observada, "Ver seguimiento" en Pendiente de envío, En revisión y Completada, y "Revisar evidencia" para el evaluador. En Pendiente de envío el envío se hace desde la pestaña Evidencias (CU-ACR-14).
   6. El actor pulsa el indicador de notificaciones de la barra superior; el sistema muestra el diálogo "Notificaciones pendientes" con las tareas y avisos del perfil y el botón "Abrir" de cada uno.
+  7. El actor pulsa "Abrir". El sistema comprueba el acceso, abre el destino del aviso con el filtro indicado en el Anexo D y, cuando corresponde y la operación sigue habilitada, muestra el diálogo de revisión o subsanación. No ejecuta la tarea.
 - **Flujos alternativos:**
   - FA-01 "Solicitar reprogramación" en la fila inicia CU-ACR-17; aparece solo si el actor puede gestionar la acción y no en una acción Completada ni para el evaluador.
   - FA-02 "Ver ACR" abre el expediente.

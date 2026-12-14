@@ -3,7 +3,7 @@
 Ordenados por prioridad para aterrizar el documento: el módulo sale primero y después cada sistema de origen se adapta a él, así que lo que los orígenes necesitan para adaptarse va primero.
 
 ## Dónde se retomó (10/12/2026)
-Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). La segunda revisión completa (V0.2) se hizo con tres revisores independientes y dejó 28 puntos en `revisiones/revision-directriz-v0.2.md`: 4 bloqueantes y 24 no bloqueantes. Se corrigieron 3 que eran errores de redacción (D-44, B-43) y el 10/12/2026 se resolvieron los cuatro bloqueantes (D-45 a D-48); quedan 21 puntos no bloqueantes por decidir con el analista, agrupados por tema. Después se atienden PA-01 a PA-03. Definiciones adoptadas por confirmar con los dueños: B-37 a B-47. Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
+Los 19 puntos no bloqueantes de la revisión V0.1 (8 a 26) están resueltos (D-21 a D-43). Se atendieron los 28 puntos de `revisiones/revision-directriz-v0.2.md`: 4 bloqueantes resueltos (D-45 a D-48), 3 errores de redacción corregidos (D-44, B-43) y 21 no bloqueantes resueltos (D-49 a D-58 y D-60 a D-71). Corresponde repetir la revisión independiente sobre el documento corregido. Siguen pendientes PA-01 a PA-03, las definiciones adoptadas por confirmar con los dueños (B-37 a B-47) y la homologación de la referencia de Auditorías (B-51). Si el Owner confirma la integración directa de SIGTASA SSOMA (BK-03), se registra como decisión nueva y se revisan D-01, D-09, D-21 y D-27.
 
 ## Puntos de la revisión V0.2
 Detalle con citas en `revisiones/revision-directriz-v0.2.md`; la numeración es la de esa revisión.
@@ -13,37 +13,37 @@ Detalle con citas en `revisiones/revision-directriz-v0.2.md`; la numeración es 
 | 2 | Quién aprueba cuando hay varios Coordinadores ACR y a quién se avisa al enviar | Sí | RESUELTO (D-46) |
 | 3 | Dónde y cómo se obtienen los cuatro indicadores por origen y su período | Sí | RESUELTO (D-47) |
 | 4 | SIGTASA SSOMA: consulta y retorno directos o por Auditorías, y el caso de Medio Ambiente | Sí | RESUELTO (D-48) |
-| 5 | Clasificación fuera de la lista en Auditorías o Calidad | No | Abierto |
-| 6 | Fechas de asignación cuando el responsable llega del origen | No | Abierto |
-| 7 | Calidad comunica responsable con el expediente Pendiente de asignación | No | Abierto |
-| 8 | Origen inexistente o inactivo y longitudes excedidas en el contrato | No | Abierto |
-| 9 | Orden de la bandeja y del archivo exportado | No | Abierto |
-| 10 | Campos que recorre Buscar ACR | No | Abierto |
-| 11 | Autoasignación del Coordinador ACR | No | Abierto |
-| 12 | Hechos del historial al guardar el análisis y al retirar una acción | No | Abierto |
-| 13 | Texto que genera el botón Generar descripción desde 5W + 1H | No | Abierto |
-| 14 | Eliminar o desconectar un porqué y los porqués que explica | No | Abierto |
-| 15 | Qué retira al desactivar la validación de una causa | No | Abierto |
-| 16 | Condiciones de la fecha compromiso de una acción | No | Abierto |
-| 17 | Campo Estado del panel de eficacia | No | Abierto |
+| 5 | Clasificación fuera de la lista en Auditorías o Calidad | No | RESUELTO (D-49) |
+| 6 | Fechas de asignación cuando el responsable llega del origen | No | RESUELTO (D-50) |
+| 7 | Calidad comunica responsable con el expediente Pendiente de asignación | No | RESUELTO (D-51) |
+| 8 | Origen inexistente o inactivo y longitudes excedidas en el contrato | No | RESUELTO (D-52); homologación de la referencia de Auditorías en B-51 |
+| 9 | Orden de la bandeja y del archivo exportado | No | RESUELTO (D-53) |
+| 10 | Campos que recorre Buscar ACR | No | RESUELTO (D-54) |
+| 11 | Autoasignación del Coordinador ACR | No | RESUELTO (D-55) |
+| 12 | Hechos del historial al guardar el análisis y al retirar una acción | No | RESUELTO (D-56) |
+| 13 | Texto que genera el botón Generar descripción desde 5W + 1H | No | RESUELTO (D-57) |
+| 14 | Eliminar o desconectar un porqué y los porqués que explica | No | RESUELTO (D-58) |
+| 15 | Qué retira al desactivar la validación de una causa | No | RESUELTO (D-60) |
+| 16 | Condiciones de la fecha compromiso de una acción | No | RESUELTO (D-61) |
+| 17 | Campo Estado del panel de eficacia | No | RESUELTO (D-62) |
 | 18 | Fecha de inicio del análisis como requisito de envío | No | Corregido (D-44, B-43) |
-| 19 | Qué cuentan los contadores de Mis pendientes | No | Abierto |
-| 20 | Destino del botón Abrir de cada aviso | No | Abierto |
-| 21 | Límite por fecha de eficacia en Auditorías | No | Abierto |
-| 22 | Botón Evaluar reprogramación cuando el solicitante es el coordinador | No | Abierto |
-| 23 | Fallos transitorios y permanentes del retorno | No | Abierto |
-| 24 | Canal y contenido de la alerta a soporte | No | Abierto |
+| 19 | Qué cuentan los contadores de Mis pendientes | No | RESUELTO (D-63) |
+| 20 | Destino del botón Abrir de cada aviso | No | RESUELTO (D-64) |
+| 21 | Límite por fecha de eficacia en Auditorías | No | RESUELTO (D-65) |
+| 22 | Botón Evaluar reprogramación cuando el solicitante es el coordinador | No | RESUELTO (D-66) |
+| 23 | Fallos transitorios y permanentes del retorno | No | RESUELTO (D-67) |
+| 24 | Canal y contenido de la alerta a soporte | No | RESUELTO (D-68) |
 | 25 | Esperas del escenario de reintentos | No | Corregido (D-44) |
 | 26 | Contenido del retorno de cierre a Calidad | No | Corregido (D-44, B-43) |
-| 27 | Datos de la consulta por origen | No | Abierto |
-| 28 | Versión de los contratos | No | Abierto |
+| 27 | Datos de la consulta por origen | No | RESUELTO (D-69 y D-70) |
+| 28 | Versión de los contratos | No | RESUELTO (D-71) |
 
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
 | ID | Tema | Qué falta | Estado |
 |---|---|---|---|
 | PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
-| PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
+| PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, incluida la referencia compatible de Auditorías (B-51), errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
 | PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
 | PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los 19 puntos (8 a 26) están resueltos | Resuelto 04/12/2026 |
 

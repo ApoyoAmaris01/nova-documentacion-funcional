@@ -31,8 +31,8 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 |---|---|---|---|
 | RNF-ACR-12 | La recepción de un caso responde al origen en el tiempo de referencia | Percentil 95 en menos de P-08 segundos | P-08 |
 | RNF-ACR-13 | La recepción es idempotente: el reenvío de la misma pareja origen y referencia no crea otro expediente aunque ambos lleguen a la vez | Se prueba con dos solicitudes simultáneas | Ninguno |
-| RNF-ACR-14 | El retorno al origen y la comunicación de la aprobación a SIGTASA Calidad aplican reintentos automáticos con espera creciente y tope ante fallos transitorios, y alerta y reencolado manual por soporte ante fallos permanentes o reintentos agotados; el expediente no cambia de estado y ningún usuario ve un mensaje de error | Se prueba con un destino que falla y otro que se recupera | P-13, P-14, P-15 |
-| RNF-ACR-15 | El contrato común de derivación y el de retorno son versionados; un cambio incompatible exige una versión nueva | Se prueba con un contrato de la versión anterior | Ninguno |
+| RNF-ACR-14 | Al comunicar el cierre al receptor o la aprobación a SIGTASA Calidad, son transitorios el tiempo de respuesta agotado, la interrupción de la conexión y la indisponibilidad temporal del receptor. Se reintentan según P-13 y P-14 conservando la identificación del hito: el receptor pudo haberlo procesado sin que ACR recibiera la confirmación y un reenvío no debe duplicar el efecto. Son permanentes los rechazos que requieren corregir el envío o su configuración, como datos obligatorios faltantes o inválidos, una versión del contrato no admitida o falta de permisos. No se reintentan automáticamente. Si el fallo es permanente o se agotan los reintentos, ACR genera el reporte de P-15 para consulta de soporte, sin enviarlo automáticamente, y la comunicación queda pendiente de reencolado manual tras atender la causa (RNF-ACR-26). El expediente no cambia de estado y ningún usuario del módulo ve un mensaje de error. Los códigos de respuesta y la forma de confirmación se definen en el contrato de cada receptor. | Se simula un envío procesado sin confirmación y un rechazo que exige corrección; se comprueban los reintentos, la ausencia de duplicados y la disponibilidad del reporte | P-13, P-14, P-15 |
+| RNF-ACR-15 | La derivación, la consulta y la comunicación de hitos usan el contrato vigente acordado entre ACR y el sistema que participa en cada intercambio. La versión se registra en la ficha del contrato; no se exige un campo de versión en cada mensaje. Las dos partes acuerdan cualquier cambio y su entrada en vigor antes de activarlo. Un cambio incompatible requiere una nueva versión de la ficha. Si un intercambio no es compatible con el contrato admitido, el receptor devuelve el motivo y no crea ni modifica registros de negocio. ACR trata este rechazo en una comunicación de salida como un fallo permanente, sin reintento automático (RNF-ACR-14). | Se comprueba que un envío conforme no necesita un campo de versión y que un intercambio incompatible se rechaza sin cambios de negocio | Ninguno |
 
 ## 8.2 Transversales
 
@@ -60,7 +60,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 |---|---|---|---|
 | RNF-ACR-24 | El módulo está disponible en el horario laboral de la operación con la disponibilidad de referencia | Medición mensual | P-09 |
 | RNF-ACR-25 | Soporte puede ajustar el plazo de elaboración y los niveles de revisión de cada origen sin publicar una versión nueva | Se prueba el cambio de un parámetro y su efecto solo en los expedientes nuevos | Ninguno |
-| RNF-ACR-26 | El soporte puede reencolar un retorno al origen que falló | Se prueba el reencolado | Ninguno |
+| RNF-ACR-26 | Soporte puede reencolar una comunicación de cierre o de aprobación a SIGTASA Calidad que quedó pendiente, tras atender la causa y conservando la identificación del hito | Se prueba el reencolado | Ninguno |
 | RNF-ACR-27 | Los errores del servidor en operaciones iniciadas por un usuario muestran "Error al procesar su solicitud. Intente nuevamente." y conservan los datos ingresados | Se prueba con un fallo simulado | Ninguno |
 
 ### Usabilidad, accesibilidad y compatibilidad
@@ -103,9 +103,9 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | P-10 Volumen de referencia de expedientes visibles | 5.000 al 03/12/2026 | Owner del módulo | RNF-ACR-01, RNF-ACR-33 |
 | P-11 Porqués por mapa de referencia | 40 | Líder Técnica | RNF-ACR-03, RNF-ACR-04 |
 | P-12 Acciones asignadas por responsable de referencia | 200 | Líder Técnica | RNF-ACR-07, RNF-ACR-33 |
-| P-13 Reintentos del retorno al origen | 5 | Soporte | RNF-ACR-14 |
+| P-13 Reintentos de la comunicación del hito | 5 | Soporte | RNF-ACR-14 |
 | P-14 Espera entre reintentos | 1, 2, 4, 8 y 16 minutos | Soporte | RNF-ACR-14 |
-| P-15 Alerta tras el último reintento | Aviso a soporte | Soporte | RNF-ACR-14 |
+| P-15 Reporte por fallo permanente o reintentos agotados | Archivo de texto plano `.txt` disponible para consulta de soporte en una ubicación de acceso restringido, sin envío automático. Contiene código del expediente, sistema receptor, hito, identificador del envío, motivo del fallo, número de intentos y fecha y hora del último intento en UTC. No incluye credenciales, adjuntos ni el contenido completo del envío. La ubicación se define con soporte antes de habilitar la integración. | Soporte | RNF-ACR-14 |
 | P-16 Usuarios concurrentes de referencia | 100 al 03/12/2026 | Owner del módulo | RNF-ACR-33 |
 | P-17 Tiempo de exportación de la bandeja | 30 segundos | Líder Técnica | RNF-ACR-35 |
 | P-18 Plazo de elaboración por origen | SIGTASA Auditorías 15 días calendario; SIGTASA Calidad 15 días calendario con corte a las 17:00; SIGTASA SSOMA 5 días hábiles; SHO 7 días calendario | Soporte | RN-ACR-IO-07 |

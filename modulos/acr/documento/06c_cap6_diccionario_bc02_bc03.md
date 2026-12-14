@@ -101,12 +101,12 @@
 | tipo_accion_id | smallint | No | No | No | FK | Tipo de acción |
 | tipo_control_sho_id | smallint | No | No | Sí | FK; obligatorio si el origen es SHO | Tipo de control |
 | responsable_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Responsable de la acción |
-| fecha_inicio | date | No | No | Sí | Obligatoria si el origen es SHO; menor o igual a la fecha compromiso cuando existe; se completa con la fecha de la primera carga de evidencia | Fecha de inicio |
-| fecha_compromiso | date | No | No | No | | Fecha compromiso vigente |
+| fecha_inicio | date | No | No | Sí | Obligatoria en SHO; en el alta o edición de la acción, el inicio informado no supera el compromiso. El inicio automático de la primera carga de evidencia puede superarlo (RN-ACR-SA-26) | Fecha de inicio |
+| fecha_compromiso | date | No | No | No | RN-ACR-16 al crear o editar; RN-ACR-SA-14 al aprobar una reprogramación | Fecha compromiso vigente |
 | fecha_compromiso_original | date | No | No | Sí | Obligatorio desde la aprobación; no cambia después | Fecha compromiso original |
 | es_finalizada | bit | No | No | No | Default 0 | Estado Finalizado; En proceso si es 0 |
 
-- **Restricciones:** `PK_ms_acciones (id)`; `UQ_ms_acciones_expediente_id_numero_accion`; `FK_ms_acciones_ms_expedientes`; `FK_ms_acciones_ms_causas_raiz`; `FK_ms_acciones_cat_plazos_accion`; `FK_ms_acciones_cat_tipos_accion`; `FK_ms_acciones_cat_tipos_control_sho`; `CK_ms_acciones_numero_accion (numero_accion >= 1)`; `CK_ms_acciones_fechas (fecha_inicio IS NULL OR fecha_inicio <= fecha_compromiso)`; `CK_ms_acciones_actualizacion`.
+- **Restricciones:** `PK_ms_acciones (id)`; `UQ_ms_acciones_expediente_id_numero_accion`; `FK_ms_acciones_ms_expedientes`; `FK_ms_acciones_ms_causas_raiz`; `FK_ms_acciones_cat_plazos_accion`; `FK_ms_acciones_cat_tipos_accion`; `FK_ms_acciones_cat_tipos_control_sho`; `CK_ms_acciones_numero_accion (numero_accion >= 1)`; `CK_ms_acciones_actualizacion`. La comparación entre inicio y compromiso se valida al crear o editar el plan, no con una restricción de fila, porque no aplica al inicio automático (RN-ACR-16 y RN-ACR-SA-26).
 - **Índices:** `IX_ms_acciones_responsable_id (responsable_id, es_finalizada)` para Mis pendientes; `IX_ms_acciones_causa_raiz_id (causa_raiz_id)`; `IX_ms_acciones_plazo_accion_id (plazo_accion_id)`; `IX_ms_acciones_tipo_accion_id (tipo_accion_id)`; `IX_ms_acciones_tipo_control_sho_id (tipo_control_sho_id)`.
 
 #### ms_controles_sho
