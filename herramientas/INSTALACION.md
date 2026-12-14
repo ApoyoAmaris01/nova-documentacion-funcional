@@ -26,6 +26,12 @@ Crear `~/.local/mermaid/puppeteer-config.json` con la ruta del navegador descarg
 }
 ```
 
+## Diagramas externos
+
+El generador incorpora las imágenes PNG enlazadas desde `documento/diagramas/`, pero no exporta las fuentes BPMN ni Draw.io. Tras modificar un `.bpmn` en un editor compatible con BPMN 2.0 o un `.drawio` en diagrams.net, exportar su PNG con el mismo nombre base y revisar las etiquetas y relaciones antes de generar el Word. Si falta un PNG enlazado, el ensamblado se detiene.
+
+Si el módulo tiene `documento/diagramas/mermaid/`, el generador escribe allí los archivos Mermaid y sus imágenes. Los módulos sin esa subcarpeta conservan la salida en `documento/diagramas/`.
+
 ## Librerías y fuentes del navegador (solo si faltan)
 
 En servidores sin entorno gráfico el navegador puede necesitar librerías y fuentes. En Amazon Linux se descargan como paquetes y se extraen en el perfil, sin instalarlas en el sistema:

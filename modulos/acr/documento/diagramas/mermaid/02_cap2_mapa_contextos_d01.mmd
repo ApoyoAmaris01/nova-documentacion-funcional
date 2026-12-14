@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph EXT[Sistemas externos]
+    EXT02[Sistemas de origen]
+    EXT01[Seguridad NOVA]
+    EXT03[Directorio de personas]
+  end
+  subgraph ACR[Módulo ACR]
+    BC03[BC03 Integración con orígenes]
+    BC01[BC01 Expediente ACR]
+    BC02[BC02 Seguimiento de acciones]
+  end
+  EXT02 -->|Caso derivado| BC03
+  BC03 -->|Caso recibido| BC01
+  BC01 -->|Plan aprobado| BC02
+  BC02 -->|Acciones completadas| BC01
+  BC01 -->|ACR cerrado| BC03
+  BC03 -->|Resultado comunicado| EXT02
+  EXT01 -.->|Autorización por rol y permiso| BC01
+  EXT01 -.->|Autorización por rol y permiso| BC02
+  EXT03 -.->|Responsables y coordinadores| BC01
+  EXT03 -.->|Responsables de acción| BC02

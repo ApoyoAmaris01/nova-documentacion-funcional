@@ -163,6 +163,8 @@ Cada paso termina con una entrega y espera el visto.
 
 Paleta NOVA: azul #184A7D, verde #76A040, celeste #58BBEA, superficie #F5F6F7. Revisión visual de cada imagen generada antes de entregar.
 
+**Adaptación para ACR (D-72 y D-73).** Los procesos de los capítulos 4 y 5 usan BPMN 2.0, con roles y participantes identificados y la paleta de Bizagi Modeler como referencia. Las figuras entidad-relación se editan en diagrams.net, conservan la pata de gallo y la cardinalidad escrita, y muestran todos los atributos de cada tabla, incluida la auditoría aplicable. Para estas figuras, las fuentes editables se conservan junto a los PNG que enlaza el Markdown; el generador del Word incorpora los PNG sin modificar sus fuentes. El mapa de contextos, los estados y las clases mantienen su notación.
+
 ## 10. Definición de Done de una versión del documento
 
 1. Partes en versión final, sin marcas de trabajo; `verificar_consistencia.py` sin problemas.

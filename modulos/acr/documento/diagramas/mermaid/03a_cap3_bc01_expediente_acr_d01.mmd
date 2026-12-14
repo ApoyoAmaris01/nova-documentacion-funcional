@@ -1,0 +1,18 @@
+stateDiagram-v2
+  state "Pendiente de asignación" as PA
+  state "En elaboración" as EL
+  state "Pendiente de aprobación" as PB
+  state "Observado" as OB
+  state "En ejecución" as EJ
+  state "Cerrado" as CE
+  [*] --> PA: Caso derivado sin responsable válido
+  [*] --> EL: Caso derivado con responsable válido
+  PA --> EL: Primera asignación válida en el módulo o comunicada por Calidad
+  EL --> EL: Responsable reasignado
+  EL --> PB: Propuesta enviada
+  OB --> PB: Propuesta reenviada
+  PB --> OB: Propuesta devuelta
+  OB --> OB: Responsable reasignado
+  PB --> EJ: Propuesta aprobada
+  EJ --> CE: Todas las acciones completas
+  CE --> [*]

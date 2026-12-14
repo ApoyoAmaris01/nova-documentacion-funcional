@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="DefDerivacion" targetNamespace="urn:nova:acr:documentacion">
+  <bpmn:message id="Contrato" name="Contrato común de derivación" />
+  <bpmn:collaboration id="Colaboracion">
+    <bpmn:participant id="Origen" name="Sistema de origen" />
+    <bpmn:participant id="ACR" name="Módulo ACR" processRef="Derivacion" />
+    <bpmn:messageFlow id="M1" name="Contrato de derivación" sourceRef="Origen" targetRef="Inicio" messageRef="Contrato" />
+    <bpmn:messageFlow id="M2" name="Respuesta de derivación" sourceRef="Responder" targetRef="Origen" />
+  </bpmn:collaboration>
+  <bpmn:process id="Derivacion" name="CU-CD-ACR-01 · Derivar un caso y crear el expediente" isExecutable="false">
+    <bpmn:laneSet id="Carriles">
+      <bpmn:lane id="Integracion" name="Integración con orígenes (BC03)">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Validar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Valido</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Buscar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Existe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Vincular</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Resolver</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorSeguridad</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Unir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Responder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Expediente" name="Expediente ACR (BC01)">
+        <bpmn:flowNodeRef>ResponsableValido</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CrearAsignado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CrearPendiente</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UnirCreacion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Historial</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Avisos" name="Notificaciones">
+        <bpmn:flowNodeRef>Avisar</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Derivación recibida"><bpmn:messageEventDefinition id="MensajeInicio" messageRef="Contrato" /></bpmn:startEvent>
+    <bpmn:serviceTask id="Validar" name="Validar contrato común" />
+    <bpmn:exclusiveGateway id="Valido" name="¿Contrato válido?" gatewayDirection="Diverging" />
+    <bpmn:serviceTask id="Buscar" name="Buscar por origen y referencia" />
+    <bpmn:exclusiveGateway id="Existe" name="¿Expediente existente?" gatewayDirection="Diverging" />
+    <bpmn:serviceTask id="Vincular" name="Registrar como Ya vinculado" />
+    <bpmn:serviceTask id="Resolver" name="Determinar enfoque y validar responsable en Seguridad NOVA" />
+    <bpmn:boundaryEvent id="ErrorSeguridad" name="Falla al consultar Seguridad" attachedToRef="Resolver"><bpmn:errorEventDefinition id="ErrorProcesamiento" /></bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="ResponsableValido" name="¿Responsable válido?" gatewayDirection="Diverging" />
+    <bpmn:serviceTask id="CrearAsignado" name="Crear En elaboración y registrar asignación" />
+    <bpmn:serviceTask id="CrearPendiente" name="Crear Pendiente de asignación" />
+    <bpmn:exclusiveGateway id="UnirCreacion" gatewayDirection="Converging" />
+    <bpmn:serviceTask id="Historial" name="Calcular fecha límite y registrar historial" />
+    <bpmn:serviceTask id="Avisar" name="Avisar al responsable asignado o al coordinador del origen" />
+    <bpmn:exclusiveGateway id="Unir" gatewayDirection="Converging" />
+    <bpmn:sendTask id="Responder" name="Responder al origen según el resultado">
+      <bpmn:documentation>Contrato inválido: motivo del rechazo. Reenvío: expediente existente y fecha de gatillado. Creación: expediente creado y motivo si el identificador de responsable informado es inválido. Falla al consultar Seguridad: error de procesamiento según CU-ACR-01 FE-04.</bpmn:documentation>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="Fin" name="Derivación atendida" />
+    <bpmn:sequenceFlow id="F01" sourceRef="Inicio" targetRef="Validar" />
+    <bpmn:sequenceFlow id="F02" sourceRef="Validar" targetRef="Valido" />
+    <bpmn:sequenceFlow id="F03" name="Sí" sourceRef="Valido" targetRef="Buscar" />
+    <bpmn:sequenceFlow id="F04" name="No" sourceRef="Valido" targetRef="Unir" />
+    <bpmn:sequenceFlow id="F05" sourceRef="Buscar" targetRef="Existe" />
+    <bpmn:sequenceFlow id="F06" name="Sí" sourceRef="Existe" targetRef="Vincular" />
+    <bpmn:sequenceFlow id="F07" name="No" sourceRef="Existe" targetRef="Resolver" />
+    <bpmn:sequenceFlow id="F08" sourceRef="Vincular" targetRef="Unir" />
+    <bpmn:sequenceFlow id="F09" sourceRef="Resolver" targetRef="ResponsableValido" />
+    <bpmn:sequenceFlow id="F10" sourceRef="ErrorSeguridad" targetRef="Unir" />
+    <bpmn:sequenceFlow id="F11" name="Sí" sourceRef="ResponsableValido" targetRef="CrearAsignado" />
+    <bpmn:sequenceFlow id="F12" name="No: ausente o inválido" sourceRef="ResponsableValido" targetRef="CrearPendiente" />
+    <bpmn:sequenceFlow id="F13" sourceRef="CrearAsignado" targetRef="UnirCreacion" />
+    <bpmn:sequenceFlow id="F14" sourceRef="CrearPendiente" targetRef="UnirCreacion" />
+    <bpmn:sequenceFlow id="F15" sourceRef="UnirCreacion" targetRef="Historial" />
+    <bpmn:sequenceFlow id="F16" sourceRef="Historial" targetRef="Avisar" />
+    <bpmn:sequenceFlow id="F17" sourceRef="Avisar" targetRef="Unir" />
+    <bpmn:sequenceFlow id="F18" sourceRef="Unir" targetRef="Responder" />
+    <bpmn:sequenceFlow id="F19" sourceRef="Responder" targetRef="Fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="FiguraDerivacion">
+    <bpmndi:BPMNPlane id="PlanoDerivacion" bpmnElement="Colaboracion">
+      <bpmndi:BPMNShape id="sOrigen" bpmnElement="Origen" isHorizontal="true"><dc:Bounds x="30" y="30" width="1450" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sACR" bpmnElement="ACR" isHorizontal="true"><dc:Bounds x="30" y="150" width="1450" height="595" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sIntegracion" bpmnElement="Integracion" isHorizontal="true"><dc:Bounds x="60" y="150" width="1420" height="300" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sExpediente" bpmnElement="Expediente" isHorizontal="true"><dc:Bounds x="60" y="450" width="1420" height="190" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sAvisos" bpmnElement="Avisos" isHorizontal="true"><dc:Bounds x="60" y="640" width="1420" height="105" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sInicio" bpmnElement="Inicio" bioc:fill="#E6FF97" bioc:stroke="#548119"><dc:Bounds x="110" y="237" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="88" y="280" width="80" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sValidar" bpmnElement="Validar" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="180" y="225" width="120" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sValido" bpmnElement="Valido" bioc:fill="#FFFFCC" bioc:stroke="#AAA568" isMarkerVisible="true"><dc:Bounds x="335" y="230" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="320" y="287" width="80" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sBuscar" bpmnElement="Buscar" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="430" y="225" width="125" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sExiste" bpmnElement="Existe" bioc:fill="#FFFFCC" bioc:stroke="#AAA568" isMarkerVisible="true"><dc:Bounds x="595" y="230" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="570" y="195" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sVincular" bpmnElement="Vincular" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="700" y="225" width="140" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sResolver" bpmnElement="Resolver" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="545" y="350" width="150" height="65" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sError" bpmnElement="ErrorSeguridad" bioc:fill="#FFFFCC" bioc:stroke="#AAA568"><dc:Bounds x="677" y="365" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="726" y="390" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sRespValido" bpmnElement="ResponsableValido" bioc:fill="#FFFFCC" bioc:stroke="#AAA568" isMarkerVisible="true"><dc:Bounds x="595" y="510" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="488" y="520" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sAsignado" bpmnElement="CrearAsignado" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="740" y="475" width="145" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sPendiente" bpmnElement="CrearPendiente" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="740" y="565" width="145" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sUnionCreacion" bpmnElement="UnirCreacion" bioc:fill="#FFFFCC" bioc:stroke="#AAA568" isMarkerVisible="true"><dc:Bounds x="925" y="510" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sHistorial" bpmnElement="Historial" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="1010" y="505" width="150" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sAvisar" bpmnElement="Avisar" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="1010" y="660" width="150" height="65" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sUnir" bpmnElement="Unir" bioc:fill="#FFFFCC" bioc:stroke="#AAA568" isMarkerVisible="true"><dc:Bounds x="1180" y="230" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sResponder" bpmnElement="Responder" bioc:fill="#C9DBF0" bioc:stroke="#287DA9"><dc:Bounds x="1260" y="225" width="130" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sFin" bpmnElement="Fin" bioc:fill="#EEAAAA" bioc:stroke="#990101"><dc:Bounds x="1420" y="237" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1400" y="280" width="76" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="e01" bpmnElement="F01"><di:waypoint x="146" y="255" /><di:waypoint x="180" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e02" bpmnElement="F02"><di:waypoint x="300" y="255" /><di:waypoint x="335" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e03" bpmnElement="F03"><di:waypoint x="385" y="255" /><di:waypoint x="430" y="255" /><bpmndi:BPMNLabel><dc:Bounds x="400" y="235" width="14" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e04" bpmnElement="F04"><di:waypoint x="360" y="230" /><di:waypoint x="360" y="178" /><di:waypoint x="1205" y="178" /><di:waypoint x="1205" y="230" /><bpmndi:BPMNLabel><dc:Bounds x="370" y="190" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e05" bpmnElement="F05"><di:waypoint x="555" y="255" /><di:waypoint x="595" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e06" bpmnElement="F06"><di:waypoint x="645" y="255" /><di:waypoint x="700" y="255" /><bpmndi:BPMNLabel><dc:Bounds x="663" y="235" width="14" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e07" bpmnElement="F07"><di:waypoint x="620" y="280" /><di:waypoint x="620" y="350" /><bpmndi:BPMNLabel><dc:Bounds x="629" y="308" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e08" bpmnElement="F08"><di:waypoint x="840" y="255" /><di:waypoint x="1180" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e09" bpmnElement="F09"><di:waypoint x="620" y="415" /><di:waypoint x="620" y="510" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e10" bpmnElement="F10"><di:waypoint x="713" y="383" /><di:waypoint x="1085" y="383" /><di:waypoint x="1085" y="270" /><di:waypoint x="1195" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e11" bpmnElement="F11"><di:waypoint x="645" y="535" /><di:waypoint x="680" y="535" /><di:waypoint x="680" y="505" /><di:waypoint x="740" y="505" /><bpmndi:BPMNLabel><dc:Bounds x="699" y="485" width="14" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e12" bpmnElement="F12"><di:waypoint x="620" y="560" /><di:waypoint x="620" y="595" /><di:waypoint x="740" y="595" /><bpmndi:BPMNLabel><dc:Bounds x="630" y="571" width="104" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e13" bpmnElement="F13"><di:waypoint x="885" y="505" /><di:waypoint x="950" y="505" /><di:waypoint x="950" y="510" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e14" bpmnElement="F14"><di:waypoint x="885" y="595" /><di:waypoint x="950" y="595" /><di:waypoint x="950" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e15" bpmnElement="F15"><di:waypoint x="975" y="535" /><di:waypoint x="1010" y="535" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e16" bpmnElement="F16"><di:waypoint x="1085" y="565" /><di:waypoint x="1085" y="660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e17" bpmnElement="F17"><di:waypoint x="1160" y="692" /><di:waypoint x="1205" y="692" /><di:waypoint x="1205" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e18" bpmnElement="F18"><di:waypoint x="1230" y="255" /><di:waypoint x="1260" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="e19" bpmnElement="F19"><di:waypoint x="1390" y="255" /><di:waypoint x="1420" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="eM1" bpmnElement="M1"><di:waypoint x="128" y="100" /><di:waypoint x="128" y="237" /><bpmndi:BPMNLabel><dc:Bounds x="135" y="115" width="130" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="eM2" bpmnElement="M2"><di:waypoint x="1325" y="225" /><di:waypoint x="1325" y="100" /><bpmndi:BPMNLabel><dc:Bounds x="1332" y="115" width="145" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

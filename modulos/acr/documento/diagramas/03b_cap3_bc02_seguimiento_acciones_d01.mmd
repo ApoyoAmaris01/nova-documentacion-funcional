@@ -1,9 +1,0 @@
-stateDiagram-v2
-  [*] --> PlanPorAprobar
-  PlanPorAprobar --> PendienteEvidencia: Plan aprobado
-  PendienteEvidencia --> PendienteEnvio: Evidencia cargada
-  PendienteEnvio --> EnRevision: Evidencia enviada
-  EnRevision --> EvidenciaObservada: Evidencia observada
-  EvidenciaObservada --> EnRevision: Evidencia subsanada
-  EnRevision --> Completada: Aprobada en todos los niveles
-  Completada --> [*]

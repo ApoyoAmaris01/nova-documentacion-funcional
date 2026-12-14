@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_CU-ACR-20" targetNamespace="urn:nova:acr:documentacion">
+  <bpmn:collaboration id="Colaboracion">
+    <bpmn:participant id="Principal" name="Módulo ACR" processRef="Proceso" />
+    <bpmn:participant id="Ext0" name="Sistema receptor según origen" />
+    <bpmn:messageFlow id="M0" sourceRef="N5" targetRef="Ext0" name="Resultado del cierre" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proceso" name="CU-ACR-20 · Cerrar el expediente y retornar el resultado al origen" isExecutable="false">
+    <bpmn:laneSet id="Carriles">
+      <bpmn:lane id="L0" name="Seguimiento de acciones · BC02">
+        <bpmn:flowNodeRef>N0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X1_0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L1" name="Expediente ACR · BC01">
+        <bpmn:flowNodeRef>N3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X3_0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L2" name="Integración con orígenes · BC03">
+        <bpmn:flowNodeRef>N5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>X10_0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N12</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="N0" name="Inicio" />
+    <bpmn:exclusiveGateway id="N1" name="¿Todas las evidencias de la acción aprobadas?" gatewayDirection="Diverging" />
+    <bpmn:endEvent id="X1_0" name="Continúa el seguimiento" />
+    <bpmn:serviceTask id="N2" name="Completar la acción" />
+    <bpmn:exclusiveGateway id="N3" name="¿Al menos una acción y todas Completadas?" gatewayDirection="Diverging" />
+    <bpmn:endEvent id="X3_0" name="El expediente sigue En ejecución" />
+    <bpmn:serviceTask id="N4" name="Cerrar el expediente y registrar fecha e historial" />
+    <bpmn:sendTask id="N5" name="Generar el retorno según el origen y enviarlo al receptor aplicable" />
+    <bpmn:exclusiveGateway id="N6" name="¿Se confirmó la recepción?" gatewayDirection="Diverging" />
+    <bpmn:exclusiveGateway id="N7" name="¿Falla transitoria?" gatewayDirection="Diverging" />
+    <bpmn:serviceTask id="N8" name="Reintentar con el mismo identificador, según P-13 y P-14" />
+    <bpmn:exclusiveGateway id="N9" name="¿Confirmación del envío?" gatewayDirection="Diverging" />
+    <bpmn:serviceTask id="N10" name="Registrar resultado sin duplicar efectos" />
+    <bpmn:endEvent id="X10_0" name="Expediente Cerrado y retorno confirmado" />
+    <bpmn:serviceTask id="N11" name="Generar reporte para soporte sin envío automático; dejar pendiente de reencolado" />
+    <bpmn:endEvent id="N12" name="Expediente Cerrado; retorno pendiente" />
+    <bpmn:sequenceFlow id="F0" sourceRef="N0" targetRef="N1" />
+    <bpmn:sequenceFlow id="F1" sourceRef="N1" targetRef="X1_0" name="No" />
+    <bpmn:sequenceFlow id="F2" sourceRef="N1" targetRef="N2" name="Sí" />
+    <bpmn:sequenceFlow id="F3" sourceRef="N2" targetRef="N3" />
+    <bpmn:sequenceFlow id="F4" sourceRef="N3" targetRef="X3_0" name="No" />
+    <bpmn:sequenceFlow id="F5" sourceRef="N3" targetRef="N4" name="Sí" />
+    <bpmn:sequenceFlow id="F6" sourceRef="N4" targetRef="N5" />
+    <bpmn:sequenceFlow id="F7" sourceRef="N5" targetRef="N6" />
+    <bpmn:sequenceFlow id="F8" sourceRef="N6" targetRef="N10" name="Sí" />
+    <bpmn:sequenceFlow id="F9" sourceRef="N6" targetRef="N7" name="No" />
+    <bpmn:sequenceFlow id="F10" sourceRef="N7" targetRef="N11" name="No" />
+    <bpmn:sequenceFlow id="F11" sourceRef="N7" targetRef="N8" name="Sí" />
+    <bpmn:sequenceFlow id="F12" sourceRef="N8" targetRef="N9" />
+    <bpmn:sequenceFlow id="F13" sourceRef="N9" targetRef="N10" name="Sí" />
+    <bpmn:sequenceFlow id="F14" sourceRef="N9" targetRef="N11" name="No" />
+    <bpmn:sequenceFlow id="F15" sourceRef="N10" targetRef="X10_0" />
+    <bpmn:sequenceFlow id="F16" sourceRef="N11" targetRef="N12" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Figura" name="CU-ACR-20 · Cerrar el expediente y retornar el resultado al origen">
+    <bpmndi:BPMNPlane id="Plano" bpmnElement="Colaboracion">
+      <bpmndi:BPMNShape id="Figura_Principal" bpmnElement="Principal" isHorizontal="false">
+        <dc:Bounds x="30" y="30" width="960" height="1599" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_L0" bpmnElement="L0" isHorizontal="false">
+        <dc:Bounds x="30" y="60" width="320" height="1569" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_L1" bpmnElement="L1" isHorizontal="false">
+        <dc:Bounds x="350" y="60" width="320" height="1569" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_L2" bpmnElement="L2" isHorizontal="false">
+        <dc:Bounds x="670" y="60" width="320" height="1569" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_Ext0" bpmnElement="Ext0" isHorizontal="false">
+        <dc:Bounds x="1080" y="30" width="52" height="1599" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N0" bpmnElement="N0" bioc:fill="#E6FF97" bioc:stroke="#548119">
+        <dc:Bounds x="127" y="97" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="43" y="107" width="76" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N1" bpmnElement="N1" isMarkerVisible="true" bioc:fill="#FFFFCC" bioc:stroke="#AAA568">
+        <dc:Bounds x="121" y="209" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="34" y="218" width="83" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_X1_0" bpmnElement="X1_0" bioc:fill="#EEAAAA" bioc:stroke="#990101">
+        <dc:Bounds x="269" y="215" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="245" y="257" width="90" height="74" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N2" bpmnElement="N2" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="61" y="311" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N3" bpmnElement="N3" isMarkerVisible="true" bioc:fill="#FFFFCC" bioc:stroke="#AAA568">
+        <dc:Bounds x="441" y="445" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="354" y="454" width="83" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_X3_0" bpmnElement="X3_0" bioc:fill="#EEAAAA" bioc:stroke="#990101">
+        <dc:Bounds x="589" y="451" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="493" width="90" height="74" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N4" bpmnElement="N4" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="381" y="547" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N5" bpmnElement="N5" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="701" y="665" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N6" bpmnElement="N6" isMarkerVisible="true" bioc:fill="#FFFFCC" bioc:stroke="#AAA568">
+        <dc:Bounds x="761" y="799" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="808" width="83" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N7" bpmnElement="N7" isMarkerVisible="true" bioc:fill="#FFFFCC" bioc:stroke="#AAA568">
+        <dc:Bounds x="761" y="917" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="926" width="83" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N8" bpmnElement="N8" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="701" y="1019" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N9" bpmnElement="N9" isMarkerVisible="true" bioc:fill="#FFFFCC" bioc:stroke="#AAA568">
+        <dc:Bounds x="761" y="1153" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="1162" width="83" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N10" bpmnElement="N10" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="701" y="1255" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_X10_0" bpmnElement="X10_0" bioc:fill="#EEAAAA" bioc:stroke="#990101">
+        <dc:Bounds x="909" y="1277" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="1319" width="90" height="74" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N11" bpmnElement="N11" bioc:fill="#C9DBF0" bioc:stroke="#287DA9">
+        <dc:Bounds x="701" y="1373" width="168" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figura_N12" bpmnElement="N12" bioc:fill="#EEAAAA" bioc:stroke="#990101">
+        <dc:Bounds x="767" y="1513" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="1555" width="120" height="74" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="D_F0" bpmnElement="F0">
+        <di:waypoint x="145" y="133" />
+        <di:waypoint x="145" y="209" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F1" bpmnElement="F1">
+        <di:waypoint x="169" y="233" />
+        <di:waypoint x="269" y="233" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="177" y="201" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F2" bpmnElement="F2">
+        <di:waypoint x="145" y="257" />
+        <di:waypoint x="145" y="311" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="152" y="268" width="54" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F3" bpmnElement="F3">
+        <di:waypoint x="145" y="391" />
+        <di:waypoint x="145" y="406" />
+        <di:waypoint x="465" y="406" />
+        <di:waypoint x="465" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F4" bpmnElement="F4">
+        <di:waypoint x="489" y="469" />
+        <di:waypoint x="589" y="469" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="497" y="437" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F5" bpmnElement="F5">
+        <di:waypoint x="465" y="493" />
+        <di:waypoint x="465" y="547" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="472" y="504" width="54" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F6" bpmnElement="F6">
+        <di:waypoint x="465" y="627" />
+        <di:waypoint x="465" y="642" />
+        <di:waypoint x="785" y="642" />
+        <di:waypoint x="785" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F7" bpmnElement="F7">
+        <di:waypoint x="785" y="745" />
+        <di:waypoint x="785" y="799" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F8" bpmnElement="F8">
+        <di:waypoint x="809" y="823" />
+        <di:waypoint x="984" y="823" />
+        <di:waypoint x="984" y="1241" />
+        <di:waypoint x="785" y="1241" />
+        <di:waypoint x="785" y="1255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="817" y="791" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F9" bpmnElement="F9">
+        <di:waypoint x="785" y="847" />
+        <di:waypoint x="785" y="917" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792" y="858" width="54" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F10" bpmnElement="F10">
+        <di:waypoint x="809" y="941" />
+        <di:waypoint x="984" y="941" />
+        <di:waypoint x="984" y="1359" />
+        <di:waypoint x="785" y="1359" />
+        <di:waypoint x="785" y="1373" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="817" y="909" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F11" bpmnElement="F11">
+        <di:waypoint x="785" y="965" />
+        <di:waypoint x="785" y="1019" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792" y="976" width="54" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F12" bpmnElement="F12">
+        <di:waypoint x="785" y="1099" />
+        <di:waypoint x="785" y="1153" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F13" bpmnElement="F13">
+        <di:waypoint x="785" y="1201" />
+        <di:waypoint x="785" y="1255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792" y="1212" width="54" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F14" bpmnElement="F14">
+        <di:waypoint x="809" y="1177" />
+        <di:waypoint x="984" y="1177" />
+        <di:waypoint x="984" y="1359" />
+        <di:waypoint x="785" y="1359" />
+        <di:waypoint x="785" y="1373" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="817" y="1145" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F15" bpmnElement="F15">
+        <di:waypoint x="869" y="1295" />
+        <di:waypoint x="909" y="1295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_F16" bpmnElement="F16">
+        <di:waypoint x="785" y="1453" />
+        <di:waypoint x="785" y="1513" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_M0" bpmnElement="M0">
+        <di:waypoint x="869" y="705" />
+        <di:waypoint x="1080" y="705" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="993" y="645" width="85" height="59" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

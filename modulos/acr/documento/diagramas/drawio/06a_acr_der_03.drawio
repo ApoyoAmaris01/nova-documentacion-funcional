@@ -1,0 +1,441 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" type="device">
+  <diagram id="acr-6-1-03" name="Figura 6.1-03 · Programación de eficacia">
+    <mxGraphModel grid="1" gridSize="12" guides="1" page="1" pageScale="1" pageWidth="1056" pageHeight="778" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lienzo" value="" style="fillColor=#FFFFFF;strokeColor=none;locked=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1056" height="778" as="geometry" />
+        </mxCell>
+        <mxCell id="franja" value="NOVA  /  MODELO DE DATOS ACR  /  BC01 · EXPEDIENTE ACR" style="fillColor=#184A7D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="24" y="20" width="1008" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo" value="Figura 6.1-03 · Programación de eficacia" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=27;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="62" width="1008" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" value="Esquema acr  ·  SQL Server  ·  Diccionario de datos, apartados 6.3.1 a 6.3.3" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="24" y="104" width="1008" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="R01" value="R01" edge="1" source="ms_expedientes" target="ms_programaciones_eficacia" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;startArrow=ERmandOne;endArrow=ERzeroToOne;strokeWidth=1.6;startSize=14;endSize=14;strokeColor=#184A7D;fontColor=#184A7D;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;labelBorderColor=#C6D5E4;exitX=0.9473684210526315;exitY=1.0;entryX=0.0;entryY=0.08333333333333333;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=8;">
+          <mxGeometry relative="1" x="0.33333333333333326" as="geometry">
+            <Array as="points">
+              <mxPoint x="456" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R01_legend_bg" value="" style="strokeColor=none;fillColor=#EFF5FA;" vertex="1" parent="1">
+          <mxGeometry x="24" y="639" width="1008" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R01_key" value="R01" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;fontColor=#184A7D;" vertex="1" parent="1">
+          <mxGeometry x="32" y="639" width="37" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R01_parent" value="ms_expedientes" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
+          <mxGeometry x="70" y="639" width="235" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R01_verb" value="tiene una programación (Calidad)  ·  1 a 0..1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="304" y="639" width="264" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R01_child" value="ms_programaciones_eficacia.expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
+          <mxGeometry x="570" y="639" width="460" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R02" value="R02" edge="1" source="ms_programaciones_eficacia" target="h_programaciones_eficacia_cambios" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeWidth=1.6;startSize=14;endSize=14;strokeColor=#184A7D;fontColor=#184A7D;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;labelBorderColor=#C6D5E4;exitX=0.0;exitY=0.4583333333333333;entryX=1.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=8;">
+          <mxGeometry relative="1" x="0.0" as="geometry" />
+        </mxCell>
+        <mxCell id="R02_legend_bg" value="" style="strokeColor=none;fillColor=#F7FAFC;" vertex="1" parent="1">
+          <mxGeometry x="24" y="663" width="1008" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R02_key" value="R02" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;fontColor=#184A7D;" vertex="1" parent="1">
+          <mxGeometry x="32" y="663" width="37" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R02_parent" value="ms_programaciones_eficacia" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
+          <mxGeometry x="70" y="663" width="235" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R02_verb" value="conserva cambios  ·  1 a 0..N" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="304" y="663" width="264" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="R02_child" value="h_programaciones_eficacia_cambios.programacion_eficacia_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
+          <mxGeometry x="570" y="663" width="460" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes" value="" style="container=1;collapsible=0;fillColor=#EFF7FA;strokeColor=#184A7D;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
+          <mxGeometry x="24" y="144" width="456" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__title" value="ms_expedientes" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=15;fontStyle=1;fontColor=#184A7D;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="8" y="2" width="440" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__tag" value="REFERENCIA · Figura 6.1-01 · BC01 Expediente ACR" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#184A7D;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="8" y="25" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
+          <mxGeometry x="24" y="336" width="456" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__title" value="h_programaciones_eficacia_cambios" style="fillColor=#184A7D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="0" y="0" width="456" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__tag" value="BC01  ·  Solo inserción" style="fillColor=#EAF2F8;strokeColor=none;fontColor=#184A7D;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="0" y="26" width="456" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__col0" value="Columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="48" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__col1" value="Tipo" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="48" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__col2" value="Nulabilidad" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="48" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__col3" value="Claves" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="48" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row0" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="66" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__id__0" value="id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="66" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="66" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="66" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__id__3" value="PK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="66" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row1" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="84" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__programacion_eficacia_id__0" value="programacion_eficacia_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="84" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__programacion_eficacia_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="84" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__programacion_eficacia_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="84" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__programacion_eficacia_id__3" value="FK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="84" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row2" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="102" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__verificador_anterior_id__0" value="verificador_anterior_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="102" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__verificador_anterior_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="102" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__verificador_anterior_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="102" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__verificador_anterior_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="102" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row3" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="120" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_eficacia_anterior__0" value="fecha_eficacia_anterior" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="120" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_eficacia_anterior__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="120" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_eficacia_anterior__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="120" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_eficacia_anterior__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="120" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row4" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="138" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__cambiado_por__0" value="cambiado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="138" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__cambiado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="138" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__cambiado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="138" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__cambiado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="138" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row5" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="156" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_cambio__0" value="fecha_cambio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="156" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_cambio__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="156" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_cambio__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="156" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__fecha_cambio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="156" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row6" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="174" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__motivo__0" value="motivo" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="174" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__motivo__1" value="nvarchar(600)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="174" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__motivo__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="174" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__motivo__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="174" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row7" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="192" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="192" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="192" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="192" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="192" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__row8" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="1" y="210" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="6" y="210" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="228" y="210" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="332" y="210" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_programaciones_eficacia_cambios__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_programaciones_eficacia_cambios">
+          <mxGeometry x="400" y="210" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
+          <mxGeometry x="576" y="228" width="456" height="288" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__title" value="ms_programaciones_eficacia" style="fillColor=#184A7D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="0" y="0" width="456" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__tag" value="BC01  ·  Auditoría común" style="fillColor=#EAF2F8;strokeColor=none;fontColor=#184A7D;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="0" y="26" width="456" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__col0" value="Columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="48" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__col1" value="Tipo" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="48" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__col2" value="Nulabilidad" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="48" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__col3" value="Claves" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=11;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="48" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row0" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="66" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__id__0" value="id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="66" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="66" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="66" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__id__3" value="PK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="66" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row1" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="84" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__expediente_id__0" value="expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="84" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__expediente_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="84" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__expediente_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="84" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__expediente_id__3" value="FK UK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="84" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row2" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="102" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_id__0" value="verificador_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="102" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="102" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="102" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="102" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row3" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="120" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia__0" value="fecha_eficacia" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="120" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="120" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="120" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="120" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row4" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="138" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__designado_por__0" value="designado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="138" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__designado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="138" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__designado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="138" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__designado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="138" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row5" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="156" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_designacion__0" value="fecha_designacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="156" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_designacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="156" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_designacion__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="156" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_designacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="156" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row6" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="174" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_original_id__0" value="verificador_original_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="174" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_original_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="174" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_original_id__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="174" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__verificador_original_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="174" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row7" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="192" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia_original__0" value="fecha_eficacia_original" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="192" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia_original__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="192" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia_original__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="192" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__fecha_eficacia_original__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="192" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row8" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="210" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="210" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="210" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="210" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="210" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row9" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="228" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="228" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="228" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="228" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="228" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row10" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="246" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="246" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="246" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="246" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="246" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__row11" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="1" y="264" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="6" y="264" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="228" y="264" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="332" y="264" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_programaciones_eficacia__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_programaciones_eficacia">
+          <mxGeometry x="400" y="264" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lectura" value="Relaciones  /  tabla referenciada  ·  verbo y cardinalidad  ·  tabla dependiente y columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="608" width="1008" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda0" value="PK: clave primaria · FK: clave foránea · UK: clave única · UK1: columnas de una misma clave única compuesta." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="698" width="1008" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda1" value="1: uno · 0..1: cero o uno · 0..N: cero o muchos · 1..N: uno o muchos. Verde: relación entre dominios." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="716" width="1008" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda2" value="Filas sombreadas al pie: auditoría en UTC; creado_el usa SYSUTCDATETIME(). Seguridad NOVA no es una FK física." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="734" width="1008" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

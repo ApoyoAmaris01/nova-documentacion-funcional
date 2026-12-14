@@ -153,98 +153,92 @@
 
 ## 5.2 Diagramas de flujo
 
-Los diagramas de contexto de los casos entre dominios están en el capítulo 4. Los siguientes representan las decisiones de los casos de usuario con más ramas.
+Los flujos representan los roles, las decisiones relevantes y los resultados de cada caso de uso en BPMN 2.0. El detalle de las validaciones, las variantes y sus mensajes se especifica en 5.1 y en el Anexo D.
 
-### CU-ACR-06 · Conectar porqués en el mapa
+### CU-ACR-01 · Recibir un caso derivado del sistema de origen
 
-```mermaid
-flowchart TD
-  A([Actor conecta dos porqués]) --> B{¿Son el mismo porqué?}
-  B -- Sí --> X1([Selecciona otro porqué.])
-  B -- No --> C{¿La conexión ya existe?}
-  C -- Sí --> X2([La conexión ya existe.])
-  C -- No --> D{¿Forma un ciclo?}
-  D -- Sí --> X3([Esta conexión formaría un ciclo causal.])
-  D -- No --> E{¿La causa de origen tiene acción vinculada?}
-  E -- Sí --> X4([Retira o reasigna la acción vinculada.])
-  E -- No --> F[Crea la conexión]
-  F --> G{¿El nivel destino es posterior al del origen?}
-  G -- No --> H[Reubica el destino y conserva sus conexiones]
-  G -- Sí --> I
-  H --> I[Actualiza causas raíz terminales]
-  I --> J([Guarda el análisis])
-```
+![Figura 5.1. Recibir un caso derivado del sistema de origen](diagramas/bpmn/casos-de-uso/cu-acr-01.png)
+
+### CU-ACR-02 · Consultar la bandeja de ACR
+
+![Figura 5.2. Consultar la bandeja de ACR](diagramas/bpmn/casos-de-uso/cu-acr-02.png)
+
+### CU-ACR-03 · Exportar la bandeja a Excel
+
+![Figura 5.3. Exportar la bandeja a Excel](diagramas/bpmn/casos-de-uso/cu-acr-03.png)
+
+### CU-ACR-04 · Asignar o reasignar al Responsable del ACR
+
+![Figura 5.4. Asignar o reasignar al Responsable del ACR](diagramas/bpmn/casos-de-uso/cu-acr-04.png)
+
+### CU-ACR-05 · Elaborar el análisis del problema
+
+![Figura 5.5. Elaborar el análisis del problema](diagramas/bpmn/casos-de-uso/cu-acr-05.png)
+
+### CU-ACR-06 · Construir el mapa de causas e identificar causas raíz
+
+![Figura 5.6. Construir el mapa de causas e identificar causas raíz](diagramas/bpmn/casos-de-uso/cu-acr-06.png)
+
+### CU-ACR-07 · Validar las causas raíz y adjuntar documentación complementaria
+
+![Figura 5.7. Validar las causas raíz y adjuntar documentación complementaria](diagramas/bpmn/casos-de-uso/cu-acr-07.png)
+
+### CU-ACR-08 · Registrar el plan de acción
+
+![Figura 5.8. Registrar el plan de acción](diagramas/bpmn/casos-de-uso/cu-acr-08.png)
+
+### CU-ACR-09 · Designar y modificar el verificador de eficacia (SIGTASA Calidad)
+
+![Figura 5.9. Designar y modificar el verificador de eficacia (SIGTASA Calidad)](diagramas/bpmn/casos-de-uso/cu-acr-09.png)
 
 ### CU-ACR-10 · Enviar la propuesta
 
-```mermaid
-flowchart TD
-  A([Actor pulsa Enviar propuesta]) --> B{¿Hay cambios sin guardar?}
-  B -- Sí --> X1([Aviso: Cambios sin guardar])
-  B -- No --> C{¿5W+1H, mapa, causas y acciones completos?}
-  C -- No --> X2([Aviso: Completar la propuesta])
-  C -- Sí --> F[Confirma el envío]
-  F --> G[Registra fecha de envío]
-  G --> H[Estado Pendiente de aprobación]
-  H --> I([Avisa a coordinadores habilitados según RN-ACR-24])
-```
+![Figura 5.10. Enviar la propuesta](diagramas/bpmn/casos-de-uso/cu-acr-10.png)
 
-### CU-ACR-11 · Revisar la propuesta
+### CU-ACR-11 · Revisar la propuesta: aprobar o devolver
 
-```mermaid
-flowchart TD
-  A([Coordinador abre la propuesta]) --> B{¿Es su propio análisis?}
-  B -- Sí --> X1([No puedes aprobar tu propio análisis.])
-  B -- No --> B2{¿Habilitado según RN-ACR-24 y propuesta pendiente?}
-  B2 -- No --> X5([Rechaza la operación])
-  B2 -- Sí --> C{¿Aprueba?}
-  C -- No --> D{¿Escribió el motivo?}
-  D -- No --> X2([Escribe el motivo de devolución.])
-  D -- Sí --> E[Estado Observado; avisa al responsable]
-  C -- Sí --> F{¿Sigue Pendiente de aprobación?}
-  F -- No --> X3([La propuesta ya fue procesada.])
-  F -- Sí --> F2{¿Origen Calidad?}
-  F2 -- Sí --> F3{¿Verificador y fecha de eficacia válidos?}
-  F3 -- No --> X4([Aviso: Completar programación de eficacia; no se aprueba])
-  F3 -- Sí --> G[Estado En ejecución; guarda la designación; fija fechas originales]
-  F2 -- No --> G
-  G --> H{¿Origen SHO?}
-  H -- Sí --> I[Genera un control por acción]
-  H -- No --> J
-  I --> J([Avisa a los responsables de acción; en Calidad pone a disposición el plan aprobado])
-```
+![Figura 5.11. Revisar la propuesta: aprobar o devolver](diagramas/bpmn/casos-de-uso/cu-acr-11.png)
 
-### CU-ACR-15 · Revisar una evidencia
+### CU-ACR-12 · Consultar Mis pendientes y las notificaciones
 
-```mermaid
-flowchart TD
-  A([Evaluador abre la evidencia]) --> B{¿Aprueba?}
-  B -- No --> C{¿Escribió el motivo?}
-  C -- No --> X1([Escribe el motivo de la observación.])
-  C -- Sí --> D[Evidencia Observada; vuelve al responsable]
-  B -- Sí --> E{¿Es el último nivel?}
-  E -- No --> F[Pasa al nivel siguiente]
-  E -- Sí --> G[Evidencia Aprobada]
-  G --> H{¿Todas las evidencias de la acción aprobadas?}
-  H -- No --> Z([Fin])
-  H -- Sí --> I[Acción Completada]
-  I --> J{¿Todas las acciones completas?}
-  J -- No --> Z
-  J -- Sí --> K[Expediente Cerrado y retorno al origen]
-```
+![Figura 5.12. Consultar Mis pendientes y las notificaciones](diagramas/bpmn/casos-de-uso/cu-acr-12.png)
 
-### CU-ACR-17 y CU-ACR-18 · Reprogramar una acción
+### CU-ACR-13 · Cargar una evidencia
 
-```mermaid
-flowchart TD
-  A([Responsable de acción solicita reprogramación]) --> B{¿Fecha posterior y sustento?}
-  B -- No --> X1([Indica una fecha posterior y el sustento.])
-  B -- Sí --> C[Registra solicitud pendiente y avisa al coordinador]
-  C --> D{¿El coordinador es el solicitante?}
-  D -- Sí --> X2([El servidor rechaza el intento: No puedes evaluar tu propia solicitud.])
-  D -- No --> E{¿Aprueba?}
-  E -- No --> F[Rechaza con comentario; fecha vigente sin cambio]
-  E -- Sí --> G{¿Origen Calidad y nueva fecha supera la eficacia?}
-  G -- Sí --> X3([La fecha no puede superar la fecha de eficacia vigente.])
-  G -- No --> H[Actualiza fecha vigente; conserva la original]
-```
+![Figura 5.13. Cargar una evidencia](diagramas/bpmn/casos-de-uso/cu-acr-13.png)
+
+### CU-ACR-14 · Enviar una evidencia a revisión
+
+![Figura 5.14. Enviar una evidencia a revisión](diagramas/bpmn/casos-de-uso/cu-acr-14.png)
+
+### CU-ACR-15 · Revisar una evidencia: aprobar u observar
+
+![Figura 5.15. Revisar una evidencia: aprobar u observar](diagramas/bpmn/casos-de-uso/cu-acr-15.png)
+
+### CU-ACR-16 · Subsanar una evidencia observada
+
+![Figura 5.16. Subsanar una evidencia observada](diagramas/bpmn/casos-de-uso/cu-acr-16.png)
+
+### CU-ACR-17 · Solicitar la reprogramación de una acción
+
+![Figura 5.17. Solicitar la reprogramación de una acción](diagramas/bpmn/casos-de-uso/cu-acr-17.png)
+
+### CU-ACR-18 · Evaluar una reprogramación
+
+![Figura 5.18. Evaluar una reprogramación](diagramas/bpmn/casos-de-uso/cu-acr-18.png)
+
+### CU-ACR-19 · Consultar el seguimiento del plan
+
+![Figura 5.19. Consultar el seguimiento del plan](diagramas/bpmn/casos-de-uso/cu-acr-19.png)
+
+### CU-ACR-20 · Cerrar el expediente y retornar el resultado al origen
+
+![Figura 5.20. Cerrar el expediente y retornar el resultado al origen](diagramas/bpmn/casos-de-uso/cu-acr-20.png)
+
+### CU-ACR-21 · Consultar el historial e imprimir el formato
+
+![Figura 5.21. Consultar el historial e imprimir el formato](diagramas/bpmn/casos-de-uso/cu-acr-21.png)
+
+### CU-ACR-22 · Consultar el ACR desde el sistema de origen (vista en espejo)
+
+![Figura 5.22. Consultar el ACR desde el sistema de origen (vista en espejo)](diagramas/bpmn/casos-de-uso/cu-acr-22.png)

@@ -25,87 +25,33 @@ Diferencia con SIGTASA Calidad y con la guía de Vales: Calidad usa claves forá
 
 ## 6.1 Diagramas entidad-relación por dominio
 
-Notación: los diagramas usan pata de gallo. `||` significa uno y solo uno, `o|` cero o uno, `|{` uno o muchos y `o{` cero o muchos.
+Las figuras muestran las tablas con el detalle del diccionario, incluidas las columnas de auditoría que les corresponden. Las relaciones usan pata de gallo y cardinalidades escritas. Los recuadros identificados como referencias remiten a la figura donde se describe la tabla completa.
 
-### 6.1.1 BC01 Expediente ACR, figura (a): núcleo del expediente
+El expediente pertenece a un origen y a un estado, y puede tener un enfoque. La pareja `origen_id` más `referencia_origen` es única. La programación de eficacia en ACR solo corresponde a SIGTASA Calidad.
 
-```mermaid
-erDiagram
-  cat_origenes ||--o{ ms_expedientes : "origina N expedientes"
-  cat_enfoques o|--o{ ms_expedientes : "clasifica N expedientes"
-  cat_estados_expediente ||--o{ ms_expedientes : "clasifica N expedientes"
-  ms_expedientes ||--|| ms_analisis : "tiene un análisis"
-  ms_expedientes ||--o| ms_contextos_origen : "tiene un contexto"
-  ms_expedientes ||--o{ h_asignaciones : "registra N asignaciones"
-  ms_expedientes ||--o{ h_envios_propuestas : "registra N envíos"
-  h_envios_propuestas ||--o| h_decisiones_propuestas : "recibe una decisión"
-  ms_expedientes ||--o{ h_eventos_expediente : "registra N eventos"
-  ms_expedientes ||--o| ms_programaciones_eficacia : "tiene una programación (Calidad)"
-  ms_programaciones_eficacia ||--o{ h_programaciones_eficacia_cambios : "conserva N cambios"
-  ms_expedientes {
-    int id PK
-    varchar codigo UK
-    smallint origen_id FK
-    smallint enfoque_id FK
-    varchar referencia_origen UK
-    smallint estado_expediente_id FK
-    bigint responsable_id
-    date fecha_gatillado
-  }
-  ms_analisis {
-    int id PK
-    int expediente_id UK
-  }
-```
+### 6.1.1 BC01 · Expediente ACR
 
-Texto de apoyo: el expediente pertenece a un origen y a un estado, y puede tener un enfoque; tiene un análisis, un contexto de origen opcional y una programación de eficacia solo en SIGTASA Calidad; registra asignaciones, envíos, decisiones y eventos del historial. La pareja `origen_id` más `referencia_origen` es única (UK1).
+![Figura 6.1-01. Núcleo del expediente](diagramas/drawio/06a_acr_der_01.png)
 
-### 6.1.2 BC01 Expediente ACR, figura (b): análisis, mapa de causas y causas raíz
+![Figura 6.1-02. Asignaciones, revisión y eventos](diagramas/drawio/06a_acr_der_02.png)
 
-```mermaid
-erDiagram
-  ms_analisis ||--o{ config_analisis_integrantes : "tiene N integrantes"
-  ms_expedientes ||--o{ ms_causas_nodos : "tiene N porqués"
-  ms_causas_nodos ||--o{ config_causas_relaciones : "es efecto de N conexiones"
-  ms_causas_nodos ||--o{ config_causas_relaciones : "es explicación de N conexiones"
-  ms_causas_nodos ||--o| ms_causas_raiz : "origina una causa raíz"
-  ms_expedientes ||--o{ ms_causas_raiz : "tiene N causas raíz"
-  ms_causas_raiz ||--o{ config_causas_medidas : "marca N medidas"
-  cat_medidas_cero_fallas ||--o{ config_causas_medidas : "se marca en N causas"
-  cat_estados_validacion_causa ||--o{ ms_causas_raiz : "clasifica N causas"
-  ms_expedientes ||--o{ ms_documentos : "tiene N documentos"
-  ms_causas_raiz ||--o{ ms_documentos : "respalda con N documentos"
-```
+![Figura 6.1-03. Programación de eficacia](diagramas/drawio/06a_acr_der_03.png)
 
-### 6.1.3 BC02 Seguimiento de acciones
+![Figura 6.1-04. Integrantes, mapa de causas y causas raíz](diagramas/drawio/06a_acr_der_04.png)
 
-```mermaid
-erDiagram
-  ms_expedientes ||--o{ ms_acciones : "tiene N acciones"
-  ms_causas_raiz ||--o{ ms_acciones : "se trata con N acciones"
-  cat_tipos_accion ||--o{ ms_acciones : "clasifica N acciones"
-  cat_plazos_accion ||--o{ ms_acciones : "clasifica N acciones"
-  cat_tipos_control_sho ||--o{ ms_acciones : "clasifica N acciones SHO"
-  ms_acciones ||--o| ms_controles_sho : "genera un control (SHO)"
-  ms_acciones ||--o{ ms_evidencias : "tiene N evidencias"
-  cat_estados_evidencia ||--o{ ms_evidencias : "clasifica N evidencias"
-  ms_evidencias ||--|{ h_evidencias_versiones : "tiene N versiones"
-  h_evidencias_versiones ||--o{ h_evidencias_decisiones : "recibe N decisiones"
-  cat_niveles_revision ||--o{ h_evidencias_decisiones : "se aplica en N decisiones"
-  ms_acciones ||--o{ h_reprogramaciones : "tiene N reprogramaciones"
-  cat_estados_reprogramacion ||--o{ h_reprogramaciones : "clasifica N solicitudes"
-```
+![Figura 6.1-05. Medidas y documentos del análisis](diagramas/drawio/06a_acr_der_05.png)
 
-### 6.1.4 BC03 Integración con orígenes
+### 6.1.2 BC02 · Seguimiento de acciones
 
-```mermaid
-erDiagram
-  cat_origenes ||--|{ config_origenes_niveles_revision : "define N niveles"
-  cat_niveles_revision ||--o{ config_origenes_niveles_revision : "se usa en N orígenes"
-  cat_origenes ||--o{ h_casos_recibidos : "envía N casos"
-  ms_expedientes ||--o{ h_casos_recibidos : "recibe N reenvíos"
-  ms_expedientes ||--o| h_retornos_origen : "genera un retorno"
-```
+![Figura 6.1-06. Acciones y controles SHO](diagramas/drawio/06a_acr_der_06.png)
+
+![Figura 6.1-07. Evidencias, versiones y decisiones](diagramas/drawio/06a_acr_der_07.png)
+
+![Figura 6.1-08. Reprogramación de acciones](diagramas/drawio/06a_acr_der_08.png)
+
+### 6.1.3 BC03 · Integración con orígenes
+
+![Figura 6.1-09. Configuración, recepción y retorno al origen](diagramas/drawio/06a_acr_der_09.png)
 
 ## 6.2 Diagrama de clases de las entidades del capítulo 3
 

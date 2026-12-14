@@ -79,9 +79,11 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 |---|---|---|---|---|
 | PM-01 | Eventos de dominio con su contenido | 17 | 29 | Abierto |
 | PM-02 | Requisitos no funcionales | 35 | 63 | Abierto |
-| PM-03 | Un diagrama de flujo por caso de uso | 5 | 18 | Abierto |
+| PM-03 | Un diagrama de flujo por caso de uso | 22 | 18 | Resuelto (D-72 y D-73) |
 | PM-04 | Bandeja partida en casos propios (buscar, filtrar, limpiar, paginar, exportar) | 22 casos | 25 casos | Abierto |
 | PM-05 | Capítulo 9 con capturas por perfil, patrones responsive y archivos de referencia | Inventario | Completo | Abierto |
+
+**Diagramas (D-72 y D-73):** los capítulos 4 y 5 enlazan 6 y 22 figuras BPMN, respectivamente; el capítulo 6.1 enlaza 9 figuras de Draw.io con las 35 tablas del diccionario. Falta revisar su presentación en el Word de entrega y certificar el modelo con el administrador de base de datos.
 
 ## Prioridad baja · Cierre formal
 

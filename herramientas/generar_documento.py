@@ -3,10 +3,12 @@
 Las fuentes de verdad son los archivos Markdown de `modulos/<módulo>/documento/`.
 El script:
 1. Extrae cada bloque Mermaid de las partes numeradas (00_ a 99_) y lo renderiza a PNG
-   en `modulos/<módulo>/documento/diagramas/`.
-2. Ensambla las partes en orden, reemplaza cada bloque Mermaid por su imagen y genera el Word.
+   en `modulos/<módulo>/documento/diagramas/mermaid/` si existe esa subcarpeta,
+   o en `diagramas/` para módulos con la estructura anterior.
+2. Ensambla las partes en orden, reemplaza cada bloque Mermaid por su imagen e incorpora
+   los PNG externos ya exportados (por ejemplo, BPMN y Draw.io).
 3. Da formato a las tablas del Word (bordes y encabezado sombreado) y ajusta las imágenes
-   al ancho de la página.
+   al área utilizable de la página.
 
 Uso:
     python3 herramientas/generar_documento.py <módulo> [--version 0.1] [--titulo "..."]
@@ -35,6 +37,7 @@ MMDC = os.environ.get("NOVA_MMDC", os.path.join(HOME, ".local/mermaid/node_modul
 PUPPETEER = os.environ.get("NOVA_PUPPETEER", os.path.join(HOME, ".local/mermaid/puppeteer-config.json"))
 LIBS = os.environ.get("NOVA_CHROMELIBS", os.path.join(HOME, ".local/chromelibs"))
 PATRON = re.compile(r"```mermaid\n(.*?)```", re.S)
+IMAGEN_EXTERNA = re.compile(r"!\[[^\]\n]*\]\((diagramas/[^)\n]+\.png)\)")
 
 
 def entorno():
@@ -72,26 +75,34 @@ def renderizar(carpeta_diagramas, nombre, codigo):
 
 
 def ensamblar(carpeta):
-    carpeta_diagramas = os.path.join(carpeta, "diagramas")
-    os.makedirs(carpeta_diagramas, exist_ok=True)
-    textos, fallidos, total = [], [], 0
+    ruta_mermaid = "diagramas"
+    if os.path.isdir(os.path.join(carpeta, "diagramas", "mermaid")):
+        ruta_mermaid = "diagramas/mermaid"
+    carpeta_mermaid = os.path.join(carpeta, ruta_mermaid)
+    os.makedirs(carpeta_mermaid, exist_ok=True)
+    textos, fallidos, total, renderizados = [], [], 0, 0
     for ruta in partes(carpeta):
         base = os.path.basename(ruta)[:-3]
         contenido = open(ruta, encoding="utf-8").read().strip()
+        for imagen in IMAGEN_EXTERNA.findall(contenido):
+            if not os.path.isfile(os.path.join(carpeta, imagen)):
+                fallidos.append(imagen)
+                print(f"ERROR: falta exportar {imagen} (referenciada en {base}.md)", file=sys.stderr)
         contador = 0
 
         def reemplazo(coincidencia):
-            nonlocal contador, total
+            nonlocal contador, total, renderizados
             contador += 1
             total += 1
             nombre = f"{base}_d{contador:02d}"
-            if renderizar(carpeta_diagramas, nombre, coincidencia.group(1)) is None:
+            if renderizar(carpeta_mermaid, nombre, coincidencia.group(1)) is None:
                 fallidos.append(nombre)
                 return coincidencia.group(0)
-            return f"![Figura: {nombre}](diagramas/{nombre}.png)"
+            renderizados += 1
+            return f"![Figura: {nombre}]({ruta_mermaid}/{nombre}.png)"
 
         textos.append(PATRON.sub(reemplazo, contenido))
-    print(f"Diagramas: {total - len(fallidos)} de {total} renderizados")
+    print(f"Mermaid: {renderizados} de {total} renderizados")
     if fallidos:
         print("Fallidos:", ", ".join(fallidos), file=sys.stderr)
     return "\n\n".join(textos), fallidos
@@ -136,9 +147,13 @@ def formatear_word(salida):
         ancho = seccion.page_width - seccion.left_margin - seccion.right_margin
     else:
         ancho = Inches(6.3)
+    if seccion.page_height and seccion.top_margin and seccion.bottom_margin:
+        alto = seccion.page_height - seccion.top_margin - seccion.bottom_margin - Inches(0.55)
+    else:
+        alto = Inches(8)
     for forma in documento.inline_shapes:
-        if forma.width > ancho:
-            proporcion = ancho / forma.width
+        proporcion = min(1, ancho / forma.width, alto / forma.height)
+        if proporcion < 1:
             forma.width = int(forma.width * proporcion)
             forma.height = int(forma.height * proporcion)
     documento.save(salida)
@@ -162,9 +177,10 @@ def main():
     salida = os.path.join(carpeta, f"Documento_Funcional_Estructura_-_Modulo_{argumentos.modulo.upper()}_v{version}.docx")
 
     texto, errores = ensamblar(carpeta)
+    if errores:
+        sys.exit(1)
     generar_word(carpeta, texto, salida, titulo)
     formatear_word(salida)
-    sys.exit(1 if errores else 0)
 
 
 if __name__ == "__main__":

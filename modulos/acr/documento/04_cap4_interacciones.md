@@ -17,32 +17,7 @@
 - **Datos intercambiados:** contrato común de derivación (Anexo A).
 - **Reglas que aplica:** RN-ACR-IO-01, RN-ACR-IO-02, RN-ACR-IO-03, RN-ACR-IO-04, RN-ACR-IO-07, RN-ACR-IO-17, RN-ACR-IO-22.
 
-```mermaid
-flowchart TB
-  subgraph O[Sistema de origen]
-    O1([Detecta una situación que requiere ACR]) --> O2[Envía el contrato común]
-  end
-  subgraph B3[BC03 Integración con orígenes]
-    B31{¿Contrato válido?}
-    B32{¿Origen y referencia ya existen?}
-    B33[Registra caso recibido: Ya vinculado]
-    B34[Registra caso recibido: Expediente creado]
-  end
-  subgraph B1[BC01 Expediente ACR]
-    B11[Crea el expediente y calcula la fecha límite]
-    B12{¿Responsable válido?}
-    B13[Estado En elaboración]
-    B14[Estado Pendiente de asignación]
-    B15([Registra historial y avisa])
-  end
-  O2 --> B31
-  B31 -- No --> O3([Rechaza: Indica la referencia de origen.])
-  B31 -- Sí --> B32
-  B32 -- Sí --> B33 --> B16([Devuelve el expediente existente])
-  B32 -- No --> B34 --> B11 --> B12
-  B12 -- Sí --> B13 --> B15
-  B12 -- No --> B14 --> B15
-```
+![Figura 4.1. Derivar un caso desde el origen y crear el expediente](diagramas/bpmn/entre-dominios/cu-cd-acr-01.png)
 
 ### CU-CD-ACR-02 · Aprobar el plan y habilitar la ejecución
 
@@ -57,24 +32,7 @@ flowchart TB
 - **Datos intercambiados:** plan aprobado (acciones, responsables, fechas compromiso).
 - **Reglas que aplica:** RN-ACR-21, RN-ACR-22, RN-ACR-24, RN-ACR-SA-21.
 
-```mermaid
-flowchart TB
-  subgraph B1[BC01 Expediente ACR]
-    A1([Coordinador revisa la propuesta]) --> A2{¿Aprueba?}
-    A2 -- No --> A3[Devuelve con motivo: estado Observado]
-    A2 -- Sí --> A4[Estado En ejecución; registra aprobador y fecha]
-  end
-  subgraph B2[BC02 Seguimiento de acciones]
-    A5[Acciones en Pendiente de evidencia]
-  end
-  subgraph B3[BC03 Integración con orígenes]
-    A6{¿Origen SHO?}
-    A7[Genera un control por acción]
-  end
-  A4 --> A5 --> A6
-  A6 -- Sí --> A7 --> A8([Avisa a los responsables de acción])
-  A6 -- No --> A8
-```
+![Figura 4.2. Aprobar el plan y habilitar la ejecución](diagramas/bpmn/entre-dominios/cu-cd-acr-02.png)
 
 ### CU-CD-ACR-03 · Cerrar el expediente y retornar el resultado al origen
 
@@ -90,25 +48,7 @@ flowchart TB
 - **Datos intercambiados:** resultado de cierre (Anexo A).
 - **Reglas que aplica:** RN-ACR-SA-02, RN-ACR-SA-25, RN-ACR-26, RN-ACR-IO-08, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-14.
 
-```mermaid
-flowchart TB
-  subgraph B2[BC02 Seguimiento de acciones]
-    C1([Última evidencia aprobada en el último nivel]) --> C2[Acción Completada] --> C3[Informa a BC01]
-  end
-  subgraph B1[BC01 Expediente ACR]
-    C4{¿Todas las acciones completas?}
-    C5[Expediente Cerrado]
-  end
-  subgraph B3[BC03 Integración con orígenes]
-    C6[Genera retorno por origen]
-  end
-  subgraph O[Sistema de origen]
-    C7([Continúa su flujo y verifica la eficacia])
-  end
-  C3 --> C4
-  C4 -- No --> C8([Continúa el seguimiento])
-  C4 -- Sí --> C5 --> C6 --> C7
-```
+![Figura 4.3. Cerrar el expediente y retornar el resultado al origen](diagramas/bpmn/entre-dominios/cu-cd-acr-03.png)
 
 ### CU-CD-ACR-04 · Reprogramar una acción con límite de eficacia
 
@@ -124,6 +64,8 @@ flowchart TB
 - **Datos intercambiados:** fecha vigente, fecha propuesta, fecha de eficacia.
 - **Reglas que aplica:** RN-ACR-SA-13, RN-ACR-SA-14, RN-ACR-SA-15, RN-ACR-25, RN-ACR-IO-15.
 
+![Figura 4.4. Reprogramar una acción con límite de eficacia](diagramas/bpmn/entre-dominios/cu-cd-acr-04.png)
+
 ### CU-CD-ACR-05 · Derivar un incidente o accidente de SIGTASA SSOMA por Auditorías
 
 - **Dominios que participan:** SIGTASA SSOMA, SIGTASA Auditorías, BC03, BC01.
@@ -138,6 +80,8 @@ flowchart TB
   7. Con enfoque de Seguridad no hay verificación de eficacia. Con enfoque de Medio Ambiente, SIGTASA Auditorías continúa con su funcionalidad de verificación de eficacia, consultando el hallazgo, causas y plan de acción completado (RN-ACR-IO-10).
 - **Datos intercambiados:** contrato común, consulta del ACR asociado al evento y resultado de cierre vinculado al evento.
 - **Reglas que aplica:** RN-ACR-IO-12, RN-ACR-IO-14, RN-ACR-IO-09, RN-ACR-26.
+
+![Figura 4.5. Derivar un incidente o accidente de SIGTASA SSOMA por Auditorías](diagramas/bpmn/entre-dominios/cu-cd-acr-05.png)
 
 ### CU-CD-ACR-06 · Designar y consultar la eficacia según el origen
 
@@ -157,6 +101,8 @@ flowchart TB
 | SIGTASA SSOMA · Medio Ambiente | En la funcionalidad de verificación de eficacia de Auditorías | En Auditorías, a partir del hallazgo y del ACR completado |
 | SIGTASA SSOMA · Seguridad y Salud | No aplica | No aplica |
 | SHO | No se contempla en el alcance vigente | Se conserva el proceso propio del origen |
+
+![Figura 4.6. Designar y consultar la eficacia según el origen](diagramas/bpmn/entre-dominios/cu-cd-acr-06.png)
 
 ## 4.2 Coordinación y orquestación
 
