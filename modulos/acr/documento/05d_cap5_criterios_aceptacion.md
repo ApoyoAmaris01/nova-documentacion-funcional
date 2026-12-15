@@ -8,7 +8,7 @@ El módulo se considera terminado cuando se cumplen todas estas condiciones: [ES
 2. Cada regla de negocio del capítulo 3 tiene al menos un escenario que la verifica y ese escenario pasa.
 3. Cada transición de las tablas de ciclo de vida existe en el sistema y ninguna transición no listada es posible, tampoco llamando directamente al servidor.
 4. Los permisos se validan en el servidor para cada operación: ocultar un botón no es un control suficiente.
-5. Los cálculos de avance, adherencia, retraso y plazos coinciden con los valores esperados de los escenarios para el corte del día en hora de Lima.
+5. Los cálculos de avance, adherencia, retraso y plazos coinciden con los valores esperados de los escenarios. El corte del día usa la hora de Lima; la adherencia final de un expediente Cerrado no filtra acciones por ese corte.
 6. La idempotencia de la recepción de casos se prueba con reenvíos de la misma referencia.
 7. Se registra evidencia de las pruebas ejecutadas; no se declara conformidad solo por el diseño.
 
@@ -93,7 +93,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-02-11 | RN-ACR-20 | Un primer envío un día después de la fecha límite | Se consulta la bandeja | El estado del plazo es Presentado fuera de plazo |
 | CA-ACR-02-12 | RN-ACR-20 | Un expediente Vencido porque no tiene primer envío y su fecha límite pasó | El Responsable del ACR envía la propuesta | El estado del plazo pasa de Vencido a Presentado fuera de plazo |
 | CA-ACR-02-13 | RN-ACR-SA-16 | Un plan con una de dos acciones completadas | Se consulta la bandeja | El avance es 50 % y el expediente sigue En ejecución |
-| CA-ACR-02-14 | RN-ACR-SA-19 | Un plan sin acciones con fecha compromiso anterior al corte | Se consulta la bandeja | La adherencia muestra "No aplica" |
+| CA-ACR-02-14 | RN-ACR-SA-19 | Un expediente abierto con plan aprobado sin acciones con fecha compromiso anterior al corte | Se consulta la bandeja | La adherencia muestra "No aplica" |
 | CA-ACR-02-15 | RN-ACR-28 | Un perfil sin expedientes en su ámbito | Abre la bandeja | Se muestra "Aún no hay casos" |
 | CA-ACR-02-16 | RN-ACR-28 | Un filtro sin resultados | Pulsa Buscar | Se muestra "No encontramos casos" y el botón Limpiar filtros |
 | CA-ACR-02-17 | RN-ACR-31 | Un usuario con los perfiles Coordinador ACR de Calidad y Coordinador evaluador Local | Abre la bandeja y Mis pendientes | Ve los expedientes de Calidad y las evidencias del nivel Local, como la unión de sus perfiles |
@@ -129,7 +129,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-03-08 | RN-ACR-SA-24, RN-ACR-28 | Un Responsable de acción con acciones en un expediente En ejecución, y otros expedientes del origen donde no tiene acciones | Pulsa "Exportar a Excel" | El archivo contiene solo el expediente donde tiene acciones, con las 22 columnas |
 | CA-ACR-03-09 | RN-ACR-SA-24, RN-ACR-33 | La bandeja tiene filtros activos, resultados en varias páginas y columnas ocultas | Se exporta desde una página distinta de la primera | Se incluyen todos los expedientes filtrados, en el mismo orden de la bandeja, con una fila por expediente y las 22 columnas en una sola hoja, incluso las columnas ocultas en pantalla |
 | CA-ACR-03-10 | RN-ACR-SA-24, RN-ACR-SA-27 | Dos planes aprobados con 2 y 8 acciones, respectivamente, 1 y 3 completadas | Se calculan indicadores a partir del Excel | El avance consolidado es 40 % (4 de 10), equivalente al cálculo de la vista |
-| CA-ACR-03-11 | RN-ACR-SA-24, RN-ACR-SA-27 | Un expediente con plan no aprobado y otro con plan aprobado sin acciones exigibles al corte | Se exporta | Los recuentos del plan no aprobado son cero y sus porcentajes No aplica; la adherencia del plan sin exigibles es No aplica |
+| CA-ACR-03-11 | RN-ACR-SA-24, RN-ACR-SA-27 | Un expediente con plan no aprobado y otro abierto con plan aprobado sin acciones exigibles al corte | Se exporta | Los recuentos del plan no aprobado son cero y sus porcentajes No aplica; la adherencia del expediente abierto sin exigibles es No aplica |
 | CA-ACR-03-12 | RN-ACR-SA-27 | Una acción exigible completada sin fecha válida de cumplimiento | Se calcula la adherencia consolidada | Se muestra No aplica según RN-ACR-SA-19; el Excel refleja el dato no calculable |
 
 ### CU-ACR-04 · Asignar o reasignar al Responsable del ACR
@@ -428,12 +428,12 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-19-05 | RN-ACR-SA-18 | Una acción no completada con compromiso ayer | Se consulta el plan | El estado es Vencida |
 | CA-ACR-19-06 | RN-ACR-SA-18 | Una acción completada con cumplimiento posterior al compromiso | Se consulta el plan | El estado es Completada fuera de plazo |
 | CA-ACR-19-07 | RN-ACR-SA-18 | Una acción completada sin fecha de envío en alguna evidencia | Se consulta el plan | El estado es Sin fecha de cumplimiento |
-| CA-ACR-19-08 | RN-ACR-SA-19 | Dos acciones exigibles, ambas Completadas, una en plazo y otra fuera de plazo | Se consulta el plan | La adherencia es 50 % |
-| CA-ACR-19-09 | RN-ACR-SA-19 | Una acción exigible Completada cuya evidencia no tiene fecha de envío | Se consulta el plan | La adherencia muestra "No aplica" |
+| CA-ACR-19-08 | RN-ACR-SA-19 | Un expediente abierto con dos acciones exigibles al corte, ambas Completadas, una en plazo y otra fuera de plazo | Se consulta el plan | La adherencia es 50 % |
+| CA-ACR-19-09 | RN-ACR-SA-19 | Un expediente abierto con una acción exigible al corte Completada cuya evidencia no tiene fecha de envío | Se consulta el plan | La adherencia muestra "No aplica" |
 | CA-ACR-19-14 | RN-ACR-SA-19 | Una acción exigible vencida y no completada, y otra exigible cumplida en plazo | Se consulta el plan | La adherencia es 50 %: la vencida entra en el denominador y no suma al numerador |
 | CA-ACR-19-15 | RN-ACR-SA-19 | Tres acciones exigibles, todas vencidas y sin completar | Se consulta el plan | La adherencia es 0 % y no "No aplica" |
 | CA-ACR-19-16 | RN-ACR-SA-16, RN-ACR-SA-19 | Un plan de diez acciones: 3 completadas en plazo y exigibles al corte, 1 completada fuera de plazo, 1 pendiente vencida y 5 con compromiso futuro | Se consulta el plan | El avance es 40 % y la adherencia es 60 % |
-| CA-ACR-19-17 | RN-ACR-SA-19 | Un plan cuyas acciones tienen todas compromiso futuro | Se consulta el plan | La adherencia muestra "No aplica" y no 0 % ni 100 % |
+| CA-ACR-19-17 | RN-ACR-SA-19 | Un expediente abierto con plan aprobado cuyas acciones tienen todas compromiso futuro | Se consulta el plan | La adherencia muestra "No aplica" y no 0 % ni 100 % |
 | CA-ACR-19-18 | RN-ACR-SA-17 | Una acción con una evidencia observada o pendiente de aprobación | Se consulta el plan | La acción no está Completada para el avance ni para la adherencia |
 | CA-ACR-19-19 | RN-ACR-SA-17 | Una acción con solicitud de reprogramación pendiente | Se consulta el plan | La fecha compromiso vigente no cambia y la adherencia usa esa fecha |
 | CA-ACR-19-20 | RN-ACR-28 | Un plan de cuatro acciones, dos asignadas al actor y dos a otra persona | El Responsable de acción abre Plan de acción | Ve las cuatro acciones con sus responsables y fechas y los indicadores del plan completo |
@@ -447,6 +447,9 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-19-28 | RN-ACR-SA-20 | Una acción completada sin fecha de cumplimiento | Se consulta el plan | El retraso queda sin calcular, no se muestra y no suma al acumulado |
 | CA-ACR-19-29 | RN-ACR-SA-20 | Un plan sin aprobar | Se consulta el plan | No se muestran retrasos ni tarjetas |
 | CA-ACR-19-30 | RN-ACR-SA-20 | Tres acciones con retrasos de 3, 4 y 0 días | Se consulta el plan | El retraso acumulado es 7 días, el mayor retraso es 4 días y hay 2 acciones con retraso |
+| CA-ACR-19-31 | RN-ACR-SA-19, RN-ACR-SA-24 | Un expediente Cerrado con dos acciones Completadas en plazo y ambos compromisos posteriores al corte | Se consulta en la Bandeja y en el Plan de acción y se exporta la fila | Avance y adherencia de 100 % en las tres salidas; el Plan muestra "2 de 2 acciones del plan cumplidas en plazo". Los dos recuentos al corte de Excel son cero |
+| CA-ACR-19-32 | RN-ACR-SA-19 | Un expediente Cerrado con dos acciones Completadas: una en la fecha compromiso vigente y otra después de su compromiso vigente | Se consulta en la Bandeja y en el Plan de acción | Avance de 100 % y adherencia final de 50 %; el Plan muestra "1 de 2 acciones del plan cumplidas en plazo" |
+| CA-ACR-19-33 | RN-ACR-SA-19 | Un expediente Cerrado con dos acciones Completadas, una sin fecha efectiva de cumplimiento o sin compromiso vigente | Se consulta en la Bandeja y en el Plan de acción | Avance de 100 %; la adherencia muestra "No aplica" y el Plan indica "Faltan datos de compromiso o cumplimiento" |
 | CA-ACR-19-10 | RN-ACR-SA-20 | Una acción cumplida 3 días después del compromiso | Se consulta el plan | El retraso es 3 días y el retraso acumulado suma los retrasos de todas las acciones |
 | CA-ACR-19-11 | RN-ACR-SA-20 | Una acción reprogramada | Se consulta el plan | La fecha original se muestra bajo la vigente y el retraso se mide contra la vigente |
 | CA-ACR-19-12 | RN-ACR-IO-17 | Un corte a las 00:30 UTC del día siguiente (19:30 hora de Lima) | Se consulta el plan | El corte usa la fecha de Lima |

@@ -177,7 +177,10 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | El sustento queda asociado al control en SHO. Revisión de Higiene Ocupacional simulada. | Aviso de Evidencias de SHO |
 | Carga, envía o subsana evidencias de las acciones que tienes asignadas. | Subtítulo de Evidencias del responsable |
 | Consulta la evidencia, su versión y las revisiones aplicables. | Subtítulo de Evidencias de los demás perfiles |
-| Sin acciones exigibles al corte | Tarjeta de adherencia sin acciones exigibles |
+| Sin acciones exigibles al corte | Tarjeta de adherencia de un expediente abierto sin acciones exigibles al corte (RN-ACR-SA-19) |
+| `<cumplidas>` de `<total>` acciones del plan cumplidas en plazo | Tarjeta del Plan de acción y texto de ayuda de la Bandeja cuando la adherencia final es calculable; el total es el de acciones del plan aprobado (RN-ACR-SA-19, D-74; adoptado) |
+| Sin acciones en el plan aprobado | Explicación de "No aplica" para un expediente Cerrado cuyo plan aprobado no tiene acciones (RN-ACR-SA-19, D-74; adoptado) |
+| Faltan datos de compromiso o cumplimiento | Explicación de "No aplica" para un expediente Cerrado con alguna acción sin compromiso vigente o sin fecha efectiva de cumplimiento (RN-ACR-SA-19, D-74; adoptado) |
 
 ## D.5 Avisos de las notificaciones
 Etiquetas del diálogo "Notificaciones pendientes" (RN-ACR-30). Los literales son los del prototipo V14, salvo "Plazo de ACR vencido", que quita la palabra "referencial" del prototipo (literal adoptado).

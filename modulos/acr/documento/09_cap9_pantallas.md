@@ -87,7 +87,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | Cumplimiento del plazo de presentación | Lista (Todos y los cinco estados de RN-ACR-20) | No | Vista de bandeja | Editable |
 
 - **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos; una hoja con 22 columnas). El usuario puede configurar qué filtros muestra, consultar y retirar criterios activos y restablecer la distribución predeterminada según RN-ACR-33. La distribución visual sigue UX-08.2 a UX-08.6; la personalización de filtros es una decisión funcional D-47.
-- **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Enfoque, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
+- **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Enfoque, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. Adherencia muestra el mismo valor que el Plan de acción según RN-ACR-SA-19. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
 - **Personalización de columnas:** botón "Columnas" con contador; selector con visibilidad, orden, una columna fija a elección, Aplicar y Restablecer; alternativas accesibles al arrastre, cabeceras y celdas alineadas. Acceso al detalle permanece disponible (UX-08.13 y UX-09.1 a UX-09.10). El orden de datos y el archivo Excel no cambian por personalizar la tabla.
 - **Paginación:** "Mostrar 5 u 8 de N casos", "Mostrando a–b de N casos", botones Anterior, números y Siguiente.
 - **Estados vacíos:** "Aún no hay casos" y "No encontramos casos".
@@ -125,7 +125,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 ### P04 · Detalle del ACR, pestaña Plan de acción
 
 - **Objetivo:** registrar el plan y dar seguimiento a sus acciones.
-- **Tarjetas de seguimiento:** Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con la nota del corte y las definiciones.
+- **Tarjetas de seguimiento:** Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con la nota del corte y las definiciones. En Cerrado, la nota de adherencia y el recuento usan el plan aprobado completo (RN-ACR-SA-19); en expedientes abiertos se conserva la referencia al corte.
 - **Tabla del plan:** N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (y Original si cambió), Estado acción (y progreso), Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
 - **Acciones por fila:** Editar acción, Retirar (solo el responsable del ACR antes de aprobar), Solicitar reprogramación (responsable de la acción), Evaluar reprogramación (coordinador), Ver evidencias. El Responsable de acción ve todas las filas del plan en solo lectura y los botones Ver evidencias y Solicitar reprogramación solo en sus propias acciones.
 - **Botón de panel:** Agregar acción.

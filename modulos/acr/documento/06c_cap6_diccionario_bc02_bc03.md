@@ -290,9 +290,9 @@ Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR D
 | Vista | Qué devuelve | Reglas |
 |---|---|---|
 | vw_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
-| vw_indicadores_plan | Por expediente: avance, adherencia, total de acciones del plan aprobado, acciones completadas, acciones exigibles al corte, acciones exigibles cumplidas en plazo, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
-| vw_bandeja | Por expediente: datos de la bandeja, enfoque, unidad, área, fecha de gatillado, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia | RN-ACR-20, RN-ACR-28 |
-| vw_indicadores_origen | Por origen, enfoque y período de gatillado, aplicando el ámbito y filtros de consulta: presentados en plazo, avance consolidado, adherencia consolidada, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
+| vw_indicadores_plan | Por expediente: avance, adherencia al corte para abiertos o final para Cerrados, total de acciones del plan aprobado, acciones completadas, acciones exigibles al corte, acciones exigibles cumplidas en plazo al corte, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
+| vw_bandeja | Por expediente: datos de la bandeja, enfoque, unidad, área, fecha de gatillado, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia por expediente según su estado, tomada de `vw_indicadores_plan` | RN-ACR-20, RN-ACR-28, RN-ACR-SA-19 |
+| vw_indicadores_origen | Por origen, enfoque y período de gatillado, aplicando el ámbito y filtros de consulta: presentados en plazo, avance consolidado, adherencia consolidada sobre las acciones exigibles al corte sin distinguir el estado del expediente, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
 | vw_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
 | vw_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |
 

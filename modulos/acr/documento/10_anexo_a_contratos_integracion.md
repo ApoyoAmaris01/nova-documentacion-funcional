@@ -124,7 +124,7 @@ La tabla define la consulta de Calidad, Auditorías y SSOMA. El alcance se deter
 | Salida: causas | Lista | Causas raíz del análisis aprobado; vacía mientras el expediente no tiene el plan aprobado |
 | Salida: plan | Lista | Desde la aprobación: acciones con responsable, fechas compromiso vigente y original, y progreso |
 | Salida: evidencias | Lista | Desde la aprobación: resumen con versión, estado y nivel; no incluye archivos |
-| Salida: resultados | Objeto | Desde la aprobación: avance y cumplimiento de acciones, incluida la adherencia. Si el expediente está Cerrado, también incluye el resultado y la fecha de cierre |
+| Salida: resultados | Objeto | Desde la aprobación: avance y cumplimiento de acciones, incluida la adherencia según RN-ACR-SA-19 (al corte en abiertos y final en Cerrado). Si el expediente está Cerrado, también incluye el resultado y la fecha de cierre |
 | Salida: fecha_presentacion y cumplimiento_plazo | Fecha y Texto | Fecha del primer envío y estado del plazo de elaboración; SIGTASA Calidad (RN-ACR-IO-21) |
 | Salida: reprogramaciones | Lista | Solo Calidad y Auditorías: reprogramaciones aprobadas por acción, con la fecha original y la vigente |
 | Salida: evaluaciones | Lista | Solo Calidad y Auditorías: decisiones local y corporativa por evidencia |
@@ -157,7 +157,7 @@ Para SIGTASA SSOMA, el consumo de la consulta es indirecto mediante SIGTASA Audi
 | acciones | Lista | Sí | Acciones con su estado Completada y su fecha de cumplimiento |
 | verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación vigente al cierre |
 | evidencias | Lista | Solo SIGTASA Calidad | Evidencias de las acciones con su versión, estado y nivel |
-| resultados | Objeto | Solo SIGTASA Calidad | Avance, adherencia, fecha de cierre y resultados de las evaluaciones local y corporativa |
+| resultados | Objeto | Solo SIGTASA Calidad | Avance, adherencia final según RN-ACR-SA-19, fecha de cierre y resultados de las evaluaciones local y corporativa |
 | controles | Lista de identificadores `CTRL-<código ACR>-<n>` | Solo SHO | Controles vinculados |
 
 ### A.4.1 Comunicación de la aprobación del plan (SIGTASA Calidad)

@@ -64,7 +64,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-SA-16 | Avance del plan | Acción | Alta | CU-ACR-02, CU-ACR-19 |
 | RN-ACR-SA-17 | Fecha de cumplimiento y vencimiento al fin del día | Acción | Media | CU-ACR-19 |
 | RN-ACR-SA-18 | Estado de plazo de la acción | Acción | Media | CU-ACR-19 |
-| RN-ACR-SA-19 | Adherencia del plan | Acción | Media | CU-ACR-02, CU-ACR-19 |
+| RN-ACR-SA-19 | Adherencia al corte en abiertos y final sobre todo el plan en Cerrados | Acción | Media | CU-ACR-02, CU-ACR-03, CU-ACR-19 |
 | RN-ACR-SA-20 | Retraso y retraso acumulado | Acción | Media | CU-ACR-19 |
 | RN-ACR-SA-21 | Control de SHO por acción | Control SHO | Alta | CU-ACR-11 |
 | RN-ACR-SA-22 | Edición del plan antes de la aprobación | Acción | Alta | CU-ACR-08 |

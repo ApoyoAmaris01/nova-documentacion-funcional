@@ -23,7 +23,7 @@
     <bpmn:userTask id="N1" name="Abrir Plan de acción" />
     <bpmn:exclusiveGateway id="N2" name="¿El plan está aprobado?" gatewayDirection="Diverging" />
     <bpmn:endEvent id="X2_0" name="Plan por aprobar; no muestra tarjetas ni plazos" />
-    <bpmn:serviceTask id="N3" name="Calcular avance, adherencia, pendientes vencidas y retraso al corte de Lima" />
+    <bpmn:serviceTask id="N3" name="Calcular indicadores del plan; adherencia al corte en abiertos y final en Cerrado" />
     <bpmn:serviceTask id="N4" name="Mostrar el plan completo con plazos, cumplimiento y reprogramaciones" />
     <bpmn:userTask id="N5" name="Pulsar Ver evidencias en una fila autorizada" />
     <bpmn:serviceTask id="N6" name="Mostrar Evidencias filtrada por acción; restringir al responsable a sus propias filas" />

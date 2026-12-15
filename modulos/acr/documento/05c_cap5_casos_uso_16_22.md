@@ -75,7 +75,7 @@
 - **Precondiciones:** el actor puede ver el expediente y el plan está aprobado.
 - **Flujo principal:**
   1. El actor abre la pestaña "Plan de acción".
-  2. El sistema muestra cuatro tarjetas: Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con el corte del día en hora de Lima.
+  2. El sistema muestra cuatro tarjetas: Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado. En expedientes abiertos, la adherencia usa el corte del día en hora de Lima. En un expediente Cerrado, muestra la adherencia final sobre todo el plan aprobado y el recuento de acciones cumplidas en plazo, según RN-ACR-SA-19.
   3. El sistema muestra la tabla del plan con N.º de causa, Acción, Plazo acción, Tipo de acción, Responsable, Fecha de inicio, Fecha compromiso (con la fecha original si cambió), Estado acción, Tipo de control (SHO o cuando exista), Cumplimiento de plazo y Acceso.
   4. El sistema muestra, bajo cada plazo, la fecha de cumplimiento, los días de retraso solo si son mayores que 0 y la marca "Reprogramación solicitada" cuando corresponde. La tarjeta Retraso acumulado muestra la suma de esos retrasos, el mayor retraso y el número de acciones con retraso (RN-ACR-SA-20).
   5. El actor pulsa "Ver evidencias" para abrir la pestaña Evidencias filtrada por la acción. El Responsable de acción ve todas las acciones del plan y los indicadores del plan completo, pero el botón "Ver evidencias" aparece solo en las filas de sus acciones (RN-ACR-28).
@@ -85,8 +85,9 @@
   - FA-02 Retorno al origen simulado. En SIGTASA Auditorías se muestra "Retorno a SIGTASA Auditorías · Simulación"; en SIGTASA Calidad, "Retorno a SIGTASA Calidad · Simulación"; en SHO, "Controles vinculados en Registro de Controles de SHO · integración simulada".
 - **Flujos de excepción:**
   - FE-01 Responsable de acción sin acciones en el expediente. El sistema no le muestra el expediente.
-  - FE-02 Sin acciones exigibles. La tarjeta Adherencia muestra "No aplica" y "Sin acciones exigibles al corte".
-  - FE-03 Acción exigible vencida y no completada. Cuenta como no cumplida: la tarjeta Adherencia muestra el porcentaje con esa acción en el denominador.
+  - FE-02 Expediente abierto sin acciones exigibles. La tarjeta Adherencia muestra "No aplica" y "Sin acciones exigibles al corte".
+  - FE-03 Acción exigible vencida y no completada en expediente abierto. Cuenta como no cumplida: la tarjeta Adherencia muestra el porcentaje con esa acción en el denominador.
+  - FE-04 Adherencia final no calculable. Si un expediente Cerrado no tiene acciones en el plan aprobado o falta el compromiso vigente o la fecha efectiva de alguna acción, la tarjeta Adherencia muestra "No aplica" y el motivo correspondiente del Anexo D.
 - **Postcondiciones:** ninguna modificación.
 - **Entidades involucradas:** Acción, Evidencia, Reprogramación, Expediente ACR.
 

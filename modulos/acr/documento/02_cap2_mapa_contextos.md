@@ -133,7 +133,7 @@ Texto de apoyo del diagrama: el caso viaja del sistema de origen a BC03, de BC03
 | Observar | Devolver una evidencia o una propuesta con un motivo para que se subsane. | BITÁCORA FL-03 |
 | Subsanar | Presentar una nueva versión de una evidencia observada. | EVENTSTORMING #07 |
 | Avance | Porcentaje de acciones completadas sobre el total del plan. | HTML V14 |
-| Adherencia | Porcentaje de acciones exigibles que se cumplieron en plazo. | HTML V14 |
+| Adherencia | Porcentaje de acciones cumplidas en plazo: sobre las exigibles al corte en expedientes abiertos y sobre todas las del plan aprobado en expedientes Cerrados. | RN-ACR-SA-19 |
 | Cierre del ACR | Estado Cerrado del expediente cuando todas las acciones están completas. No declara eficaz el hallazgo. | DEF. ANALISTA 03/12/2026 |
 | Verificación de eficacia | Evaluación posterior al cierre que comprueba si el plan resolvió el problema. Se realiza en el sistema de origen. | BITÁCORA FL-06 |
 | Verificador | Persona designada para evaluar la eficacia. En SIGTASA Calidad se designa desde el módulo. | BITÁCORA CAL-03 |

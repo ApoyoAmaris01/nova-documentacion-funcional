@@ -10,7 +10,7 @@ El módulo se construye primero; después cada sistema de origen se adapta para 
 |---|---|
 | Versión del documento | 0.1, en revisión |
 | Revisión con la directriz | V0.1: 26 puntos resueltos. V0.2: 28 puntos atendidos; 4 bloqueantes resueltos (D-45 a D-48), 3 errores de redacción corregidos (D-44) y 21 no bloqueantes resueltos (D-49 a D-58 y D-60 a D-71) |
-| Consistencia | 83 reglas, 22 casos de uso, 6 casos entre dominios y 370 escenarios |
+| Consistencia | 83 reglas, 22 casos de uso, 6 casos entre dominios y 373 escenarios |
 | Modelo de datos | 35 tablas en el esquema `acr`, alineadas a los acuerdos del DBA del 04/12/2026 (estándar de datos v1.1); pendiente la certificación del administrador de base de datos (esquema, volúmenes y tratamiento de datos sensibles, B-29 a B-36) |
 | Diagramas | 6 procesos entre dominios y 22 casos de uso en BPMN 2.0; 9 figuras entidad-relación en Draw.io con las 35 tablas del diccionario (D-72 y D-73) |
 | Dónde se retomó | Puntos 5 a 17, 19 a 24, 27 y 28 resueltos (D-49 a D-58 y D-60 a D-71); falta la nueva revisión independiente y siguen los pendientes de prioridad alta (ver `pendientes.md`) |
