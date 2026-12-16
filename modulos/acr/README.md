@@ -14,7 +14,8 @@ El módulo se construye primero; después cada sistema de origen se adapta para 
 | Modelo de datos | 35 tablas en el esquema `acr`, alineadas a los acuerdos del DBA del 04/12/2026 (estándar de datos v1.1); pendiente la certificación del administrador de base de datos (esquema, volúmenes y tratamiento de datos sensibles, B-29 a B-36) |
 | Diagramas | 6 procesos entre dominios y 22 casos de uso en BPMN 2.0; en Draw.io, 9 figuras entidad-relación con las 35 tablas del diccionario, un mapa de contextos, dos diagramas de estados y uno de clases (D-72, D-73 y D-75) |
 | Dónde se retomó | Contrato funcional de ACR cerrado (D-90). La adaptación de los orígenes queda para después de implementar ACR y antes de activar cada integración; siguen abiertas las validaciones técnicas del Repositorio Digital y la certificación del modelo de datos (ver `pendientes.md`). |
-| Word | `documento/Documento_Funcional_Estructura_-_Modulo_ACR_v0_3.docx` incorpora la integración funcional del Repositorio Digital, la tercera revisión y el contrato funcional de ACR. Se conservan los cortes 0.1, 0.2 y 0.2.1. |
+| Word de entrega | `documento\Relaese V1.0\Documento_Funcional_Estructura_-_Modulo_ACR_v1_0_con_capturas.docx`, con las capturas del capítulo 9. |
+| Modelo lógico de entrega | `documento\Relaese V1.0\Modelo_Logico_ACR_V1_0.dbml`, para revisión técnica y pendiente de certificación. |
 
 ## Fuentes
 
@@ -32,6 +33,8 @@ En `documento/diagramas/`, los editables y sus imágenes se agrupan así:
 | `bpmn/casos-de-uso/` | Flujos del capítulo 5 |
 | `drawio/` | Mapa de contextos (capítulo 2), diagramas de estados (capítulo 3), modelo entidad-relación y clases (capítulo 6) |
 | `archivo/` | Pilotos y versiones Mermaid sustituidas, fuera del ensamblado vigente |
+
+Las imágenes de `documento/capturas/` ilustran el capítulo 9 y provienen del mockup editable, con nombres de usuario anonimizados.
 
 Al modificar un `.bpmn` o un `.drawio`, reexportar su PNG en la misma carpeta y con el mismo nombre base.
 

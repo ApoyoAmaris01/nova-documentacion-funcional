@@ -38,7 +38,7 @@ MMDC = os.environ.get("NOVA_MMDC", os.path.join(HOME, ".local/mermaid/node_modul
 PUPPETEER = os.environ.get("NOVA_PUPPETEER", os.path.join(HOME, ".local/mermaid/puppeteer-config.json"))
 LIBS = os.environ.get("NOVA_CHROMELIBS", os.path.join(HOME, ".local/chromelibs"))
 PATRON = re.compile(r"```mermaid\n(.*?)```", re.S)
-IMAGEN_EXTERNA = re.compile(r"!\[[^\]\n]*\]\((diagramas/[^)\n]+\.png)\)")
+IMAGEN_EXTERNA = re.compile(r"!\[[^\]\n]*\]\(((?:diagramas|capturas)/[^)\n]+\.png)\)")
 MARCA_INDICE = "[[INDICE_WORD]]"
 
 

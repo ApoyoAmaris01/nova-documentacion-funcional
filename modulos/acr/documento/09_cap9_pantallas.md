@@ -1,6 +1,6 @@
 # 9. Mockups y wireframes
 
-El diseño de interfaz del módulo es el prototipo HTML `modulos/acr/fuentes/Modulo_ACR_V14_Release_Final.html`, que es la referencia aprobada de interfaz. Este capítulo no redibuja las pantallas: las inventaría, las enlaza con sus casos de uso y especifica sus campos, acciones y condiciones de habilitación. La captura de las pantallas de referencia se obtiene abriendo el prototipo y seleccionando cada perfil con el selector "Simular perfil". Los datos del prototipo son ficticios y los adjuntos se representan por su nombre. [HTML V14] [ESTÁNDAR FUNCIONAL NOVA §10]
+El prototipo HTML V14 de `fuentes/` es la referencia de interfaz. Las figuras de este capítulo se capturaron en su copia editable, `documento/mockups/Modulo_ACR_V14_Release_Final.html`, seleccionando los perfiles y estados indicados. Muestran datos de demostración con nombres de usuario anonimizados; los adjuntos se representan por su nombre. Las reglas, avisos y condiciones de habilitación aplicables son los que especifica el documento. [HTML V14] [ESTÁNDAR FUNCIONAL NOVA §10]
 
 ## 9.1 Inventario de pantallas por rol
 
@@ -66,6 +66,8 @@ Cada pantalla se abre en el prototipo con el perfil que se indica.
 
 ### P01 · Bandeja de ACR
 
+![Figura 9.1. Bandeja de ACR: tarjetas de estado, filtros y primer resultado para el coordinador global.](capturas/09-p01-bandeja.png)
+
 Los expedientes se muestran por fecha de gatillado, del más reciente al más antiguo. En una misma fecha se ordenan por consecutivo numérico ACR de mayor a menor. El Excel conserva ese orden y reúne todas las páginas del resultado filtrado (RN-ACR-33 y RN-ACR-SA-24).
 
 - **Objetivo:** consultar los casos del ámbito del perfil y atender el siguiente paso del flujo.
@@ -102,7 +104,13 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 - **Acceso a subsanación:** "Subsanar evidencia" abre M05 si hay una sola evidencia Observada de la acción. Si hay varias, abre P05 filtrada por esa acción y el estado Observada, sin elegir una fila.
 - **Estado vacío:** "Sin resultados para esta vista".
 
+![Figura 9.2. Mis pendientes del responsable de acción: accesos para cargar y subsanar una evidencia.](capturas/09-p02-pendientes.png)
+
+![Figura 9.3. Evidencias por revisar: relación de sustentos para el evaluador local.](capturas/09-p02-revision.png)
+
 ### P03 · Detalle del ACR, pestaña Formato ACR
+
+![Figura 9.4. Formato ACR: cabecera del expediente, pestañas y contexto de integración.](capturas/09-p03-formato.png)
 
 - **Objetivo:** elaborar y consultar el análisis del problema.
 - **Actor:** Responsable del ACR (edición), los demás perfiles (consulta).
@@ -124,7 +132,11 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 - **Acciones:** Guardar análisis, Enviar propuesta, Imprimir formato.
 - **Mensajes:** ver el Anexo D.
 
+![Figura 9.5. Formato ACR: mapa con el problema, los porqués conectados y la causa raíz.](capturas/09-p03-mapa.png)
+
 ### P04 · Detalle del ACR, pestaña Plan de acción
+
+![Figura 9.6. Plan de acción: indicadores al corte y seguimiento de una acción.](capturas/09-p04-plan.png)
 
 - **Objetivo:** registrar el plan y dar seguimiento a sus acciones.
 - **Tarjetas de seguimiento:** Avance del plan, Adherencia al plan, Pendientes vencidas y Retraso acumulado, con la nota del corte y las definiciones. En Cerrado, la nota de adherencia y el recuento usan el plan aprobado completo (RN-ACR-SA-19); en expedientes abiertos se conserva la referencia al corte.
@@ -136,6 +148,8 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 
 ### P05 · Detalle del ACR, pestaña Evidencias
 
+![Figura 9.7. Evidencias por acción: filtro, versiones, estados y nivel de revisión.](capturas/09-p05-evidencias.png)
+
 - **Objetivo:** cargar, enviar, subsanar y revisar evidencias.
 - **Contenido:** aviso según el estado ("El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." o "El sustento queda asociado al control en SHO. Revisión de Higiene Ocupacional simulada."), subtítulo según el perfil, lista Acción del plan, tabla con Evidencia (título y archivo), Acción del plan, Versión, Estado, Nivel actual y Acceso, y el botón Cargar evidencia.
 - **Acciones por fila:** Ver detalle, Enviar, Subsanar, Revisar.
@@ -146,6 +160,8 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 ### P06 · Detalle del ACR, pestaña Historial
 
 - **Contenido:** línea de tiempo con etiqueta, nombre, fecha y comentario, del hecho más reciente al más antiguo.
+
+![Figura 9.8. Historial: hechos del expediente ordenados del más reciente al más antiguo.](capturas/09-p06-historial.png)
 
 ### P07 · Impresión del formato ACR
 
@@ -169,6 +185,12 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | M12 Modificar designación de eficacia | Verificador de eficacia, Fecha de eficacia, Motivo del cambio (obligatorio), Último compromiso | Cancelar, Guardar designación | Coordinador ACR de Calidad; expediente En ejecución |
 | M13 Notificaciones pendientes | Lista de avisos con el botón Abrir; destino, filtro y diálogo según el Anexo D | Cerrar | Todos los perfiles; el acceso al destino se valida al abrir |
 | M14 Confirmaciones | Mensaje de la acción | Cancelar y botón de confirmación | Según la acción |
+
+![Figura 9.9. M02: carga de evidencia con envío directo desde Mis pendientes.](capturas/09-m02-cargar.png)
+
+![Figura 9.10. M03: revisión local de una versión de evidencia y sus acciones de decisión.](capturas/09-m03-revisar.png)
+
+![Figura 9.11. M05: subsanación con descripción y archivo corregido para una nueva versión.](capturas/09-m05-subsanar.png)
 
 ## 9.5 Condiciones de los controles
 
