@@ -61,19 +61,7 @@ El módulo se divide en tres contextos delimitados propios y cuatro contextos ex
 
 [EVENTSTORMING Modelo de dominio] [DEF. ANALISTA 03/12/2026 · Contexto de integración]
 
-```mermaid
-flowchart LR
-  EXT02[Sistemas de origen] -->|Caso derivado| BC03[BC03 Integración con orígenes]
-  BC03 -->|Caso recibido| BC01[BC01 Expediente ACR]
-  BC01 -->|Plan aprobado| BC02[BC02 Seguimiento de acciones]
-  BC02 -->|Acciones completadas| BC01
-  BC01 -->|ACR cerrado| BC03
-  BC03 -->|Resultado comunicado| EXT02
-  EXT01[Seguridad NOVA simulada] -.-> BC01
-  EXT01 -.-> BC02
-  EXT03[Directorio de personas] -.-> BC01
-  EXT03 -.-> BC02
-```
+![Mapa de contextos del módulo ACR](diagramas/drawio/02_acr_mapa_contextos.png)
 
 Texto de apoyo del diagrama: el caso viaja del sistema de origen a BC03, de BC03 a BC01 y, con el plan aprobado, a BC02. Cuando BC02 informa que todas las acciones están completas, BC01 cierra el expediente, BC03 retorna el resultado al origen y el origen continúa con su verificación de eficacia.
 

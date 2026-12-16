@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" type="device">
+  <diagram id="02_acr_mapa_contextos" name="Mapa de contextos del módulo ACR">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="930" pageHeight="675" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" parent="1" vertex="1" value="" style="whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#142D48;fontSize=19;strokeColor=none;locked=1;">
+          <mxGeometry x="0" y="0" width="930" height="675" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="Mapa de contextos del módulo ACR" style="whiteSpace=wrap;html=0;fillColor=#184A7D;strokeColor=#184A7D;strokeWidth=2;fontColor=#142D48;fontSize=19;fontColor=#FFFFFF;fontSize=24;fontStyle=1;align=left;spacingLeft=14;">
+          <mxGeometry x="20" y="15" width="890" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" vertex="1" value="Azul: dominio del módulo   ·   Amarillo: sistema externo   ·   Línea discontinua: dependencia" style="whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#142D48;fontSize=19;strokeColor=none;align=left;spacingLeft=12;fontSize=15;">
+          <mxGeometry x="20" y="627" width="890" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT02" parent="1" vertex="1" value="Sistemas de origen" style="whiteSpace=wrap;html=0;fillColor=#FFFFCC;strokeColor=#AAA568;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="30" y="240" width="205" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="BC03" parent="1" vertex="1" value="BC03&#10;Integración con orígenes" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="355" y="240" width="235" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="BC01" parent="1" vertex="1" value="BC01&#10;Expediente ACR" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="355" y="415" width="235" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="BC02" parent="1" vertex="1" value="BC02&#10;Seguimiento de acciones" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="355" y="545" width="235" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT01" parent="1" vertex="1" value="Seguridad NOVA&#10;simulada" style="whiteSpace=wrap;html=0;fillColor=#FFFFCC;strokeColor=#AAA568;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="690" y="125" width="210" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT03" parent="1" vertex="1" value="Directorio de personas" style="whiteSpace=wrap;html=0;fillColor=#FFFFCC;strokeColor=#AAA568;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="690" y="310" width="210" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="EXT02" target="BC03" value="Caso derivado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.27;entryX=0;entryY=0.27;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="BC03" target="BC01" value="Caso recibido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.25;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-66" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="BC01" target="BC02" value="Plan aprobado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.25;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-64" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="BC02" target="BC01" value="Acciones&#10;completadas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;entryX=0.75;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="BC01" target="BC03" value="ACR cerrado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;entryX=0.75;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="57" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="BC03" target="EXT02" value="Resultado&#10;comunicado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=1;entryY=0.75;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="EXT01" target="BC01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.32;entryX=1;entryY=0.22;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="148" />
+              <mxPoint x="635" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="EXT01" target="BC02" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.72;entryX=1;entryY=0.25;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="177" />
+              <mxPoint x="665" y="563" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="EXT03" target="BC01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.17;exitY=1;entryX=1;entryY=0.67;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="725" y="462" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="EXT03" target="BC02" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.57;exitY=1;entryX=1;entryY=0.67;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="592" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

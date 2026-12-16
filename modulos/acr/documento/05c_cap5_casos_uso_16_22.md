@@ -3,20 +3,23 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P05 Evidencias, P02 Mis pendientes, M05 Subsanar evidencia, M06 Detalle de evidencia.
-- **Reglas:** RN-ACR-SA-04, RN-ACR-SA-11, RN-ACR-SA-12, RN-ACR-SA-28.
+- **Archivo corregido:** aplica la ficha del Repositorio Digital de la sección 8.4, sin sobrescribir el archivo de la versión anterior.
+- **Reglas:** RN-ACR-SA-04, RN-ACR-SA-11, RN-ACR-SA-12, RN-ACR-SA-23, RN-ACR-SA-28, RN-ACR-SA-29.
 - **Precondiciones:** la evidencia está Observada, la acción es del actor y el expediente está En ejecución.
 - **Flujo principal:**
-  1. El actor pulsa "Subsanar" (o "Subsanar evidencia" en Mis pendientes).
+  1. El actor pulsa "Subsanar" en la fila de la evidencia o "Subsanar evidencia" en Mis pendientes cuando hay una sola evidencia Observada en la acción.
   2. El sistema muestra el diálogo "Subsanar evidencia" con el comentario de la última observación, la descripción actual y el campo Archivo corregido (obligatorio).
   3. El actor ajusta la descripción, adjunta el archivo y pulsa "Enviar nueva versión".
   4. El sistema crea la versión siguiente, conserva las anteriores y la envía al primer nivel de revisión.
   5. El sistema registra "Evidencia subsanada y reenviada" e informa "Nueva versión enviada a revisión <nivel>".
-- **Flujos alternativos:** FA-01 Ver detalle. El actor consulta las versiones y las observaciones antes de subsanar.
+- **Flujos alternativos:**
+  - FA-01 Ver detalle. El actor consulta las versiones y las observaciones antes de subsanar.
+  - FA-02 Varias evidencias observadas. Desde Mis pendientes, "Subsanar evidencia" abre Evidencias filtrada por la acción y el estado Observada. El actor pulsa "Subsanar" en la fila que quiere atender y continúa en el paso 2.
 - **Flujos de excepción:**
   - FE-01 Sin archivo corregido. El sistema muestra "Selecciona un archivo y verifica la regla de revisión del origen." y no envía.
   - FE-02 Evidencia que no está Observada. El botón "Subsanar" no se muestra.
   - FE-03 Archivo corregido que supera el tamaño o tiene un formato no permitido. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB." o "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>.", no crea la versión y la evidencia sigue Observada.
-- **Postcondiciones:** la evidencia tiene una versión nueva Pendiente de revisión; las versiones anteriores permanecen consultables.
+- **Postcondiciones:** la evidencia refleja el estado Pendiente de revisión de la nueva versión. La versión subsanada conserva el estado Observada, y cada versión anterior permanece consultable con su archivo, descripción y decisiones.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Decisión sobre la evidencia, Evento del historial.
 
 #### CU-ACR-17 · Solicitar la reprogramación de una acción
@@ -24,7 +27,7 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P04 Plan de acción, P02 Mis pendientes, M10 Solicitar reprogramación.
-- **Reglas:** RN-ACR-SA-13, RN-ACR-SA-28.
+- **Reglas:** RN-ACR-SA-13, RN-ACR-SA-28, RN-ACR-SA-29.
 - **Precondiciones:** el expediente está En ejecución y la acción del actor no está Completada.
 - **Flujo principal:**
   1. El actor pulsa "Solicitar reprogramación" en la fila de la acción.
@@ -49,7 +52,7 @@
 - **Precondiciones:** la acción tiene una solicitud pendiente, no está Completada y el expediente está En ejecución; el actor no es el solicitante.
 - **Flujo principal:**
   1. El actor pulsa "Evaluar reprogramación" en la fila de la acción.
-  2. El sistema muestra "Evaluar reprogramación" con la acción, el motivo, el archivo de sustento, el solicitante, la fecha vigente y la fecha propuesta.
+  2. El sistema muestra "Evaluar reprogramación" con la acción, el motivo, el solicitante, la fecha vigente y la fecha propuesta. Si hay un archivo de sustento, muestra su nombre y permite previsualizar PDF, DOCX, PNG y JPG o descargar XLSX según la sección 8.4. Si no existe adjunto, no muestra acciones de archivo.
   3. El actor elige la decisión (Aprobar o Rechazar), la nueva fecha si aprueba y el comentario de la decisión (obligatorio).
   4. El actor pulsa "Registrar decisión".
   5. El sistema conserva la fecha original, actualiza la fecha vigente si aprobó, guarda la decisión en el historial de reprogramaciones y registra "Reprogramación aprobada" o "Reprogramación rechazada" con el cambio de fechas.
@@ -110,7 +113,7 @@
   - FA-01 Quedan acciones pendientes. El sistema mantiene el expediente En ejecución y el avance refleja el porcentaje alcanzado.
   - FA-02 SIGTASA Auditorías. El aviso indica que Auditorías habilita en su funcionalidad de verificación de eficacia la designación del verificador, la fecha y el envío de la evaluación, que la conclusión es única por PAC y que el cierre del ACR no declara eficaz el hallazgo.
   - FA-03 SIGTASA SSOMA. El sistema envía a SIGTASA Auditorías un único retorno Resultado vinculado al evento, conservando SIGTASA SSOMA como origen y la referencia del evento. Auditorías lo pone a disposición de SIGTASA SSOMA y, para Medio Ambiente, lo utiliza en su funcionalidad de verificación de eficacia. El cierre del evento lo hace SIGTASA SSOMA.
-  - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados y las evidencias, y el verificador y la fecha de eficacia vigentes. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación.
+  - FA-04 SIGTASA Calidad. El retorno trae el estado final, la fecha de cierre, el plan completado, los resultados, la última versión aprobada de cada evidencia con sus decisiones por nivel asociadas a esa evidencia y a su número de versión, y el verificador y la fecha de eficacia vigentes. No incluye versiones anteriores ni archivos. Calidad continúa con la verificación de eficacia por acción; el cierre no es una conclusión de eficacia ni cierra el hallazgo, y el módulo no modifica la designación (Anexo A.4).
 - **Flujos de excepción:**
   - FE-01 Falla transitoria del retorno: tiempo de respuesta agotado, conexión interrumpida o receptor temporalmente indisponible. El sistema conserva el expediente Cerrado y reintenta con la misma identificación del hito hasta 5 veces, con esperas de 1, 2, 4, 8 y 16 minutos (P-13, P-14). Si recibe la confirmación, registra el retorno y su historial sin duplicar el efecto en el receptor. No muestra ningún mensaje a los usuarios.
   - FE-02 Falla permanente o reintentos agotados. El sistema no reintenta automáticamente un rechazo que requiere corregir los datos, la versión del contrato o los permisos. Si el fallo es permanente o se agotan los reintentos, genera el reporte de P-15 para consulta restringida de soporte, sin envío automático, conserva el expediente Cerrado y deja el retorno pendiente de reencolado manual tras atender la causa (RNF-ACR-26). Ningún perfil del módulo ve un mensaje de error.
@@ -143,7 +146,7 @@
 - **Precondiciones:** el expediente fue derivado por ese origen o por SIGTASA Auditorías en nombre de SIGTASA SSOMA según RN-ACR-IO-12.
 - **Flujo principal:**
   1. El origen consulta por la pareja sistema de origen y referencia de origen. Para SSOMA, SIGTASA Auditorías consulta con SIGTASA SSOMA y el código del evento.
-  2. El sistema devuelve los datos del expediente vinculado según el origen funcional y el estado (Anexo A.3). Para SHO aplica la vista de controles y plazo, sin evidencias ni archivos. Para Calidad, Auditorías y SSOMA aplica el alcance básico, con resumen de evidencias sin archivos desde la aprobación. Para Calidad y Auditorías incluye las reprogramaciones aprobadas, los resultados de las evaluaciones local y corporativa y las fechas efectivas de cumplimiento; solo Calidad consulta el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
+  2. El sistema devuelve los datos del expediente vinculado según el origen funcional y el estado (Anexo A.3). Para SHO aplica la vista de controles y plazo, sin evidencias ni archivos. Para Calidad, Auditorías y SSOMA aplica el alcance básico, con resumen de evidencias sin archivos desde la aprobación. En expedientes propios de Calidad y Auditorías incluye todas las versiones enviadas con sus decisiones local y corporativa por versión, sin las que estén En preparación, además de las reprogramaciones aprobadas y las fechas efectivas de cumplimiento. Solo Calidad consulta el verificador y la fecha de eficacia vigentes (RN-ACR-IO-21).
   3. El origen muestra esos datos en su propio sistema sin duplicar la gestión. Para SSOMA, Auditorías pone los datos a disposición de SSOMA; los casos ambientales completados quedan disponibles para la funcionalidad de verificación de eficacia de Auditorías.
 - **Flujos alternativos:** FA-01 El origen consulta un expediente Cerrado y recibe también el resultado de cierre.
 - **Flujos de excepción:**
@@ -184,6 +187,8 @@ Los flujos representan los roles, las decisiones relevantes y los resultados de 
 
 ![Figura 5.7. Validar las causas raíz y adjuntar documentación complementaria](diagramas/bpmn/casos-de-uso/cu-acr-07.png)
 
+El guardado ilustrado requiere la confirmación de todos los archivos nuevos. La espera y el fallo de almacenamiento se describen en CU-ACR-07 y la sección 8.4.
+
 ### CU-ACR-08 · Registrar el plan de acción
 
 ![Figura 5.8. Registrar el plan de acción](diagramas/bpmn/casos-de-uso/cu-acr-08.png)
@@ -208,6 +213,8 @@ Los flujos representan los roles, las decisiones relevantes y los resultados de 
 
 ![Figura 5.13. Cargar una evidencia](diagramas/bpmn/casos-de-uso/cu-acr-13.png)
 
+El registro ilustrado ocurre solo al confirmarse toda la carga. La espera y el fallo de almacenamiento se describen en CU-ACR-13 y la sección 8.4.
+
 ### CU-ACR-14 · Enviar una evidencia a revisión
 
 ![Figura 5.14. Enviar una evidencia a revisión](diagramas/bpmn/casos-de-uso/cu-acr-14.png)
@@ -219,6 +226,8 @@ Los flujos representan los roles, las decisiones relevantes y los resultados de 
 ### CU-ACR-16 · Subsanar una evidencia observada
 
 ![Figura 5.16. Subsanar una evidencia observada](diagramas/bpmn/casos-de-uso/cu-acr-16.png)
+
+La figura comienza con una evidencia identificada. La selección previa cuando hay varias observadas se describe en el flujo alternativo FA-02.
 
 ### CU-ACR-17 · Solicitar la reprogramación de una acción
 

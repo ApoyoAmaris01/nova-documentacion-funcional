@@ -38,14 +38,22 @@ Detalle con citas en `revisiones/revision-directriz-v0.2.md`; la numeración es 
 | 27 | Datos de la consulta por origen | No | RESUELTO (D-69 y D-70) |
 | 28 | Versión de los contratos | No | RESUELTO (D-71) |
 
+## Cierre de la revisión V0.3
+
+Ocho precisiones se incorporan en la versión 0.3.1 para aprobación (D-91 a D-97 y D-99). El punto de espera y reintento sin respuesta del Repositorio se deriva a B-71 (D-98); no se declara homologado. El detalle queda en `revisiones/revision-directriz-v0.3-cierre.md`.
+
 ## Prioridad alta · Lo que los orígenes necesitan para adaptarse
 
 | ID | Tema | Qué falta | Estado |
 |---|---|---|---|
-| PA-01 | Guía de adaptación por origen | Por cada sistema de origen: qué debe enviar, qué recibe, qué pantallas o reglas cambia, qué conserva y qué puntos del Anexo B lo afectan (ficha de la guía, sección 4.1, fila "Adaptación requerida") | Abierto |
-| PA-02 | Contrato de integración cerrado | Correspondencia campo por campo por origen, incluida la referencia compatible de Auditorías (B-51), errores del contrato con motivo y literal, versión del contrato, idempotencia y qué hace el origen ante un rechazo | Abierto |
-| PA-03 | Validación con los dueños de cada origen | Llevar a cada origen los puntos del Anexo B que le afectan, en especial B-02 plazos (Auditorías y Calidad), B-04 SSOMA directo (Owner de Incidentes y Accidentes), B-06 reprogramación, B-09 gatillador de SHO | Abierto |
+| PA-01 | Guía de adaptación por origen | Usar los Markdown de los orígenes y el Anexo A para precisar qué envía, qué recibe, qué pantallas o reglas adapta y qué conserva cada sistema | Diferido hasta después de implementar ACR; antes de activar cada integración (D-90) |
+| PA-02 | Homologación de los contratos por origen | El contrato funcional de ACR está cerrado. Falta confirmar cómo cada origen completa el título obligatorio cuando no tiene un campo directo; qué referencia estable usa Auditorías si supera 60 caracteres (B-51); si el espejo requiere fecha de gatillado o fechas efectivas adicionales; y cómo el receptor representa la identidad de la evidencia y sus versiones y decisiones (B-75 y B-85), confirma hitos y trata errores y reenvíos sin duplicar efectos | Diferido hasta después de implementar ACR; antes de activar cada integración (D-90) |
+| PA-03 | Validación con los dueños de cada origen | Confirmar los puntos del Anexo B que afectan a cada origen y las adaptaciones de PA-01 y PA-02. SHO mantiene el espejo y retorno vigentes; las propuestas de actualizar por reenvío, ampliar gatilladores o avisos, o desestimar desde el origen no entran en la versión de ACR sin un acuerdo posterior | Diferido hasta después de implementar ACR; antes de activar cada integración (D-90) |
 | PA-04 | Puntos no bloqueantes de la revisión V0.1 | Los 19 puntos de la tabla siguiente; los 19 puntos (8 a 26) están resueltos | Resuelto 04/12/2026 |
+
+## Integraciones transversales de ACR
+
+El alcance funcional del Repositorio Digital está documentado en la sección 8.4 (D-76, D-86 y D-89). Antes de implementar, homologar el contrato técnico, la confirmación de las cargas en cola, el almacenamiento y la recuperación del sustento de reprogramación, y la capacidad de los visores de evaluación con Arquitectura y el responsable del Repositorio Digital (B-71 y B-80). La homologación no modifica los contratos con los sistemas de origen.
 
 ## Puntos no bloqueantes de la revisión V0.1
 

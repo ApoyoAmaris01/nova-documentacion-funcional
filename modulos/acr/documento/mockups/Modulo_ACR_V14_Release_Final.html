@@ -1819,7 +1819,7 @@
         if(record.owner===role().name)return "No puedes aprobar tu propio análisis.";
         const verificationError=efficacyError(record);if(verificationError)return verificationError;
         record.approval = { person: role().name, date: nextDate() };
-        record.actions.forEach(a=>{a.originalDue=a.due;a.start ||= nextDate();});
+        record.actions.forEach(a=>{a.originalDue=a.due;});
         record.state = "running";
         record.feedback = "";
         record.history.push({ label: "Plan aprobado · Ejecución habilitada", name: role().name, date: nextDate(), comment: "" });
@@ -1855,7 +1855,7 @@
     }
     const sho = record.source === "SHO";
     const existing = record.actions.find(action => action.id === id);
-    const original = existing || { causeId: record.causes.find(c=>c.validation?.state!=="Descartada").id, type: "Correctiva", term: "Corto", person: roleData.executor.name, actionState: "En proceso", start: nextDate() };
+    const original = existing || { causeId: record.causes.find(c=>c.validation?.state!=="Descartada").id, type: "Correctiva", term: "Corto", person: roleData.executor.name, actionState: "En proceso", start: sho ? nextDate() : "" };
     const input = (name, type = "text", required = true) => `<input name="${name}" type="${type}" ${required ? "required" : ""} maxlength="220" value="${esc(original[name])}">`;
     const select = (name, values) => `<select name="${name}" required>${values.map(value => option(value, value, original[name])).join("")}</select>`;
     showDialog({
@@ -1864,7 +1864,7 @@
         field("Número de causa", `<select name="causeId" required>${record.causes.map((cause, i) => cause.validation?.state === "Descartada" ? "" : option(cause.id, `${i + 1}. ${cause.text}`, original.causeId)).join("")}</select>`) +
         `<div class="cols">${field("Plazo de acción", select("term", ["Corto", "Mediano", "Largo"]))}${field("Tipo de acción", select("type", ["Correctiva", "Preventiva", "Mejoramiento"]))}
         ${field("Responsable", select("person", [roleData.executor.name, record.owner]))}${field(sho ? "Fecha de ejecución" : "Fecha compromiso", input("due", "date"))}
-        ${field("Fecha de inicio", input("start", "date"))}${field("Estado de la acción", `<input value="${esc(original.actionState)}" readonly>`)}</div>${sho ? `<div class="complement-block"><h3>Información complementaria · SHO</h3><div class="cols">${field("Tipo de control", `<select name="control" required>${option("", "Seleccionar", original.control)}${controlTypes.map(type => option(type, type, original.control)).join("")}</select>`)}</div></div>` : ""}`,
+        ${field("Fecha de inicio", input("start", "date", sho))}${field("Estado de la acción", `<input value="${esc(original.actionState)}" readonly>`)}</div>${sho ? `<div class="complement-block"><h3>Información complementaria · SHO</h3><div class="cols">${field("Tipo de control", `<select name="control" required>${option("", "Seleccionar", original.control)}${controlTypes.map(type => option(type, type, original.control)).join("")}</select>`)}</div></div>` : ""}`,
       submitLabel: "Guardar acción",
       submit(data) {
         const values = Object.fromEntries([...data].map(([key, value]) => [key, String(value).trim()]));
@@ -1906,10 +1906,12 @@
         if (!action || !title || !files.length) return "Completa la descripción y selecciona al menos un archivo.";
         const state = sendNow ? "review" : "draft";
         const stamp = Date.now();
+        const receivedOn = nextDate();
         files.forEach((file, index) => {
-          const current = { number: 1, file: file.name, date: nextDate(), sentOn: sendNow ? nextDate() : "", state, decisions: [], description:title };
+          const current = { number: 1, file: file.name, date: receivedOn, sentOn: sendNow ? receivedOn : "", state, decisions: [], description:title };
           record.evidence.push({ id: `ev-${stamp}-${index}`, actionId: action.id, title: files.length === 1 ? title : `${title} (${index + 1})`, state, stage: sendNow ? 0 : null, versions: [current] });
         });
+        if (record.source !== "SHO" && !action.start) action.start = receivedOn;
         ui.action = action.id;
         log(record, sendNow ? "Evidencia enviada a revisión" : "Evidencia registrada", title);
         refresh(sendNow ? "Evidencia enviada a revisión" : "Evidencia guardada en preparación");
@@ -2291,6 +2293,7 @@
       if (!record || !canEdit(record)) return;
       const data = new FormData(event.target);
       const text = name => String(data.get(name) || "").trim();
+      if (reasonFields.some(([key]) => !text(key))) { announce("Completa las preguntas del 5W + 1H."); return; }
       const draft = event.target.querySelector('.causal-editor')?.graphDraft;
       if (!draft) return;
       if (draft.nodes.some(n => !n.text.trim())) { announce("Completa o elimina los porqués sin descripción antes de guardar."); return; }
@@ -2305,9 +2308,14 @@
         announce("Conserva las causas que tienen acciones vinculadas.");
         return;
       }
+      if (graphReachable(graph).size !== graph.nodes.length) { announce("Sin conexión al problema"); return; }
       const v=causes.some(c=>c.validation.enabled), d=data.get('docsEnabled')==='yes';
       const oldFiles=Array.isArray(record.analysis.docFiles)?record.analysis.docFiles:[];
-      const newFiles=data.getAll('docUpload').filter(f=>f?.name).map(f=>f.name);
+      const newFiles=d?data.getAll('docUpload').filter(f=>f?.name).map(f=>f.name):[];
+      const previousValidationFiles = new Map(record.causes.map(c => [c.id, new Set(c.validation?.files || [])]));
+      const newValidationCount = causes.reduce((count, cause) => count + (cause.validation.enabled
+        ? cause.validation.files.filter(name => !previousValidationFiles.get(cause.id)?.has(name)).length : 0), 0);
+      if (newFiles.length + newValidationCount > 5) { announce("Se pueden cargar hasta 5 archivos por vez."); return; }
       record.analysis = Object.fromEntries([...data].filter(([key]) => !/^(why-|cause-|measure-|zero$|docUpload$|clearDocFiles$|validationEnabled$|docsEnabled$|docReferences$)/.test(key)).map(([key]) => [key, text(key)]));
       Object.assign(record.analysis,{validationEnabled:v?'yes':'no',docsEnabled:d?'yes':'no',docReferences:d?text('docReferences'):'',docFiles:d?[...new Set([...(data.get('clearDocFiles')?[]:oldFiles),...newFiles])]:[]});
       record.analysis.zeros = data.getAll("zero");

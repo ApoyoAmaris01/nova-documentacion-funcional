@@ -12,10 +12,10 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-02 | Asignación y reasignación; autoasignación solo con autorización para elaborar y otro coordinador habilitado para revisar | Expediente ACR, Asignación | Alta | CU-ACR-04 |
 | RN-ACR-03 | Primera y última asignación según la fecha de registro en ACR; el plazo no se reinicia | Expediente ACR | Media | CU-ACR-01, CU-ACR-04 |
 | RN-ACR-04 | Edición del análisis solo por el responsable asignado en En elaboración u Observado | Análisis del problema | Alta | CU-ACR-05 |
-| RN-ACR-05 | 5W + 1H completo para guardar | Análisis del problema | Alta | CU-ACR-05 |
+| RN-ACR-05 | 5W + 1H completo para guardar, aunque no exista mapa de causas | Análisis del problema | Alta | CU-ACR-05 |
 | RN-ACR-06 | Descripción del problema manual o generada en orden fijo a partir de las respuestas disponibles, con confirmación antes de reemplazar | Análisis del problema | Media | CU-ACR-05 |
 | RN-ACR-07 | Mapa conectado al guardar; eliminación y desconexión de porqués sin borrado en cascada | Nodo de causa, Relación de causa | Alta | CU-ACR-06 |
-| RN-ACR-08 | Reubicación automática de niveles | Nodo de causa | Media | CU-ACR-06 |
+| RN-ACR-08 | Reubicación y cascada sobre los porqués que explican al nodo, sin mover sus efectos | Nodo de causa | Media | CU-ACR-06 |
 | RN-ACR-09 | Identificación y conservación de causas raíz | Causa raíz, Nodo de causa | Alta | CU-ACR-06 |
 | RN-ACR-10 | No se profundiza ni elimina directamente una causa con acciones; el guardado exige conservar sus vínculos válidos | Causa raíz, Acción | Alta | CU-ACR-06, CU-ACR-08 |
 | RN-ACR-11 | Cinco medidas para cero fallas por causa | Causa raíz | Media | CU-ACR-06 |
@@ -39,27 +39,27 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-29 | Perfiles simulados e ilustrativos | Seguridad NOVA | Media | CU-ACR-02 |
 | RN-ACR-30 | Avisos por perfil y acceso al destino de cada aviso sin ejecutar la tarea | Expediente ACR, Acción, Evidencia, Reprogramación | Media | CU-ACR-12 |
 | RN-ACR-31 | Un usuario puede tener más de un perfil; permisos efectivos como unión; separación de funciones por persona | Seguridad NOVA | Alta | CU-ACR-02, CU-ACR-11, CU-ACR-15 |
-| RN-ACR-32 | Mis pendientes y tarjetas de la bandeja por perfil | Expediente ACR | Media | CU-ACR-02, CU-ACR-12 |
+| RN-ACR-32 | Mis pendientes y tarjetas de la bandeja por perfil; el Coordinador ACR global no tiene filtro inicial | Expediente ACR | Media | CU-ACR-02, CU-ACR-12 |
 | RN-ACR-33 | Búsqueda por código, título o referencia de origen; filtros y columnas configurables, período inclusivo y orden descendente por gatillado y consecutivo | Expediente ACR, Enfoque | Media | CU-ACR-02, CU-ACR-03 |
 
 ### Dominio BC02 · Seguimiento de acciones
 
 | ID | Descripción | Entidades afectadas | Prioridad | Casos de uso |
 |---|---|---|---|---|
-| RN-ACR-SA-01 | Progreso de la acción derivado de sus evidencias | Acción, Evidencia | Alta | CU-ACR-13, CU-ACR-19 |
+| RN-ACR-SA-01 | Progreso de la acción derivado de sus evidencias, con paso directo a En revisión en la primera carga con envío desde Mis pendientes | Acción, Evidencia | Alta | CU-ACR-13, CU-ACR-19 |
 | RN-ACR-SA-02 | Acción completada solo con todas las evidencias aprobadas | Acción, Evidencia | Alta | CU-ACR-15, CU-ACR-19 |
 | RN-ACR-SA-03 | Cinco estados de evidencia | Evidencia | Media | CU-ACR-13 |
 | RN-ACR-SA-04 | Quién carga, envía y subsana evidencias | Evidencia | Alta | CU-ACR-13, CU-ACR-14, CU-ACR-16 |
-| RN-ACR-SA-05 | Datos para cargar una evidencia | Evidencia, Versión de evidencia | Alta | CU-ACR-13 |
-| RN-ACR-SA-06 | Envío de evidencia al primer nivel | Evidencia | Alta | CU-ACR-14 |
+| RN-ACR-SA-05 | Datos de carga y generación del título sin recortar la descripción | Evidencia, Versión de evidencia | Alta | CU-ACR-13 |
+| RN-ACR-SA-06 | Envío individual o en lote por acción de evidencias En preparación al primer nivel | Evidencia | Alta | CU-ACR-14 |
 | RN-ACR-SA-07 | Niveles de revisión por origen | Nivel de revisión del origen | Alta | CU-ACR-14 |
 | RN-ACR-SA-08 | Aprobación por niveles | Evidencia, Decisión sobre la evidencia | Alta | CU-ACR-15 |
-| RN-ACR-SA-09 | Quién revisa una evidencia | Decisión sobre la evidencia | Alta | CU-ACR-15 |
+| RN-ACR-SA-09 | Quién revisa una evidencia y puede consultar archivos durante su evaluación | Decisión sobre la evidencia, Versión de evidencia | Alta | CU-ACR-15 |
 | RN-ACR-SA-10 | Observación con motivo | Evidencia, Decisión sobre la evidencia | Alta | CU-ACR-15 |
 | RN-ACR-SA-11 | Subsanación con nueva versión | Versión de evidencia | Alta | CU-ACR-16 |
-| RN-ACR-SA-12 | Versiones y decisiones inmutables | Versión de evidencia, Decisión sobre la evidencia | Media | CU-ACR-15, CU-ACR-16 |
+| RN-ACR-SA-12 | Contenido enviado y decisiones inmutables; estado de la versión vigente según la revisión | Versión de evidencia, Decisión sobre la evidencia | Media | CU-ACR-15, CU-ACR-16 |
 | RN-ACR-SA-13 | Solicitud de reprogramación | Reprogramación | Alta | CU-ACR-17 |
-| RN-ACR-SA-14 | Evaluación de la reprogramación por un coordinador distinto del solicitante; fecha posterior al compromiso vigente y límite de eficacia solo en SIGTASA Calidad | Reprogramación, Acción | Alta | CU-ACR-18 |
+| RN-ACR-SA-14 | Evaluación y acceso al adjunto por un coordinador distinto del solicitante; fecha posterior al compromiso vigente y límite de eficacia solo en SIGTASA Calidad | Reprogramación, Acción | Alta | CU-ACR-18 |
 | RN-ACR-SA-15 | Cancelación de la solicitud al completar la acción | Reprogramación | Media | CU-ACR-15, CU-ACR-18 |
 | RN-ACR-SA-16 | Avance del plan | Acción | Alta | CU-ACR-02, CU-ACR-19 |
 | RN-ACR-SA-17 | Fecha de cumplimiento y vencimiento al fin del día | Acción | Media | CU-ACR-19 |
@@ -68,28 +68,29 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-SA-20 | Retraso y retraso acumulado | Acción | Media | CU-ACR-19 |
 | RN-ACR-SA-21 | Control de SHO por acción | Control SHO | Alta | CU-ACR-11 |
 | RN-ACR-SA-22 | Edición del plan antes de la aprobación | Acción | Alta | CU-ACR-08 |
-| RN-ACR-SA-23 | Mis pendientes y Evidencias por revisar: contadores por perfil, sin duplicar orígenes ni expedientes e independientes de los filtros de la tabla | Acción, Evidencia | Media | CU-ACR-12 |
+| RN-ACR-SA-23 | Contadores por perfil y acceso a subsanación desde Mis pendientes: diálogo con una observada o lista filtrada con varias | Acción, Evidencia | Media | CU-ACR-12, CU-ACR-16 |
 | RN-ACR-SA-24 | Exportación a Excel | Expediente ACR | Baja | CU-ACR-03 |
 | RN-ACR-SA-25 | La acción completada se informa al expediente | Acción, Expediente ACR | Alta | CU-ACR-15, CU-ACR-20 |
-| RN-ACR-SA-26 | Fecha de inicio de la acción, obligatoria solo en SHO y completada con la primera carga de evidencia | Acción | Media | CU-ACR-08, CU-ACR-13 |
-| RN-ACR-SA-27 | Cuatro indicadores informativos calculados por vista y exportación, sin metas | Expediente ACR, Acción | Media | CU-ACR-03 |
-| RN-ACR-SA-28 | Límites de tamaño, formato y cantidad de los archivos que se cargan, con rechazo completo | Evidencia, Versión de evidencia, Reprogramación, Documento complementario | Media | CU-ACR-07, CU-ACR-13, CU-ACR-16, CU-ACR-17 |
+| RN-ACR-SA-26 | Fecha de inicio de la acción, obligatoria solo en SHO y completada al confirmar la primera carga guardada, con la fecha de recepción en ACR | Acción | Media | CU-ACR-08, CU-ACR-13 |
+| RN-ACR-SA-27 | Indicadores informativos sin metas; la adherencia consolidada no aplica si hay acciones exigibles completadas sin fecha efectiva de cumplimiento | Expediente ACR, Acción | Media | CU-ACR-03 |
+| RN-ACR-SA-28 | Límites de archivos y cupo; las versiones no consumen otro cupo. Evidencias y documentos del análisis solo se registran con confirmación completa de la carga; máximo de cinco adjuntos nuevos por guardado del análisis, sumando validación y complementarios | Evidencia, Versión de evidencia, Reprogramación, Documento complementario | Media | CU-ACR-07, CU-ACR-13, CU-ACR-16, CU-ACR-17 |
+| RN-ACR-SA-29 | No se admiten adjuntos sensibles ni se exige cifrado adicional por archivo | Evidencia, Versión de evidencia, Reprogramación, Documento complementario | Media | CU-ACR-07, CU-ACR-13, CU-ACR-16, CU-ACR-17 |
 
 ### Dominio BC03 · Integración con orígenes
 
 | ID | Descripción | Entidades afectadas | Prioridad | Casos de uso |
 |---|---|---|---|---|
 | RN-ACR-IO-01 | Idempotencia por sistema de origen y referencia | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-02 | Datos obligatorios, origen registrado y activo, y límites del contrato común sin truncamiento | Caso recibido | Alta | CU-ACR-01 |
+| RN-ACR-IO-02 | Datos obligatorios, origen registrado y activo, y límites del contrato común, incluida la forma de registro de hasta 100 caracteres, sin truncamiento | Caso recibido | Alta | CU-ACR-01 |
 | RN-ACR-IO-03 | Recepción por identificador de usuario válido o asignación pendiente | Expediente ACR, Asignación | Alta | CU-ACR-01 |
 | RN-ACR-IO-04 | Responsable predeterminado por área en SHO | Asignación | Media | CU-ACR-01 |
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |
 | RN-ACR-IO-06 | Sin alta manual de observaciones | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-07 | Plazo de elaboración por origen funcional, en días calendario o hábiles | Origen, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-08 | Retorno del resultado al cerrar y comunicación de la aprobación a Calidad; reporte de fallos para consulta restringida de soporte, sin aviso a perfiles del módulo | Retorno al origen | Alta | CU-ACR-20 |
-| RN-ACR-IO-09 | Contenido del retorno por origen | Retorno al origen | Alta | CU-ACR-20 |
+| RN-ACR-IO-09 | Retorno según origen: última versión aprobada por evidencia y sus decisiones asociadas solo para Calidad; Auditorías recibe PAC completado sin detalle de evidencias | Retorno al origen | Alta | CU-ACR-20 |
 | RN-ACR-IO-10 | La eficacia no se evalúa en el módulo ni condiciona el cierre; su aplicabilidad depende del origen funcional | Expediente ACR, Retorno al origen | Alta | CU-ACR-20 |
-| RN-ACR-IO-11 | Espejo de solo lectura por origen: detalle adicional para Calidad y Auditorías, designación solo para Calidad, alcance básico para SSOMA y vista de controles sin evidencias para SHO | Expediente ACR, Acción, Evidencia, Control SHO | Baja | CU-ACR-22 |
+| RN-ACR-IO-11 | Espejo de solo lectura: versiones enviadas y decisiones asociadas por evidencia y número de versión para Calidad y Auditorías en expedientes propios, designación solo para Calidad, alcance básico para SSOMA y vista de controles sin evidencias para SHO | Expediente ACR, Acción, Evidencia, Control SHO | Baja | CU-ACR-22 |
 | RN-ACR-IO-12 | SIGTASA SSOMA llega por SIGTASA Auditorías | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-13 | El origen decide qué deriva; ACR no reevalúa la elegibilidad según la clasificación | Caso recibido | Media | CU-ACR-01 |
 | RN-ACR-IO-14 | Cierre del ACR distinto del cierre del evento en SIGTASA SSOMA | Retorno al origen | Media | CU-ACR-20 |

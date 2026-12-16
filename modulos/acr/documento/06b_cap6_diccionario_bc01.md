@@ -73,7 +73,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | titulo | nvarchar(200) | No | No | No | No vacío | Título del problema |
 | descripcion_origen | nvarchar(max) | No | No | No | No vacío | Descripción informada por el origen |
 | clasificacion_origen | nvarchar(100) | No | No | No | | Clasificación del origen, por ejemplo No conformidad Mayor |
-| forma_registro | nvarchar(100) | No | No | Sí | | Forma de registro en el origen |
+| forma_registro | nvarchar(100) | No | No | Sí | Opcional; máximo 100 caracteres, sin truncamiento (RN-ACR-IO-02) | Forma de registro en el origen |
 | unidad_operativa | nvarchar(100) | No | No | No | Nombre enviado por el origen | Unidad operativa, instantánea del origen |
 | area_responsable | nvarchar(100) | No | No | No | Nombre enviado por el origen | Área responsable, instantánea del origen |
 | reportante | nvarchar(100) | No | No | No | Dato personal | Reportante en el origen |

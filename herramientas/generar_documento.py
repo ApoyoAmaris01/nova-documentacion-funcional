@@ -27,9 +27,10 @@ import sys
 
 import docx
 import pypandoc
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Inches, Pt
+from docx.shared import Inches, Pt, RGBColor
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
@@ -38,6 +39,7 @@ PUPPETEER = os.environ.get("NOVA_PUPPETEER", os.path.join(HOME, ".local/mermaid/
 LIBS = os.environ.get("NOVA_CHROMELIBS", os.path.join(HOME, ".local/chromelibs"))
 PATRON = re.compile(r"```mermaid\n(.*?)```", re.S)
 IMAGEN_EXTERNA = re.compile(r"!\[[^\]\n]*\]\((diagramas/[^)\n]+\.png)\)")
+MARCA_INDICE = "[[INDICE_WORD]]"
 
 
 def entorno():
@@ -109,17 +111,73 @@ def ensamblar(carpeta):
 
 
 def generar_word(carpeta, markdown, salida, titulo):
+    argumentos_indice = ["--toc-depth=3"]
+    if MARCA_INDICE in markdown:
+        argumentos_indice = ["--toc-depth=2", "--metadata", "toc-title=Índice"]
+    argumentos_titulo = ["--metadata", f"title={titulo}"] if titulo else []
     pypandoc.convert_text(
         markdown, "docx", format="markdown+pipe_tables", outputfile=salida,
         extra_args=[
-            "--toc", "--toc-depth=3", f"--resource-path={carpeta}",
-            "--metadata", f"title={titulo}", "--metadata", "lang=es-PE",
+            "--toc", *argumentos_indice, f"--resource-path={carpeta}",
+            *argumentos_titulo, "--metadata", "lang=es-PE",
         ],
     )
 
 
+def colocar_indice(documento):
+    marcas = [p for p in documento.paragraphs if p.text == MARCA_INDICE]
+    if not marcas:
+        return
+    cuerpo = documento.element.body
+    indices = [
+        bloque for bloque in cuerpo.findall(qn("w:sdt"))
+        if any(campo.text and campo.text.lstrip().startswith("TOC ")
+               for campo in bloque.iter(qn("w:instrText")))
+    ]
+    if len(marcas) != 1 or len(indices) != 1:
+        raise ValueError("Se necesita una sola marca y un solo índice de Word.")
+    marca, = marcas
+    indice, = indices
+    primero = next((p for p in documento.paragraphs
+                    if p.style and p.style.style_id == "Heading1"), None)
+    titulo = indice.find(f"{qn('w:sdtContent')}/{qn('w:p')}")
+    if primero is None or titulo is None:
+        raise ValueError("No se encontró el título del índice o del primer capítulo.")
+
+    marca._p.addnext(indice)
+    cuerpo.remove(marca._p)
+    titulo.get_or_add_pPr().get_or_add_pageBreakBefore().val = True
+    primero.paragraph_format.page_break_before = True
+    configuracion = documento.settings.element
+    actualizar = configuracion.find(qn("w:updateFields"))
+    if actualizar is None:
+        actualizar = OxmlElement("w:updateFields")
+        configuracion.insert_element_before(actualizar, "w:hdrShapeDefaults", "w:footnotePr")
+    actualizar.set(qn("w:val"), "true")
+
+
+def formatear_caratula(documento):
+    inicio = documento.paragraphs[:3]
+    if [p.style.style_id for p in inicio] != ["Title", "Subtitle", "Date"]:
+        return
+    for i, parrafo in enumerate(inicio):
+        parrafo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        formato = parrafo.paragraph_format
+        formato.space_before = Pt(19 if i == 0 else 0)
+        formato.space_after = Pt(13 if i < 2 else 9)
+        formato.keep_with_next = True
+        for texto in parrafo.runs:
+            texto.font.size = Pt(28 if i == 0 else 14)
+            texto.font.color.rgb = RGBColor.from_string("1F4E79" if i == 0 else "595959")
+            texto.bold = i == 0
+            texto.italic = False
+
+
 def formatear_word(salida):
     documento = docx.Document(salida)
+    if any(p.text == MARCA_INDICE for p in documento.paragraphs):
+        formatear_caratula(documento)
+    colocar_indice(documento)
     for tabla in documento.tables:
         bordes = OxmlElement("w:tblBorders")
         for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
@@ -172,13 +230,15 @@ def main():
         sys.exit(f"No existe la carpeta del documento: {carpeta}")
     if not partes(carpeta):
         sys.exit(f"No hay partes numeradas (00_ a 99_) en {carpeta}")
-    titulo = argumentos.titulo or f"Documento Funcional Estructura – Módulo {argumentos.modulo.upper()}"
     version = argumentos.version.replace(".", "_")
     salida = os.path.join(carpeta, f"Documento_Funcional_Estructura_-_Modulo_{argumentos.modulo.upper()}_v{version}.docx")
 
     texto, errores = ensamblar(carpeta)
     if errores:
         sys.exit(1)
+    titulo = argumentos.titulo
+    if titulo is None and not texto.startswith("---\ntitle:"):
+        titulo = f"Documento Funcional Estructura – Módulo {argumentos.modulo.upper()}"
     generar_word(carpeta, texto, salida, titulo)
     formatear_word(salida)
 

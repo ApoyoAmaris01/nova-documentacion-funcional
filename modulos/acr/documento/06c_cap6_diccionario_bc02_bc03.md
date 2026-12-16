@@ -101,7 +101,7 @@
 | tipo_accion_id | smallint | No | No | No | FK | Tipo de acción |
 | tipo_control_sho_id | smallint | No | No | Sí | FK; obligatorio si el origen es SHO | Tipo de control |
 | responsable_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Responsable de la acción |
-| fecha_inicio | date | No | No | Sí | Obligatoria en SHO; en el alta o edición de la acción, el inicio informado no supera el compromiso. El inicio automático de la primera carga de evidencia puede superarlo (RN-ACR-SA-26) | Fecha de inicio |
+| fecha_inicio | date | No | No | Sí | Obligatoria en SHO; en el alta o edición de la acción, el inicio informado no supera el compromiso. El inicio automático usa la fecha de recepción en ACR, en hora de Lima, de la primera carga guardada íntegramente puede superarlo (RN-ACR-SA-26) | Fecha de inicio |
 | fecha_compromiso | date | No | No | No | RN-ACR-16 al crear o editar; RN-ACR-SA-14 al aprobar una reprogramación | Fecha compromiso vigente |
 | fecha_compromiso_original | date | No | No | Sí | Obligatorio desde la aprobación; no cambia después | Fecha compromiso original |
 | es_finalizada | bit | No | No | No | Default 0 | Estado Finalizado; En proceso si es 0 |
@@ -131,7 +131,7 @@
 |---|---|---|---|---|---|---|
 | id | int | Sí | No | No | | Identificador interno |
 | accion_id | int | No | No | No | FK a `ms_acciones` | Acción |
-| titulo | nvarchar(1000) | No | No | No | No vacío | Descripción de la evidencia |
+| titulo | nvarchar(1004) | No | No | No | No vacío; generado según RN-ACR-SA-05 | Descripción inicial completa; en cargas múltiples agrega un espacio y el sufijo (n) |
 | estado_evidencia_id | smallint | No | No | No | FK | Estado |
 | nivel_actual | smallint | No | No | Sí | Solo si está Pendiente de revisión; posición del nivel | Nivel actual de revisión |
 
@@ -140,7 +140,7 @@
 
 #### h_evidencias_versiones
 
-- **Propósito:** versiones de una evidencia. Inmutable una vez enviada. Conserva los cuatro campos de auditoría porque la versión cambia de estado antes de enviarse (B-35).
+- **Propósito:** versiones de una evidencia. Después del envío el servicio no permite modificar el archivo ni la descripción; solo actualiza el estado de la versión vigente conforme a la revisión. Las versiones anteriores conservan su último estado y sus decisiones. Conserva los cuatro campos de auditoría porque el estado puede cambiar durante el envío y la revisión (B-35, RN-ACR-SA-12).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -149,9 +149,9 @@
 | numero_version | smallint | No | UK1 | No | Consecutivo desde 1 | Número de versión |
 | nombre_archivo | nvarchar(200) | No | No | No | No vacío | Archivo |
 | descripcion | nvarchar(1000) | No | No | No | No vacío | Descripción |
-| fecha_carga | date | No | No | No | | Fecha de carga |
+| fecha_carga | date | No | No | No | Fecha de recepción en ACR en hora de Lima, registrada al confirmarse íntegramente la carga | Fecha de carga |
 | fecha_envio | date | No | No | Sí | Nulo en preparación | Fecha de envío |
-| estado_evidencia_id | smallint | No | No | No | FK | Estado de la versión |
+| estado_evidencia_id | smallint | No | No | No | FK | Estado de revisión de la versión; para una versión anterior, último estado registrado |
 
 - **Restricciones:** `PK_h_evidencias_versiones (id)`; `UQ_h_evidencias_versiones_evidencia_id_numero_version`; `FK_h_evidencias_versiones_ms_evidencias`; `FK_h_evidencias_versiones_cat_estados_evidencia`; `CK_h_evidencias_versiones_numero_version (numero_version >= 1)`; `CK_h_evidencias_versiones_actualizacion`.
 - **Índices:** `IX_h_evidencias_versiones_estado_evidencia_id (estado_evidencia_id)`.
@@ -198,7 +198,7 @@
 | fecha_vigente_previa | date | No | No | No | | Fecha vigente al solicitar |
 | fecha_propuesta | date | No | No | No | Posterior a la fecha vigente previa | Fecha propuesta |
 | motivo | nvarchar(600) | No | No | No | No vacío | Motivo y sustento |
-| nombre_archivo_sustento | nvarchar(200) | No | No | Sí | | Archivo de sustento |
+| nombre_archivo_sustento | nvarchar(200) | No | No | Sí | | Nombre visible del adjunto; no sustituye la referencia recuperable vinculada a la solicitud, cuya persistencia y tipo se homologan en B-71 |
 | solicitante_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Solicitante |
 | fecha_solicitud | date | No | No | No | | Fecha de solicitud |
 | evaluador_id | bigint | No | No | Sí | Distinto del solicitante | Evaluador |
@@ -292,7 +292,7 @@ Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR D
 | vw_progreso_acciones | Por acción: progreso (Plan por aprobar, Pendiente de evidencia, Pendiente de envío, En revisión, Evidencia observada, Completada), fecha de cumplimiento, estado de plazo y días de retraso | RN-ACR-SA-01, RN-ACR-SA-17, RN-ACR-SA-18, RN-ACR-SA-20 |
 | vw_indicadores_plan | Por expediente: avance, adherencia al corte para abiertos o final para Cerrados, total de acciones del plan aprobado, acciones completadas, acciones exigibles al corte, acciones exigibles cumplidas en plazo al corte, pendientes vencidas, pendientes dentro del plazo, completadas fuera de plazo y retraso acumulado | RN-ACR-SA-16, RN-ACR-SA-19, RN-ACR-SA-20 |
 | vw_bandeja | Por expediente: datos de la bandeja, enfoque, unidad, área, fecha de gatillado, fecha límite (fecha de gatillado más plazo de elaboración, en días calendario o hábiles), estado del plazo de presentación, avance y adherencia por expediente según su estado, tomada de `vw_indicadores_plan` | RN-ACR-20, RN-ACR-28, RN-ACR-SA-19 |
-| vw_indicadores_origen | Por origen, enfoque y período de gatillado, aplicando el ámbito y filtros de consulta: presentados en plazo, avance consolidado, adherencia consolidada sobre las acciones exigibles al corte sin distinguir el estado del expediente, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada | RN-ACR-SA-27 |
+| vw_indicadores_origen | Por origen, enfoque y período de gatillado, aplicando el ámbito y filtros de consulta: presentados en plazo, avance consolidado, adherencia consolidada sobre las acciones exigibles al corte sin distinguir el estado del expediente, tiempo promedio hasta el cierre y porcentaje de acciones con evidencia aprobada. Para la adherencia consolidada se considera también el recuento de acciones exigibles completadas sin fecha efectiva de cumplimiento | RN-ACR-SA-27 |
 | vw_pendientes_responsable | Por acción asignada: datos de Mis pendientes | RN-ACR-SA-23 |
 | vw_evidencias_por_revisar | Por evidencia Pendiente de revisión: nivel actual y evaluadores habilitados | RN-ACR-SA-09 |
 

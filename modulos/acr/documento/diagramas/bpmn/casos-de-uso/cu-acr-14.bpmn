@@ -23,11 +23,11 @@
     <bpmn:exclusiveGateway id="N1" name="¿Evidencia propia En preparación?" gatewayDirection="Diverging" />
     <bpmn:endEvent id="X1_0" name="No se muestra Enviar" />
     <bpmn:userTask id="N2" name="Pulsar Enviar en la fila de la evidencia" />
-    <bpmn:serviceTask id="N3" name="Mostrar el diálogo con el título y el primer nivel de revisión" />
-    <bpmn:exclusiveGateway id="N4" name="¿Confirma Enviar evidencia?" gatewayDirection="Diverging" />
-    <bpmn:endEvent id="X4_0" name="Conserva la evidencia En preparación" />
-    <bpmn:serviceTask id="N5" name="Registrar el envío, pasar a Pendiente de revisión y avisar al primer nivel" />
-    <bpmn:endEvent id="N6" name="Evidencia enviada; acción En revisión" />
+    <bpmn:serviceTask id="N3" name="Mostrar título y primer nivel de revisión" />
+    <bpmn:exclusiveGateway id="N4" name="¿Confirma el envío?" gatewayDirection="Diverging" />
+    <bpmn:endEvent id="X4_0" name="Conservar En preparación" />
+    <bpmn:serviceTask id="N5" name="Validar y enviar al primer nivel; recalcular el progreso" />
+    <bpmn:endEvent id="N6" name="Envío procesado" />
     <bpmn:sequenceFlow id="F0" sourceRef="N0" targetRef="N1" />
     <bpmn:sequenceFlow id="F1" sourceRef="N1" targetRef="X1_0" name="No" />
     <bpmn:sequenceFlow id="F2" sourceRef="N1" targetRef="N2" name="Sí" />

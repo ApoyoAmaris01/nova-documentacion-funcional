@@ -60,7 +60,9 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Completa la descripción y selecciona al menos un archivo. | Error | Cargar evidencia | RN-ACR-SA-05 |
 | El archivo «<nombre>» supera el tamaño máximo de <P-04> MB. | Error | Cargar evidencia, Subsanar evidencia, Solicitar reprogramación y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
 | El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>. | Error | Ídem (literal adoptado) | RN-ACR-SA-28 |
-| Se pueden cargar hasta <P-05> archivos por vez. | Error | Cargar evidencia y documentos del análisis (literal adoptado) | RN-ACR-SA-28 |
+| Se pueden cargar hasta <P-05> archivos por vez. | Error | Documentos del análisis: total de adjuntos nuevos por guardado (literal adoptado) | RN-ACR-SA-28 |
+| Esta acción admite hasta <P-23> evidencias. No se guardó ningún archivo de esta carga. | Error | La carga excede el cupo acumulado de la acción (literal adoptado) | RN-ACR-SA-28 |
+| No adjuntes archivos que contengan información sensible. | Aviso | Antes de confirmar la carga de cualquier archivo de ACR (literal adoptado) | RN-ACR-SA-29 |
 | Escribe el motivo de la observación. | Error | Observar evidencia | RN-ACR-SA-10 |
 | Selecciona un archivo y verifica la regla de revisión del origen. | Error | Subsanar evidencia | RN-ACR-SA-11 |
 | Indica una fecha posterior y el sustento. | Error | Solicitar reprogramación | RN-ACR-SA-13 |
@@ -70,6 +72,8 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Indica una nueva fecha posterior a la vigente. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
 | La fecha no puede superar la fecha de eficacia vigente. Modifica primero la programación de eficacia si corresponde. | Error | Evaluar reprogramación | RN-ACR-SA-14 |
 | Error al procesar su solicitud. Intente nuevamente. | Error | Cualquier operación | Convenciones del capítulo 5 |
+| Carga recibida. Guardado pendiente de confirmación. | Aviso adoptado | Guardado de documentos del análisis o evidencias aún en cola | RN-ACR-SA-28, sección 8.4 |
+| No se guardó ningún archivo de esta carga. Intenta nuevamente. | Error adoptado | Fallo definitivo del guardado de documentos del análisis o evidencias | RN-ACR-SA-28, sección 8.4 |
 
 ## D.2 Confirmaciones de resultado
 
@@ -101,6 +105,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Solicitud enviada al coordinador | Confirmación | Solicitar reprogramación | RN-ACR-SA-13 |
 | Decisión registrada | Confirmación | Evaluar reprogramación | RN-ACR-SA-14 |
 | Bandeja exportada a Excel | Confirmación | Exportar a Excel | RN-ACR-SA-24 |
+| Acciones exigibles al corte completadas sin fecha efectiva de cumplimiento | Encabezado de Excel (adoptado) | Columna 23 de la exportación de la bandeja | RN-ACR-SA-24 |
 | Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado | Confirmación | Recepción de un caso ya vinculado | RN-ACR-IO-01 |
 | Responsable no válido: expediente pendiente de asignación. | Confirmación | Respuesta al origen con expediente creado (literal adoptado) | RN-ACR-IO-03 |
 
@@ -153,7 +158,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Motivo de devolución | Aviso en el detalle del expediente observado |
 | Agregar acción al plan / Editar acción | Título del diálogo de acción |
 | Retirar acción | Título de la confirmación |
-| Designar verificador de eficacia / Modificar designación de eficacia | Título del diálogo de eficacia |
+| Modificar designación de eficacia | Título de M12. La designación inicial se realiza en M07, sin diálogo independiente. |
 | Programación de verificación de eficacia | Panel del plan de Calidad |
 | Cargar evidencia | Título del diálogo de carga |
 | Enviar evidencia | Título de la confirmación: "Se registrará la entrega de «<título>». La primera revisión corresponde al nivel <nivel>." |
@@ -162,6 +167,8 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 | Subsanar evidencia | Título del diálogo de subsanación |
 | Solicitar reprogramación | Título: "Compromiso vigente: <fecha>. El coordinador decide la nueva fecha." |
 | Evaluar reprogramación | Título del diálogo de evaluación |
+| Vista previa | Acción adoptada para abrir el visor de documentos (PDF y DOCX) o de imágenes (PNG y JPG) al evaluar una evidencia o reprogramación |
+| Descargar archivo | Acción adoptada para abrir la descarga de XLSX al evaluar una evidencia o reprogramación |
 | Notificaciones pendientes | Título: "Tareas y avisos del perfil actual." |
 | Este perfil no tiene avisos pendientes. | Diálogo de notificaciones sin avisos |
 | Aún no hay casos | Estado vacío de la bandeja sin casos |

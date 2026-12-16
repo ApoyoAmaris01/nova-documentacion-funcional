@@ -1,7 +1,7 @@
 #### CU-ACR-09 · Designar y modificar el verificador de eficacia (SIGTASA Calidad)
 - **Actor:** Coordinador ACR de SIGTASA Calidad. El Responsable del ACR, el Coordinador ACR global y los coordinadores de otros orígenes no designan ni modifican.
 - **Dominio:** BC01.
-- **Pantallas:** M07 Revisar y aprobar propuesta (designación al aprobar), P04 Plan de acción (panel Programación de verificación de eficacia), M12 Designar o Modificar designación de eficacia.
+- **Pantallas:** M07 Revisar y aprobar propuesta (designación al aprobar), P04 Plan de acción (panel Programación de verificación de eficacia), M12 Modificar designación de eficacia.
 - **Consulta del panel:** P04 muestra el estado calculado de la designación según RN-ACR-25, también cuando el expediente está Cerrado y la designación es de solo lectura. No muestra el resultado de eficacia ni la recepción del retorno.
 - **Reglas:** RN-ACR-25, RN-ACR-SA-14, RN-ACR-IO-09, RN-ACR-IO-10, RN-ACR-IO-21.
 - **Precondiciones:** el origen es SIGTASA Calidad y el plan tiene al menos una acción (RN-ACR-17). La designación inicial ocurre con el expediente Pendiente de aprobación, como parte de la aprobación (CU-ACR-11). La modificación ocurre con el expediente En ejecución.
@@ -91,7 +91,7 @@
   2. El sistema muestra los tres contadores de RN-ACR-SA-23 por perfil: acciones en seguimiento, orígenes con pendientes y acciones completadas (para el evaluador: evidencias por revisar, orígenes con pendientes y expedientes). Cuenta orígenes y expedientes distintos, y los filtros de la tabla no cambian esos valores.
   3. El sistema lista, por cada acción o evidencia: acción o control, expediente, origen y referencia, fecha compromiso, cumplimiento de plazo, seguimiento y acceso.
   4. El actor filtra por Origen y por Mostrar (En seguimiento, Completadas o Todas las acciones; el evaluador no tiene este filtro).
-  5. El actor pulsa el botón de la fila según el progreso de la acción (RN-ACR-SA-23): "Cargar evidencia" en Pendiente de evidencia, "Subsanar evidencia" en Evidencia observada, "Ver seguimiento" en Pendiente de envío, En revisión y Completada, y "Revisar evidencia" para el evaluador. En Pendiente de envío el envío se hace desde la pestaña Evidencias (CU-ACR-14).
+  5. El actor pulsa el botón de la fila según el progreso de la acción (RN-ACR-SA-23): "Cargar evidencia" en Pendiente de evidencia, "Subsanar evidencia" en Evidencia observada, "Ver seguimiento" en Pendiente de envío, En revisión y Completada, y "Revisar evidencia" para el evaluador. Si la acción tiene una sola evidencia Observada, "Subsanar evidencia" abre su diálogo; si tiene varias, abre Evidencias filtrada por la acción y el estado Observada (CU-ACR-16). En Pendiente de envío el envío se hace desde la pestaña Evidencias (CU-ACR-14).
   6. El actor pulsa el indicador de notificaciones de la barra superior; el sistema muestra el diálogo "Notificaciones pendientes" con las tareas y avisos del perfil y el botón "Abrir" de cada uno.
   7. El actor pulsa "Abrir". El sistema comprueba el acceso, abre el destino del aviso con el filtro indicado en el Anexo D y, cuando corresponde y la operación sigue habilitada, muestra el diálogo de revisión o subsanación. No ejecuta la tarea.
 - **Flujos alternativos:**
@@ -112,24 +112,28 @@
 - **Actor:** Responsable de acción.
 - **Dominio:** BC02.
 - **Pantallas:** P05 Evidencias, M02 Cargar evidencia.
-- **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26, RN-ACR-SA-28.
+- **Archivo de evidencia:** aplica la ficha del Repositorio Digital de la sección 8.4.
+- **Reglas:** RN-ACR-SA-01, RN-ACR-SA-03, RN-ACR-SA-04, RN-ACR-SA-05, RN-ACR-SA-26, RN-ACR-SA-28, RN-ACR-SA-29.
 - **Precondiciones:** el expediente está En ejecución y el actor tiene una acción asignada no completada.
 - **Flujo principal:**
   1. El actor abre la pestaña Evidencias y pulsa "Cargar evidencia" o, en Mis pendientes, pulsa "Cargar evidencia" en la fila de una acción en Pendiente de evidencia, que abre el diálogo con envío directo.
   2. El sistema muestra el diálogo con Acción del plan, Descripción de la evidencia (obligatoria, máximo 1000 caracteres) y Archivos de sustento (obligatorio, múltiple). En SHO la descripción indica que el archivo se asocia al control vinculado.
   3. El actor completa los datos y pulsa "Guardar evidencia" (desde la pestaña Evidencias).
-  4. El sistema crea una evidencia En preparación por cada archivo (con sufijo (n) si son varios) y registra el historial "Evidencia registrada".
-  5. Si la acción no tiene fecha de inicio, el sistema la completa con la fecha de esta primera carga.
+  4. Cuando se confirma el guardado de todos los archivos, el sistema crea juntas las evidencias En preparación, una por archivo, y registra el historial "Evidencia registrada". El título usa la descripción completa; si hay varios archivos, agrega un espacio y el sufijo (n), sin recortar el texto (RN-ACR-SA-05).
+  5. Si la acción no tiene fecha de inicio, el sistema la completa al confirmar todos los archivos, con la fecha de recepción en ACR, en hora de Lima, de esta primera carga.
   6. El sistema informa "Evidencia guardada en preparación".
-- **Flujos alternativos:** FA-01 Guardar y enviar. El diálogo se abre con envío directo solo desde el botón "Cargar evidencia" de Mis pendientes, que usa quien tiene la acción asignada (el Responsable de acción o el Responsable del ACR con una acción asignada); en él el botón dice "Guardar y enviar a revisión", la evidencia queda Pendiente de revisión y el sistema informa "Evidencia enviada a revisión".
+- **Flujos alternativos:**
+  - FA-01 Guardar y enviar. El diálogo se abre con envío directo solo desde el botón "Cargar evidencia" de Mis pendientes, que usa quien tiene la acción asignada (el Responsable de acción o el Responsable del ACR con una acción asignada). Al pulsar "Guardar y enviar a revisión", el sistema espera la confirmación de todos los archivos antes de registrar las evidencias Pendientes de revisión e informar "Evidencia enviada a revisión". En la primera carga, la acción pasa directamente de Pendiente de evidencia a En revisión.
+  - FA-02 Carga pendiente de confirmación. ACR informa "Carga recibida. Guardado pendiente de confirmación." No crea evidencias, no consume cupo, no actualiza la fecha de inicio ni las envía a revisión. Al confirmar todos los archivos, continúa el flujo correspondiente y, si corresponde registrar la fecha de inicio, usa la fecha de recepción, no la de confirmación (RN-ACR-SA-26).
 - **Flujos de excepción:**
   - FE-01 Descripción vacía o sin archivo. El sistema muestra "Completa la descripción y selecciona al menos un archivo." y no guarda.
   - FE-02 Acción completada o expediente no En ejecución. El botón "Cargar evidencia" no se muestra y el servidor rechaza la operación.
   - FE-03 Plan sin aprobar. La pestaña muestra "El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias.".
   - FE-04 Archivo que supera el tamaño máximo. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB.", no crea ninguna evidencia y conserva el diálogo con lo ingresado.
   - FE-05 Archivo con un formato no permitido. El sistema muestra "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." y rechaza toda la carga.
-  - FE-06 Más archivos que el máximo por carga. El sistema muestra "Se pueden cargar hasta <P-05> archivos por vez." y rechaza toda la carga.
-- **Postcondiciones:** la acción pasa a Pendiente de envío (o En revisión si se envió); el historial queda registrado.
+  - FE-06 La carga excede el cupo acumulado de evidencias de la acción. El sistema muestra "Esta acción admite hasta <P-23> evidencias. No se guardó ningún archivo de esta carga." y rechaza toda la carga.
+  - FE-07 Fallo definitivo de almacenamiento. ACR informa "No se guardó ningún archivo de esta carga. Intenta nuevamente." No crea ni envía evidencias de la carga y conserva el cupo, el progreso de la acción y los datos ingresados.
+- **Postcondiciones:** el historial queda registrado y el sistema recalcula el progreso de la acción según RN-ACR-SA-01. Si alguna evidencia sigue Observada, la acción conserva Evidencia observada y Mis pendientes mantiene "Subsanar evidencia", aunque se haya guardado o enviado otra.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Acción, Evento del historial.
 
 #### CU-ACR-14 · Enviar una evidencia a revisión
@@ -146,8 +150,8 @@
   4. El sistema registra la fecha de envío, pasa la evidencia a Pendiente de revisión en el primer nivel y registra "Evidencia enviada".
   5. El sistema informa "Evidencia enviada" y avisa al Coordinador evaluador del primer nivel.
 - **Flujos de excepción:**
-  - FE-01 Evidencia que no está En preparación. El botón "Enviar" no se muestra.
-- **Postcondiciones:** la evidencia espera la revisión del primer nivel; la acción queda En revisión.
+  - FE-01 Evidencia que no está En preparación. El botón "Enviar" no se muestra. Si la evidencia cambia de estado o el actor pierde la autorización antes de confirmar, el servidor rechaza la operación sin modificar la evidencia.
+- **Postcondiciones:** cada evidencia enviada espera la revisión del primer nivel. El progreso de la acción se recalcula por RN-ACR-SA-01; una observación vigente conserva prioridad. Se pueden cargar nuevas evidencias mientras se cumplan RN-ACR-SA-04 y RN-ACR-SA-28.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Nivel de revisión del origen, Evento del historial.
 
 #### CU-ACR-15 · Revisar una evidencia: aprobar u observar
@@ -159,7 +163,7 @@
 - **Precondiciones:** el expediente está En ejecución, la evidencia está Pendiente de revisión en el nivel del actor y la acción no es del actor.
 - **Flujo principal:**
   1. El actor pulsa "Revisar evidencia" (en Evidencias por revisar) o "Revisar" (en la pestaña Evidencias).
-  2. El sistema muestra el diálogo "Revisar evidencia · <nivel>" con el título, el estado, la acción, y cada versión con descripción, archivo, fecha y decisiones previas.
+  2. El sistema muestra el diálogo "Revisar evidencia · <nivel>" con el título, el estado, la acción, y cada versión con descripción, archivo, fecha y decisiones previas. En las versiones consultables, el evaluador puede previsualizar PDF, DOCX, PNG y JPG o descargar XLSX según la sección 8.4, sin registrar una decisión.
   3. El actor pulsa "Aprobar evidencia".
   4. El sistema registra la decisión "Aprobada · <nivel>" con nombre y fecha.
   5. Si el nivel no es el último, el sistema pasa la evidencia al nivel siguiente e informa "Evidencia aprobada y derivada al siguiente nivel".
@@ -174,5 +178,5 @@
   - FE-01 Observación sin motivo. El sistema muestra "Escribe el motivo de la observación." y no registra.
   - FE-02 Evaluador sin nivel actual. El botón "Revisar" no se muestra y el servidor rechaza la operación.
   - FE-03 Evaluador es el responsable de la acción. El sistema no permite revisar esa evidencia.
-- **Postcondiciones:** la evidencia queda en el nivel siguiente, Aprobada u Observada; la acción puede quedar Completada; el expediente puede quedar Cerrado.
+- **Postcondiciones:** la evidencia y su versión vigente quedan Pendientes de revisión si se deriva al nivel siguiente, Aprobadas en el último nivel u Observadas. La decisión se agrega al historial sin cambiar el archivo, la descripción ni decisiones previas. La acción puede quedar Completada y el expediente, Cerrado.
 - **Entidades involucradas:** Evidencia, Versión de evidencia, Decisión sobre la evidencia, Acción, Reprogramación, Expediente ACR, Evento del historial.

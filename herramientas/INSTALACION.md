@@ -30,7 +30,7 @@ Crear `~/.local/mermaid/puppeteer-config.json` con la ruta del navegador descarg
 
 El generador incorpora las imágenes PNG enlazadas desde `documento/diagramas/`, pero no exporta las fuentes BPMN ni Draw.io. Tras modificar un `.bpmn` en un editor compatible con BPMN 2.0 o un `.drawio` en diagrams.net, exportar su PNG con el mismo nombre base y revisar las etiquetas y relaciones antes de generar el Word. Si falta un PNG enlazado, el ensamblado se detiene.
 
-Si el módulo tiene `documento/diagramas/mermaid/`, el generador escribe allí los archivos Mermaid y sus imágenes. Los módulos sin esa subcarpeta conservan la salida en `documento/diagramas/`.
+ACR usa solo figuras externas en su documento vigente, por lo que este módulo ya no requiere el renderizador de Mermaid. Para los módulos que aún usan bloques Mermaid, el generador escribe los archivos y sus imágenes en `documento/diagramas/mermaid/` si existe la subcarpeta, o en `documento/diagramas/` en caso contrario.
 
 ## Librerías y fuentes del navegador (solo si faltan)
 

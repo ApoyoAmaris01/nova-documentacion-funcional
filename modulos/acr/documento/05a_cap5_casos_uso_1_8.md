@@ -39,7 +39,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Flujos alternativos:**
   - FA-01 Reenvío de un caso ya vinculado. En el paso 3 la pareja existe: el sistema no crea otro expediente, conserva la fecha de gatillado, registra el caso recibido como Ya vinculado e informa "Hallazgo ya vinculado: se conserva el expediente y su fecha de gatillado".
   - FA-02 Responsable resuelto por área en SHO. En el paso 5 el contrato de SHO trae el responsable que SHO determinó por área; si el identificador es válido, el sistema lo registra como "Responsable predeterminado por área". Si SHO no envía un responsable válido, aplica el flujo del paso 5 sin responsable vinculado.
-  - FA-03 Caso de SIGTASA SSOMA por Auditorías. En el paso 1 el contrato llega desde SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen; el sistema continúa desde el paso 2 sin diferencias.
+  - FA-03 Caso de SIGTASA SSOMA por Auditorías. En el paso 1 el contrato llega desde SIGTASA Auditorías con SIGTASA SSOMA como sistema de origen; el sistema continúa desde el paso 2. Si el paso 5 deja el expediente Pendiente de asignación, se avisa al Coordinador ACR de SIGTASA SSOMA, sin vincularlo como responsable.
   - FA-04 Caso de SIGTASA Calidad. El contrato trae el identificador del responsable del hallazgo y el sistema aplica el paso 5; si es válido, deja el expediente En elaboración sin asignación adicional; la clasificación se conserva como la envía Calidad y el origen funcional es SIGTASA Calidad cualquiera sea la forma de registro (RN-ACR-IO-20).
   - FA-05 Cambio de responsable en SIGTASA Calidad. Con el expediente Pendiente de asignación, En elaboración u Observado, Calidad comunica el identificador del nuevo responsable; el sistema valida que corresponda a un usuario habilitado y, si es válido, lo registra en el historial de asignaciones como recibido del origen y actualiza las fechas según RN-ACR-03, sin reiniciar el plazo ni cambiar la fecha de gatillado. Si estaba Pendiente de asignación, pasa a En elaboración y muestra al nuevo responsable el aviso "ACR asignado para elaborar" (RN-ACR-IO-20 y RN-ACR-30). Si el identificador falta o es inválido, rechaza la actualización con "Responsable no válido: actualización rechazada." y conserva el responsable vigente, si existe. Con el expediente Pendiente de aprobación, En ejecución o Cerrado, rechaza el cambio con un error de contrato y conserva el responsable vigente.
 - **Flujos de excepción:**
@@ -65,7 +65,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Flujo principal:**
   1. El actor abre "Bandeja de ACR" en el menú Gestión de casos (para el Responsable del ACR el título es "Mis ACR").
   2. El sistema muestra el perfil ("<nombre> · <perfil>"), las tarjetas de resumen pulsables (Pendientes de asignación, Pendientes de aprobación, En ejecución y Cerrados; para los perfiles que no son Coordinador ACR, Mis pendientes en lugar de Pendientes de asignación, según RN-ACR-32) y el formulario de búsqueda.
-  3. El sistema aplica el filtro inicial: el origen del Coordinador ACR; para el resto, el estado Mis pendientes.
+  3. El sistema aplica el filtro inicial: para el Coordinador ACR global, ninguno y se muestran los cuatro orígenes; para el Coordinador ACR de origen, su origen; para el resto, el estado Mis pendientes.
   4. El sistema ordena los casos visibles por fecha de gatillado, de la más reciente a la más antigua, y, para una misma fecha, por consecutivo numérico ACR de mayor a menor, antes de paginar (RN-ACR-33). Lista el código ACR, fecha de gatillado, fecha de vencimiento y estado del plazo, caso de origen, sistema de origen, enfoque, área responsable y unidad, responsable del ACR, estado, avance, adherencia según RN-ACR-SA-19 (al corte para expedientes abiertos y final para Cerrados) y el botón de acceso.
   5. El actor filtra por Buscar ACR (coincidencia parcial por código ACR, título del expediente o referencia de origen, sin distinguir mayúsculas ni tildes), Sistema de origen, Estado (incluye Mis pendientes), Responsable del ACR, Enfoque, Unidad operativa, Área responsable, Período de gatillado (Desde y Hasta) y Cumplimiento del plazo de presentación, y pulsa Buscar. El sistema aplica los criterios combinados según RN-ACR-33.
   6. El actor pulsa el botón de acceso: Asignar, Revisar propuesta, Elaborar ACR o Ver ACR, según su rol y el estado del caso. Para Revisar propuesta se aplica RN-ACR-24; un coordinador con visibilidad pero sin autorización para revisar accede mediante Ver ACR.
@@ -92,7 +92,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Precondiciones:** la bandeja tiene al menos un caso que cumple el filtro.
 - **Flujo principal:**
   1. El actor pulsa "Exportar a Excel".
-  2. El sistema genera un archivo Excel de una única hoja, con una fila por cada expediente visible que cumple todos los filtros vigentes, en el mismo orden de la bandeja (RN-ACR-33), y las 22 columnas fijas de RN-ACR-SA-24, independientemente de la página y la configuración de columnas de la bandeja. Adherencia (%) coincide con la Bandeja. La hoja conserva los recuentos al corte necesarios para reproducir los indicadores de RN-ACR-SA-27.
+  2. El sistema genera un archivo Excel de una única hoja, con una fila por cada expediente visible que cumple todos los filtros vigentes, en el mismo orden de la bandeja (RN-ACR-33), y las 23 columnas fijas de RN-ACR-SA-24, independientemente de la página y la configuración de columnas de la bandeja. Adherencia (%) coincide con la Bandeja. La hoja incluye los recuentos al corte, entre ellos las acciones exigibles completadas sin fecha efectiva de cumplimiento, para reproducir los indicadores de RN-ACR-SA-27.
   3. El navegador descarga el archivo y el sistema informa "Bandeja exportada a Excel".
 - **Flujos alternativos:** FA-01 Con filtros activos, el archivo contiene solo los casos filtrados. FA-02 El archivo nunca contiene expedientes que el perfil del actor no ve en su bandeja (RN-ACR-28); el Responsable de acción exporta solo los expedientes con plan aprobado y acciones asignadas a él.
 - **Flujos de excepción:** FE-01 Sin casos, el botón Exportar a Excel está deshabilitado.
@@ -138,7 +138,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   6. El actor pulsa "Generar descripción desde 5W + 1H" para completar la descripción editable con las respuestas disponibles según RN-ACR-06, o la escribe a mano. Si ya existe una descripción, el módulo pregunta "¿Reemplazar la descripción actual por las respuestas del 5W + 1H?" y solo la reemplaza si el actor confirma. El actor registra las acciones inmediatas en su campo.
   7. El actor puede desplegar y completar la sección Datos de avería, que está contraída mientras no tiene información; si el origen es SHO, puede registrar el Efecto.
   8. El actor pulsa "Guardar análisis".
-  9. El sistema valida el 5W + 1H, guarda el análisis, registra el hecho "Análisis guardado" en el historial con el actor y la fecha e informa "Análisis guardado" (RN-ACR-27).
+  9. El sistema valida el 5W + 1H, lo guarda aunque todavía no exista un mapa de causas (RN-ACR-05), registra el hecho "Análisis guardado" en el historial con el actor y la fecha e informa "Análisis guardado" (RN-ACR-27).
 - **Flujos alternativos:**
   - FA-01 Retirar integrante. El actor retira a un integrante de la lista antes de guardar.
   - FA-02 Cargar ejemplo de análisis (solo prototipo). En los casos de demostración el botón "Cargar ejemplo de análisis" completa el análisis; no forma parte de la funcionalidad de producción.
@@ -162,7 +162,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   3. El actor escribe el texto del porqué y agrega porqués de nivel siguiente desde cada caja.
   4. El sistema identifica cada nivel con un color (niveles 1 a 5; desde el 6 los colores se repiten) y una etiqueta `nivel.orden`.
   5. Para relacionar un porqué con otro, el actor arrastra el conector derecho de una caja a la caja destino, o pulsa el conector y luego la caja destino.
-  6. El sistema reubica automáticamente el porqué destino si su nivel es igual o anterior al del origen, reubica en cascada los porqués que ese porqué explica, conserva todas las conexiones, recalcula las etiquetas `nivel.orden` e informa "Nivel actualizado; conexiones conservadas."
+  6. Si el porqué destino no está en un nivel posterior al de todos sus efectos, el sistema lo reubica según RN-ACR-08. La cascada ajusta, solo cuando sea necesario, los porqués que explican al nodo reubicado y sus explicaciones sucesivas, sin mover sus efectos. Conserva todas las conexiones, recalcula las etiquetas `nivel.orden` e informa "Nivel actualizado; conexiones conservadas."
   7. El sistema identifica los nodos terminales conectados al problema como causas raíz y los lista en la tabla Causas y medidas para cero fallas.
   8. El actor marca, por cada causa, las cinco medidas para cero fallas que aplican.
   9. El actor pulsa "Guardar análisis".
@@ -189,7 +189,8 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Actor:** Responsable del ACR.
 - **Dominio:** BC01.
 - **Pantallas:** P03 Detalle del ACR (tarjeta de causa en el mapa y panel Complementos metodológicos).
-- **Reglas:** RN-ACR-12, RN-ACR-13, RN-ACR-SA-28.
+- **Archivos adjuntos:** aplica la ficha del Repositorio Digital de la sección 8.4. Las referencias y los enlaces externos conservan su tratamiento.
+- **Reglas:** RN-ACR-12, RN-ACR-13, RN-ACR-SA-28, RN-ACR-SA-29.
 - **Precondiciones:** el actor puede editar el análisis y existe al menos una causa raíz.
 - **Flujo principal:**
   1. En la tarjeta de una causa raíz el actor marca "Validar causa raíz".
@@ -197,14 +198,16 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   3. El actor elige el estado, escribe el sustento y la referencia, y adjunta los documentos.
   4. El actor marca "Documentación complementaria" en el panel Complementos metodológicos y completa las referencias, los enlaces y los documentos de sustento.
   5. El actor pulsa "Guardar análisis".
-  6. El sistema valida y guarda; las causas Descartadas se conservan, dejan de exigir acciones y el porqué que solo explica causas Descartadas pasa a ser causa raíz (RN-ACR-09).
+  6. El sistema valida y, si hay archivos nuevos, espera la confirmación de todos antes de guardar el análisis. Una vez guardado, las causas Descartadas se conservan, dejan de exigir acciones y el porqué que solo explica causas Descartadas pasa a ser causa raíz (RN-ACR-09).
 - **Flujos alternativos:**
   - FA-01 Desactivar la validación. El sistema pide confirmación "¿Desactivar la validación y retirar su sustento registrado?". Si el actor acepta y RN-ACR-10 lo permite, la causa vuelve a Por verificar y se retiran el sustento escrito, la referencia de evidencia y los documentos adjuntos de su validación, sin afectar las evidencias del plan ni la documentación complementaria. Si cancela o se bloquea el cambio, se conservan el estado y todos los datos.
   - FA-02 Retirar archivos. El actor retira los archivos guardados con la casilla "Retirar documentos guardados" o con el botón × de cada archivo.
+  - FA-03 Carga pendiente de confirmación. ACR informa "Carga recibida. Guardado pendiente de confirmación." y no confirma el guardado del análisis. Una vez confirmados todos los archivos, continúa el paso 6.
 - **Flujos de excepción:**
   - FE-01 Causa Verificada o Descartada sin sustento, referencia ni documento. El sistema muestra "Registra el sustento o evidencia de las causas verificadas o descartadas." y no guarda.
   - FE-02 Descartar una causa con acciones. El sistema muestra "Reasigna las acciones vinculadas antes de descartar una causa." y no cambia el estado.
-  - FE-03 Documento de validación o de documentación complementaria que supera el tamaño, tiene un formato no permitido o excede el máximo por carga. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB.", "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." o "Se pueden cargar hasta <P-05> archivos por vez." y no guarda el análisis hasta que el actor quite el archivo.
+  - FE-03 Documento de validación o de documentación complementaria que supera el tamaño, tiene un formato no permitido o hace que la suma de adjuntos nuevos de validación y complementarios exceda P-05 en un mismo guardado. El sistema muestra "El archivo «<nombre>» supera el tamaño máximo de <P-04> MB.", "El archivo «<nombre>» tiene un formato no permitido. Formatos permitidos: <P-06>." o "Se pueden cargar hasta <P-05> archivos por vez." y no guarda el análisis hasta que el actor quite el archivo.
+  - FE-04 Fallo definitivo de almacenamiento. ACR informa "No se guardó ningún archivo de esta carga. Intenta nuevamente." No guarda el análisis ni asocia los archivos nuevos; conserva los datos ingresados y los registros guardados previamente.
 - **Postcondiciones:** la validación y la documentación quedan guardadas; no se evalúa la eficacia.
 - **Entidades involucradas:** Causa raíz, Documento complementario, Análisis del problema.
 

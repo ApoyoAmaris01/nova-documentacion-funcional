@@ -1,6 +1,6 @@
 # 8. Requisitos no funcionales
 
-Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacidad, disponibilidad y archivos son valores iniciales de referencia adoptados por el analista porque ninguna fuente los fija; el Anexo B los lista para que la Líder Técnica o el Arquitecto de software los ajusten. Se expresan como referencia de diseño y no como compromiso contractual. [ESTÁNDAR FUNCIONAL NOVA §9] [DEF. ANALISTA 03/12/2026]
+Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacidad y disponibilidad adoptados sin fuente son referencias de diseño, no compromisos contractuales; el Anexo B indica quién los valida. Para archivos, la sección 8.6 distingue los valores de referencia de los límites acordados para ACR. [ESTÁNDAR FUNCIONAL NOVA §9] [DEF. ANALISTA 03/12/2026]
 
 ## 8.1 Por dominio
 
@@ -10,7 +10,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 |---|---|---|---|
 | RNF-ACR-01 | La bandeja de ACR muestra la primera página en el tiempo de referencia con filtros aplicados | Percentil 95 en menos de P-01 segundos con el volumen de referencia P-10 | P-01, P-10 |
 | RNF-ACR-02 | El detalle del expediente con su Formato ACR y plan se muestra en el tiempo de referencia | Percentil 95 en menos de P-02 segundos | P-02 |
-| RNF-ACR-03 | Guardar el análisis (5W + 1H, mapa y causas) responde en el tiempo de referencia | Percentil 95 en menos de P-03 segundos para un mapa de hasta P-11 porqués | P-03, P-11 |
+| RNF-ACR-03 | Guardar el análisis (5W + 1H y, si se editan, mapa y causas) responde en el tiempo de referencia | Percentil 95 en menos de P-03 segundos para un mapa de hasta P-11 porqués | P-03, P-11 |
 | RNF-ACR-04 | El mapa de causas permite editar con fluidez hasta el número de porqués de referencia y reubica niveles sin recargar la página | Se prueba con un mapa de P-11 porqués y los niveles del 1 al 8 | P-11 |
 | RNF-ACR-05 | Aprobar o devolver una propuesta es una operación atómica: el expediente, las fechas originales de las acciones y los controles de SHO se guardan juntos o no se guarda ninguno | Se prueba con un fallo simulado a mitad de la operación | Ninguno |
 | RNF-ACR-06 | Dos personas que aprueban a la vez el mismo expediente: la primera operación se aplica y la segunda recibe "La propuesta ya fue procesada." | Se prueba con dos solicitudes simultáneas | Ninguno |
@@ -22,7 +22,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | RNF-ACR-07 | Mis pendientes se muestra en el tiempo de referencia con todas las acciones del Responsable de acción | Percentil 95 en menos de P-01 segundos para hasta P-12 acciones asignadas | P-01, P-12 |
 | RNF-ACR-08 | Dos evaluadores que revisan a la vez la misma evidencia: solo se registra la primera decisión; la segunda se rechaza porque la evidencia ya no está Pendiente de revisión en su nivel | Se prueba con dos solicitudes simultáneas | Ninguno |
 | RNF-ACR-09 | El cálculo de avance, adherencia y retraso se obtiene con las vistas de consulta y no se almacena | Se prueba que los indicadores coinciden con los escenarios de CU-ACR-19 | Ninguno |
-| RNF-ACR-10 | Cada archivo que se carga en el módulo respeta el tamaño y los formatos permitidos y cada carga respeta el máximo de archivos; si no, se rechaza toda la carga con el motivo (RN-ACR-SA-28); los archivos válidos se almacenan con su versión | Se prueban archivos en el límite y fuera de él | P-04, P-05, P-06 |
+| RNF-ACR-10 | Los archivos respetan el tamaño, el formato, el máximo por carga de documentos del análisis y el cupo acumulado por acción para evidencias, según corresponda (RN-ACR-SA-28). Si no, se rechaza la carga completa. | Se prueban los límites, las cargas sucesivas y una subsanación con el cupo completo. | P-04, P-05, P-06, P-23 |
 | RNF-ACR-11 | El corte diario de plazos usa la hora de Lima y vence la fecha compromiso al terminar el día | Se prueba con cortes alrededor de medianoche UTC y hora de Lima | P-07 |
 
 ### BC03 Integración con orígenes
@@ -78,7 +78,7 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | ID | Requisito | Valor o condición de prueba | Parámetro |
 |---|---|---|---|
 | RNF-ACR-33 | El módulo se dimensiona para el volumen de referencia y crece sin cambios de diseño hasta diez veces ese volumen | Prueba de carga con el volumen de referencia | P-10, P-12, P-16 |
-| RNF-ACR-34 | El almacenamiento de archivos es un servicio con límites de tamaño y formato por archivo y de cantidad por carga; el prototipo solo guarda el nombre | Se prueban archivos en el límite | P-04, P-05, P-06 |
+| RNF-ACR-34 | El almacenamiento de archivos es un servicio con límites de tamaño y formato por archivo y de cantidad por carga; el prototipo solo guarda el nombre. La integración del Repositorio Digital con ACR se delimita en la sección 8.4. | Se prueban archivos en el límite y las condiciones de la sección 8.4 | P-04, P-05, P-06 |
 | RNF-ACR-35 | La exportación a Excel de la bandeja se completa en el tiempo de referencia hasta el volumen de referencia | Se prueba la exportación con el volumen de referencia | P-17 |
 
 ## 8.3 Condiciones de prueba
@@ -87,6 +87,26 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 - Las pruebas de rendimiento usan el volumen de referencia y registran el percentil 95.
 - No se declara conformidad de un requisito sin evidencia de su prueba. [ESTÁNDAR FUNCIONAL NOVA §7]
 
+## 8.4 Ficha funcional del Repositorio Digital para ACR
+
+**Alcance.** ACR usa el Repositorio Digital para guardar y recuperar archivos adjuntos al análisis (CU-ACR-07), archivos de evidencia (CU-ACR-13) y archivos corregidos de subsanación (CU-ACR-16). ACR conserva la relación de negocio con el expediente o con la versión de evidencia, según corresponda. Se mantienen los permisos, estados, reglas de validación y flujos vigentes. No se incluyen los enlaces externos registrados como referencia ni se amplía la consulta en espejo o el retorno a los sistemas de origen. [DEF. ANALISTA 16/12/2026 · D-76]
+
+| Operación funcional | Qué envía ACR | Qué necesita recibir ACR | Condición de aceptación |
+|---|---|---|---|
+| Guardar archivos del análisis o de evidencias | Los archivos validados y los metadatos que se acuerden con el Repositorio Digital | Resultado que distinga recepción pendiente, confirmación con identificador recuperable por archivo y fallo definitivo | ACR distingue recepción de guardado y asocia los archivos únicamente cuando se confirma la carga completa. |
+| Recuperar un archivo | El identificador del archivo asociado al expediente o a la versión de evidencia consultada | El archivo solicitado, o un resultado que permita distinguir una recuperación fallida | El servicio de ACR verifica el permiso y la visibilidad del expediente antes de solicitar el archivo. Un usuario sin acceso no obtiene el archivo ni su referencia técnica. |
+| Guardar el archivo de una subsanación | El archivo corregido para una nueva versión de la evidencia existente | Confirmación y un identificador recuperable del archivo corregido | ACR asocia el archivo confirmado a la nueva versión. El archivo anterior permanece consultable en el historial autorizado y no se sobrescribe. La nueva versión no consume otro cupo. Si el guardado falla, no se confirma la subsanación. |
+
+**Carga en cola y resultado final (D-86).** Mientras falte una confirmación, ACR informa que la carga está pendiente de guardado. No presenta archivos nuevos como guardados, no crea evidencias, no consume cupos ni inicia la revisión. Solo confirma el guardado cuando el Repositorio ha confirmado todos los archivos y ACR puede asociarlos juntos sin superar el cupo, incluso ante cargas simultáneas. Para el inicio automático de una acción se registra la fecha de recepción en ACR, en hora de Lima, solo al confirmar íntegramente la primera carga guardada (RN-ACR-SA-26, D-93). Si algún archivo falla de forma definitiva, ACR no registra ninguno de esa carga, conserva los registros y adjuntos previos e informa el fallo. Se puede reintentar sin duplicar registros. La conciliación de archivos ya recibidos, el seguimiento del estado y el tratamiento de confirmaciones tardías se homologan en B-71, sin presumir que el Repositorio admita borrado. [DEF. ANALISTA 16/12/2026]
+
+Solo se admiten adjuntos sin información sensible (RN-ACR-SA-29). ACR no aplica cifrado adicional por archivo; permanecen vigentes el cifrado en tránsito y los controles de almacenamiento y acceso establecidos por NOVA y el Repositorio Digital.
+
+**Consulta de archivos al evaluar (D-89).** En «Revisar evidencia» y «Evaluar reprogramación», el evaluador autorizado puede usar el visor de documentos para PDF y DOCX, el visor de imágenes para PNG y JPG, y la descarga para XLSX. XLSX no tiene vista previa. Si no hay archivo, no se muestran acciones de archivo. El servidor vuelve a validar el permiso y la vinculación del archivo con la versión o solicitud en cada acceso; abrir o descargar no registra una decisión. Esta definición no determina dónde se almacena el sustento de reprogramación ni exige que el Repositorio provea los visores; ambas capacidades se homologan en B-71. [DEF. ANALISTA 16/12/2026]
+
+**Acceso desde la interfaz ACR.** La Guía Paso a Paso para Integrar Nuevas Aplicaciones (Micro-Frontends), secciones 1 y 4 a 7, aplica al tramo navegador → Host de NOVA → servicio de ACR. La interfaz consume las operaciones de ACR por las rutas efímeras privadas que publica el Host. No invoca directamente al Repositorio Digital ni recibe credenciales para hacerlo. Los permisos efectivos del Host no sustituyen la validación del servicio de ACR sobre el expediente, la acción y su archivo.
+
+Esta ficha expresa el intercambio funcional, no un contrato de interfaz publicado. Las validaciones técnicas y de alcance se registran en B-71. [DEF. ANALISTA 16/12/2026 · D-76]
+
 ## 8.6 Parámetros operativos
 
 | Parámetro | Valor inicial | Quién lo cambia | Regla o requisito |
@@ -94,9 +114,9 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | P-01 Tiempo de respuesta de listas (percentil 95) | 3 segundos | Líder Técnica | RNF-ACR-01, RNF-ACR-07 |
 | P-02 Tiempo de respuesta del detalle del expediente | 3 segundos | Líder Técnica | RNF-ACR-02 |
 | P-03 Tiempo de respuesta al guardar el análisis | 5 segundos | Líder Técnica | RNF-ACR-03 |
-| P-04 Tamaño máximo por archivo | 25 MB | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
-| P-05 Máximo de archivos por carga | 10 | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
-| P-06 Formatos permitidos | PDF, DOCX, XLSX, JPG, PNG | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
+| P-04 Tamaño máximo por archivo | 10 MB | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
+| P-05 Máximo de archivos nuevos por guardado de documentos del análisis (validación y complementarios) | 5 | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
+| P-06 Formatos permitidos | Documentos: DOCX, XLSX y PDF. Imágenes: PNG y JPG. | Líder Técnica | RNF-ACR-10, RNF-ACR-34 |
 | P-07 Corte diario de plazos | 00:00 hora de Lima | Soporte | RN-ACR-SA-17, RNF-ACR-11 |
 | P-08 Tiempo de respuesta de la recepción de un caso | 2 segundos | Arquitecto de software | RNF-ACR-12 |
 | P-09 Disponibilidad en el horario laboral | 99,5 % mensual | Líder Técnica | RNF-ACR-24 |
@@ -113,5 +133,6 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 | P-20 Longitud máxima de la acción | 220 caracteres | Soporte | RN-ACR-16 |
 | P-21 Longitud máxima de motivos y comentarios | 600 caracteres | Soporte | RN-ACR-23, RN-ACR-SA-10 |
 | P-22 Longitud máxima de la descripción de la evidencia | 1000 caracteres | Soporte | RN-ACR-SA-05 |
+| P-23 Máximo acumulado de evidencias distintas por acción | 5; no cuenta las versiones históricas | Owner del módulo | RN-ACR-SA-28, RNF-ACR-10 |
 
-Las cifras P-01 a P-06, P-08 a P-17 son valores iniciales adoptados por el analista el 03/12/2026 como referencia de diseño; P-07, P-18 a P-22 provienen del prototipo V14 o de las respuestas de aclaración y el Anexo B las identifica. [HTML V14] [DEF. ANALISTA 03/12/2026]
+P-04, P-06 y P-23 corresponden al acuerdo con el Owner comunicado por el analista (D-77). P-05 fue fijado por el Analista Funcional (D-97). Una carga de evidencias y un guardado de documentos del análisis no superan 50 MB cada uno, sin equiparar el cupo acumulado por acción con el límite por guardado. Los límites de la interfaz del Repositorio Digital se homologan según B-71. Los demás valores de referencia conservan sus fuentes originales. [DEF. ANALISTA 16/12/2026]

@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" type="device">
+  <diagram id="03b_acr_estados_accion" name="Estados de seguimiento de una acción">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="790" pageHeight="852" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" parent="1" vertex="1" value="" style="whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#142D48;fontSize=19;strokeColor=none;locked=1;">
+          <mxGeometry x="0" y="0" width="790" height="852" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="Estados de seguimiento de una acción" style="whiteSpace=wrap;html=0;fillColor=#184A7D;strokeColor=#184A7D;strokeWidth=2;fontColor=#142D48;fontSize=19;fontColor=#FFFFFF;fontSize=24;fontStyle=1;align=left;spacingLeft=14;">
+          <mxGeometry x="20" y="15" width="750" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" vertex="1" value="Verde: inicio   ·   Azul: estado intermedio   ·   Amarillo: observación   ·   Rojo: fin" style="whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#142D48;fontSize=19;strokeColor=none;align=left;spacingLeft=12;fontSize=15;">
+          <mxGeometry x="20" y="804" width="750" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" vertex="1" value="" style="whiteSpace=wrap;html=0;fillColor=#E6FF97;strokeColor=#548119;strokeWidth=2;fontColor=#142D48;fontSize=19;ellipse;">
+          <mxGeometry x="233" y="90" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="PlanPorAprobar" parent="1" vertex="1" value="Plan por aprobar" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="125" y="155" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="PendienteEvidencia" parent="1" vertex="1" value="Pendiente de evidencia" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="125" y="273" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="PendienteEnvio" parent="1" vertex="1" value="Pendiente de envío" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="125" y="391" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="EnRevision" parent="1" vertex="1" value="En revisión" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="125" y="509" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="EvidenciaObservada" parent="1" vertex="1" value="Evidencia observada" style="whiteSpace=wrap;html=0;fillColor=#FFFFCC;strokeColor=#AAA568;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="501" y="509" width="238" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Completada" parent="1" vertex="1" value="Completada" style="whiteSpace=wrap;html=0;fillColor=#C9DBF0;strokeColor=#287DA9;strokeWidth=2;fontColor=#142D48;fontSize=19;rounded=1;fontStyle=1;">
+          <mxGeometry x="125" y="653" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" vertex="1" value="" style="whiteSpace=wrap;html=0;fillColor=#EEAAAA;strokeColor=#990101;strokeWidth=2;fontColor=#142D48;fontSize=19;shape=doubleEllipse;">
+          <mxGeometry x="235" y="757" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="PlanPorAprobar" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="PlanPorAprobar" target="PendienteEvidencia" value="Plan aprobado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="64" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="PendienteEvidencia" target="PendienteEnvio" value="Evidencia cargada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="81" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="PendienteEnvio" target="EnRevision" value="Evidencia enviada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="82" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eDirecto" parent="1" edge="1" source="PendienteEvidencia" target="EnRevision" value="Envío directo&#10;confirmado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="57" y="301" />
+              <mxPoint x="57" y="537" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="EnRevision" target="EvidenciaObservada" value="Evidencia&#10;observada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.25;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="EvidenciaObservada" target="EnRevision" value="Evidencia&#10;subsanada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=1;entryY=0.75;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="EnRevision" target="Completada" value="Todas las evidencias aprobadas&#10;en todos los niveles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="129" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="Completada" target="end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#405970;strokeWidth=2;fontColor=#142D48;fontSize=17;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

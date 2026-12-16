@@ -1,6 +1,8 @@
 # Anexo A. Contratos de integración con los sistemas de origen
 
-Este anexo define a nivel funcional qué datos intercambian el módulo y los sistemas de origen. No fija protocolos ni formatos de mensaje. En esta versión el intercambio es simulado; los contratos quedan definidos para conectarlos después. [ACR-IC Q9] [ACR-FE Q5]
+El Repositorio Digital es un servicio de ACR, no un sistema de origen. Su ficha funcional está en la sección 8.4. Los intercambios de este anexo no incorporan archivos, identificadores del repositorio ni acceso a este servicio por esa integración.
+
+Este anexo es el contrato funcional de referencia para implementar ACR: define qué recibe, qué devuelve y cómo valida cada intercambio. No fija protocolos ni formatos de mensaje. En esta versión el intercambio es simulado; el cierre del contrato de ACR no indica que las conexiones con los orígenes estén activas ni que sus adaptaciones estén homologadas. [ACR-IC Q9] [ACR-FE Q5] D-90 [DEF. ANALISTA 16/12/2026]
 
 ## A.0 Plantilla de ficha de contrato funcional por origen
 
@@ -28,7 +30,9 @@ La versión es un dato de la ficha, no un campo obligatorio del mensaje. La deri
 
 **Resultados por operación.** Registrar por cada resultado la condición que lo produce, los datos de respuesta, el efecto en cada sistema y qué hace el emisor a continuación. Cuando corresponda, incluir rechazo con su motivo y literal, reenvío del mismo caso o hito, ausencia de expediente, versión incompatible y fallos transitorios o permanentes. Los mensajes visibles al usuario se referencian en el Anexo D.
 
-**Criterio de cierre.** La ficha se valida con el dueño del origen antes de darla por cerrada. Se contrasta el mapeo con ejemplos ficticios de éxito y rechazo, se comprueba que cada hito tenga una acción definida en el receptor y se vinculan las reglas y escenarios aplicables. Las correspondencias sin fuente no se dan por confirmadas: se registran en el Anexo B con la definición adoptada, si existe, y el rol que debe validarlas.
+**Cierre del contrato de ACR.** Para implementar el módulo, rigen las operaciones y reglas de A.1 a A.4. Las solicitudes incompletas o incompatibles se tratan según A.2 y RNF-ACR-15. Los campos obligatorios, límites y resultados de un reenvío no cambian porque un origen todavía no pueda aportarlos. Las propuestas de los orígenes que no están aprobadas no amplían este contrato.
+
+**Homologación antes de conectar cada origen.** Después de implementar ACR y antes de activar la integración real, el dueño de cada origen valida la ficha correspondiente. Se contrasta el mapeo con ejemplos ficticios de éxito, rechazo y reenvío, y se comprueba qué hace el receptor con cada hito. Los puntos pendientes se siguen en PA-01 a PA-03 y en el Anexo B; no se consideran acuerdos ya confirmados. Cualquier cambio al contrato de ACR se acuerda entre ambas partes según D-71. D-90 [DEF. ANALISTA 16/12/2026]
 
 ## A.1 Operaciones
 
@@ -46,13 +50,13 @@ La versión es un dato de la ficha, no un campo obligatorio del mensaje. La deri
 
 | Campo | Tipo | Obligatorio | Descripción | Origen del dato en el módulo |
 |---|---|---|---|---|
-| sistema_origen | Texto: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías, SHO | Sí | Sistema que deriva el caso | Expediente.Sistema de origen |
+| sistema_origen | Texto: SIGTASA SSOMA, SIGTASA Calidad, SIGTASA Auditorías, SHO | Sí | Origen funcional del caso; para SSOMA el emisor es SIGTASA Auditorías | Expediente.Sistema de origen |
 | referencia_origen | Texto, máximo 60 caracteres | Sí | Identificador del caso en el origen | Expediente.Referencia de origen |
 | titulo | Texto, máximo 200 caracteres | Sí | Título del problema | Expediente.Título |
 | descripcion | Texto largo | Sí | Descripción del problema | Expediente.Descripción informada por el origen |
 | clasificacion | Texto, máximo 100 caracteres | Sí | Clasificación en el origen, por ejemplo No conformidad Mayor | Expediente.Clasificación de origen |
 | enfoque | Texto (CALIDAD, MEDIO_AMBIENTE, SEGURIDAD_Y_SALUD) | No | Enfoque informado por el origen; si falta se resuelve por RN-ACR-IO-22 | Expediente.enfoque_id |
-| forma_registro | Texto | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
+| forma_registro | Texto de hasta 100 caracteres | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
 | fecha_registro | Fecha y hora | No | Solo SIGTASA Calidad: fecha y hora de Lima del registro, base del plazo de elaboración; si falta, el módulo usa el instante de recepción (B-41) | Plazo del expediente |
 | unidad_operativa | Texto, máximo 100 caracteres | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
 | area_responsable | Texto, máximo 100 caracteres | Sí | Área responsable | Expediente.Área responsable |
@@ -127,10 +131,12 @@ La tabla define la consulta de Calidad, Auditorías y SSOMA. El alcance se deter
 | Salida: resultados | Objeto | Desde la aprobación: avance y cumplimiento de acciones, incluida la adherencia según RN-ACR-SA-19 (al corte en abiertos y final en Cerrado). Si el expediente está Cerrado, también incluye el resultado y la fecha de cierre |
 | Salida: fecha_presentacion y cumplimiento_plazo | Fecha y Texto | Fecha del primer envío y estado del plazo de elaboración; SIGTASA Calidad (RN-ACR-IO-21) |
 | Salida: reprogramaciones | Lista | Solo Calidad y Auditorías: reprogramaciones aprobadas por acción, con la fecha original y la vigente |
-| Salida: evaluaciones | Lista | Solo Calidad y Auditorías: decisiones local y corporativa por evidencia |
+| Salida: evaluaciones | Lista | Solo Calidad y Auditorías en expedientes de su propio origen: decisiones local y corporativa asociadas a la evidencia y al número de su versión enviada, incluidas las versiones anteriores. No se incluyen versiones En preparación |
 | Salida: fechas_cumplimiento | Lista | Solo Calidad y Auditorías: fecha efectiva de cumplimiento de cada acción Completada |
 | Salida: verificador y fecha_eficacia | Texto y Fecha | Vigentes; solo SIGTASA Calidad |
 | Salida si no existe | Texto | Indicación de que no hay un ACR para esa referencia |
+
+Para Calidad y Auditorías, la salida de evidencias incluye el número, el estado y, si está en revisión, el nivel de cada versión enviada. Las decisiones se vinculan a la versión que se revisó. La ampliación no aplica cuando Auditorías consulta en nombre de SSOMA. No se devuelven archivos, enlaces ni identificadores del Repositorio Digital. D-83 [DEF. ANALISTA 16/12/2026]
 
 **Alcance de SHO · Higiene Ocupacional (D-69).** SHO consulta directamente por el origen funcional SHO y la referencia de origen. El código ACR recibido identifica el vínculo en SHO. [DEF. ANALISTA 14/12/2026]
 
@@ -153,12 +159,14 @@ Para SIGTASA SSOMA, el consumo de la consulta es indirecto mediante SIGTASA Audi
 | sistema_origen y referencia_origen | Texto | Sí | Caso del origen |
 | estado | Texto | Sí | Cerrado |
 | fecha_cierre | Fecha | Sí | Fecha de cierre |
-| tipo_retorno | Texto | Sí | PAC completado, Plan aprobado con verificador, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento |
+| tipo_retorno | Texto | Sí | PAC completado, Plan completado con verificador, Resultado de cierre disponible o Resultado vinculado al evento. La comunicación de aprobación de Calidad se define aparte en A.4.1 |
 | acciones | Lista | Sí | Acciones con su estado Completada y su fecha de cumplimiento |
 | verificador y fecha_eficacia | Texto y Fecha | Solo SIGTASA Calidad | Designación vigente al cierre |
-| evidencias | Lista | Solo SIGTASA Calidad | Evidencias de las acciones con su versión, estado y nivel |
-| resultados | Objeto | Solo SIGTASA Calidad | Avance, adherencia final según RN-ACR-SA-19, fecha de cierre y resultados de las evaluaciones local y corporativa |
+| evidencias | Lista | Solo SIGTASA Calidad | Última versión aprobada de cada evidencia de las acciones, con su número y estado |
+| resultados | Objeto | Solo SIGTASA Calidad | Avance, adherencia final según RN-ACR-SA-19, fecha de cierre y decisiones local y corporativa correspondientes solo a las versiones informadas |
 | controles | Lista de identificadores `CTRL-<código ACR>-<n>` | Solo SHO | Controles vinculados |
+
+El cierre para Auditorías conserva el retorno PAC completado, sin detalle de evidencias ni evaluaciones. Ese detalle se consulta en el espejo del Anexo A.3. El retorno a Calidad no incluye versiones anteriores y ningún retorno incluye archivos, enlaces ni identificadores del Repositorio Digital. En el retorno a Calidad, cada decisión se asocia a la evidencia y al número de su última versión aprobada. La representación de la identidad de la evidencia en espejo y cierre se homologa según B-85. D-83 y D-94 [DEF. ANALISTA 16/12/2026]
 
 ### A.4.1 Comunicación de la aprobación del plan (SIGTASA Calidad)
 | Campo | Tipo | Obligatorio | Descripción |

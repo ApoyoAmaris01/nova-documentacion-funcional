@@ -317,7 +317,7 @@
         <mxCell id="ms_evidencias__titulo__0" value="titulo" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_evidencias">
           <mxGeometry x="6" y="102" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_evidencias__titulo__1" value="nvarchar(1000)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_evidencias">
+        <mxCell id="ms_evidencias__titulo__1" value="nvarchar(1004)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_evidencias">
           <mxGeometry x="228" y="102" width="104" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ms_evidencias__titulo__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_evidencias">

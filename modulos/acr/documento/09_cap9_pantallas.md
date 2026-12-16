@@ -86,7 +86,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | Período de gatillado | Fecha Desde / Hasta (dd/mm/aaaa, extremos inclusivos) | No | Expediente | Editable |
 | Cumplimiento del plazo de presentación | Lista (Todos y los cinco estados de RN-ACR-20) | No | Vista de bandeja | Editable |
 
-- **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos; una hoja con 22 columnas). El usuario puede configurar qué filtros muestra, consultar y retirar criterios activos y restablecer la distribución predeterminada según RN-ACR-33. La distribución visual sigue UX-08.2 a UX-08.6; la personalización de filtros es una decisión funcional D-47.
+- **Acciones:** "Limpiar filtros", "Buscar" y "Exportar a Excel" (deshabilitado si no hay casos; una hoja con 23 columnas según RN-ACR-SA-24). El usuario puede configurar qué filtros muestra, consultar y retirar criterios activos y restablecer la distribución predeterminada según RN-ACR-33. La distribución visual sigue UX-08.2 a UX-08.6; la personalización de filtros es una decisión funcional D-47.
 - **Tabla Casos registrados:** columnas ID ACR (con Gatillado, Vence y estado del plazo), Caso de origen (título y referencia), Sistema de origen, Enfoque, Área responsable (con unidad), Responsable del ACR, Estado (con progreso del plan), Avance, Adherencia y Acceso. Adherencia muestra el mismo valor que el Plan de acción según RN-ACR-SA-19. El botón de acceso dice Asignar, Revisar propuesta, Elaborar ACR o Ver ACR.
 - **Personalización de columnas:** botón "Columnas" con contador; selector con visibilidad, orden, una columna fija a elección, Aplicar y Restablecer; alternativas accesibles al arrastre, cabeceras y celdas alineadas. Acceso al detalle permanece disponible (UX-08.13 y UX-09.1 a UX-09.10). El orden de datos y el archivo Excel no cambian por personalizar la tabla.
 - **Paginación:** "Mostrar 5 u 8 de N casos", "Mostrando a–b de N casos", botones Anterior, números y Siguiente.
@@ -99,6 +99,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 - **Actor:** Responsable de acción, Responsable del ACR, Coordinador evaluador. El Coordinador ACR de origen y el global no tienen esta pantalla; sus pendientes están en la bandeja P01.
 - **Contenido:** tres contadores informativos por perfil (RN-ACR-SA-23; literales en el Anexo D), independientes de los filtros de la tabla; filtros Origen y Mostrar (En seguimiento, Completadas, Todas las acciones; no aplica al evaluador); tabla con Acción o control, Expediente, Origen, Fecha compromiso, Cumplimiento de plazo, Seguimiento y Acceso.
 - **Acciones por fila:** botón principal según el progreso de la acción (Pendiente de evidencia, Cargar evidencia con envío directo; Evidencia observada, Subsanar evidencia; Pendiente de envío, En revisión y Completada, Ver seguimiento; evaluador, Revisar evidencia), Solicitar reprogramación (solo si el actor puede gestionar la acción) y Ver ACR (siempre). Las acciones de planes sin aprobar no se listan.
+- **Acceso a subsanación:** "Subsanar evidencia" abre M05 si hay una sola evidencia Observada de la acción. Si hay varias, abre P05 filtrada por esa acción y el estado Observada, sin elegir una fila.
 - **Estado vacío:** "Sin resultados para esta vista".
 
 ### P03 · Detalle del ACR, pestaña Formato ACR
@@ -107,6 +108,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 - **Actor:** Responsable del ACR (edición), los demás perfiles (consulta).
 - **Cabecera:** título del caso; código ACR, sistema de origen y referencia; estado, progreso y marca Vencido; botones de control (Asignar ACR, Revisar propuesta, Reasignar responsable, Cargar ejemplo de análisis, Enviar propuesta o Reenviar propuesta) e "Imprimir formato". Avisos: "Motivo de devolución" y "Gestión del ACR finalizada · Retorno al origen simulado".
 - **Pestañas:** Formato ACR, Plan de acción, Evidencias e Historial.
+- **Guardado de documentos:** informa si la carga está pendiente de confirmación o si falla (Anexo D). Los adjuntos nuevos no se muestran como guardados antes de confirmarse toda la carga.
 - **Paneles del Formato ACR (FTO-117):**
 
 | Panel | Contenido | Condiciones |
@@ -137,6 +139,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 - **Objetivo:** cargar, enviar, subsanar y revisar evidencias.
 - **Contenido:** aviso según el estado ("El coordinador aprueba el plan para habilitar la ejecución y la carga de evidencias." o "El sustento queda asociado al control en SHO. Revisión de Higiene Ocupacional simulada."), subtítulo según el perfil, lista Acción del plan, tabla con Evidencia (título y archivo), Acción del plan, Versión, Estado, Nivel actual y Acceso, y el botón Cargar evidencia.
 - **Acciones por fila:** Ver detalle, Enviar, Subsanar, Revisar.
+- **Acceso desde Mis pendientes con varias observadas:** la tabla muestra solo las evidencias Observadas de la acción seleccionada. El responsable elige la fila con "Subsanar".
 - **Estado vacío:** "Aún no hay evidencias".
 - **Nota sobre SHO:** el aviso "Revisión de Higiene Ocupacional simulada." es del prototipo y se refiere al vínculo del control con SHO; la revisión de evidencias funciona en el módulo con sus reglas y estados.
 
@@ -153,8 +156,8 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | Diálogo | Campos | Botones | Condición de habilitación |
 |---|---|---|---|
 | M01 Asignar ACR o Reasignar responsable | Responsable del ACR (obligatorio) | Cancelar, Asignar ACR | Coordinador ACR del origen; estado Pendiente de asignación, En elaboración u Observado. Solo puede seleccionarse a sí mismo si cumple las condiciones de autoasignación de RN-ACR-02 |
-| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple; límites de RN-ACR-SA-28) | Cancelar, Guardar evidencia (desde la pestaña Evidencias) o Guardar y enviar a revisión (desde Mis pendientes) | Responsable de acción; expediente En ejecución |
-| M03 Revisar evidencia · <nivel> | Estado, acción, versiones con descripción, archivo, fecha y decisiones | Cancelar, Observar evidencia, Aprobar evidencia | Evaluador del nivel actual |
+| M02 Cargar evidencia | Acción del plan (obligatorio), Descripción de la evidencia (obligatorio, 1000), Archivos de sustento (obligatorio, múltiple hasta el cupo disponible de la acción; RN-ACR-SA-28) y aviso de guardado pendiente o fallido según el resultado (Anexo D) | Cancelar, Guardar evidencia (desde la pestaña Evidencias) o Guardar y enviar a revisión (desde Mis pendientes) | Responsable de acción; expediente En ejecución |
+| M03 Revisar evidencia · <nivel> | Estado, acción, versiones con descripción, archivo, fecha y decisiones | Vista previa o descarga según formato (sección 8.4), Cancelar, Observar evidencia, Aprobar evidencia | Evaluador del nivel actual |
 | M04 Observar evidencia | Motivo de la observación (obligatorio, 600) | Cancelar, Registrar observación | Evaluador del nivel actual |
 | M05 Subsanar evidencia | Descripción de la evidencia (obligatorio), Archivo corregido (obligatorio) | Cancelar, Enviar nueva versión | Responsable de la acción; evidencia Observada |
 | M06 Detalle de evidencia | Estado, acción, versiones y decisiones | Cerrar | Cualquier perfil con acceso |
@@ -162,7 +165,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | M08 Devolver propuesta | Motivo de la observación (obligatorio, 600) | Cancelar, Devolver propuesta | Coordinador ACR |
 | M09 Agregar acción al plan o Editar acción | Acción (220), Número de causa, Plazo de acción, Tipo de acción, Responsable, Fecha compromiso (Fecha de ejecución en SHO), Fecha de inicio (obligatoria solo en SHO), Estado de la acción (solo lectura), Tipo de control (solo SHO) | Cancelar, Guardar acción | Responsable del ACR; En elaboración u Observado; el compromiso no puede ser anterior al inicio informado (RN-ACR-16) |
 | M10 Solicitar reprogramación | Fecha propuesta, Motivo / sustento, Archivo de sustento (opcional) | Cancelar, Enviar solicitud | Responsable de la acción; expediente En ejecución |
-| M11 Evaluar reprogramación | Solicitante, Fecha vigente, Fecha propuesta, Decisión (Aprobar o Rechazar), Nueva fecha, Comentario de decisión | Cancelar, Registrar decisión | Coordinador ACR; no el solicitante |
+| M11 Evaluar reprogramación | Acción, Motivo, Archivo de sustento si existe, Solicitante, Fecha vigente, Fecha propuesta, Decisión (Aprobar o Rechazar), Nueva fecha, Comentario de decisión | Vista previa o descarga si hay adjunto (sección 8.4), Cancelar, Registrar decisión | Coordinador ACR habilitado, distinto del solicitante |
 | M12 Modificar designación de eficacia | Verificador de eficacia, Fecha de eficacia, Motivo del cambio (obligatorio), Último compromiso | Cancelar, Guardar designación | Coordinador ACR de Calidad; expediente En ejecución |
 | M13 Notificaciones pendientes | Lista de avisos con el botón Abrir; destino, filtro y diálogo según el Anexo D | Cerrar | Todos los perfiles; el acceso al destino se valida al abrir |
 | M14 Confirmaciones | Mensaje de la acción | Cancelar y botón de confirmación | Según la acción |
@@ -175,9 +178,10 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | Reasignar responsable | El perfil coordina el origen y el estado es En elaboración u Observado | RN-ACR-02 |
 | Revisar propuesta | El usuario está habilitado según RN-ACR-24 y el estado es Pendiente de aprobación; los demás usuarios con visibilidad acceden en solo lectura | RN-ACR-21, RN-ACR-24 |
 | Enviar propuesta o Reenviar propuesta | El perfil es el responsable asignado y el estado es En elaboración u Observado | RN-ACR-04, RN-ACR-19 |
-| Guardar análisis | El perfil puede editar el Formato ACR | RN-ACR-04 |
+| Guardar análisis | El perfil puede editar el Formato ACR; el 5W + 1H se guarda aunque aún no exista un mapa. Los cinco adjuntos nuevos como máximo se cuentan entre los de validación y complementarios | RN-ACR-04 |
 | Agregar acción, Editar acción, Retirar | El perfil puede editar el Formato ACR | RN-ACR-SA-22 |
-| Designar verificador | El origen es SIGTASA Calidad, hay acciones y el perfil es el responsable (antes de aprobar) o el coordinador (En ejecución) | RN-ACR-25 |
+| Verificador de eficacia y Fecha de eficacia | Solo dentro de M07, para un expediente de SIGTASA Calidad Pendiente de aprobación con acciones, cuando el Coordinador ACR de Calidad está habilitado para aprobar. No hay un botón independiente de designación inicial. | RN-ACR-24, RN-ACR-25 |
+| Modificar designación | Solo en el panel del Plan de acción para el Coordinador ACR de Calidad, con el expediente de ese origen En ejecución. Abre M12 y exige motivo del cambio. | RN-ACR-25 |
 | Cargar evidencia | El expediente está En ejecución y el perfil tiene una acción no completada | RN-ACR-SA-04 |
 | Enviar | La evidencia está En preparación y es del perfil | RN-ACR-SA-06 |
 | Subsanar | La evidencia está Observada y es del perfil | RN-ACR-SA-11 |
