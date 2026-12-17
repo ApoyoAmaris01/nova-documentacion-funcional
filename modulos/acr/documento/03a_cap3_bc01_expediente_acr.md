@@ -32,7 +32,8 @@
 | Clasificación de origen | Texto | Sí | Origen | HTML V14 |
 | Enfoque | Referencia a Enfoque | No (nulo si no se puede determinar) | Origen o Sistema | DECISIÓN D-47 |
 | Forma de registro en el origen | Texto | No | Origen | HTML V14 |
-| Unidad operativa | Texto | Sí | Origen | HTML V14 |
+| Identificador de unidad operativa | Entero | Sí | Origen; referencia lógica al maestro compartido | D-100 |
+| Unidad operativa | Texto | Sí | Nombre del maestro al registrar el expediente; no se actualiza al renombrar el maestro | D-100 |
 | Área responsable | Texto | Sí | Origen | HTML V14 |
 | Reportante | Texto | Sí | Origen | HTML V14 |
 | Fecha de gatillado | Fecha | Sí | Sistema | HTML V14 |

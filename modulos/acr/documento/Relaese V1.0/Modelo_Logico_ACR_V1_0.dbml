@@ -1,6 +1,6 @@
 Project Modulo_ACR {
   database_type: 'SQL Server'
-  Note: '''NOVA TASA · Módulo ACR · Modelo lógico de diseño V1.0 · 16/12/2026
+  Note: '''NOVA TASA · Módulo ACR · Modelo lógico de diseño V1.0 · 17/12/2026
 Fuente: Documento Funcional Estructura ACR V1.0, secciones 6.1 y 6.3, Anexos A y B y decisiones vigentes. Modelo para revisión técnica, pendiente de certificación del administrador de base de datos (PB-04, B-29, B-30, B-34 y B-35). No es un script de migración.
 Seguridad NOVA y los sistemas de origen son referencias externas. Para SIGTASA SSOMA el código de evento se guarda en ms_expedientes.referencia_origen y la integración pasa por SIGTASA Auditorías (D-48). La verificación de eficacia continúa fuera de ACR. Las programaciones de eficacia registradas en ACR corresponden a SIGTASA Calidad.
 Las seis vistas de consulta propuestas se describen en el diccionario §6.3.4. El índice filtrado de reprogramaciones se conserva en la nota de la tabla.
@@ -9,6 +9,7 @@ D-61 y D-93: al crear o editar la acción, la aplicación valida que el inicio i
 D-65: el límite por fecha de eficacia se aplica a reprogramaciones de Calidad. Auditorías aprueba una fecha posterior al compromiso vigente.
 D-69, D-70, D-83 y D-94: el alcance de consulta depende del origen funcional. Calidad y Auditorías consultan las versiones enviadas de sus expedientes y las decisiones asociadas a cada evidencia y a su número de versión, sin archivos ni referencias del Repositorio Digital. El retorno de cierre a Calidad incluye solo la última versión aprobada de cada evidencia y sus decisiones. SSOMA conserva la vista básica vía Auditorías y SHO consulta plazo y controles vinculados. Solo Calidad consulta la designación registrada en ACR.
 D-71 y D-90: el Anexo A es la base funcional para construir ACR. La versión vive en la ficha del contrato; la adaptación y homologación bilateral se realizan después de implementar ACR y antes de activar cada integración.
+D-100: el contrato de entrada recibe el identificador de unidad operativa y conserva el nombre histórico en el expediente. Referencia lógica al maestro compartido, pendiente de certificación (B-91).
 D-76, D-86 y D-98: el guardado de adjuntos se registra después de confirmar todos los archivos. La persistencia técnica, el seguimiento y los reintentos del Repositorio Digital siguen sujetos a homologación (B-71).'''
 }
 
@@ -22,7 +23,8 @@ Table acr.ms_expedientes {
   descripcion_origen nvarchar(max) [not null, note: '''Descripción informada por el origen. No vacío''']
   clasificacion_origen nvarchar(100) [not null, note: '''Clasificación del origen, por ejemplo No conformidad Mayor''']
   forma_registro nvarchar(100) [null, note: '''Forma de registro opcional. Si supera 100 caracteres, se rechaza la derivación sin crear expediente ni truncar (RN-ACR-IO-02, D-95).''']
-  unidad_operativa nvarchar(100) [not null, note: '''Unidad operativa, instantánea del origen. Nombre enviado por el origen''']
+  unidad_operativa_id bigint [not null, note: '''Referencia lógica a ms_unidades_operativas.id, sin clave foránea física. ACR valida su existencia al recibir el caso (D-100, B-91).''']
+  unidad_operativa nvarchar(100) [not null, note: '''Nombre del maestro al registrar el expediente, conservado para consulta y exportación aunque se renombre el maestro.''']
   area_responsable nvarchar(100) [not null, note: '''Área responsable, instantánea del origen. Nombre enviado por el origen''']
   reportante nvarchar(100) [not null, note: '''Reportante en el origen. Dato personal''']
   fecha_gatillado date [not null, note: '''Fecha de gatillado. Fecha de Lima''']
@@ -62,7 +64,7 @@ Table acr.ms_expedientes {
   }
 
   Note: '''Propósito: expediente ACR, unidad de gestión de un caso derivado. Equivalente AS-IS: nueva en NOVA. La fecha límite no se almacena: vw_bandeja la calcula como fecha_gatillado más plazo_elaboracion_dias, en días calendario o hábiles según es_plazo_habil (RN-ACR-IO-07). [ESTÁNDAR DATOS NOVA §3] [DEF. ANALISTA 04/12/2026]
-Unidad operativa y área: se guardan como texto, instantánea de lo que envía el origen, porque el módulo no mantiene esos maestros (D-12, B-32).
+Unidad operativa: se conserva el identificador y nombre del maestro al registrar el expediente. El área sigue siendo un texto informado por el origen; no se replican maestros (D-100, B-32, B-91).
 Datos personales: reportante. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
 Actor de creación: persona o cuenta de servicio del proceso de recepción de casos (B-31).'''
 }

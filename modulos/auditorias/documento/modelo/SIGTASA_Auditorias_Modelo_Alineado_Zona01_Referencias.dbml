@@ -1,0 +1,151 @@
+// SIGTASA Auditorías · Modelo alineado con la base de tablas generales (v5)
+// ENTREGA PARCIAL: zona 01, referencias externas. Las tablas propias de Auditorías se alinean en la siguiente entrega.
+// Fuente de referencia: "Esquema BD Tablas Generales v5" (Arquitectura, diciembre 2026) y decisiones D-07, D-16, D-20 a D-29 de modulos/auditorias/decisiones.md.
+// Las referencias son proyecciones lógicas: no se crean en el esquema auditorias (D-07) ni se modifican sus metadatos.
+// Las referencias no llevan campos de auditoría locales (D-25 aplica a tablas propias).
+
+// Personal de TASA. Origen SAP R/3 (D-29). Auditores externos no están aquí.
+Table ms_trabajadores {
+  id bigint [pk]
+  codigo_sap varchar(20)
+  tipo_documento varchar(2) [note: 'Flag DNI o CE']
+  numero_documento varchar(20)
+  nombres varchar(120)
+  apellidos varchar(120)
+  correo varchar(150)
+  puesto_id bigint
+  area_id bigint
+  sede_id bigint [note: 'Unidad Operativa de tipo SEDE']
+  jefe_id bigint
+  estado_laboral varchar(20)
+  codigo_planilla varchar(20)
+  fecha_nacimiento date
+  sexo char(1)
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales. No crear en SIGTASA.'
+}
+
+Table ms_puestos {
+  id bigint [pk]
+  nombre varchar(150)
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales. No crear en SIGTASA.'
+}
+
+// Sin vínculo directo a Unidad Operativa (D-27). La habilitación área-UO vive en tabla propia de Auditorías.
+Table ms_areas {
+  id bigint [pk]
+  nombre varchar(150)
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales. No crear en SIGTASA.'
+}
+
+Table ms_unidades_negocio {
+  id bigint [pk]
+  nombre varchar(150)
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales. No crear en SIGTASA.'
+}
+
+// Zonas regionales de la v5 (agrupación de unidades operativas, usada por SHO). No confundir con las zonas físicas de D-26.
+Table ms_zonas {
+  id bigint [pk]
+  codigo varchar(20)
+  nombre varchar(100)
+  Note: 'REF EXTERNA. Agrupación regional (D-26). No crear en SIGTASA.'
+}
+
+// Sedes, chatas y embarcaciones en una sola tabla con tipo (D-08, D-09, D-20, D-21).
+Table ms_unidades_operativas {
+  id bigint [pk]
+  codigo varchar(20)
+  nombre varchar(150)
+  tipo varchar(15) [note: 'SEDE, CHATA o EMBARCACION']
+  sede_id bigint [note: 'Sede a la que pertenece (chatas y embarcaciones)']
+  zona_id bigint
+  unidad_negocio_id bigint
+  es_activo boolean
+  codigo_sap varchar(20)
+  codigo_ubicacion varchar(40)
+  flota varchar(50)
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales (D-20). Pendiente validar con Arquitectura (PEN-21). No crear en SIGTASA.'
+}
+
+// Gerencias y organigrama de Seguridad (D-24).
+Table ms_nodos_organizacionales {
+  id bigint [pk]
+  codigo varchar(20)
+  nombre varchar(150)
+  padre_id bigint
+  tipo_nodo_id bigint [note: 'Nivel del organigrama (catálogo propio de Seguridad)']
+  Note: 'REF EXTERNA. Origen Seguridad NOVA. No crear en SIGTASA.'
+}
+
+// Catálogo compartido de estado técnico (D-28). Los estados de flujo de Auditorías siguen en sus cat_estados_* propios.
+Table cat_estados {
+  id bigint [pk]
+  codigo varchar(50)
+  nombre varchar(100)
+  descripcion varchar(250)
+  Note: 'CATÁLOGO COMPARTIDO NOVA. Estado técnico. No crear en SIGTASA.'
+}
+
+// Referencias de Seguridad (D-16). Auditorías no administra usuarios, perfiles ni roles.
+Table ms_usuarios {
+  id bigint [pk]
+  codigo_usuario varchar(50)
+  correo varchar(150)
+  tipo_documento varchar(2) [note: 'Flag DNI o CE']
+  trabajador_id bigint
+  perfil_id bigint
+  Note: 'REF EXTERNA. Seguridad NOVA (ms_usuario). Sin contraseñas ni atributos de auditoría locales. No crear en SIGTASA.'
+}
+
+Table ms_perfiles {
+  id bigint [pk]
+  codigo varchar(30)
+  nombre varchar(100)
+  alcance varchar(100)
+  Note: 'REF EXTERNA. Seguridad NOVA. SIGTASA usa el código, nunca el nombre (D-16). No crear en SIGTASA.'
+}
+
+Table ms_modulos {
+  id bigint [pk]
+  codigo varchar(30)
+  nombre varchar(100)
+  Note: 'REF EXTERNA. Seguridad NOVA. No crear en SIGTASA.'
+}
+
+Table ms_roles {
+  id bigint [pk]
+  codigo varchar(30)
+  nombre varchar(100)
+  modulo_id bigint
+  Note: 'REF EXTERNA. Seguridad NOVA. No crear en SIGTASA.'
+}
+
+Table ms_interfaces {
+  id bigint [pk]
+  codigo varchar(30)
+  nombre varchar(100)
+  padre_id bigint [note: 'Menú superior']
+  Note: 'REF EXTERNA. Seguridad NOVA. No crear en SIGTASA.'
+}
+
+Table ms_permisos {
+  id bigint [pk]
+  codigo varchar(50)
+  nombre varchar(150)
+  interfaz_id bigint
+  Note: 'REF EXTERNA. Seguridad NOVA. No crear en SIGTASA.'
+}
+
+Ref: ms_trabajadores.puesto_id > ms_puestos.id
+Ref: ms_trabajadores.area_id > ms_areas.id
+Ref: ms_trabajadores.sede_id > ms_unidades_operativas.id
+Ref: ms_trabajadores.jefe_id > ms_trabajadores.id
+Ref: ms_unidades_operativas.sede_id > ms_unidades_operativas.id
+Ref: ms_unidades_operativas.zona_id > ms_zonas.id
+Ref: ms_unidades_operativas.unidad_negocio_id > ms_unidades_negocio.id
+Ref: ms_nodos_organizacionales.padre_id > ms_nodos_organizacionales.id
+Ref: ms_usuarios.trabajador_id > ms_trabajadores.id
+Ref: ms_usuarios.perfil_id > ms_perfiles.id
+Ref: ms_roles.modulo_id > ms_modulos.id
+Ref: ms_interfaces.padre_id > ms_interfaces.id
+Ref: ms_permisos.interfaz_id > ms_interfaces.id

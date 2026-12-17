@@ -303,7 +303,8 @@ Las vistas usan la fecha de corte de la hora de Lima: la fecha UTC del servidor 
 | Referencia | Propietario | Tipo | Uso | Estado del contrato |
 |---|---|---|---|---|
 | seguridad.ms_usuario.id | Seguridad NOVA | bigint | Responsables, evaluadores, verificadores, integrantes, auditoría y actor de los procesos automáticos (cuenta de servicio) | Referencia lógica; no se despliega la tabla ni se crea FK física. Las cuentas de servicio las publica Seguridad (B-31) |
-| Unidad operativa, área, equipo y código SAP del equipo | Configuraciones y MDM | Texto | Instantánea del nombre que envía el origen, guardada en el expediente y en el análisis | Sin referencia por identificador; por homologar con MDM (B-32) |
+| `ms_unidades_operativas.id` | Maestro compartido de tablas generales | bigint | Identificador de la unidad operativa y nombre histórico del expediente | Referencia lógica; se valida en la recepción y no se crea clave foránea física (D-100, B-91) |
+| Área, equipo y código SAP del equipo | Configuraciones y MDM | Texto | Valores informados por el origen | Sin referencia por identificador; por homologar con MDM (B-32) |
 | Directorio de personas (nombre y cargo) | Directorio corporativo | Texto | Búsqueda de responsables e integrantes | Consumo por contrato; sin tabla propia |
 | Hallazgo, SAC y PAC | SIGTASA Auditorías y SIGTASA Calidad | Texto | Referencia de origen | Referencia lógica por identificador |
 | Evento de incidente o accidente | SIGTASA SSOMA | Texto | Vínculo del resultado | Referencia lógica por identificador |

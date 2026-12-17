@@ -719,7 +719,7 @@
           <mxGeometry x="400" y="192" width="54" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ms_expedientes" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
-          <mxGeometry x="576" y="144" width="456" height="600" as="geometry" />
+          <mxGeometry x="576" y="144" width="456" height="618" as="geometry" />
         </mxCell>
         <mxCell id="ms_expedientes__title" value="ms_expedientes" style="fillColor=#184A7D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="0" y="0" width="456" height="26" as="geometry" />
@@ -874,305 +874,320 @@
         <mxCell id="ms_expedientes__forma_registro__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="210" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row9" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row_uo_id" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="228" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__unidad_operativa__0" value="unidad_operativa" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa_id__0" value="unidad_operativa_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="228" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__unidad_operativa__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="228" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__unidad_operativa__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="228" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__unidad_operativa__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="228" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row10" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row9" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="246" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__area_responsable__0" value="area_responsable" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa__0" value="unidad_operativa" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="246" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__area_responsable__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="246" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__area_responsable__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="246" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__area_responsable__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__unidad_operativa__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="246" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row11" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row10" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="264" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__reportante__0" value="reportante" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__area_responsable__0" value="area_responsable" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="264" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__reportante__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__area_responsable__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="264" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__reportante__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__area_responsable__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="264" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__reportante__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__area_responsable__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="264" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row12" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row11" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="282" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_gatillado__0" value="fecha_gatillado" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__reportante__0" value="reportante" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="282" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_gatillado__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__reportante__1" value="nvarchar(100)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="282" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_gatillado__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__reportante__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="282" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_gatillado__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__reportante__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="282" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row13" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row12" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="300" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__plazo_elaboracion_dias__0" value="plazo_elaboracion_dias" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_gatillado__0" value="fecha_gatillado" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="300" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__plazo_elaboracion_dias__1" value="smallint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_gatillado__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="300" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__plazo_elaboracion_dias__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_gatillado__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="300" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__plazo_elaboracion_dias__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_gatillado__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="300" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row14" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row13" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="318" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__es_plazo_habil__0" value="es_plazo_habil" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__plazo_elaboracion_dias__0" value="plazo_elaboracion_dias" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="318" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__es_plazo_habil__1" value="bit" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__plazo_elaboracion_dias__1" value="smallint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="318" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__es_plazo_habil__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__plazo_elaboracion_dias__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="318" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__es_plazo_habil__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__plazo_elaboracion_dias__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="318" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row15" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row14" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="336" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__estado_expediente_id__0" value="estado_expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__es_plazo_habil__0" value="es_plazo_habil" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="336" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__estado_expediente_id__1" value="smallint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__es_plazo_habil__1" value="bit" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="336" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__estado_expediente_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__es_plazo_habil__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="336" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__estado_expediente_id__3" value="FK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__es_plazo_habil__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="336" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row16" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row15" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="354" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__responsable_id__0" value="responsable_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__estado_expediente_id__0" value="estado_expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="354" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__responsable_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__estado_expediente_id__1" value="smallint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="354" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__responsable_id__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__estado_expediente_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="354" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__responsable_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__estado_expediente_id__3" value="FK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="354" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row17" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row16" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="372" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primera_asignacion__0" value="fecha_primera_asignacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__responsable_id__0" value="responsable_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="372" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primera_asignacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__responsable_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="372" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primera_asignacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__responsable_id__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="372" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primera_asignacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__responsable_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="372" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row18" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row17" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="390" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultima_asignacion__0" value="fecha_ultima_asignacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primera_asignacion__0" value="fecha_primera_asignacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="390" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultima_asignacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primera_asignacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="390" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultima_asignacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primera_asignacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="390" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultima_asignacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primera_asignacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="390" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row19" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row18" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="408" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primer_envio__0" value="fecha_primer_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultima_asignacion__0" value="fecha_ultima_asignacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="408" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primer_envio__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultima_asignacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="408" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primer_envio__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultima_asignacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="408" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_primer_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultima_asignacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="408" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row20" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row19" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="426" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultimo_envio__0" value="fecha_ultimo_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primer_envio__0" value="fecha_primer_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="426" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultimo_envio__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primer_envio__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="426" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultimo_envio__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primer_envio__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="426" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_ultimo_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_primer_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="426" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row21" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row20" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="444" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__motivo_devolucion__0" value="motivo_devolucion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultimo_envio__0" value="fecha_ultimo_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="444" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__motivo_devolucion__1" value="nvarchar(600)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultimo_envio__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="444" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__motivo_devolucion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultimo_envio__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="444" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__motivo_devolucion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_ultimo_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="444" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row22" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row21" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="462" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__aprobado_por__0" value="aprobado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__motivo_devolucion__0" value="motivo_devolucion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="462" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__aprobado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__motivo_devolucion__1" value="nvarchar(600)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="462" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__aprobado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__motivo_devolucion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="462" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__aprobado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__motivo_devolucion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="462" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row23" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row22" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="480" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_aprobacion__0" value="fecha_aprobacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__aprobado_por__0" value="aprobado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="480" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_aprobacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__aprobado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="480" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_aprobacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__aprobado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="480" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_aprobacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__aprobado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="480" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row24" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row23" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="498" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_cierre__0" value="fecha_cierre" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_aprobacion__0" value="fecha_aprobacion" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="498" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_cierre__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_aprobacion__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="498" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_cierre__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_aprobacion__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="498" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__fecha_cierre__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_aprobacion__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="498" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row25" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row24" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="516" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_cierre__0" value="fecha_cierre" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="516" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_cierre__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="516" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_cierre__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="516" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__fecha_cierre__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="516" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row26" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row25" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="534" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="534" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="534" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="534" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="534" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row27" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row26" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="552" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="552" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="552" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="552" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="552" width="54" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__row28" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__row27" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="1" y="570" width="454" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="6" y="570" width="222" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="228" y="570" width="104" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="332" y="570" width="68" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="ms_expedientes__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+        <mxCell id="ms_expedientes__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
           <mxGeometry x="400" y="570" width="54" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__row28" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="1" y="588" width="454" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="6" y="588" width="222" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="228" y="588" width="104" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="332" y="588" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ms_expedientes__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="ms_expedientes">
+          <mxGeometry x="400" y="588" width="54" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ms_analisis" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
           <mxGeometry x="1128" y="144" width="456" height="672" as="geometry" />

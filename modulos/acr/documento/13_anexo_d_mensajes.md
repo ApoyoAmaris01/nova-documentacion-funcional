@@ -8,6 +8,7 @@ Los literales se escriben exactamente como en el prototipo V14, salvo los marcad
 |---|---|---|---|
 | Indica la referencia de origen. | Error | Contrato de derivación; simulación de recepción | RN-ACR-IO-02 |
 | Contrato incompleto: falta <campo>. | Error | Respuesta al origen (literal adoptado) | RN-ACR-IO-02 |
+| Identificador de unidad operativa no válido. | Error | Respuesta al origen (literal adoptado; no se crea expediente) | RN-ACR-IO-02 |
 | Sistema de origen no registrado. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |
 | Sistema de origen inactivo. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |
 | El campo <campo> supera el máximo de <máximo> caracteres. | Error | Respuesta al emisor de la derivación (literal adoptado) | RN-ACR-IO-02 |

@@ -59,7 +59,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 #### ms_expedientes
 
 - **Propósito:** expediente ACR, unidad de gestión de un caso derivado. Equivalente AS-IS: nueva en NOVA. La fecha límite no se almacena: `vw_bandeja` la calcula como `fecha_gatillado` más `plazo_elaboracion_dias`, en días calendario o hábiles según `es_plazo_habil` (RN-ACR-IO-07). [ESTÁNDAR DATOS NOVA §3] [DEF. ANALISTA 04/12/2026]
-- **Unidad operativa y área:** se guardan como texto, instantánea de lo que envía el origen, porque el módulo no mantiene esos maestros (D-12, B-32).
+- **Unidad operativa y área:** la unidad operativa referencia el maestro y conserva su nombre al registrar el expediente. El área sigue siendo texto informado por el origen; ACR no replica maestros (D-100, B-32).
 - **Datos personales:** `reportante`. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
 - **Actor de creación:** persona o cuenta de servicio del proceso de recepción de casos (B-31).
 
@@ -74,7 +74,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | descripcion_origen | nvarchar(max) | No | No | No | No vacío | Descripción informada por el origen |
 | clasificacion_origen | nvarchar(100) | No | No | No | | Clasificación del origen, por ejemplo No conformidad Mayor |
 | forma_registro | nvarchar(100) | No | No | Sí | Opcional; máximo 100 caracteres, sin truncamiento (RN-ACR-IO-02) | Forma de registro en el origen |
-| unidad_operativa | nvarchar(100) | No | No | No | Nombre enviado por el origen | Unidad operativa, instantánea del origen |
+| unidad_operativa_id | bigint | No | No | No | Debe existir en `ms_unidades_operativas.id`; referencia lógica, sin clave foránea física | Identidad de la unidad operativa |
+| unidad_operativa | nvarchar(100) | No | No | No | Nombre resuelto desde el maestro al registrar el expediente | Instantánea para consulta y exportación; no cambia si se renombra el maestro |
 | area_responsable | nvarchar(100) | No | No | No | Nombre enviado por el origen | Área responsable, instantánea del origen |
 | reportante | nvarchar(100) | No | No | No | Dato personal | Reportante en el origen |
 | fecha_gatillado | date | No | No | No | Fecha de Lima | Fecha de gatillado |

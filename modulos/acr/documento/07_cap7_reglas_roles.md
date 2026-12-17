@@ -81,7 +81,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | ID | Descripción | Entidades afectadas | Prioridad | Casos de uso |
 |---|---|---|---|---|
 | RN-ACR-IO-01 | Idempotencia por sistema de origen y referencia | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
-| RN-ACR-IO-02 | Datos obligatorios, origen registrado y activo, y límites del contrato común, incluida la forma de registro de hasta 100 caracteres, sin truncamiento | Caso recibido | Alta | CU-ACR-01 |
+| RN-ACR-IO-02 | Datos obligatorios, origen registrado y activo, identificador de unidad operativa existente y límites del contrato sin truncamiento. Al crear, se conserva el nombre del maestro | Caso recibido, Expediente ACR | Alta | CU-ACR-01 |
 | RN-ACR-IO-03 | Recepción por identificador de usuario válido o asignación pendiente | Expediente ACR, Asignación | Alta | CU-ACR-01 |
 | RN-ACR-IO-04 | Responsable predeterminado por área en SHO | Asignación | Media | CU-ACR-01 |
 | RN-ACR-IO-05 | No se replican los datos propios del origen | Contexto del origen | Media | CU-ACR-01, CU-ACR-22 |

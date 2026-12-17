@@ -29,10 +29,11 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
 - **Precondiciones:** el origen está activo en el catálogo; el contrato común incluye los ocho campos obligatorios.
 - **Flujo principal:**
   1. El origen envía el contrato común con sistema de origen, referencia de origen, título, descripción, clasificación, forma de registro, contexto del origen y, opcionalmente, el responsable; SIGTASA Calidad envía además la fecha y hora de registro, que es la base del plazo.
-  2. El sistema valida los ocho campos obligatorios (sistema de origen, referencia, título, descripción, clasificación, unidad operativa, área responsable y reportante), que el origen esté registrado y activo y que se respeten los límites de longitud del Anexo A.2. No rechaza una clasificación por estar fuera de los criterios de derivación del origen (RN-ACR-IO-13).
+  2. El sistema valida los ocho campos obligatorios, incluido el identificador de unidad operativa, comprueba que la unidad exista en el maestro, que el origen esté registrado y activo y que se respeten los límites del Anexo A.2. No rechaza una clasificación por estar fuera de los criterios de derivación del origen (RN-ACR-IO-13).
   3. El sistema busca la pareja sistema de origen y referencia de origen.
   4. El sistema crea el expediente con el código `ACR-AAAA-NNN` según RN-ACR-IO-18, fecha de gatillado igual a la fecha base y fecha límite igual a la fecha de gatillado más el plazo del origen. La fecha base es la fecha actual en Lima o, en SIGTASA Calidad, la fecha de registro si la hora es hasta las 17:00 inclusive o el día siguiente si es posterior (RN-ACR-IO-07).
   4a. El sistema determina y conserva el enfoque del expediente según RN-ACR-IO-22.
+  4b. El sistema registra el identificador de la unidad operativa y el nombre vigente del maestro en ese momento.
   5. Si el contrato trae el identificador del responsable, el sistema comprueba que corresponda a un usuario habilitado de Seguridad NOVA. Si es válido, deja el expediente En elaboración, registra las fechas de primera y última asignación según RN-ACR-03 y registra "Responsable recibido del hallazgo"; si falta o es inválido, lo deja Pendiente de asignación sin responsable vinculado ni fechas de asignación y registra "ACR gatillado automáticamente sin responsable". Si el identificador informado es inválido, la recepción se acepta y se responde al origen "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03).
   6. El sistema registra el historial "ACR gatillado automáticamente" con la referencia de origen.
   7. El sistema avisa al responsable (si lo hay) o al Coordinador ACR del origen.
@@ -48,6 +49,7 @@ Estas convenciones se aplican a todos los casos de uso y no se repiten en cada u
   - FE-02 Sistema de origen inexistente o inactivo. En el paso 2 el sistema rechaza el contrato sin crear expediente y devuelve al emisor «Sistema de origen no registrado.» o «Sistema de origen inactivo.», según corresponda.
   - FE-06 Longitud excedida. En el paso 2 el sistema rechaza el contrato sin crear expediente ni truncar datos y devuelve al emisor «El campo <campo> supera el máximo de <máximo> caracteres.».
   - FE-07 Derivación incompatible con el contrato vigente. ACR informa al emisor el motivo y no crea ni modifica un expediente. La ausencia de un campo de versión no es por sí sola motivo de rechazo (RNF-ACR-15).
+  - FE-08 Unidad operativa inválida. En el paso 2, si el identificador no es un entero válido del contrato o no existe en el maestro, ACR devuelve «Identificador de unidad operativa no válido.» y no crea expediente.
   - FE-03 Observación sin necesidad de análisis. El origen no la deriva; el módulo no ofrece alta manual de observaciones.
   - FE-04 Error del servidor. El sistema responde "Error al procesar su solicitud. Intente nuevamente." y el origen reenvía el mismo contrato sin riesgo de duplicado.
 - **Postcondiciones:** existe un expediente por la pareja origen y referencia, con estado En elaboración o Pendiente de asignación, historial registrado y aviso emitido.

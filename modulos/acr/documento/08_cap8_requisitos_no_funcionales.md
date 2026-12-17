@@ -87,15 +87,11 @@ Los requisitos se identifican `RNF-ACR-NN`. Los valores de rendimiento, capacida
 - Las pruebas de rendimiento usan el volumen de referencia y registran el percentil 95.
 - No se declara conformidad de un requisito sin evidencia de su prueba. [ESTÁNDAR FUNCIONAL NOVA §7]
 
-## 8.4 Ficha funcional del Repositorio Digital para ACR
+## 8.4 Aplicación del Repositorio Digital en ACR
 
 **Alcance.** ACR usa el Repositorio Digital para guardar y recuperar archivos adjuntos al análisis (CU-ACR-07), archivos de evidencia (CU-ACR-13) y archivos corregidos de subsanación (CU-ACR-16). ACR conserva la relación de negocio con el expediente o con la versión de evidencia, según corresponda. Se mantienen los permisos, estados, reglas de validación y flujos vigentes. No se incluyen los enlaces externos registrados como referencia ni se amplía la consulta en espejo o el retorno a los sistemas de origen. [DEF. ANALISTA 16/12/2026 · D-76]
 
-| Operación funcional | Qué envía ACR | Qué necesita recibir ACR | Condición de aceptación |
-|---|---|---|---|
-| Guardar archivos del análisis o de evidencias | Los archivos validados y los metadatos que se acuerden con el Repositorio Digital | Resultado que distinga recepción pendiente, confirmación con identificador recuperable por archivo y fallo definitivo | ACR distingue recepción de guardado y asocia los archivos únicamente cuando se confirma la carga completa. |
-| Recuperar un archivo | El identificador del archivo asociado al expediente o a la versión de evidencia consultada | El archivo solicitado, o un resultado que permita distinguir una recuperación fallida | El servicio de ACR verifica el permiso y la visibilidad del expediente antes de solicitar el archivo. Un usuario sin acceso no obtiene el archivo ni su referencia técnica. |
-| Guardar el archivo de una subsanación | El archivo corregido para una nueva versión de la evidencia existente | Confirmación y un identificador recuperable del archivo corregido | ACR asocia el archivo confirmado a la nueva versión. El archivo anterior permanece consultable en el historial autorizado y no se sobrescribe. La nueva versión no consume otro cupo. Si el guardado falla, no se confirma la subsanación. |
+Las operaciones comunes de guardado y recuperación, la carga en cola y los controles transversales se describen en **Repositorio Digital · Ficha funcional común** (`directrices/repositorio-digital.md`). ACR aplica sus propios formatos, tamaño y cupos (RN-ACR-SA-28 y RN-ACR-SA-29). Al subsanar, ACR asocia el archivo confirmado a la nueva versión, conserva el anterior consultable sin sobrescribirlo y no consume otro cupo. Si el guardado falla, no se confirma la subsanación. [DEF. ANALISTA 17/12/2026 · D-101]
 
 **Carga en cola y resultado final (D-86).** Mientras falte una confirmación, ACR informa que la carga está pendiente de guardado. No presenta archivos nuevos como guardados, no crea evidencias, no consume cupos ni inicia la revisión. Solo confirma el guardado cuando el Repositorio ha confirmado todos los archivos y ACR puede asociarlos juntos sin superar el cupo, incluso ante cargas simultáneas. Para el inicio automático de una acción se registra la fecha de recepción en ACR, en hora de Lima, solo al confirmar íntegramente la primera carga guardada (RN-ACR-SA-26, D-93). Si algún archivo falla de forma definitiva, ACR no registra ninguno de esa carga, conserva los registros y adjuntos previos e informa el fallo. Se puede reintentar sin duplicar registros. La conciliación de archivos ya recibidos, el seguimiento del estado y el tratamiento de confirmaciones tardías se homologan en B-71, sin presumir que el Repositorio admita borrado. [DEF. ANALISTA 16/12/2026]
 
@@ -105,7 +101,7 @@ Solo se admiten adjuntos sin información sensible (RN-ACR-SA-29). ACR no aplica
 
 **Acceso desde la interfaz ACR.** La Guía Paso a Paso para Integrar Nuevas Aplicaciones (Micro-Frontends), secciones 1 y 4 a 7, aplica al tramo navegador → Host de NOVA → servicio de ACR. La interfaz consume las operaciones de ACR por las rutas efímeras privadas que publica el Host. No invoca directamente al Repositorio Digital ni recibe credenciales para hacerlo. Los permisos efectivos del Host no sustituyen la validación del servicio de ACR sobre el expediente, la acción y su archivo.
 
-Esta ficha expresa el intercambio funcional, no un contrato de interfaz publicado. Las validaciones técnicas y de alcance se registran en B-71. [DEF. ANALISTA 16/12/2026 · D-76]
+La ficha común no sustituye un contrato de interfaz publicado. Las validaciones técnicas y de alcance se registran en B-71.
 
 ## 8.6 Parámetros operativos
 

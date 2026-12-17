@@ -53,6 +53,8 @@ Ocho precisiones se incorporan en la versión 0.3.1 para aprobación (D-91 a D-9
 
 ## Integraciones transversales de ACR
 
+La entrega 1.0 aplica la referencia a unidad operativa (D-100), remite a la ficha común del Repositorio Digital (D-101) y alinea B-12 con Auditorías (D-102). Quedan por validar el modelo y contrato de unidad operativa (B-91) y el retiro de evidencias (B-92). No se cambia el inicio automático durante una carga pendiente.
+
 El alcance funcional del Repositorio Digital está documentado en la sección 8.4 (D-76, D-86 y D-89). Antes de implementar, homologar el contrato técnico, la confirmación de las cargas en cola, el almacenamiento y la recuperación del sustento de reprogramación, y la capacidad de los visores de evaluación con Arquitectura y el responsable del Repositorio Digital (B-71 y B-80). La homologación no modifica los contratos con los sistemas de origen.
 
 ## Puntos no bloqueantes de la revisión V0.1

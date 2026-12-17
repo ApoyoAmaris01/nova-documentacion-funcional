@@ -58,7 +58,7 @@ La versión es un dato de la ficha, no un campo obligatorio del mensaje. La deri
 | enfoque | Texto (CALIDAD, MEDIO_AMBIENTE, SEGURIDAD_Y_SALUD) | No | Enfoque informado por el origen; si falta se resuelve por RN-ACR-IO-22 | Expediente.enfoque_id |
 | forma_registro | Texto de hasta 100 caracteres | No | Ejecución de auditoría, Registro manual, Carga masiva u otra | Expediente.Forma de registro |
 | fecha_registro | Fecha y hora | No | Solo SIGTASA Calidad: fecha y hora de Lima del registro, base del plazo de elaboración; si falta, el módulo usa el instante de recepción (B-41) | Plazo del expediente |
-| unidad_operativa | Texto, máximo 100 caracteres | Sí | Unidad operativa del caso | Expediente.Unidad operativa |
+| unidad_operativa_id | Entero de 64 bits (`bigint`) | Sí | Identificador existente en `ms_unidades_operativas.id`; no se recibe el nombre en su lugar | Expediente.Identificador de unidad operativa; ACR resuelve y conserva el nombre al registrar |
 | area_responsable | Texto, máximo 100 caracteres | Sí | Área responsable | Expediente.Área responsable |
 | reportante | Texto, máximo 100 caracteres | Sí | Quien reporta en el origen | Expediente.Reportante |
 | responsable | Entero de 64 bits (`seguridad.ms_usuario.id`) | No | Identificador del usuario habilitado recibido del origen; en SHO es el responsable que SHO resolvió por área | Expediente.responsable_id y Asignación |
@@ -80,6 +80,8 @@ Campos del objeto contexto:
 El responsable es opcional. Si falta o el identificador no corresponde a un usuario habilitado, se crea el expediente Pendiente de asignación, sin responsable vinculado, y se avisa al Coordinador ACR del origen. Si el identificador informado es inválido y el resto del contrato es válido, se acepta la recepción y se devuelve el código y estado del expediente con el motivo "Responsable no válido: expediente pendiente de asignación." (RN-ACR-IO-03, DECISIÓN D-45).
 
 Un contrato sin alguno de los ocho campos obligatorios se rechaza con "Contrato incompleto: falta <campo>." y no crea expediente. [RN-ACR-IO-02]
+
+Si `unidad_operativa_id` no es un entero válido del contrato o no existe en el maestro, ACR devuelve «Identificador de unidad operativa no válido.» y no crea expediente. Esta versión del contrato se acuerda con cada origen antes de activar su conexión (D-71, D-90 y D-100).
 
 Si el origen informado no está registrado o está inactivo, o si un campo supera su máximo, el módulo devuelve al emisor el motivo específico del Anexo D y no crea expediente ni trunca datos. El emisor debe corregir el envío o coordinar la habilitación del origen, según corresponda, antes de reenviar. [RN-ACR-IO-02] [DEF. ANALISTA 14/12/2026]
 
@@ -106,7 +108,7 @@ Calidad envía las clasificaciones No Conformidad Menor, Mayor, Crítica y Seria
 | Método de registro | forma_registro | Expediente.Forma de registro |
 | Norma, requisito y proceso | contexto.norma_nombre, norma_version, norma_clausula, norma_proceso | Contexto del origen |
 | Unidad de negocio | contexto.unidad_negocio | Contexto del origen, como texto |
-| Unidad operativa y área | unidad_operativa, area_responsable | Expediente |
+| Unidad operativa y área | unidad_operativa, area_responsable | Expediente; `unidad_operativa` conserva el nombre guardado al registrar, no la descripción vigente del maestro |
 | Descripción | descripcion | Expediente.Descripción informada por el origen |
 | Responsable del ACR | responsable (identificador de Seguridad NOVA) | Expediente.responsable_id y Asignación |
 | Reportante | reportante | Expediente.Reportante |

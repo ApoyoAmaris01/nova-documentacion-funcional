@@ -1,0 +1,972 @@
+Project Modulo_ACR {
+  database_type: 'SQL Server'
+  Note: '''NOVA TASA · Módulo ACR · Modelo lógico de diseño · revisión interna 0.3.2 · 16/12/2026
+Fuente: Documento Funcional Estructura ACR V1.0, secciones 6.1 y 6.3, Anexos A y B y decisiones vigentes. Modelo para revisión técnica, pendiente de certificación del administrador de base de datos (PB-04, B-29, B-30, B-34 y B-35). No es un script de migración.
+Seguridad NOVA y los sistemas de origen son referencias externas. Para SIGTASA SSOMA el código de evento se guarda en ms_expedientes.referencia_origen y la integración pasa por SIGTASA Auditorías (D-48). La verificación de eficacia continúa fuera de ACR. Las programaciones de eficacia registradas en ACR corresponden a SIGTASA Calidad.
+Las seis vistas de consulta propuestas se describen en el diccionario §6.3.4. El índice filtrado de reprogramaciones se conserva en la nota de la tabla.
+Restricciones: h_retornos_origen conserva la unicidad por expediente y tipo del diccionario §6.3.3. En ms_causas_raiz, causa_nodo_id admite nulo para causas de registro previo y no es único, según el diccionario §6.3.1 y el diagrama 06a_acr_der_04.
+D-61 y D-93: al crear o editar la acción, la aplicación valida que el inicio informado no supere el compromiso. Si no hay fecha de inicio, se registra el día de recepción en ACR, en hora de Lima, de la primera carga exitosa, solo tras confirmar todos sus archivos. La fecha automática puede superar el compromiso y no lo modifica.
+D-65: el límite por fecha de eficacia se aplica a reprogramaciones de Calidad. Auditorías aprueba una fecha posterior al compromiso vigente.
+D-69, D-70, D-83 y D-94: el alcance de consulta depende del origen funcional. Calidad y Auditorías consultan las versiones enviadas de sus expedientes y las decisiones asociadas a cada evidencia y a su número de versión, sin archivos ni referencias del Repositorio Digital. El retorno de cierre a Calidad incluye solo la última versión aprobada de cada evidencia y sus decisiones. SSOMA conserva la vista básica vía Auditorías y SHO consulta plazo y controles vinculados. Solo Calidad consulta la designación registrada en ACR.
+D-71 y D-90: el Anexo A es la base funcional para construir ACR. La versión vive en la ficha del contrato; la adaptación y homologación bilateral se realizan después de implementar ACR y antes de activar cada integración.
+D-76, D-86 y D-98: el guardado de adjuntos se registra después de confirmar todos los archivos. La persistencia técnica, el seguimiento y los reintentos del Repositorio Digital siguen sujetos a homologación (B-71).'''
+}
+
+Table acr.ms_expedientes {
+  id int [not null, note: '''Identificador interno''']
+  codigo nvarchar(30) [not null, note: '''Código de negocio. Formato ACR-AAAA-NNN, con NNN de tres o más dígitos (RN-ACR-IO-18)''']
+  origen_id smallint [not null, note: '''Sistema de origen. FK a cat_origenes''']
+  enfoque_id smallint [null, note: '''Enfoque transversal. FK a cat_enfoques; nulo si no se determina según RN-ACR-IO-22''']
+  referencia_origen nvarchar(60) [not null, note: '''Referencia del caso en el origen. No vacío''']
+  titulo nvarchar(200) [not null, note: '''Título del problema. No vacío''']
+  descripcion_origen nvarchar(max) [not null, note: '''Descripción informada por el origen. No vacío''']
+  clasificacion_origen nvarchar(100) [not null, note: '''Clasificación del origen, por ejemplo No conformidad Mayor''']
+  forma_registro nvarchar(100) [null, note: '''Forma de registro opcional. Si supera 100 caracteres, se rechaza la derivación sin crear expediente ni truncar (RN-ACR-IO-02, D-95).''']
+  unidad_operativa nvarchar(100) [not null, note: '''Unidad operativa, instantánea del origen. Nombre enviado por el origen''']
+  area_responsable nvarchar(100) [not null, note: '''Área responsable, instantánea del origen. Nombre enviado por el origen''']
+  reportante nvarchar(100) [not null, note: '''Reportante en el origen. Dato personal''']
+  fecha_gatillado date [not null, note: '''Fecha de gatillado. Fecha de Lima''']
+  plazo_elaboracion_dias smallint [not null, note: '''Plazo con el que nació el expediente. Mayor que 0''']
+  es_plazo_habil bit [not null, default: 0, note: '''Unidad del plazo con el que nació el expediente: días hábiles si es 1, calendario si es 0. Default 0''']
+  estado_expediente_id smallint [not null, note: '''Estado del expediente. FK a cat_estados_expediente''']
+  responsable_id bigint [null, note: '''Responsable del ACR (referencia lógica a seguridad.ms_usuario.id). Obligatorio desde En elaboración; al recibir o asignar se valida usuario habilitado; si el identificador de alta es inválido queda nulo (RN-ACR-IO-03)''']
+  fecha_primera_asignacion date [null, note: '''Fecha de Lima en que ACR registra la primera asignación válida; nula antes de esa asignación. RN-ACR-03''']
+  fecha_ultima_asignacion date [null, note: '''Fecha de Lima en que ACR registra la primera asignación válida o el último cambio de responsable; nula antes de la primera asignación. RN-ACR-03''']
+  fecha_primer_envio date [null, note: '''Primer envío de propuesta''']
+  fecha_ultimo_envio date [null, note: '''Último envío de propuesta''']
+  motivo_devolucion nvarchar(600) [null, note: '''Motivo vigente de devolución. Obligatorio al devolver''']
+  aprobado_por bigint [null, note: '''Aprobador del plan. Obligatorio desde En ejecución''']
+  fecha_aprobacion date [null, note: '''Fecha de aprobación. Obligatorio desde En ejecución''']
+  fecha_cierre date [null, note: '''Fecha de cierre. Obligatorio si Cerrado''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_expedientes']
+    codigo [unique, name: 'UQ_ms_expedientes_codigo']
+    (origen_id, referencia_origen) [unique, name: 'UQ_ms_expedientes_origen_id_referencia_origen']
+    (estado_expediente_id, origen_id) [name: 'IX_ms_expedientes_estado_expediente_id']
+    responsable_id [name: 'IX_ms_expedientes_responsable_id']
+    enfoque_id [name: 'IX_ms_expedientes_enfoque_id']
+  }
+
+  checks {
+    `plazo_elaboracion_dias > 0` [name: 'CK_ms_expedientes_plazo_elaboracion_dias']
+    `estado_expediente_id = 1 OR responsable_id IS NOT NULL` [name: 'CK_ms_expedientes_responsable']
+    `(aprobado_por IS NULL AND fecha_aprobacion IS NULL) OR (aprobado_por IS NOT NULL AND fecha_aprobacion IS NOT NULL)` [name: 'CK_ms_expedientes_aprobacion']
+    `estado_expediente_id NOT IN (5, 6) OR aprobado_por IS NOT NULL` [name: 'CK_ms_expedientes_aprobacion_estado']
+    `estado_expediente_id <> 6 OR fecha_cierre IS NOT NULL` [name: 'CK_ms_expedientes_cierre']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_expedientes_actualizacion']
+  }
+
+  Note: '''Propósito: expediente ACR, unidad de gestión de un caso derivado. Equivalente AS-IS: nueva en NOVA. La fecha límite no se almacena: vw_bandeja la calcula como fecha_gatillado más plazo_elaboracion_dias, en días calendario o hábiles según es_plazo_habil (RN-ACR-IO-07). [ESTÁNDAR DATOS NOVA §3] [DEF. ANALISTA 04/12/2026]
+Unidad operativa y área: se guardan como texto, instantánea de lo que envía el origen, porque el módulo no mantiene esos maestros (D-12, B-32).
+Datos personales: reportante. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).
+Actor de creación: persona o cuenta de servicio del proceso de recepción de casos (B-31).'''
+}
+
+Table acr.ms_analisis {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  tema nvarchar(200) [not null, note: '''Tema. Por defecto el título''']
+  zona nvarchar(100) [not null, note: '''Zona. Por defecto el área''']
+  fecha_inicio_analisis date [null, note: '''Fecha de inicio del análisis. Obligatorio al enviar''']
+  equipo_maquina nvarchar(200) [null, note: '''Equipo o máquina, instantánea del origen. Nombre informado''']
+  codigo_sap_equipo nvarchar(30) [null, note: '''Código SAP del equipo''']
+  otra_perdida nvarchar(200) [null, note: '''Otra pérdida, ¿cuál?''']
+  es_cero_defectos bit [not null, default: 0, note: '''Marca Cero defectos. Default 0''']
+  es_cero_accidentes bit [not null, default: 0, note: '''Marca Cero accidentes. Default 0''']
+  es_cero_averias bit [not null, default: 0, note: '''Marca Cero averías. Default 0''']
+  que nvarchar(max) [null, note: '''¿Qué?. Obligatorio para guardar''']
+  donde nvarchar(max) [null, note: '''¿Dónde?. Obligatorio para guardar''']
+  cuando nvarchar(max) [null, note: '''¿Cuándo?. Obligatorio para guardar''']
+  como nvarchar(max) [null, note: '''¿Cómo?. Obligatorio para guardar''']
+  cual_frecuencia nvarchar(max) [null, note: '''¿Cuál? (frecuencia). Obligatorio para guardar''']
+  quien nvarchar(max) [null, note: '''¿Quién?. Obligatorio para guardar''']
+  fenomeno nvarchar(max) [null, note: '''Descripción del problema. Obligatorio al enviar''']
+  acciones_inmediatas nvarchar(max) [null, note: '''Acciones inmediatas''']
+  efecto nvarchar(max) [null, note: '''Efecto. Solo SHO''']
+  averia_inicio datetime2(3) [null, note: '''Inicio de avería''']
+  averia_fin datetime2(3) [null, note: '''Fin de avería. Posterior al inicio''']
+  averia_persona_repara nvarchar(200) [null, note: '''Persona que repara. Dato personal''']
+  averia_area_reparacion nvarchar(200) [null, note: '''Área de reparación''']
+  averia_numero_aviso nvarchar(30) [null, note: '''Número de aviso''']
+  averia_numero_orden nvarchar(30) [null, note: '''Número de orden''']
+  es_validacion_habilitada bit [null, note: '''Validación de causas habilitada; nulo significa que se deduce de los datos''']
+  es_documentacion_habilitada bit [null, note: '''Documentación complementaria habilitada; nulo significa que se deduce de los datos''']
+  referencias_documentos nvarchar(max) [null, note: '''Referencias de documentos o enlaces''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_analisis']
+    expediente_id [unique, name: 'UQ_ms_analisis_expediente_id']
+  }
+
+  checks {
+    `averia_fin IS NULL OR averia_inicio IS NULL OR averia_fin >= averia_inicio` [name: 'CK_ms_analisis_averia_fechas']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_analisis_actualizacion']
+  }
+
+  Note: '''Propósito: contenido del Formato ACR (FTO-117). Equivalente AS-IS: formato ACR en hoja de cálculo del origen.
+Datos personales o sensibles: averia_persona_repara es un dato personal. Cifrado o enmascarado por definir con el administrador de base de datos y Seguridad (B-33).'''
+}
+
+Table acr.ms_contextos_origen {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  norma_nombre nvarchar(100) [null, note: '''Norma, por ejemplo ISO 9001, ISO 45001 o ISO 14001. Solo Calidad y Auditorías, incluidos los casos de SIGTASA SSOMA que llegan por Auditorías''']
+  norma_version nvarchar(30) [null, note: '''Versión de la norma''']
+  norma_clausula nvarchar(30) [null, note: '''Cláusula o requisito''']
+  norma_proceso nvarchar(200) [null, note: '''Proceso''']
+  auditoria_codigo nvarchar(60) [null, note: '''Identificador o referencia de auditoría. Auditorías y, cuando corresponda, Calidad''']
+  auditoria_tipo nvarchar(100) [null, note: '''Tipo de auditoría''']
+  unidad_negocio nvarchar(100) [null, note: '''Unidad de negocio, instantánea del origen. Solo Calidad; nombre enviado por el origen''']
+  fuente_hallazgo nvarchar(100) [null, note: '''Fuente del hallazgo en el origen. Solo Calidad''']
+  referencia_antecedente nvarchar(60) [null, note: '''Referencia del hallazgo o expediente antecedente. Solo Calidad, cuando es un nuevo tratamiento''']
+  monitoreo_agente nvarchar(100) [null, note: '''Agente del monitoreo. Solo SHO''']
+  monitoreo_ges nvarchar(200) [null, note: '''Grupo de exposición similar''']
+  monitoreo_riesgo nvarchar(30) [null, note: '''Nivel de riesgo''']
+  monitoreo_fecha date [null, note: '''Fecha del monitoreo''']
+  monitoreo_fecha_recepcion date [null, note: '''Fecha de recepción del monitoreo''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_contextos_origen']
+    expediente_id [unique, name: 'UQ_ms_contextos_origen_expediente_id']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_contextos_origen_actualizacion']
+  }
+
+  Note: '''Propósito: datos comunes de contexto del origen. Equivalente AS-IS: nueva en NOVA.
+Datos sensibles: monitoreo_agente, monitoreo_ges y monitoreo_riesgo son datos de higiene ocupacional por grupo de exposición; se marcan por precaución como sensibles (B-33).'''
+}
+
+Table acr.h_asignaciones {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  responsable_id bigint [not null, note: '''Responsable asignado. Referencia lógica a seguridad.ms_usuario.id''']
+  responsable_anterior_id bigint [null, note: '''Responsable anterior. Distinto de responsable_id''']
+  asignado_por bigint [not null, note: '''Quién asigna. Cuenta de servicio del proceso de recepción si lo entrega el origen; para asignaciones en el módulo identifica al coordinador que asignó''']
+  via_asignacion nvarchar(30) [not null, note: '''Vía de asignación. CK: RECIBIDO_DEL_ORIGEN (Recibido del origen), ASIGNADO_EN_EL_MODULO (Asignado en el módulo), PREDETERMINADO_POR_AREA (Predeterminado por área)''']
+  fecha_asignacion date [not null, note: '''Fecha de asignación. El último registro creado determina la asignación vigente si coinciden las fechas (RN-ACR-24)''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_asignaciones']
+    (expediente_id, fecha_asignacion) [name: 'IX_h_asignaciones_expediente_id']
+  }
+
+  checks {
+    `via_asignacion IN ('CK', 'RECIBIDO_DEL_ORIGEN', 'ASIGNADO_EN_EL_MODULO', 'PREDETERMINADO_POR_AREA')` [name: 'CK_h_asignaciones_via_asignacion']
+    `responsable_anterior_id IS NULL OR responsable_anterior_id <> responsable_id` [name: 'CK_h_asignaciones_distinto']
+  }
+
+  Note: '''Propósito: historial de asignaciones del responsable. Equivalente AS-IS: nueva en NOVA.'''
+}
+
+Table acr.config_analisis_integrantes {
+  id int [not null, note: '''Identificador interno''']
+  analisis_id int [not null, note: '''Análisis. FK a ms_analisis''']
+  usuario_id bigint [not null, note: '''Integrante. Referencia lógica a seguridad.ms_usuario.id''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_config_analisis_integrantes']
+    (analisis_id, usuario_id) [unique, name: 'UQ_config_analisis_integrantes_analisis_id_usuario_id']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_analisis_integrantes_actualizacion']
+  }
+
+  Note: '''Propósito: integrantes del análisis. Equivalente AS-IS: lista de participantes del formato ACR.'''
+}
+
+Table acr.ms_causas_nodos {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  nivel smallint [not null, note: '''Nivel del porqué. Mayor o igual a 1''']
+  descripcion_porque nvarchar(max) [null, note: '''Texto del porqué. Obligatorio al guardar el análisis''']
+  es_raiz_mapa bit [not null, default: 0, note: '''Conectado al problema. Default 0''']
+  etiqueta_nivel nvarchar(10) [not null, note: '''Etiqueta, por ejemplo 2.1. Formato nivel.orden''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_causas_nodos']
+    (expediente_id, nivel) [name: 'IX_ms_causas_nodos_expediente_id']
+  }
+
+  checks {
+    `nivel >= 1` [name: 'CK_ms_causas_nodos_nivel']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_causas_nodos_actualizacion']
+  }
+
+  Note: '''Propósito: cajas del mapa de causas. Equivalente AS-IS: tabla lineal de cinco porqués del formato ACR.'''
+}
+
+Table acr.config_causas_relaciones {
+  id int [not null, note: '''Identificador interno''']
+  causa_nodo_efecto_id int [not null, note: '''Nodo efecto. FK a ms_causas_nodos''']
+  causa_nodo_explicacion_id int [not null, note: '''Nodo explicación. FK a ms_causas_nodos; distinto del efecto''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_config_causas_relaciones']
+    (causa_nodo_efecto_id, causa_nodo_explicacion_id) [unique, name: 'UQ_config_causas_relaciones_efecto_explicacion']
+    causa_nodo_explicacion_id [name: 'IX_config_causas_relaciones_explicacion']
+  }
+
+  checks {
+    `causa_nodo_efecto_id <> causa_nodo_explicacion_id` [name: 'CK_config_causas_relaciones_distintos']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_causas_relaciones_actualizacion']
+  }
+
+  Note: '''Propósito: conexiones efecto a explicación entre porqués. Equivalente AS-IS: nueva en NOVA.'''
+}
+
+Table acr.ms_causas_raiz {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  numero_causa smallint [not null, note: '''Número de causa dentro del expediente. Mayor o igual a 1''']
+  causa_nodo_id int [null, note: '''Nodo del mapa. FK a ms_causas_nodos; nulo en causas de registro previo''']
+  descripcion_causa nvarchar(max) [not null, note: '''Texto de la causa. No vacío''']
+  es_validacion_habilitada bit [not null, default: 0, note: '''Validación habilitada. Default 0''']
+  estado_validacion_causa_id smallint [not null, default: 1, note: '''Estado de validación. FK a cat_estados_validacion_causa; default Por verificar''']
+  sustento_validacion nvarchar(max) [null, note: '''Sustento escrito; queda nulo al desactivar la validación. Verificada o Descartada exige al menos uno de sustento, referencia de evidencia o documento; se valida en la aplicación porque los documentos están en otra tabla (RN-ACR-12)''']
+  evidencia_diagnostico nvarchar(max) [null, note: '''Referencia de evidencia de diagnóstico; queda nula al desactivar la validación (RN-ACR-12). Ver sustento_validacion''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_causas_raiz']
+    (expediente_id, numero_causa) [unique, name: 'UQ_ms_causas_raiz_expediente_id_numero_causa']
+    causa_nodo_id [name: 'IX_ms_causas_raiz_causa_nodo_id']
+    estado_validacion_causa_id [name: 'IX_ms_causas_raiz_estado_validacion_causa_id']
+  }
+
+  checks {
+    `numero_causa >= 1` [name: 'CK_ms_causas_raiz_numero_causa']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_causas_raiz_actualizacion']
+  }
+
+  Note: '''Propósito: causas raíz terminales con sus medidas y validación. Equivalente AS-IS: columnas de causas del formato ACR.'''
+}
+
+Table acr.cat_medidas_cero_fallas {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  orden smallint [not null, note: '''Posición''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_medidas_cero_fallas']
+    codigo [unique, name: 'UQ_cat_medidas_cero_fallas_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_medidas_cero_fallas_actualizacion']
+  }
+
+  Note: '''Propósito: catálogo de las cinco medidas. Equivalente AS-IS: columnas de medidas del formato ACR.
+Datos iniciales: 1 Establecer condiciones básicas; 2 Restauración de deterioro; 3 Operación correcta; 4 Mejora puntos de diseño; 5 Entrenamiento. [HTML V14]'''
+}
+
+Table acr.config_causas_medidas {
+  id int [not null, note: '''Identificador interno''']
+  causa_raiz_id int [not null, note: '''Causa. FK a ms_causas_raiz''']
+  medida_cero_fallas_id smallint [not null, note: '''Medida. FK a cat_medidas_cero_fallas''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_config_causas_medidas']
+    (causa_raiz_id, medida_cero_fallas_id) [unique, name: 'UQ_config_causas_medidas_causa_raiz_id_medida_cero_fallas_id']
+    medida_cero_fallas_id [name: 'IX_config_causas_medidas_medida_cero_fallas_id']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_causas_medidas_actualizacion']
+  }
+
+  Note: '''Propósito: medidas marcadas por causa.'''
+}
+
+Table acr.cat_estados_validacion_causa {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_validacion_causa']
+    codigo [unique, name: 'UQ_cat_estados_validacion_causa_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_validacion_causa_actualizacion']
+  }
+
+  Note: '''Propósito y datos iniciales: estados de validación de la causa: 1 Por verificar; 2 Verificada; 3 Descartada. [HTML V14]'''
+}
+
+Table acr.ms_documentos {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  causa_raiz_id int [null, note: '''Causa respaldada. FK a ms_causas_raiz; solo para validación de causa''']
+  tipo_documento nvarchar(30) [not null, note: '''Al desactivar la validación se retiran solo los adjuntos VALIDACION_DE_CAUSA vinculados a esa causa (RN-ACR-12). CK: DOCUMENTACION_COMPLEMENTARIA (Documentación complementaria), VALIDACION_DE_CAUSA (Validación de causa)''']
+  nombre_archivo nvarchar(200) [not null, note: '''Nombre del archivo. No vacío''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_documentos']
+    expediente_id [name: 'IX_ms_documentos_expediente_id']
+    causa_raiz_id [name: 'IX_ms_documentos_causa_raiz_id']
+  }
+
+  checks {
+    `tipo_documento IN ('CK', 'DOCUMENTACION_COMPLEMENTARIA', 'VALIDACION_DE_CAUSA')` [name: 'CK_ms_documentos_tipo_documento']
+    `tipo_documento <> 'VALIDACION_DE_CAUSA' OR causa_raiz_id IS NOT NULL` [name: 'CK_ms_documentos_causa']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_documentos_actualizacion']
+  }
+
+  Note: '''Propósito: archivos que respaldan la validación de una causa o la documentación complementaria. El prototipo guarda solo el nombre; la capacidad de almacenamiento se define en el capítulo 8.'''
+}
+
+Table acr.h_envios_propuestas {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  numero_envio smallint [not null, note: '''Número de envío. Consecutivo desde 1''']
+  enviado_por bigint [not null, note: '''Responsable que envía. Referencia lógica a seguridad.ms_usuario.id''']
+  fecha_envio date [not null, note: '''Fecha de envío''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_envios_propuestas']
+    (expediente_id, numero_envio) [unique, name: 'UQ_h_envios_propuestas_expediente_id_numero_envio']
+  }
+
+  checks {
+    `numero_envio >= 1` [name: 'CK_h_envios_propuestas_numero_envio']
+  }
+
+  Note: '''Propósito: cada envío o reenvío de la propuesta.'''
+}
+
+Table acr.h_decisiones_propuestas {
+  id int [not null, note: '''Identificador interno''']
+  envio_propuesta_id int [not null, note: '''Envío decidido. FK a h_envios_propuestas''']
+  decision_propuesta nvarchar(20) [not null, note: '''Decisión. CK: APROBADA (Aprobada), DEVUELTA (Devuelta)''']
+  decidido_por bigint [not null, note: '''Quién decide. Distinto del responsable del expediente''']
+  fecha_decision date [not null, note: '''Fecha''']
+  motivo_devolucion nvarchar(600) [null, note: '''Motivo. Obligatorio si Devuelta''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_decisiones_propuestas']
+    envio_propuesta_id [unique, name: 'UQ_h_decisiones_propuestas_envio_propuesta_id']
+  }
+
+  checks {
+    `decision_propuesta IN ('CK', 'APROBADA', 'DEVUELTA')` [name: 'CK_h_decisiones_propuestas_decision_propuesta']
+    `decision_propuesta <> 'DEVUELTA' OR motivo_devolucion IS NOT NULL` [name: 'CK_h_decisiones_propuestas_motivo']
+  }
+
+  Note: '''Propósito: decisión sobre un envío.'''
+}
+
+Table acr.ms_programaciones_eficacia {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes; solo origen Calidad''']
+  verificador_id bigint [not null, note: '''Verificador. Usuario habilitado del directorio; no necesita integrar el análisis; distinto de todos los responsables de acción''']
+  fecha_eficacia date [not null, note: '''Fecha de eficacia. Igual o posterior al último compromiso vigente''']
+  designado_por bigint [not null, note: '''Quién designó. Coordinador ACR de Calidad''']
+  fecha_designacion date [not null, note: '''Fecha de designación''']
+  verificador_original_id bigint [null, note: '''Verificador de la primera designación''']
+  fecha_eficacia_original date [null, note: '''Fecha de la primera designación''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_programaciones_eficacia']
+    expediente_id [unique, name: 'UQ_ms_programaciones_eficacia_expediente_id']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_programaciones_eficacia_actualizacion']
+  }
+
+  Note: '''Propósito: verificador y fecha de eficacia del plan, solo SIGTASA Calidad. La crea el Coordinador ACR al aprobar el plan y la modifica en ejecución (RN-ACR-25). El estado de la designación se calcula al consultar (D-62).'''
+}
+
+Table acr.h_programaciones_eficacia_cambios {
+  id int [not null, note: '''Identificador interno''']
+  programacion_eficacia_id int [not null, note: '''Programación. FK a ms_programaciones_eficacia''']
+  verificador_anterior_id bigint [not null, note: '''Verificador antes del cambio''']
+  fecha_eficacia_anterior date [not null, note: '''Fecha antes del cambio''']
+  cambiado_por bigint [not null, note: '''Quién cambió''']
+  fecha_cambio date [not null, note: '''Fecha del cambio''']
+  motivo nvarchar(600) [not null, note: '''Motivo del cambio. No vacío''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_programaciones_eficacia_cambios']
+    programacion_eficacia_id [name: 'IX_h_programaciones_eficacia_cambios_programacion_eficacia_id']
+  }
+
+  Note: '''Propósito: cambios de la designación con su motivo. Los valores nuevos de cada cambio son los anteriores del cambio siguiente o, en el último, la designación vigente.'''
+}
+
+Table acr.h_eventos_expediente {
+  id bigint [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  etiqueta nvarchar(200) [not null, note: '''Etiqueta del hecho''']
+  actor_id bigint [not null, note: '''Quién lo ejecuta: persona, proceso de recepción o proceso de retorno. Referencia lógica a seguridad.ms_usuario.id; persona o cuenta de servicio''']
+  fecha_evento date [not null, note: '''Fecha del hecho. Fecha de Lima''']
+  comentario nvarchar(max) [null, note: '''Comentario''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_eventos_expediente']
+    (expediente_id, id) [name: 'IX_h_eventos_expediente_expediente_id']
+  }
+
+  Note: '''Propósito: historial del expediente. Equivalente AS-IS: historial de cada origen.'''
+}
+
+Table acr.cat_enfoques {
+  id smallint [not null, note: '''Identificador. Identificadores fijos''']
+  codigo nvarchar(30) [not null, note: '''Código contractual''']
+  nombre nvarchar(100) [not null, note: '''Nombre visible''']
+  es_activo bit [not null, default: 1, note: '''Estado técnico. Default 1''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_enfoques']
+    codigo [unique, name: 'UQ_cat_enfoques_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_enfoques_actualizacion']
+  }
+
+  Note: '''Propósito: dimensión transversal de consulta. Datos iniciales: 1 CALIDAD (Calidad); 2 MEDIO_AMBIENTE (Medio Ambiente); 3 SEGURIDAD_Y_SALUD (Seguridad y Salud). El valor nulo del expediente se muestra como Sin enfoque informado y no constituye una categoría. [DECISIÓN D-47]'''
+}
+
+Table acr.cat_estados_expediente {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código técnico (assign, draft, review, observed, running, closed)''']
+  nombre nvarchar(100) [not null, note: '''Nombre visible''']
+  es_terminal bit [not null, default: 0, note: '''Indica estado sin transiciones de salida. Default 0''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_expediente']
+    codigo [unique, name: 'UQ_cat_estados_expediente_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_expediente_actualizacion']
+  }
+
+  Note: '''Propósito: estados de flujo del expediente, separados del estado técnico. Datos iniciales: 1 assign Pendiente de asignación; 2 draft En elaboración; 3 review Pendiente de aprobación; 4 observed Observado; 5 running En ejecución; 6 closed Cerrado. [HTML V14] [ESTÁNDAR DATOS NOVA §8]'''
+}
+
+Table acr.cat_tipos_accion {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_tipos_accion']
+    codigo [unique, name: 'UQ_cat_tipos_accion_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_tipos_accion_actualizacion']
+  }
+
+  Note: '''Propósito: tipos de acción. Datos iniciales: 1 Correctiva; 2 Preventiva; 3 Mejoramiento. [HTML V14]'''
+}
+
+Table acr.cat_plazos_accion {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_plazos_accion']
+    codigo [unique, name: 'UQ_cat_plazos_accion_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_plazos_accion_actualizacion']
+  }
+
+  Note: '''Propósito: clasificación manual del plazo de la acción. Datos iniciales: 1 Corto; 2 Mediano; 3 Largo. No se calcula. [BITÁCORA TR-06]'''
+}
+
+Table acr.cat_tipos_control_sho {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_tipos_control_sho']
+    codigo [unique, name: 'UQ_cat_tipos_control_sho_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_tipos_control_sho_actualizacion']
+  }
+
+  Note: '''Propósito: tipos de control de SHO. Datos iniciales: 1 EPP; 2 Administrativo; 3 Ingeniería; 4 Sustitución; 5 Eliminación. [HTML V14]'''
+}
+
+Table acr.cat_estados_evidencia {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código técnico''']
+  nombre nvarchar(100) [not null, note: '''Nombre visible''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_evidencia']
+    codigo [unique, name: 'UQ_cat_estados_evidencia_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_evidencia_actualizacion']
+  }
+
+  Note: '''Propósito: estados de la evidencia. Datos iniciales: 1 draft En preparación; 2 review Pendiente de revisión; 3 observed Observada; 4 approved Aprobada. [HTML V14] [DEF. ANALISTA 04/12/2026]'''
+}
+
+Table acr.cat_estados_reprogramacion {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código técnico''']
+  nombre nvarchar(100) [not null, note: '''Nombre visible''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_reprogramacion']
+    codigo [unique, name: 'UQ_cat_estados_reprogramacion_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_reprogramacion_actualizacion']
+  }
+
+  Note: '''Propósito: estados de la solicitud de reprogramación. Datos iniciales: 1 pending; 2 approved; 3 rejected; 4 cancelled.'''
+}
+
+Table acr.ms_acciones {
+  id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  numero_accion smallint [not null, note: '''Número de acción en el expediente. Consecutivo desde 1''']
+  causa_raiz_id int [not null, note: '''Causa que trata. FK a ms_causas_raiz''']
+  nombre nvarchar(220) [not null, note: '''Descripción de la acción. No vacío''']
+  plazo_accion_id smallint [not null, note: '''Plazo de acción. FK''']
+  tipo_accion_id smallint [not null, note: '''Tipo de acción. FK''']
+  tipo_control_sho_id smallint [null, note: '''Tipo de control. FK; obligatorio si el origen es SHO''']
+  responsable_id bigint [not null, note: '''Responsable de la acción. Referencia lógica a seguridad.ms_usuario.id''']
+  fecha_inicio date [null, note: '''Fecha de inicio. Obligatoria en SHO; en el alta o edición, el inicio informado no supera el compromiso. Si falta, se registra la fecha de recepción en ACR, en hora de Lima, de la primera carga exitosa, solo después de confirmar todos sus archivos. Puede superar el compromiso sin modificarlo (RN-ACR-SA-26, D-93).''']
+  fecha_compromiso date [not null, note: '''Fecha compromiso vigente. RN-ACR-16 al crear o editar; RN-ACR-SA-14 al aprobar una reprogramación''']
+  fecha_compromiso_original date [null, note: '''Fecha compromiso original. Obligatorio desde la aprobación; no cambia después''']
+  es_finalizada bit [not null, default: 0, note: '''Estado Finalizado; En proceso si es 0. Default 0''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_acciones']
+    (expediente_id, numero_accion) [unique, name: 'UQ_ms_acciones_expediente_id_numero_accion']
+    (responsable_id, es_finalizada) [name: 'IX_ms_acciones_responsable_id']
+    causa_raiz_id [name: 'IX_ms_acciones_causa_raiz_id']
+    plazo_accion_id [name: 'IX_ms_acciones_plazo_accion_id']
+    tipo_accion_id [name: 'IX_ms_acciones_tipo_accion_id']
+    tipo_control_sho_id [name: 'IX_ms_acciones_tipo_control_sho_id']
+  }
+
+  checks {
+    `numero_accion >= 1` [name: 'CK_ms_acciones_numero_accion']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_acciones_actualizacion']
+  }
+
+  Note: '''Propósito: acciones del plan. Equivalente AS-IS: tabla del plan de acción del formato ACR y acciones de cada origen.'''
+}
+
+Table acr.ms_controles_sho {
+  id int [not null, note: '''Identificador interno''']
+  accion_id int [not null, note: '''Acción. FK a ms_acciones; solo origen SHO''']
+  codigo_control nvarchar(60) [not null, note: '''Identificador del control. Formato CTRL-<código ACR>-<n>''']
+  tipo_control_sho_id smallint [not null, note: '''Tipo de control copiado de la acción. FK''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_controles_sho']
+    accion_id [unique, name: 'UQ_ms_controles_sho_accion_id']
+    codigo_control [unique, name: 'UQ_ms_controles_sho_codigo_control']
+    tipo_control_sho_id [name: 'IX_ms_controles_sho_tipo_control_sho_id']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_controles_sho_actualizacion']
+  }
+
+  Note: '''Propósito: control vinculado al Registro de Controles de SHO.'''
+}
+
+Table acr.ms_evidencias {
+  id int [not null, note: '''Identificador interno''']
+  accion_id int [not null, note: '''Acción. FK a ms_acciones''']
+  titulo nvarchar(1004) [not null, note: '''Descripción inicial completa. En cargas múltiples se agrega un espacio y el sufijo (n). No vacío (RN-ACR-SA-05, D-87).''']
+  estado_evidencia_id smallint [not null, note: '''Estado. FK''']
+  nivel_actual smallint [null, note: '''Nivel actual de revisión. Solo si está Pendiente de revisión; posición del nivel''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_ms_evidencias']
+    (accion_id, estado_evidencia_id) [name: 'IX_ms_evidencias_accion_id']
+    estado_evidencia_id [name: 'IX_ms_evidencias_estado_evidencia_id']
+  }
+
+  checks {
+    `nivel_actual IS NULL OR nivel_actual >= 1` [name: 'CK_ms_evidencias_nivel']
+    `nivel_actual IS NULL OR estado_evidencia_id = 2` [name: 'CK_ms_evidencias_nivel_estado']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_evidencias_actualizacion']
+  }
+
+  Note: '''Propósito: evidencia de una acción. Equivalente AS-IS: evidencias del origen.'''
+}
+
+Table acr.h_evidencias_versiones {
+  id bigint [not null, note: '''Identificador interno''']
+  evidencia_id int [not null, note: '''Evidencia. FK a ms_evidencias''']
+  numero_version smallint [not null, note: '''Número de versión. Consecutivo desde 1''']
+  nombre_archivo nvarchar(200) [not null, note: '''Archivo. No vacío''']
+  descripcion nvarchar(1000) [not null, note: '''Descripción. No vacío''']
+  fecha_carga date [not null, note: '''Fecha de carga''']
+  fecha_envio date [null, note: '''Fecha de envío. Nulo en preparación''']
+  estado_evidencia_id smallint [not null, note: '''Estado de la versión. FK''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_h_evidencias_versiones']
+    (evidencia_id, numero_version) [unique, name: 'UQ_h_evidencias_versiones_evidencia_id_numero_version']
+    estado_evidencia_id [name: 'IX_h_evidencias_versiones_estado_evidencia_id']
+  }
+
+  checks {
+    `numero_version >= 1` [name: 'CK_h_evidencias_versiones_numero_version']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_h_evidencias_versiones_actualizacion']
+  }
+
+  Note: '''Propósito: versiones de una evidencia. Tras el envío no cambian el archivo ni la descripción; la versión vigente refleja el resultado de la revisión. Subsanar crea una nueva versión y conserva el archivo, la descripción, el último estado y las decisiones de la anterior (D-82). Conserva los cuatro campos de auditoría porque la versión cambia de estado (B-35).'''
+}
+
+Table acr.cat_niveles_revision {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_niveles_revision']
+    codigo [unique, name: 'UQ_cat_niveles_revision_codigo']
+  }
+
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_niveles_revision_actualizacion']
+  }
+
+  Note: '''Propósito: nombres de los niveles de revisión. Datos iniciales: 1 Local; 2 Corporativa; 3 Higiene Ocupacional. [HTML V14] [DEF. ANALISTA 04/12/2026]'''
+}
+
+Table acr.h_evidencias_decisiones {
+  id bigint [not null, note: '''Identificador interno''']
+  evidencia_version_id bigint [not null, note: '''Versión. FK a h_evidencias_versiones''']
+  nivel_revision_id smallint [not null, note: '''Nivel en que se decide. FK''']
+  decision_evidencia nvarchar(20) [not null, note: '''Decisión. CK: APROBADA (Aprobada), OBSERVADA (Observada)''']
+  evaluador_id bigint [not null, note: '''Evaluador. Distinto del responsable de la acción''']
+  fecha_decision date [not null, note: '''Fecha''']
+  comentario nvarchar(600) [null, note: '''Comentario. Obligatorio si Observada''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_evidencias_decisiones']
+    (evidencia_version_id, id) [name: 'IX_h_evidencias_decisiones_evidencia_version_id']
+    nivel_revision_id [name: 'IX_h_evidencias_decisiones_nivel_revision_id']
+  }
+
+  checks {
+    `decision_evidencia IN ('CK', 'APROBADA', 'OBSERVADA')` [name: 'CK_h_evidencias_decisiones_decision_evidencia']
+    `decision_evidencia <> 'OBSERVADA' OR comentario IS NOT NULL` [name: 'CK_h_evidencias_decisiones_comentario']
+  }
+
+  Note: '''Propósito: decisiones de los evaluadores sobre una versión.'''
+}
+
+Table acr.h_reprogramaciones {
+  id int [not null, note: '''Identificador interno''']
+  accion_id int [not null, note: '''Acción. FK a ms_acciones''']
+  estado_reprogramacion_id smallint [not null, note: '''Estado. FK''']
+  fecha_vigente_previa date [not null, note: '''Fecha vigente al solicitar''']
+  fecha_propuesta date [not null, note: '''Fecha propuesta. Posterior a la fecha vigente previa''']
+  motivo nvarchar(600) [not null, note: '''Motivo y sustento. No vacío''']
+  nombre_archivo_sustento nvarchar(200) [null, note: '''Nombre visible del adjunto. No sustituye la referencia recuperable vinculada a la solicitud; la persistencia y el tipo de esa referencia se homologan en B-71.''']
+  solicitante_id bigint [not null, note: '''Solicitante. Referencia lógica a seguridad.ms_usuario.id''']
+  fecha_solicitud date [not null, note: '''Fecha de solicitud''']
+  evaluador_id bigint [null, note: '''Evaluador. Distinto del solicitante''']
+  fecha_decision date [null, note: '''Fecha de decisión''']
+  fecha_aprobada date [null, note: '''Fecha aprobada. Posterior a la vigente previa si se aprueba''']
+  comentario_decision nvarchar(600) [null, note: '''Comentario. Obligatorio al decidir''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_h_reprogramaciones']
+    accion_id [name: 'IX_h_reprogramaciones_accion_id']
+    estado_reprogramacion_id [name: 'IX_h_reprogramaciones_estado_reprogramacion_id']
+  }
+
+  checks {
+    `fecha_propuesta > fecha_vigente_previa` [name: 'CK_h_reprogramaciones_fechas']
+    `fecha_aprobada IS NULL OR fecha_aprobada > fecha_vigente_previa` [name: 'CK_h_reprogramaciones_fecha_aprobada']
+    `estado_reprogramacion_id NOT IN (2, 3) OR comentario_decision IS NOT NULL` [name: 'CK_h_reprogramaciones_comentario']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_h_reprogramaciones_actualizacion']
+  }
+
+  Note: '''Propósito: solicitudes de reprogramación y sus decisiones. Conserva los cuatro campos de auditoría porque la solicitud pendiente cambia de estado al decidirse (B-35).
+Unicidad filtrada documentada: UQ_h_reprogramaciones_accion_id_pendiente (accion_id) WHERE estado_reprogramacion_id = 1.'''
+}
+
+Table acr.cat_origenes {
+  id smallint [not null, note: '''Identificador''']
+  codigo nvarchar(30) [not null, note: '''Código''']
+  nombre nvarchar(100) [not null, note: '''Nombre del sistema de origen''']
+  plazo_elaboracion_dias smallint [not null, note: '''Plazo de elaboración. Mayor que 0''']
+  es_plazo_habil bit [not null, default: 0, note: '''Días hábiles si es 1, calendario si es 0. Default 0''']
+  hora_corte_plazo time(0) [null, note: '''Hora de corte del plazo en la hora de Lima. Nulo si el origen no tiene corte; 17:00 en SIGTASA Calidad''']
+  es_eficacia_designada_en_modulo bit [not null, default: 0, note: '''Designa verificador desde el módulo. Default 0''']
+  es_genera_control_origen bit [not null, default: 0, note: '''Genera control al aprobar. Default 0''']
+  es_activo bit [not null, default: 1, note: '''Estado técnico. Default 1''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_cat_origenes']
+    codigo [unique, name: 'UQ_cat_origenes_codigo']
+    nombre [unique, name: 'UQ_cat_origenes_nombre']
+  }
+
+  checks {
+    `plazo_elaboracion_dias > 0` [name: 'CK_cat_origenes_plazo']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_origenes_actualizacion']
+  }
+
+  Note: '''Propósito: sistemas de origen y sus parámetros. Datos iniciales: 1 SIGTASA SSOMA, plazo de 5 días hábiles; 2 SIGTASA Calidad, 15 días calendario con corte a las 17:00; 3 SIGTASA Auditorías, 15 días calendario; 4 SHO, 7 días calendario; solo SIGTASA Calidad con eficacia designada desde el módulo; solo SHO genera control. [HTML V14] [DEF. ANALISTA 04/12/2026]'''
+}
+
+Table acr.config_origenes_niveles_revision {
+  id int [not null, note: '''Identificador interno''']
+  origen_id smallint [not null, note: '''Origen. FK a cat_origenes''']
+  nivel_revision_id smallint [not null, note: '''Nivel. FK a cat_niveles_revision''']
+  orden smallint [not null, note: '''Posición. Consecutivo desde 1''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_config_origenes_niveles_revision']
+    (origen_id, orden) [unique, name: 'UQ_config_origenes_niveles_revision_origen_id_orden']
+    nivel_revision_id [name: 'IX_config_origenes_niveles_revision_nivel_revision_id']
+  }
+
+  checks {
+    `orden >= 1` [name: 'CK_config_origenes_niveles_revision_orden']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_origenes_niveles_revision_actualizacion']
+  }
+
+  Note: '''Propósito: niveles de revisión por origen.
+Datos iniciales: SIGTASA SSOMA, 1 Local y 2 Corporativa; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.'''
+}
+
+Table acr.h_casos_recibidos {
+  id bigint [not null, note: '''Identificador interno''']
+  origen_id smallint [not null, note: '''Origen. FK a cat_origenes''']
+  referencia_origen nvarchar(60) [not null, note: '''Referencia recibida''']
+  expediente_id int [not null, note: '''Expediente creado o vinculado. FK a ms_expedientes''']
+  resultado_recepcion nvarchar(30) [not null, note: '''Resultado de la recepción. CK: EXPEDIENTE_CREADO (Expediente creado), YA_VINCULADO (Ya vinculado)''']
+  contenido_recibido nvarchar(max) [not null, note: '''Contrato recibido. Formato JSON del contrato''']
+  recibido_el datetime2(3) [not null, note: '''Fecha y hora de recepción. UTC''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_casos_recibidos']
+    (origen_id, referencia_origen) [name: 'IX_h_casos_recibidos_origen_id_referencia_origen']
+    expediente_id [name: 'IX_h_casos_recibidos_expediente_id']
+  }
+
+  checks {
+    `resultado_recepcion IN ('CK', 'EXPEDIENTE_CREADO', 'YA_VINCULADO')` [name: 'CK_h_casos_recibidos_resultado_recepcion']
+  }
+
+  Note: '''Propósito: cada recepción de un caso derivado. El proceso de recepción escribe con su cuenta de servicio (B-31).
+Datos personales: contenido_recibido incluye el reportante (B-33).'''
+}
+
+Table acr.h_retornos_origen {
+  id bigint [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
+  origen_id smallint [not null, note: '''Origen. FK a cat_origenes''']
+  tipo_retorno nvarchar(60) [not null, note: '''Tipo de retorno. CK: PAC_COMPLETADO (PAC completado), PLAN_APROBADO_CON_VERIFICADOR (Plan aprobado con verificador), PLAN_COMPLETADO_CON_VERIFICADOR (Plan completado con verificador), RESULTADO_DE_CIERRE_DISPONIBLE (Resultado de cierre disponible), RESULTADO_VINCULADO_AL_EVENTO (Resultado vinculado al evento)''']
+  verificador_id bigint [null, note: '''Verificador comunicado. Solo Calidad''']
+  fecha_eficacia date [null, note: '''Fecha de eficacia comunicada. Solo Calidad''']
+  resultado_envio nvarchar(30) [not null, note: '''Resultado del envío; otros valores se definen al conectar el origen. CK: SIMULADO (Simulado)''']
+  retornado_el datetime2(3) [not null, note: '''Fecha y hora del retorno. UTC''']
+  creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint [null, note: 'Usuario de Seguridad NOVA']
+  actualizado_el datetime2(3) [null]
+
+  indexes {
+    id [pk, name: 'PK_h_retornos_origen']
+    (expediente_id, tipo_retorno) [unique, name: 'UQ_h_retornos_origen_expediente_id_tipo_retorno']
+    origen_id [name: 'IX_h_retornos_origen_origen_id']
+  }
+
+  checks {
+    `tipo_retorno IN ('CK', 'PAC_COMPLETADO', 'PLAN_APROBADO_CON_VERIFICADOR', 'PLAN_COMPLETADO_CON_VERIFICADOR', 'RESULTADO_DE_CIERRE_DISPONIBLE', 'RESULTADO_VINCULADO_AL_EVENTO')` [name: 'CK_h_retornos_origen_tipo_retorno']
+    `resultado_envio IN ('CK', 'SIMULADO')` [name: 'CK_h_retornos_origen_resultado_envio']
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_h_retornos_origen_actualizacion']
+  }
+
+  Note: '''Propósito: retorno del resultado al origen: uno por tipo, al cerrar el expediente y, en SIGTASA Calidad, también al aprobar el plan.'''
+}
+
+Ref FK_ms_expedientes_cat_origenes: acr.ms_expedientes.origen_id > acr.cat_origenes.id [delete: no action, update: no action]
+Ref FK_ms_expedientes_cat_enfoques: acr.ms_expedientes.enfoque_id > acr.cat_enfoques.id [delete: no action, update: no action]
+Ref FK_ms_expedientes_cat_estados_expediente: acr.ms_expedientes.estado_expediente_id > acr.cat_estados_expediente.id [delete: no action, update: no action]
+Ref FK_ms_analisis_ms_expedientes: acr.ms_expedientes.id - acr.ms_analisis.expediente_id [delete: no action, update: no action]
+Ref FK_ms_contextos_origen_ms_expedientes: acr.ms_expedientes.id - acr.ms_contextos_origen.expediente_id [delete: no action, update: no action]
+Ref FK_h_asignaciones_ms_expedientes: acr.h_asignaciones.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_config_analisis_integrantes_ms_analisis: acr.config_analisis_integrantes.analisis_id > acr.ms_analisis.id [delete: no action, update: no action]
+Ref FK_ms_causas_nodos_ms_expedientes: acr.ms_causas_nodos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_config_causas_relaciones_efecto: acr.config_causas_relaciones.causa_nodo_efecto_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
+Ref FK_config_causas_relaciones_explicacion: acr.config_causas_relaciones.causa_nodo_explicacion_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
+Ref FK_ms_causas_raiz_ms_expedientes: acr.ms_causas_raiz.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_ms_causas_raiz_ms_causas_nodos: acr.ms_causas_raiz.causa_nodo_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
+Ref FK_ms_causas_raiz_cat_estados_validacion_causa: acr.ms_causas_raiz.estado_validacion_causa_id > acr.cat_estados_validacion_causa.id [delete: no action, update: no action]
+Ref FK_config_causas_medidas_ms_causas_raiz: acr.config_causas_medidas.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
+Ref FK_config_causas_medidas_cat_medidas_cero_fallas: acr.config_causas_medidas.medida_cero_fallas_id > acr.cat_medidas_cero_fallas.id [delete: no action, update: no action]
+Ref FK_ms_documentos_ms_expedientes: acr.ms_documentos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_ms_documentos_ms_causas_raiz: acr.ms_documentos.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
+Ref FK_h_envios_propuestas_ms_expedientes: acr.h_envios_propuestas.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_h_decisiones_propuestas_h_envios_propuestas: acr.h_envios_propuestas.id - acr.h_decisiones_propuestas.envio_propuesta_id [delete: no action, update: no action]
+Ref FK_ms_programaciones_eficacia_ms_expedientes: acr.ms_expedientes.id - acr.ms_programaciones_eficacia.expediente_id [delete: no action, update: no action]
+Ref FK_h_programaciones_eficacia_cambios_ms_programaciones_eficacia: acr.h_programaciones_eficacia_cambios.programacion_eficacia_id > acr.ms_programaciones_eficacia.id [delete: no action, update: no action]
+Ref FK_h_eventos_expediente_ms_expedientes: acr.h_eventos_expediente.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_ms_acciones_ms_expedientes: acr.ms_acciones.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_ms_acciones_ms_causas_raiz: acr.ms_acciones.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
+Ref FK_ms_acciones_cat_plazos_accion: acr.ms_acciones.plazo_accion_id > acr.cat_plazos_accion.id [delete: no action, update: no action]
+Ref FK_ms_acciones_cat_tipos_accion: acr.ms_acciones.tipo_accion_id > acr.cat_tipos_accion.id [delete: no action, update: no action]
+Ref FK_ms_acciones_cat_tipos_control_sho: acr.ms_acciones.tipo_control_sho_id > acr.cat_tipos_control_sho.id [delete: no action, update: no action]
+Ref FK_ms_controles_sho_ms_acciones: acr.ms_acciones.id - acr.ms_controles_sho.accion_id [delete: no action, update: no action]
+Ref FK_ms_controles_sho_cat_tipos_control_sho: acr.ms_controles_sho.tipo_control_sho_id > acr.cat_tipos_control_sho.id [delete: no action, update: no action]
+Ref FK_ms_evidencias_ms_acciones: acr.ms_evidencias.accion_id > acr.ms_acciones.id [delete: no action, update: no action]
+Ref FK_ms_evidencias_cat_estados_evidencia: acr.ms_evidencias.estado_evidencia_id > acr.cat_estados_evidencia.id [delete: no action, update: no action]
+Ref FK_h_evidencias_versiones_ms_evidencias: acr.h_evidencias_versiones.evidencia_id > acr.ms_evidencias.id [delete: no action, update: no action]
+Ref FK_h_evidencias_versiones_cat_estados_evidencia: acr.h_evidencias_versiones.estado_evidencia_id > acr.cat_estados_evidencia.id [delete: no action, update: no action]
+Ref FK_h_evidencias_decisiones_h_evidencias_versiones: acr.h_evidencias_decisiones.evidencia_version_id > acr.h_evidencias_versiones.id [delete: no action, update: no action]
+Ref FK_h_evidencias_decisiones_cat_niveles_revision: acr.h_evidencias_decisiones.nivel_revision_id > acr.cat_niveles_revision.id [delete: no action, update: no action]
+Ref FK_h_reprogramaciones_ms_acciones: acr.h_reprogramaciones.accion_id > acr.ms_acciones.id [delete: no action, update: no action]
+Ref FK_h_reprogramaciones_cat_estados_reprogramacion: acr.h_reprogramaciones.estado_reprogramacion_id > acr.cat_estados_reprogramacion.id [delete: no action, update: no action]
+Ref FK_config_origenes_niveles_revision_cat_origenes: acr.config_origenes_niveles_revision.origen_id > acr.cat_origenes.id [delete: no action, update: no action]
+Ref FK_config_origenes_niveles_revision_cat_niveles_revision: acr.config_origenes_niveles_revision.nivel_revision_id > acr.cat_niveles_revision.id [delete: no action, update: no action]
+Ref FK_h_casos_recibidos_cat_origenes: acr.h_casos_recibidos.origen_id > acr.cat_origenes.id [delete: no action, update: no action]
+Ref FK_h_casos_recibidos_ms_expedientes: acr.h_casos_recibidos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_h_retornos_origen_ms_expedientes: acr.h_retornos_origen.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
+Ref FK_h_retornos_origen_cat_origenes: acr.h_retornos_origen.origen_id > acr.cat_origenes.id [delete: no action, update: no action]

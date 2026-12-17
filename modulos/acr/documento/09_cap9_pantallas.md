@@ -83,7 +83,7 @@ Los expedientes se muestran por fecha de gatillado, del más reciente al más an
 | Estado | Lista (Todos los estados, Mis pendientes y los seis estados) | No | Catálogo | Editable |
 | Responsable del ACR | Lista (Todos los responsables, Sin asignar y los responsables) | No | Directorio | Editable |
 | Enfoque | Lista (Todos, Calidad, Medio Ambiente, Seguridad y Salud, Sin enfoque informado) | No | Catálogo y expediente | Editable |
-| Unidad operativa | Lista de unidades de expedientes visibles | No | Expediente | Editable |
+| Unidad operativa | Lista de unidades de expedientes visibles; la presentación conserva el nombre registrado en el expediente | No | Expediente | Editable |
 | Área responsable | Lista de áreas de expedientes visibles, acotada por Unidad operativa | No | Expediente | Editable |
 | Período de gatillado | Fecha Desde / Hasta (dd/mm/aaaa, extremos inclusivos) | No | Expediente | Editable |
 | Cumplimiento del plazo de presentación | Lista (Todos y los cinco estados de RN-ACR-20) | No | Vista de bandeja | Editable |
