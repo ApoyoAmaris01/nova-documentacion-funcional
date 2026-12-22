@@ -16,7 +16,7 @@ Prioridad: Alta si el incumplimiento rompe el flujo principal o un dato comparti
 | RN-ACR-06 | Descripción del problema manual o generada en orden fijo a partir de las respuestas disponibles, con confirmación antes de reemplazar | Análisis del problema | Media | CU-ACR-05 |
 | RN-ACR-07 | Mapa conectado al guardar; eliminación y desconexión de porqués sin borrado en cascada | Nodo de causa, Relación de causa | Alta | CU-ACR-06 |
 | RN-ACR-08 | Reubicación y cascada sobre los porqués que explican al nodo, sin mover sus efectos | Nodo de causa | Media | CU-ACR-06 |
-| RN-ACR-09 | Identificación y conservación de causas raíz | Causa raíz, Nodo de causa | Alta | CU-ACR-06 |
+| RN-ACR-09 | Identificación y conservación de causas raíz; como máximo una por nodo del mapa | Causa raíz, Nodo de causa | Alta | CU-ACR-06 |
 | RN-ACR-10 | No se profundiza ni elimina directamente una causa con acciones; el guardado exige conservar sus vínculos válidos | Causa raíz, Acción | Alta | CU-ACR-06, CU-ACR-08 |
 | RN-ACR-11 | Cinco medidas para cero fallas por causa | Causa raíz | Media | CU-ACR-06 |
 | RN-ACR-12 | Validación opcional; al desactivarla se retiran el sustento escrito, la referencia de evidencia y los adjuntos de esa validación | Causa raíz | Media | CU-ACR-07 |

@@ -1,6 +1,6 @@
 Project Modulo_ACR {
   database_type: 'SQL Server'
-  Note: '''NOVA TASA · Módulo ACR · Modelo lógico de diseño V1.0 · 17/12/2026
+  Note: '''NOVA TASA · Módulo ACR · Modelo lógico de diseño · Versión 3 de revisión técnica · 21/12/2026
 Fuente: Documento Funcional Estructura ACR V1.0, secciones 6.1 y 6.3, Anexos A y B y decisiones vigentes. Modelo para revisión técnica, pendiente de certificación del administrador de base de datos (PB-04, B-29, B-30, B-34 y B-35). No es un script de migración.
 Seguridad NOVA y los sistemas de origen son referencias externas. Para SIGTASA SSOMA el código de evento se guarda en ms_expedientes.referencia_origen y la integración pasa por SIGTASA Auditorías (D-48). La verificación de eficacia continúa fuera de ACR. Las programaciones de eficacia registradas en ACR corresponden a SIGTASA Calidad.
 Las seis vistas de consulta propuestas se describen en el diccionario §6.3.4. El índice filtrado de reprogramaciones se conserva en la nota de la tabla.
@@ -10,6 +10,7 @@ D-65: el límite por fecha de eficacia se aplica a reprogramaciones de Calidad. 
 D-69, D-70, D-83 y D-94: el alcance de consulta depende del origen funcional. Calidad y Auditorías consultan las versiones enviadas de sus expedientes y las decisiones asociadas a cada evidencia y a su número de versión, sin archivos ni referencias del Repositorio Digital. El retorno de cierre a Calidad incluye solo la última versión aprobada de cada evidencia y sus decisiones. SSOMA conserva la vista básica vía Auditorías y SHO consulta plazo y controles vinculados. Solo Calidad consulta la designación registrada en ACR.
 D-71 y D-90: el Anexo A es la base funcional para construir ACR. La versión vive en la ficha del contrato; la adaptación y homologación bilateral se realizan después de implementar ACR y antes de activar cada integración.
 D-100: el contrato de entrada recibe el identificador de unidad operativa y conserva el nombre histórico en el expediente. Referencia lógica al maestro compartido, pendiente de certificación (B-91).
+D-104 a D-107: ajustes de integridad para revisión del administrador de base de datos. Los índices únicos filtrados se entregan en ACR_Indices_Filtrados_V3.sql. Los históricos de envíos y decisiones son fuente de los datos proyectados en el expediente; se actualizan en la misma transacción.
 D-76, D-86 y D-98: el guardado de adjuntos se registra después de confirmar todos los archivos. La persistencia técnica, el seguimiento y los reintentos del Repositorio Digital siguen sujetos a homologación (B-71).'''
 }
 
@@ -60,6 +61,9 @@ Table acr.ms_expedientes {
     `(aprobado_por IS NULL AND fecha_aprobacion IS NULL) OR (aprobado_por IS NOT NULL AND fecha_aprobacion IS NOT NULL)` [name: 'CK_ms_expedientes_aprobacion']
     `estado_expediente_id NOT IN (5, 6) OR aprobado_por IS NOT NULL` [name: 'CK_ms_expedientes_aprobacion_estado']
     `estado_expediente_id <> 6 OR fecha_cierre IS NOT NULL` [name: 'CK_ms_expedientes_cierre']
+    `estado_expediente_id <> 4 OR (motivo_devolucion IS NOT NULL AND LEN(LTRIM(RTRIM(motivo_devolucion))) > 0)` [name: 'CK_ms_expedientes_motivo_observado']
+    `fecha_primera_asignacion IS NULL OR fecha_ultima_asignacion IS NULL OR fecha_ultima_asignacion >= fecha_primera_asignacion` [name: 'CK_ms_expedientes_orden_asignaciones']
+    `fecha_primer_envio IS NULL OR fecha_ultimo_envio IS NULL OR fecha_ultimo_envio >= fecha_primer_envio` [name: 'CK_ms_expedientes_orden_envios']
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_expedientes_actualizacion']
   }
 
@@ -90,8 +94,8 @@ Table acr.ms_analisis {
   fenomeno nvarchar(max) [null, note: '''Descripción del problema. Obligatorio al enviar''']
   acciones_inmediatas nvarchar(max) [null, note: '''Acciones inmediatas''']
   efecto nvarchar(max) [null, note: '''Efecto. Solo SHO''']
-  averia_inicio datetime2(3) [null, note: '''Inicio de avería''']
-  averia_fin datetime2(3) [null, note: '''Fin de avería. Posterior al inicio''']
+  averia_inicio datetime2(3) [null, note: '''Inicio de avería en UTC; se muestra en la hora de Lima.''']
+  averia_fin datetime2(3) [null, note: '''Fin de avería en UTC; se muestra en la hora de Lima. Si ambas marcas existen, el fin puede ser igual al inicio, pero no anterior.''']
   averia_persona_repara nvarchar(200) [null, note: '''Persona que repara. Dato personal''']
   averia_area_reparacion nvarchar(200) [null, note: '''Área de reparación''']
   averia_numero_aviso nvarchar(30) [null, note: '''Número de aviso''']
@@ -170,7 +174,7 @@ Table acr.h_asignaciones {
   }
 
   checks {
-    `via_asignacion IN ('CK', 'RECIBIDO_DEL_ORIGEN', 'ASIGNADO_EN_EL_MODULO', 'PREDETERMINADO_POR_AREA')` [name: 'CK_h_asignaciones_via_asignacion']
+    `via_asignacion IN ('RECIBIDO_DEL_ORIGEN', 'ASIGNADO_EN_EL_MODULO', 'PREDETERMINADO_POR_AREA')` [name: 'CK_h_asignaciones_via_asignacion']
     `responsable_anterior_id IS NULL OR responsable_anterior_id <> responsable_id` [name: 'CK_h_asignaciones_distinto']
   }
 
@@ -212,6 +216,7 @@ Table acr.ms_causas_nodos {
 
   indexes {
     id [pk, name: 'PK_ms_causas_nodos']
+    (id, expediente_id) [unique, name: 'UQ_ms_causas_nodos_id_expediente_id']
     (expediente_id, nivel) [name: 'IX_ms_causas_nodos_expediente_id']
   }
 
@@ -225,6 +230,7 @@ Table acr.ms_causas_nodos {
 
 Table acr.config_causas_relaciones {
   id int [not null, note: '''Identificador interno''']
+  expediente_id int [not null, note: 'Expediente común a los nodos efecto y explicación (D-105)']
   causa_nodo_efecto_id int [not null, note: '''Nodo efecto. FK a ms_causas_nodos''']
   causa_nodo_explicacion_id int [not null, note: '''Nodo explicación. FK a ms_causas_nodos; distinto del efecto''']
   creado_por bigint [not null, note: 'Usuario o cuenta de servicio de Seguridad NOVA']
@@ -235,7 +241,8 @@ Table acr.config_causas_relaciones {
   indexes {
     id [pk, name: 'PK_config_causas_relaciones']
     (causa_nodo_efecto_id, causa_nodo_explicacion_id) [unique, name: 'UQ_config_causas_relaciones_efecto_explicacion']
-    causa_nodo_explicacion_id [name: 'IX_config_causas_relaciones_explicacion']
+    (causa_nodo_efecto_id, expediente_id) [name: 'IX_config_causas_relaciones_efecto']
+    (causa_nodo_explicacion_id, expediente_id) [name: 'IX_config_causas_relaciones_explicacion']
   }
 
   checks {
@@ -263,8 +270,10 @@ Table acr.ms_causas_raiz {
 
   indexes {
     id [pk, name: 'PK_ms_causas_raiz']
+    (id, expediente_id) [unique, name: 'UQ_ms_causas_raiz_id_expediente_id']
     (expediente_id, numero_causa) [unique, name: 'UQ_ms_causas_raiz_expediente_id_numero_causa']
-    causa_nodo_id [name: 'IX_ms_causas_raiz_causa_nodo_id']
+    // Indice unico filtrado requerido en SQL Server: UQ_ms_causas_raiz_causa_nodo_id (causa_nodo_id) WHERE causa_nodo_id IS NOT NULL (D-106).
+    (causa_nodo_id, expediente_id) [name: 'IX_ms_causas_raiz_causa_nodo_id']
     estado_validacion_causa_id [name: 'IX_ms_causas_raiz_estado_validacion_causa_id']
   }
 
@@ -356,11 +365,11 @@ Table acr.ms_documentos {
   indexes {
     id [pk, name: 'PK_ms_documentos']
     expediente_id [name: 'IX_ms_documentos_expediente_id']
-    causa_raiz_id [name: 'IX_ms_documentos_causa_raiz_id']
+    (causa_raiz_id, expediente_id) [name: 'IX_ms_documentos_causa_raiz_id']
   }
 
   checks {
-    `tipo_documento IN ('CK', 'DOCUMENTACION_COMPLEMENTARIA', 'VALIDACION_DE_CAUSA')` [name: 'CK_ms_documentos_tipo_documento']
+    `tipo_documento IN ('DOCUMENTACION_COMPLEMENTARIA', 'VALIDACION_DE_CAUSA')` [name: 'CK_ms_documentos_tipo_documento']
     `tipo_documento <> 'VALIDACION_DE_CAUSA' OR causa_raiz_id IS NOT NULL` [name: 'CK_ms_documentos_causa']
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_documentos_actualizacion']
   }
@@ -405,7 +414,7 @@ Table acr.h_decisiones_propuestas {
   }
 
   checks {
-    `decision_propuesta IN ('CK', 'APROBADA', 'DEVUELTA')` [name: 'CK_h_decisiones_propuestas_decision_propuesta']
+    `decision_propuesta IN ('APROBADA', 'DEVUELTA')` [name: 'CK_h_decisiones_propuestas_decision_propuesta']
     `decision_propuesta <> 'DEVUELTA' OR motivo_devolucion IS NOT NULL` [name: 'CK_h_decisiones_propuestas_motivo']
   }
 
@@ -647,7 +656,7 @@ Table acr.ms_acciones {
     id [pk, name: 'PK_ms_acciones']
     (expediente_id, numero_accion) [unique, name: 'UQ_ms_acciones_expediente_id_numero_accion']
     (responsable_id, es_finalizada) [name: 'IX_ms_acciones_responsable_id']
-    causa_raiz_id [name: 'IX_ms_acciones_causa_raiz_id']
+    (causa_raiz_id, expediente_id) [name: 'IX_ms_acciones_causa_raiz_id']
     plazo_accion_id [name: 'IX_ms_acciones_plazo_accion_id']
     tipo_accion_id [name: 'IX_ms_acciones_tipo_accion_id']
     tipo_control_sho_id [name: 'IX_ms_acciones_tipo_control_sho_id']
@@ -774,11 +783,12 @@ Table acr.h_evidencias_decisiones {
   indexes {
     id [pk, name: 'PK_h_evidencias_decisiones']
     (evidencia_version_id, id) [name: 'IX_h_evidencias_decisiones_evidencia_version_id']
+    (evidencia_version_id, nivel_revision_id) [unique, name: 'UQ_h_evidencias_decisiones_version_nivel']
     nivel_revision_id [name: 'IX_h_evidencias_decisiones_nivel_revision_id']
   }
 
   checks {
-    `decision_evidencia IN ('CK', 'APROBADA', 'OBSERVADA')` [name: 'CK_h_evidencias_decisiones_decision_evidencia']
+    `decision_evidencia IN ('APROBADA', 'OBSERVADA')` [name: 'CK_h_evidencias_decisiones_decision_evidencia']
     `decision_evidencia <> 'OBSERVADA' OR comentario IS NOT NULL` [name: 'CK_h_evidencias_decisiones_comentario']
   }
 
@@ -814,6 +824,9 @@ Table acr.h_reprogramaciones {
     `fecha_propuesta > fecha_vigente_previa` [name: 'CK_h_reprogramaciones_fechas']
     `fecha_aprobada IS NULL OR fecha_aprobada > fecha_vigente_previa` [name: 'CK_h_reprogramaciones_fecha_aprobada']
     `estado_reprogramacion_id NOT IN (2, 3) OR comentario_decision IS NOT NULL` [name: 'CK_h_reprogramaciones_comentario']
+    `estado_reprogramacion_id NOT IN (2, 3) OR (evaluador_id IS NOT NULL AND fecha_decision IS NOT NULL)` [name: 'CK_h_reprogramaciones_datos_decision']
+    `(estado_reprogramacion_id = 2 AND fecha_aprobada IS NOT NULL) OR (estado_reprogramacion_id <> 2 AND fecha_aprobada IS NULL)` [name: 'CK_h_reprogramaciones_fecha_segun_estado']
+    `evaluador_id IS NULL OR evaluador_id <> solicitante_id` [name: 'CK_h_reprogramaciones_evaluador_distinto']
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_h_reprogramaciones_actualizacion']
   }
 
@@ -863,6 +876,7 @@ Table acr.config_origenes_niveles_revision {
   indexes {
     id [pk, name: 'PK_config_origenes_niveles_revision']
     (origen_id, orden) [unique, name: 'UQ_config_origenes_niveles_revision_origen_id_orden']
+    (origen_id, nivel_revision_id) [unique, name: 'UQ_config_origenes_niveles_revision_origen_nivel']
     nivel_revision_id [name: 'IX_config_origenes_niveles_revision_nivel_revision_id']
   }
 
@@ -893,7 +907,8 @@ Table acr.h_casos_recibidos {
   }
 
   checks {
-    `resultado_recepcion IN ('CK', 'EXPEDIENTE_CREADO', 'YA_VINCULADO')` [name: 'CK_h_casos_recibidos_resultado_recepcion']
+    `resultado_recepcion IN ('EXPEDIENTE_CREADO', 'YA_VINCULADO')` [name: 'CK_h_casos_recibidos_resultado_recepcion']
+    `ISJSON(contenido_recibido) = 1` [name: 'CK_h_casos_recibidos_contenido_json']
   }
 
   Note: '''Propósito: cada recepción de un caso derivado. El proceso de recepción escribe con su cuenta de servicio (B-31).
@@ -903,7 +918,6 @@ Datos personales: contenido_recibido incluye el reportante (B-33).'''
 Table acr.h_retornos_origen {
   id bigint [not null, note: '''Identificador interno''']
   expediente_id int [not null, note: '''Expediente. FK a ms_expedientes''']
-  origen_id smallint [not null, note: '''Origen. FK a cat_origenes''']
   tipo_retorno nvarchar(60) [not null, note: '''Tipo de retorno. CK: PAC_COMPLETADO (PAC completado), PLAN_APROBADO_CON_VERIFICADOR (Plan aprobado con verificador), PLAN_COMPLETADO_CON_VERIFICADOR (Plan completado con verificador), RESULTADO_DE_CIERRE_DISPONIBLE (Resultado de cierre disponible), RESULTADO_VINCULADO_AL_EVENTO (Resultado vinculado al evento)''']
   verificador_id bigint [null, note: '''Verificador comunicado. Solo Calidad''']
   fecha_eficacia date [null, note: '''Fecha de eficacia comunicada. Solo Calidad''']
@@ -917,12 +931,12 @@ Table acr.h_retornos_origen {
   indexes {
     id [pk, name: 'PK_h_retornos_origen']
     (expediente_id, tipo_retorno) [unique, name: 'UQ_h_retornos_origen_expediente_id_tipo_retorno']
-    origen_id [name: 'IX_h_retornos_origen_origen_id']
   }
 
   checks {
-    `tipo_retorno IN ('CK', 'PAC_COMPLETADO', 'PLAN_APROBADO_CON_VERIFICADOR', 'PLAN_COMPLETADO_CON_VERIFICADOR', 'RESULTADO_DE_CIERRE_DISPONIBLE', 'RESULTADO_VINCULADO_AL_EVENTO')` [name: 'CK_h_retornos_origen_tipo_retorno']
-    `resultado_envio IN ('CK', 'SIMULADO')` [name: 'CK_h_retornos_origen_resultado_envio']
+    `tipo_retorno IN ('PAC_COMPLETADO', 'PLAN_APROBADO_CON_VERIFICADOR', 'PLAN_COMPLETADO_CON_VERIFICADOR', 'RESULTADO_DE_CIERRE_DISPONIBLE', 'RESULTADO_VINCULADO_AL_EVENTO')` [name: 'CK_h_retornos_origen_tipo_retorno']
+    `resultado_envio IN ('SIMULADO')` [name: 'CK_h_retornos_origen_resultado_envio']
+    `tipo_retorno NOT IN ('PLAN_APROBADO_CON_VERIFICADOR', 'PLAN_COMPLETADO_CON_VERIFICADOR') OR (verificador_id IS NOT NULL AND fecha_eficacia IS NOT NULL)` [name: 'CK_h_retornos_origen_datos_eficacia']
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_h_retornos_origen_actualizacion']
   }
 
@@ -937,22 +951,22 @@ Ref FK_ms_contextos_origen_ms_expedientes: acr.ms_expedientes.id - acr.ms_contex
 Ref FK_h_asignaciones_ms_expedientes: acr.h_asignaciones.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
 Ref FK_config_analisis_integrantes_ms_analisis: acr.config_analisis_integrantes.analisis_id > acr.ms_analisis.id [delete: no action, update: no action]
 Ref FK_ms_causas_nodos_ms_expedientes: acr.ms_causas_nodos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
-Ref FK_config_causas_relaciones_efecto: acr.config_causas_relaciones.causa_nodo_efecto_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
-Ref FK_config_causas_relaciones_explicacion: acr.config_causas_relaciones.causa_nodo_explicacion_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
+Ref FK_config_causas_relaciones_efecto: acr.config_causas_relaciones.(causa_nodo_efecto_id, expediente_id) > acr.ms_causas_nodos.(id, expediente_id) [delete: no action, update: no action]
+Ref FK_config_causas_relaciones_explicacion: acr.config_causas_relaciones.(causa_nodo_explicacion_id, expediente_id) > acr.ms_causas_nodos.(id, expediente_id) [delete: no action, update: no action]
 Ref FK_ms_causas_raiz_ms_expedientes: acr.ms_causas_raiz.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
-Ref FK_ms_causas_raiz_ms_causas_nodos: acr.ms_causas_raiz.causa_nodo_id > acr.ms_causas_nodos.id [delete: no action, update: no action]
+Ref FK_ms_causas_raiz_ms_causas_nodos: acr.ms_causas_raiz.(causa_nodo_id, expediente_id) > acr.ms_causas_nodos.(id, expediente_id) [delete: no action, update: no action]
 Ref FK_ms_causas_raiz_cat_estados_validacion_causa: acr.ms_causas_raiz.estado_validacion_causa_id > acr.cat_estados_validacion_causa.id [delete: no action, update: no action]
 Ref FK_config_causas_medidas_ms_causas_raiz: acr.config_causas_medidas.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
 Ref FK_config_causas_medidas_cat_medidas_cero_fallas: acr.config_causas_medidas.medida_cero_fallas_id > acr.cat_medidas_cero_fallas.id [delete: no action, update: no action]
 Ref FK_ms_documentos_ms_expedientes: acr.ms_documentos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
-Ref FK_ms_documentos_ms_causas_raiz: acr.ms_documentos.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
+Ref FK_ms_documentos_ms_causas_raiz: acr.ms_documentos.(causa_raiz_id, expediente_id) > acr.ms_causas_raiz.(id, expediente_id) [delete: no action, update: no action]
 Ref FK_h_envios_propuestas_ms_expedientes: acr.h_envios_propuestas.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
 Ref FK_h_decisiones_propuestas_h_envios_propuestas: acr.h_envios_propuestas.id - acr.h_decisiones_propuestas.envio_propuesta_id [delete: no action, update: no action]
 Ref FK_ms_programaciones_eficacia_ms_expedientes: acr.ms_expedientes.id - acr.ms_programaciones_eficacia.expediente_id [delete: no action, update: no action]
 Ref FK_h_programaciones_eficacia_cambios_ms_programaciones_eficacia: acr.h_programaciones_eficacia_cambios.programacion_eficacia_id > acr.ms_programaciones_eficacia.id [delete: no action, update: no action]
 Ref FK_h_eventos_expediente_ms_expedientes: acr.h_eventos_expediente.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
 Ref FK_ms_acciones_ms_expedientes: acr.ms_acciones.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
-Ref FK_ms_acciones_ms_causas_raiz: acr.ms_acciones.causa_raiz_id > acr.ms_causas_raiz.id [delete: no action, update: no action]
+Ref FK_ms_acciones_ms_causas_raiz: acr.ms_acciones.(causa_raiz_id, expediente_id) > acr.ms_causas_raiz.(id, expediente_id) [delete: no action, update: no action]
 Ref FK_ms_acciones_cat_plazos_accion: acr.ms_acciones.plazo_accion_id > acr.cat_plazos_accion.id [delete: no action, update: no action]
 Ref FK_ms_acciones_cat_tipos_accion: acr.ms_acciones.tipo_accion_id > acr.cat_tipos_accion.id [delete: no action, update: no action]
 Ref FK_ms_acciones_cat_tipos_control_sho: acr.ms_acciones.tipo_control_sho_id > acr.cat_tipos_control_sho.id [delete: no action, update: no action]
@@ -971,4 +985,3 @@ Ref FK_config_origenes_niveles_revision_cat_niveles_revision: acr.config_origene
 Ref FK_h_casos_recibidos_cat_origenes: acr.h_casos_recibidos.origen_id > acr.cat_origenes.id [delete: no action, update: no action]
 Ref FK_h_casos_recibidos_ms_expedientes: acr.h_casos_recibidos.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
 Ref FK_h_retornos_origen_ms_expedientes: acr.h_retornos_origen.expediente_id > acr.ms_expedientes.id [delete: no action, update: no action]
-Ref FK_h_retornos_origen_cat_origenes: acr.h_retornos_origen.origen_id > acr.cat_origenes.id [delete: no action, update: no action]

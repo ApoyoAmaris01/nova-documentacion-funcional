@@ -48,7 +48,7 @@ Table ms_zonas {
   id bigint [pk]
   codigo varchar(20)
   nombre varchar(100)
-  Note: 'REF EXTERNA. Agrupación regional (D-26). No crear en SIGTASA.'
+  Note: 'REF EXTERNA. Agrupación regional (D-26). Homologación pendiente de Arquitectura (D-69, PEN-55). No crear en SIGTASA.'
 }
 
 // Sedes, chatas y embarcaciones en una sola tabla con tipo (D-08, D-09, D-20, D-21).
@@ -64,7 +64,7 @@ Table ms_unidades_operativas {
   codigo_sap varchar(20)
   codigo_ubicacion varchar(40)
   flota varchar(50)
-  Note: 'REF EXTERNA. Maestro de la base de tablas generales (D-20). Pendiente validar con Arquitectura (PEN-21). No crear en SIGTASA.'
+  Note: 'REF EXTERNA. Maestro de la base de tablas generales (D-20, D-67). codigo_sap, codigo_ubicacion y flota pendientes de confirmar con Arquitectura (PEN-21). No crear en SIGTASA.'
 }
 
 // Gerencias y organigrama de Seguridad (D-24).

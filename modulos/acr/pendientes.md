@@ -53,6 +53,21 @@ Ocho precisiones se incorporan en la versión 0.3.1 para aprobación (D-91 a D-9
 
 ## Integraciones transversales de ACR
 
+### Observaciones del administrador de base de datos · 21/12/2026
+
+| Punto | Tratamiento en el modelo revisado |
+|---|---|
+| 1–4 | Correcciones incorporadas en D-104 a D-107. Los índices filtrados se entregan como SQL complementario de diseño, no ejecutado. |
+| 5 | ACR es responsable del proceso; Auditorías ya acordó consumir espejo y retorno. Confirmar con Calidad la adecuación de su modelo sin duplicar el registro de ACR. |
+| 6 | El corte fija la fecha base al registrar el expediente; no se recalcula el historial. No se incorpora un maestro de feriados. Antes de usar `creado_el` como hora efectiva del envío, validar que registre ese mismo hecho y no un registro diferido. Confirmar si se requiere guardar también el corte aplicado con fines de auditoría. |
+| 7 | Se conserva el diseño sin borrado lógico de datos editables. Queda por acordar qué retiros generan un evento específico y si se retira solo la relación con el adjunto; no se presume borrado en el Repositorio Digital (B-71). |
+| 8 | El histórico de recepciones vinculadas conserva su modelo. Definir con Arquitectura el registro técnico de rechazos sin expediente, incluido JSON inválido, sin copiar contenido sensible. Resultados reales e historial de intentos se homologan antes de activar integraciones; `SIMULADO` no representa un envío real. |
+| 9 | Los históricos de envío y decisión son la fuente oficial. La proyección del expediente se actualiza con ellos en la misma transacción (D-107). |
+| 10 | Unidad Operativa ya conserva identificador y nombre histórico (D-100, B-91). No incorporar códigos de área o equipo hasta homologar los maestros (B-32). |
+| 11 | No imponer un máximo general: perfilar las 17 columnas y acordar límites por uso y por contrato; mantener `nvarchar(max)` cuando se justifique, incluido el JSON. |
+| 12 | Mantener los indicadores actuales hasta definir la precedencia del indicador del análisis frente al de la causa y el tratamiento de registros cuyo valor se deduce. |
+| 13–14 | Capítulo 6 con diccionario y vistas disponible. Averías en UTC y fin no anterior al inicio, conforme a la regla vigente (D-107). |
+
 La entrega 1.0 aplica la referencia a unidad operativa (D-100), remite a la ficha común del Repositorio Digital (D-101) y alinea B-12 con Auditorías (D-102). Quedan por validar el modelo y contrato de unidad operativa (B-91) y el retiro de evidencias (B-92). No se cambia el inicio automático durante una carga pendiente.
 
 El alcance funcional del Repositorio Digital está documentado en la sección 8.4 (D-76, D-86 y D-89). Antes de implementar, homologar el contrato técnico, la confirmación de las cargas en cola, el almacenamiento y la recuperación del sustento de reprogramación, y la capacidad de los visores de evaluación con Arquitectura y el responsable del Repositorio Digital (B-71 y B-80). La homologación no modifica los contratos con los sistemas de origen.

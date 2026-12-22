@@ -20,3 +20,5 @@ date: Proyecto NOVA · TASA · Versión 1.0 · 17 de diciembre de 2026
 | Evidencias y otros maestros | La fecha de inicio solo se registra al confirmar íntegramente la primera carga exitosa. | Se mantiene la fecha de inicio y no se agrega el retiro de evidencias ni nuevas referencias a otros maestros. |
 
 [[INDICE_WORD]]
+
+**Revisión técnica del modelo · Versión 3 · 21/12/2026.** Esta copia de revisión incorpora las observaciones de integridad del administrador de base de datos (D-104 a D-107). El modelo sigue pendiente de certificación; no se declara aprobado ni se modifica el alcance funcional de la primera emisión.

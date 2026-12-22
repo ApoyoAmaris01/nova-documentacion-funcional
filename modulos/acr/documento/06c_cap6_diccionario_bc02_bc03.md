@@ -106,8 +106,8 @@
 | fecha_compromiso_original | date | No | No | Sí | Obligatorio desde la aprobación; no cambia después | Fecha compromiso original |
 | es_finalizada | bit | No | No | No | Default 0 | Estado Finalizado; En proceso si es 0 |
 
-- **Restricciones:** `PK_ms_acciones (id)`; `UQ_ms_acciones_expediente_id_numero_accion`; `FK_ms_acciones_ms_expedientes`; `FK_ms_acciones_ms_causas_raiz`; `FK_ms_acciones_cat_plazos_accion`; `FK_ms_acciones_cat_tipos_accion`; `FK_ms_acciones_cat_tipos_control_sho`; `CK_ms_acciones_numero_accion (numero_accion >= 1)`; `CK_ms_acciones_actualizacion`. La comparación entre inicio y compromiso se valida al crear o editar el plan, no con una restricción de fila, porque no aplica al inicio automático (RN-ACR-16 y RN-ACR-SA-26).
-- **Índices:** `IX_ms_acciones_responsable_id (responsable_id, es_finalizada)` para Mis pendientes; `IX_ms_acciones_causa_raiz_id (causa_raiz_id)`; `IX_ms_acciones_plazo_accion_id (plazo_accion_id)`; `IX_ms_acciones_tipo_accion_id (tipo_accion_id)`; `IX_ms_acciones_tipo_control_sho_id (tipo_control_sho_id)`.
+- **Restricciones:** `PK_ms_acciones (id)`; `UQ_ms_acciones_expediente_id_numero_accion`; `FK_ms_acciones_ms_expedientes`; `FK_ms_acciones_ms_causas_raiz (causa_raiz_id, expediente_id)` a `ms_causas_raiz (id, expediente_id)`; `FK_ms_acciones_cat_plazos_accion`; `FK_ms_acciones_cat_tipos_accion`; `FK_ms_acciones_cat_tipos_control_sho`; `CK_ms_acciones_numero_accion (numero_accion >= 1)`; `CK_ms_acciones_actualizacion`. La comparación entre inicio y compromiso se valida al crear o editar el plan, no con una restricción de fila, porque no aplica al inicio automático (RN-ACR-16 y RN-ACR-SA-26).
+- **Índices:** `IX_ms_acciones_responsable_id (responsable_id, es_finalizada)` para Mis pendientes; `IX_ms_acciones_causa_raiz_id (causa_raiz_id, expediente_id)`; `IX_ms_acciones_plazo_accion_id (plazo_accion_id)`; `IX_ms_acciones_tipo_accion_id (tipo_accion_id)`; `IX_ms_acciones_tipo_control_sho_id (tipo_control_sho_id)`.
 
 #### ms_controles_sho
 
@@ -184,7 +184,7 @@
 
 - **Restricciones:** `PK_h_evidencias_decisiones (id)`; `FK_h_evidencias_decisiones_h_evidencias_versiones`; `FK_h_evidencias_decisiones_cat_niveles_revision`; `CK_h_evidencias_decisiones_decision_evidencia`; `CK_h_evidencias_decisiones_comentario (decision_evidencia <> 'OBSERVADA' OR comentario IS NOT NULL)`.
 - **Auditoría:** tabla de solo inserción; lleva únicamente `creado_por` y `creado_el`.
-- **Índices:** `IX_h_evidencias_decisiones_evidencia_version_id (evidencia_version_id, id)`; `IX_h_evidencias_decisiones_nivel_revision_id (nivel_revision_id)`.
+- **Índices:** `UQ_h_evidencias_decisiones_version_nivel (evidencia_version_id, nivel_revision_id)`; `IX_h_evidencias_decisiones_evidencia_version_id (evidencia_version_id, id)`; `IX_h_evidencias_decisiones_nivel_revision_id (nivel_revision_id)`.
 
 #### h_reprogramaciones
 
@@ -201,13 +201,14 @@
 | nombre_archivo_sustento | nvarchar(200) | No | No | Sí | | Nombre visible del adjunto; no sustituye la referencia recuperable vinculada a la solicitud, cuya persistencia y tipo se homologan en B-71 |
 | solicitante_id | bigint | No | No | No | Referencia lógica a `seguridad.ms_usuario.id` | Solicitante |
 | fecha_solicitud | date | No | No | No | | Fecha de solicitud |
-| evaluador_id | bigint | No | No | Sí | Distinto del solicitante | Evaluador |
-| fecha_decision | date | No | No | Sí | | Fecha de decisión |
-| fecha_aprobada | date | No | No | Sí | Posterior a la vigente previa si se aprueba | Fecha aprobada |
+| evaluador_id | bigint | No | No | Sí | Obligatorio al aprobar o rechazar; distinto del solicitante | Evaluador |
+| fecha_decision | date | No | No | Sí | Obligatoria al aprobar o rechazar | Fecha de decisión |
+| fecha_aprobada | date | No | No | Sí | Obligatoria solo si se aprueba, posterior a la vigente previa; nula en otros estados | Fecha aprobada |
 | comentario_decision | nvarchar(600) | No | No | Sí | Obligatorio al decidir | Comentario |
 
 - **Restricciones:** `PK_h_reprogramaciones (id)`; `FK_h_reprogramaciones_ms_acciones`; `FK_h_reprogramaciones_cat_estados_reprogramacion`; `CK_h_reprogramaciones_fechas (fecha_propuesta > fecha_vigente_previa)`; `CK_h_reprogramaciones_fecha_aprobada (fecha_aprobada IS NULL OR fecha_aprobada > fecha_vigente_previa)`; `CK_h_reprogramaciones_comentario (estado_reprogramacion_id NOT IN (2, 3) OR comentario_decision IS NOT NULL)`; `CK_h_reprogramaciones_actualizacion`. La unicidad de una solicitud pendiente por acción se declara como índice único filtrado: `UQ_h_reprogramaciones_accion_id_pendiente (accion_id) WHERE estado_reprogramacion_id = 1`.
 - **Índices:** `IX_h_reprogramaciones_accion_id (accion_id)`; `IX_h_reprogramaciones_estado_reprogramacion_id (estado_reprogramacion_id)`.
+- **Validaciones de fila adicionales (D-107):** `CK_h_reprogramaciones_datos_decision`, `CK_h_reprogramaciones_fecha_segun_estado` y `CK_h_reprogramaciones_evaluador_distinto` aplican las condiciones de la tabla. El servidor conserva los controles de autorización y estado del expediente.
 
 ### 6.3.3 BC03 · Integración con orígenes
 
@@ -242,7 +243,7 @@
 
 - **Invariante:** todo origen activo tiene al menos un nivel; se valida en la aplicación porque cruza dos tablas (RN-ACR-SA-07).
 - **Datos iniciales:** SIGTASA SSOMA, 1 Local y 2 Corporativa; SIGTASA Calidad, 1 Local y 2 Corporativa; SIGTASA Auditorías, 1 Local y 2 Corporativa; SHO, 1 Higiene Ocupacional.
-- **Restricciones:** `PK_config_origenes_niveles_revision (id)`; `UQ_config_origenes_niveles_revision_origen_id_orden`; `FK_config_origenes_niveles_revision_cat_origenes`; `FK_config_origenes_niveles_revision_cat_niveles_revision`; `CK_config_origenes_niveles_revision_orden (orden >= 1)`; `CK_config_origenes_niveles_revision_actualizacion`.
+- **Restricciones:** `PK_config_origenes_niveles_revision (id)`; `UQ_config_origenes_niveles_revision_origen_id_orden`; `UQ_config_origenes_niveles_revision_origen_nivel (origen_id, nivel_revision_id)`; `FK_config_origenes_niveles_revision_cat_origenes`; `FK_config_origenes_niveles_revision_cat_niveles_revision`; `CK_config_origenes_niveles_revision_orden (orden >= 1)`; `CK_config_origenes_niveles_revision_actualizacion`.
 - **Índices:** `IX_config_origenes_niveles_revision_nivel_revision_id (nivel_revision_id)`.
 
 #### h_casos_recibidos
@@ -257,7 +258,7 @@
 | referencia_origen | nvarchar(60) | No | No | No | | Referencia recibida |
 | expediente_id | int | No | No | No | FK a `ms_expedientes` | Expediente creado o vinculado |
 | resultado_recepcion | nvarchar(30) | No | No | No | `CK`: `EXPEDIENTE_CREADO` (Expediente creado), `YA_VINCULADO` (Ya vinculado) | Resultado de la recepción |
-| contenido_recibido | nvarchar(max) | No | No | No | Formato JSON del contrato | Contrato recibido |
+| contenido_recibido | nvarchar(max) | No | No | No | JSON válido, `CK_h_casos_recibidos_contenido_json`; el servidor comprueba la estructura del contrato | Contrato recibido |
 | recibido_el | datetime2(3) | No | No | No | UTC | Fecha y hora de recepción |
 
 - **Restricciones:** `PK_h_casos_recibidos (id)`; `FK_h_casos_recibidos_cat_origenes`; `FK_h_casos_recibidos_ms_expedientes`; `CK_h_casos_recibidos_resultado_recepcion`.
@@ -272,18 +273,20 @@
 |---|---|---|---|---|---|---|
 | id | bigint | Sí | No | No | | Identificador interno |
 | expediente_id | int | No | UK1 | No | FK a `ms_expedientes` | Expediente |
-| origen_id | smallint | No | No | No | FK a `cat_origenes` | Origen |
 | tipo_retorno | nvarchar(60) | No | UK1 | No | `CK`: `PAC_COMPLETADO` (PAC completado), `PLAN_APROBADO_CON_VERIFICADOR` (Plan aprobado con verificador), `PLAN_COMPLETADO_CON_VERIFICADOR` (Plan completado con verificador), `RESULTADO_DE_CIERRE_DISPONIBLE` (Resultado de cierre disponible), `RESULTADO_VINCULADO_AL_EVENTO` (Resultado vinculado al evento) | Tipo de retorno |
-| verificador_id | bigint | No | No | Sí | Solo Calidad | Verificador comunicado |
-| fecha_eficacia | date | No | No | Sí | Solo Calidad | Fecha de eficacia comunicada |
+| verificador_id | bigint | No | No | Sí | Obligatorio en los dos tipos de retorno con verificador, exclusivos de Calidad | Verificador comunicado |
+| fecha_eficacia | date | No | No | Sí | Obligatoria en los dos tipos de retorno con verificador, exclusivos de Calidad | Fecha de eficacia comunicada |
 | resultado_envio | nvarchar(30) | No | No | No | `CK`: `SIMULADO` (Simulado) | Resultado del envío; otros valores se definen al conectar el origen |
 | retornado_el | datetime2(3) | No | No | No | UTC | Fecha y hora del retorno |
 
-- **Restricciones:** `PK_h_retornos_origen (id)`; `UQ_h_retornos_origen_expediente_id_tipo_retorno`; `FK_h_retornos_origen_ms_expedientes`; `FK_h_retornos_origen_cat_origenes`; `CK_h_retornos_origen_tipo_retorno`; `CK_h_retornos_origen_resultado_envio`; `CK_h_retornos_origen_actualizacion`.
-- **Índices:** `IX_h_retornos_origen_origen_id (origen_id)`.
+- **Restricciones:** `PK_h_retornos_origen (id)`; `UQ_h_retornos_origen_expediente_id_tipo_retorno`; `FK_h_retornos_origen_ms_expedientes`; `CK_h_retornos_origen_tipo_retorno`; `CK_h_retornos_origen_resultado_envio`; `CK_h_retornos_origen_actualizacion`.
+- **Origen funcional:** se obtiene del expediente. La ruta de SIGTASA SSOMA sigue pasando por SIGTASA Auditorías (RN-ACR-IO-12, D-105).
+- **Datos de eficacia:** `CK_h_retornos_origen_datos_eficacia` exige verificador y fecha de eficacia en ambos tipos de retorno con verificador (RN-ACR-IO-09 y RN-ACR-IO-21; D-107).
 - **Auditoría:** conserva los cuatro campos porque el resultado del envío cambia cuando se conecta el origen (B-35). El proceso de retorno escribe con su cuenta de servicio (B-31).
 
 ### 6.3.4 Vistas de consulta propuestas
+
+Para calcular el vencimiento se usan la fecha de gatillado y los parámetros de plazo conservados en el expediente. En Calidad la hora de corte del origen interviene al fijar esa fecha base, no al recalcular el vencimiento de expedientes existentes (RN-ACR-IO-07). En esta entrega el calendario hábil cuenta de lunes a viernes sin descontar feriados (B-38).
 
 Las vistas calculan los indicadores y no almacenan datos derivados. [ESTÁNDAR DATOS NOVA §3]
 

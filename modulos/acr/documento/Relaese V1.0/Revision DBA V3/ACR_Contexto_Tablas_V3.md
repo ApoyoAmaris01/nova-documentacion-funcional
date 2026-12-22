@@ -1,6 +1,6 @@
 ---
 title: Contexto de las tablas del módulo ACR
-subtitle: Guía de revisión del modelo lógico · NOVA · V1.0
+subtitle: Guía de revisión del modelo lógico · NOVA · Versión 3 · Documento funcional 1.0
 ---
 
 Esta guía acompaña al DBML y al diagrama entidad-relación de la entrega. Explica qué representa cada una de las 35 tablas propias del esquema `acr`, qué datos conserva y por qué se separó. Una regla de negocio justifica el comportamiento; la separación en tablas es una decisión de diseño documentada en el capítulo 6. Esta guía no modifica el modelo ni sustituye su certificación.
@@ -17,8 +17,8 @@ El expediente gestiona el caso derivado; el análisis desarrolla sus causas; los
 | `h_asignaciones` | Cada asignación o reasignación con responsables, actor, fecha y motivo cuando corresponde. | Permite reconstruir quién tuvo el caso y quién hizo la asignación; el expediente conserva solo el responsable vigente y las fechas relevantes. RN-ACR-02, RN-ACR-03 y RN-ACR-24. |
 | `config_analisis_integrantes` | Vínculos entre el análisis y sus participantes, identificados en Seguridad NOVA. | Representa una lista de integrantes sin duplicar usuarios ni usar una lista de nombres como dato de autorización. Criterio de diseño: sección 6.3.1 y referencia externa de la sección 6.3.5. |
 | `ms_causas_nodos` | Nodos del mapa: expediente, nivel, orden y texto del porqué. | Separa los elementos del mapa de las conexiones que los relacionan, para representar ramificaciones y reubicaciones. RN-ACR-07 y RN-ACR-08. |
-| `config_causas_relaciones` | Pares de nodos que vinculan un efecto con su explicación. | Una conexión es un dato propio; se puede quitar o cambiar sin eliminar ambos nodos. RN-ACR-07, RN-ACR-08 y D-58. |
-| `ms_causas_raiz` | Causas registradas, nodo asociado cuando existe, estado de validación, sustento y referencia de evidencia. | Distingue las causas que se validan y vinculan al plan de los demás nodos. Conserva rastros de causas descartadas y admite causas de registro previo sin nodo. RN-ACR-09, RN-ACR-10 y RN-ACR-12. |
+| `config_causas_relaciones` | Identificador del expediente y par de nodos del mismo expediente que vinculan un efecto con su explicación (D-105). | Una conexión es un dato propio; se puede quitar o cambiar sin eliminar ambos nodos. RN-ACR-07, RN-ACR-08 y D-58. |
+| `ms_causas_raiz` | Causas registradas, nodo asociado cuando existe, estado de validación, sustento y referencia de evidencia. | Distingue las causas que se validan y vinculan al plan de los demás nodos. Conserva rastros de causas descartadas y admite causas de registro previo sin nodo. Un nodo no nulo se vincula como máximo a una causa raíz (D-106). RN-ACR-09, RN-ACR-10 y RN-ACR-12. |
 | `cat_medidas_cero_fallas` | Las cinco opciones de medidas, con sus identificadores y nombres. | Mantiene un conjunto único de opciones visibles en lugar de repetir sus nombres en cada causa. Criterio de catálogo: sección 6.3.1 y estándar de datos, sección 13.2. |
 | `config_causas_medidas` | Pares de causa raíz y medida seleccionada. | Permite varias medidas por causa y reutilizar una medida en distintas causas, sin duplicar el par. Criterio de relación: sección 6.3.1. |
 | `cat_estados_validacion_causa` | Por verificar, Verificada y Descartada. | Separa el estado visible de validación de la causa del estado del expediente. RN-ACR-12 y estándar de datos, sección 13.2. |
@@ -59,7 +59,7 @@ Separa la configuración de cada origen de la trazabilidad de los intercambios. 
 | `cat_origenes` | Los sistemas de origen, su estado habilitado, plazos, tipo de cómputo, corte y capacidades propias. | Centraliza parámetros distintos por origen sin replicar sus sistemas. El expediente conserva sus propios parámetros de plazo al registrarse. RN-ACR-IO-02, RN-ACR-IO-07, D-01 y D-29. |
 | `config_origenes_niveles_revision` | Vínculos ordenados entre cada origen y los niveles de revisión que le corresponden. | Separa la lista de niveles de su configuración: un mismo nivel puede aplicarse a distintos orígenes, con el orden correspondiente. RN-ACR-SA-07 y D-40. |
 | `h_casos_recibidos` | Cada recepción de un caso: origen, referencia, contenido recibido, resultado y vínculo al expediente cuando corresponde. | Distingue el mensaje recibido del expediente. Permite rastrear reenvíos y rechazos sin duplicar el caso; lo registra la cuenta de servicio. RN-ACR-IO-01, RN-ACR-IO-02 y B-31. |
-| `h_retornos_origen` | Un retorno por expediente y tipo, con origen, resultado de envío y datos aplicables al hito. | Distingue el cierre del expediente del envío al origen; Calidad recibe además un hito al aprobarse el plan. RN-ACR-IO-08, RN-ACR-IO-09 y D-35. |
+| `h_retornos_origen` | Un retorno por expediente y tipo, con resultado de envío y datos aplicables al hito. El origen funcional se obtiene del expediente, sin alterar la ruta de entrega (D-105). | Distingue el cierre del expediente del envío al origen; Calidad recibe además un hito al aprobarse el plan. RN-ACR-IO-08, RN-ACR-IO-09 y D-35. |
 
 ## Qué no son tablas propias de ACR
 
@@ -67,4 +67,6 @@ Separa la configuración de cada origen de la trazabilidad de los intercambios. 
 - **Repositorio Digital:** servicio transversal de almacenamiento y recuperación. Esta guía no fija el tipo de identificador recuperable ni cómo se almacena el sustento de reprogramación. Véanse la sección 8.4 y B-71.
 - **Vistas:** la sección 6.3.4 propone seis vistas de consulta. No son tablas del modelo. Por ejemplo, la bandeja calcula la fecha límite; no se guarda una segunda fecha límite en el expediente.
 
-**Para certificación:** revisar esta guía junto con el DBML V1.0, las vistas editables en Draw.io y el capítulo 6 del Word. Los puntos técnicos del modelo que siguen abiertos están en el Anexo B, en particular B-29 a B-36 y B-91.
+**Para certificación:** revisar esta guía junto con el DBML Versión 3, las vistas editables en Draw.io y el capítulo 6 del Word. Los puntos técnicos del modelo que siguen abiertos están en el Anexo B, en particular B-29 a B-36 y B-91.
+
+**Integridad del modelo revisado:** las restricciones de fila refuerzan las reglas sobre expedientes, reprogramaciones, contenido recibido y retornos con verificador. El servidor conserva los controles entre tablas. Los históricos de envíos y decisiones son fuente de los datos de consulta del expediente (D-107). `ACR_Indices_Filtrados_V3.sql` complementa el DBML con las dos unicidades condicionadas de SQL Server (D-106).

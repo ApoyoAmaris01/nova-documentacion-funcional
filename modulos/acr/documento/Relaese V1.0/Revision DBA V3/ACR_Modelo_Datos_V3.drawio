@@ -2947,7 +2947,7 @@
         <mxCell id="R04_child" value="config_causas_relaciones.causa_nodo_explicacion_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
           <mxGeometry x="570" y="1059" width="1012" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="R05" value="R05" edge="1" source="ms_causas_nodos" target="ms_causas_raiz" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;strokeWidth=1.6;startSize=14;endSize=14;strokeColor=#184A7D;fontColor=#184A7D;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;labelBorderColor=#C6D5E4;exitX=1.0;exitY=0.8571428571428571;entryX=0.05263157894736842;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=8;">
+        <mxCell id="R05" value="R05" edge="1" source="ms_causas_nodos" target="ms_causas_raiz" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;startArrow=ERzeroToOne;endArrow=ERzeroToOne;strokeWidth=1.6;startSize=14;endSize=14;strokeColor=#184A7D;fontColor=#184A7D;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;labelBorderColor=#C6D5E4;exitX=1.0;exitY=0.8571428571428571;entryX=0.05263157894736842;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=8;">
           <mxGeometry relative="1" x="-0.09090909090909094" as="geometry">
             <Array as="points">
               <mxPoint x="1152" y="600"/>
@@ -2963,7 +2963,7 @@
         <mxCell id="R05_parent" value="ms_causas_nodos" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
           <mxGeometry x="70" y="1083" width="235" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="R05_verb" value="origina causas raíz  ·  0..1 a 0..N" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="R05_verb" value="origina causas raíz  ·  0..1 a 0..1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="304" y="1083" width="264" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="R05_child" value="ms_causas_raiz.causa_nodo_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
@@ -3451,7 +3451,7 @@
           <mxGeometry x="400" y="174" width="54" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="config_causas_relaciones" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
-          <mxGeometry x="1128" y="348" width="456" height="204" as="geometry"/>
+          <mxGeometry x="1128" y="348" width="456" height="222" as="geometry"/>
         </mxCell>
         <mxCell id="config_causas_relaciones__title" value="config_causas_relaciones" style="fillColor=#184A7D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="0" y="0" width="456" height="26" as="geometry"/>
@@ -3486,95 +3486,110 @@
         <mxCell id="config_causas_relaciones__id__3" value="PK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="66" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row1" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__expediente_0" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="84" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__0" value="causa_nodo_efecto_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__expediente_1" value="expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="84" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__expediente_2" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="84" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__expediente_3" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="84" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__3" value="FK UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__expediente_4" value="FK x2" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="84" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row2" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__row1" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="102" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__0" value="causa_nodo_explicacion_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__0" value="causa_nodo_efecto_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="102" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="102" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="102" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__3" value="FK UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_efecto_id__3" value="FK UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="102" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row3" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__row2" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="120" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__0" value="causa_nodo_explicacion_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="120" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__1" value="int" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="120" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="120" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__causa_nodo_explicacion_id__3" value="FK UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="120" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row4" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__row3" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="138" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="138" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="138" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="138" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="138" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row5" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__row4" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="156" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="156" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="156" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="156" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="156" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__row6" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__row5" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="1" y="174" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="6" y="174" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="228" y="174" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="332" y="174" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="config_causas_relaciones__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+        <mxCell id="config_causas_relaciones__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
           <mxGeometry x="400" y="174" width="54" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_causas_relaciones__row6" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="config_causas_relaciones">
+          <mxGeometry x="1" y="192" width="454" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_causas_relaciones__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+          <mxGeometry x="6" y="192" width="222" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_causas_relaciones__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="config_causas_relaciones">
+          <mxGeometry x="228" y="192" width="104" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_causas_relaciones__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="config_causas_relaciones">
+          <mxGeometry x="332" y="192" width="68" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_causas_relaciones__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="config_causas_relaciones">
+          <mxGeometry x="400" y="192" width="54" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="ms_causas_raiz" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#184A7D;" vertex="1" parent="1">
           <mxGeometry x="1128" y="612" width="456" height="312" as="geometry"/>
@@ -3795,7 +3810,7 @@
         <mxCell id="lectura" value="Relaciones  /  tabla referenciada  ·  verbo y cardinalidad  ·  tabla dependiente y columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="24" y="956" width="1560" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="nota0" value="Según el diccionario (06b), la clave foránea causa_nodo_id admite nulo para causas de registro previo y no tiene restricción de unicidad." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
+        <mxCell id="nota0" value="R03, R04 y R05: FK compuestas por expediente_id. R05: nodo nulo para causas previas; nodo no nulo, unico (D-106)." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
           <mxGeometry x="24" y="1161" width="1560" height="22" as="geometry"/>
         </mxCell>
         <mxCell id="leyenda0" value="PK: clave primaria · FK: clave foránea · UK: clave única · UK1: columnas de una misma clave única compuesta." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
@@ -4351,7 +4366,7 @@
         <mxCell id="lectura" value="Relaciones  /  tabla referenciada  ·  verbo y cardinalidad  ·  tabla dependiente y columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="24" y="728" width="1008" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="nota0" value="Según el diccionario (06b), causa_raiz_id admite nulo; es obligatorio para documentos de validación de causa." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
+        <mxCell id="nota0" value="R03: FK compuesta (causa_raiz_id, expediente_id). La causa es obligatoria para documentos de validación." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
           <mxGeometry x="24" y="861" width="1008" height="22" as="geometry"/>
         </mxCell>
         <mxCell id="leyenda0" value="PK: clave primaria · FK: clave foránea · UK: clave única · UK1: columnas de una misma clave única compuesta." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
@@ -5333,7 +5348,7 @@
         <mxCell id="lectura" value="Relaciones  /  tabla referenciada  ·  verbo y cardinalidad  ·  tabla dependiente y columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="24" y="788" width="1560" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="nota0" value="Según el diccionario (06c), tipo_control_sho_id admite nulo en ms_acciones y es obligatorio si el origen es SHO." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
+        <mxCell id="nota0" value="Según el diccionario (06c), tipo_control_sho_id admite nulo en ms_acciones y es obligatorio si el origen es SHO. R02: FK compuesta (causa_raiz_id, expediente_id)." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
           <mxGeometry x="24" y="993" width="1560" height="22" as="geometry"/>
         </mxCell>
         <mxCell id="leyenda0" value="PK: clave primaria · FK: clave foránea · UK: clave única · UK1: columnas de una misma clave única compuesta." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="1">
@@ -6862,13 +6877,6 @@
         <mxCell id="R05_child" value="h_retornos_origen.expediente_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
           <mxGeometry x="570" y="891" width="1012" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="R06" value="R06" edge="1" source="cat_origenes" target="h_retornos_origen" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeWidth=1.6;startSize=14;endSize=14;strokeColor=#14677D;fontColor=#14677D;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;labelBorderColor=#C6D5E4;exitX=1.0;exitY=0.8461538461538461;entryX=0.05263157894736842;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=8;">
-          <mxGeometry relative="1" x="-0.05084745762711862" as="geometry">
-            <Array as="points">
-              <mxPoint x="1152" y="408"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
         <mxCell id="R06_legend_bg" value="" style="strokeColor=none;fillColor=#F7FAFC;" vertex="1" parent="1">
           <mxGeometry x="24" y="915" width="1560" height="24" as="geometry"/>
         </mxCell>
@@ -6877,9 +6885,6 @@
         </mxCell>
         <mxCell id="R06_parent" value="cat_origenes" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
           <mxGeometry x="70" y="915" width="235" height="24" as="geometry"/>
-        </mxCell>
-        <mxCell id="R06_verb" value="recibe retornos  ·  1 a 0..N" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="304" y="915" width="264" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="R06_child" value="h_retornos_origen.origen_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="1">
           <mxGeometry x="570" y="915" width="1012" height="24" as="geometry"/>
@@ -7416,7 +7421,7 @@
           <mxGeometry x="8" y="25" width="440" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="h_retornos_origen" value="" style="container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#14677D;" vertex="1" parent="1">
-          <mxGeometry x="1128" y="444" width="456" height="288" as="geometry"/>
+          <mxGeometry x="1128" y="444" width="456" height="270" as="geometry"/>
         </mxCell>
         <mxCell id="h_retornos_origen__title" value="h_retornos_origen" style="fillColor=#14677D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="0" y="0" width="456" height="26" as="geometry"/>
@@ -7466,160 +7471,145 @@
         <mxCell id="h_retornos_origen__expediente_id__3" value="FK UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="84" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row2" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row3" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="102" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__origen_id__0" value="origen_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__tipo_retorno__0" value="tipo_retorno" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="102" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__origen_id__1" value="smallint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__tipo_retorno__1" value="nvarchar(60)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="102" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__origen_id__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__tipo_retorno__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="102" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__origen_id__3" value="FK" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__tipo_retorno__3" value="UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="102" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row3" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row4" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="120" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__tipo_retorno__0" value="tipo_retorno" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__verificador_id__0" value="verificador_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="120" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__tipo_retorno__1" value="nvarchar(60)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__verificador_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="120" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__tipo_retorno__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__verificador_id__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="120" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__tipo_retorno__3" value="UK1" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__verificador_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="120" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row4" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row5" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="138" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__verificador_id__0" value="verificador_id" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__fecha_eficacia__0" value="fecha_eficacia" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="138" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__verificador_id__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__fecha_eficacia__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="138" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__verificador_id__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__fecha_eficacia__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="138" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__verificador_id__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__fecha_eficacia__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="138" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row5" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row6" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="156" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__fecha_eficacia__0" value="fecha_eficacia" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__resultado_envio__0" value="resultado_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="156" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__fecha_eficacia__1" value="date" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__resultado_envio__1" value="nvarchar(30)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="156" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__fecha_eficacia__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__resultado_envio__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="156" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__fecha_eficacia__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__resultado_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="156" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row6" value="" style="fillColor=#F6F9FC;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row7" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="174" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__resultado_envio__0" value="resultado_envio" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__retornado_el__0" value="retornado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="174" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__resultado_envio__1" value="nvarchar(30)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__retornado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="174" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__resultado_envio__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__retornado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="174" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__resultado_envio__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__retornado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="174" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row7" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row8" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="192" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__retornado_el__0" value="retornado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="192" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__retornado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="192" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__retornado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="192" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__retornado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="192" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row8" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row9" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="210" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_por__0" value="creado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="210" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="210" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_por__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="210" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="210" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row9" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row10" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="228" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_el__0" value="creado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="228" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="228" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_el__2" value="NOT NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="228" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__creado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="400" y="228" width="54" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__row10" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__row11" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="1" y="246" width="454" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_por__0" value="actualizado_por" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="6" y="246" width="222" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_por__1" value="bigint" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="228" y="246" width="104" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_por__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
+        <mxCell id="h_retornos_origen__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
           <mxGeometry x="332" y="246" width="68" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_por__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="400" y="246" width="54" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="h_retornos_origen__row11" value="" style="fillColor=#EEF5F8;strokeColor=none;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="1" y="264" width="454" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_el__0" value="actualizado_el" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="6" y="264" width="222" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_el__1" value="datetime2(3)" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontFamily=Consolas;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="228" y="264" width="104" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="h_retornos_origen__actualizado_el__2" value="NULL" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="332" y="264" width="68" height="18" as="geometry"/>
-        </mxCell>
         <mxCell id="h_retornos_origen__actualizado_el__3" value="" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontStyle=1;" vertex="1" parent="h_retornos_origen">
-          <mxGeometry x="400" y="264" width="54" height="18" as="geometry"/>
+          <mxGeometry x="400" y="246" width="54" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="lectura" value="Relaciones  /  tabla referenciada  ·  verbo y cardinalidad  ·  tabla dependiente y columna" style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="24" y="764" width="1560" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="nota0" value="Mínimo lógico: todo origen activo tiene al menos un nivel de revisión (RN-ACR-SA-07; diccionario, 06c)." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
+        <mxCell id="nota0" value="Mínimo lógico: todo origen activo tiene al menos un nivel de revisión (RN-ACR-SA-07; diccionario, 06c). Retornos: origen funcional obtenido del expediente; SSOMA retorna por Auditorías." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">
           <mxGeometry x="24" y="945" width="1560" height="22" as="geometry"/>
         </mxCell>
         <mxCell id="nota1" value="La unicidad del retorno es por expediente y tipo, según el diccionario (06c)." style="text;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;fontColor=#142D48;fontSize=12;fontColor=#6D4A18;" vertex="1" parent="1">

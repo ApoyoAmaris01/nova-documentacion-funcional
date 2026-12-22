@@ -95,6 +95,9 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 - **Restricciones:** `PK_ms_expedientes (id)`; `UQ_ms_expedientes_codigo (codigo)`; `UQ_ms_expedientes_origen_id_referencia_origen (origen_id, referencia_origen)`; `FK_ms_expedientes_cat_origenes`; `FK_ms_expedientes_cat_enfoques`; `FK_ms_expedientes_cat_estados_expediente`; `CK_ms_expedientes_plazo_elaboracion_dias (plazo_elaboracion_dias > 0)`; `CK_ms_expedientes_responsable (estado_expediente_id = 1 OR responsable_id IS NOT NULL)`; `CK_ms_expedientes_aprobacion` (aprobado_por y fecha_aprobacion se informan juntos); `CK_ms_expedientes_aprobacion_estado (estado_expediente_id NOT IN (5, 6) OR aprobado_por IS NOT NULL)`; `CK_ms_expedientes_cierre (estado_expediente_id <> 6 OR fecha_cierre IS NOT NULL)`; `CK_ms_expedientes_actualizacion`.
 - **Índices:** `IX_ms_expedientes_estado_expediente_id (estado_expediente_id, origen_id)` para la bandeja; `IX_ms_expedientes_responsable_id (responsable_id)`; `IX_ms_expedientes_enfoque_id (enfoque_id)`.
 
+- **Validaciones adicionales del expediente:** `CK_ms_expedientes_motivo_observado`, `CK_ms_expedientes_orden_asignaciones` y `CK_ms_expedientes_orden_envios` exigen motivo no vacío en Observado y que, si existen ambas fechas de un par, la última no preceda a la primera (RN-ACR-03, RN-ACR-23; D-107).
+- **Fuente oficial:** `h_envios_propuestas` conserva los envíos y `h_decisiones_propuestas` sus decisiones. Los campos de primer y último envío, motivo vigente, aprobador y fecha de aprobación del expediente son proyecciones para consulta y se actualizan en la misma transacción que el hecho correspondiente. Limpiar el motivo vigente al reenviar no altera el histórico (D-107).
+
 #### ms_analisis
 
 - **Propósito:** contenido del Formato ACR (FTO-117). Equivalente AS-IS: formato ACR en hoja de cálculo del origen.
@@ -123,8 +126,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | fenomeno | nvarchar(max) | No | No | Sí | Obligatorio al enviar | Descripción del problema |
 | acciones_inmediatas | nvarchar(max) | No | No | Sí | | Acciones inmediatas |
 | efecto | nvarchar(max) | No | No | Sí | Solo SHO | Efecto |
-| averia_inicio | datetime2(3) | No | No | Sí | | Inicio de avería |
-| averia_fin | datetime2(3) | No | No | Sí | Posterior al inicio | Fin de avería |
+| averia_inicio | datetime2(3) | No | No | Sí | UTC; se muestra en hora de Lima | Inicio de avería |
+| averia_fin | datetime2(3) | No | No | Sí | UTC; se muestra en hora de Lima. Si ambas marcas existen, el fin puede ser igual al inicio, pero no anterior (RN-ACR-05, capítulo 7) | Fin de avería |
 | averia_persona_repara | nvarchar(200) | No | No | Sí | Dato personal | Persona que repara |
 | averia_area_reparacion | nvarchar(200) | No | No | Sí | | Área de reparación |
 | averia_numero_aviso | nvarchar(30) | No | No | Sí | | Número de aviso |
@@ -207,7 +210,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | es_raiz_mapa | bit | No | No | No | Default 0 | Conectado al problema |
 | etiqueta_nivel | nvarchar(10) | No | No | No | Formato `nivel.orden` | Etiqueta, por ejemplo 2.1 |
 
-- **Restricciones:** `PK_ms_causas_nodos (id)`; `FK_ms_causas_nodos_ms_expedientes`; `CK_ms_causas_nodos_nivel (nivel >= 1)`; `CK_ms_causas_nodos_actualizacion`.
+- **Restricciones:** `PK_ms_causas_nodos (id)`; `UQ_ms_causas_nodos_id_expediente_id (id, expediente_id)`; `FK_ms_causas_nodos_ms_expedientes`; `CK_ms_causas_nodos_nivel (nivel >= 1)`; `CK_ms_causas_nodos_actualizacion`.
 - **Índices:** `IX_ms_causas_nodos_expediente_id (expediente_id, nivel)`.
 
 #### config_causas_relaciones
@@ -217,11 +220,12 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
 | id | int | Sí | No | No | | Identificador interno |
+| expediente_id | int | No | No | No | Debe coincidir con el expediente de ambos nodos | Expediente de la conexión |
 | causa_nodo_efecto_id | int | No | UK1 | No | FK a `ms_causas_nodos` | Nodo efecto |
 | causa_nodo_explicacion_id | int | No | UK1 | No | FK a `ms_causas_nodos`; distinto del efecto | Nodo explicación |
 
-- **Restricciones:** `PK_config_causas_relaciones (id)`; `UQ_config_causas_relaciones_efecto_explicacion`; `FK_config_causas_relaciones_efecto`; `FK_config_causas_relaciones_explicacion`; `CK_config_causas_relaciones_distintos (causa_nodo_efecto_id <> causa_nodo_explicacion_id)`; `CK_config_causas_relaciones_actualizacion`. La ausencia de ciclos se valida en la aplicación (RN-ACR-07).
-- **Índices:** `IX_config_causas_relaciones_explicacion (causa_nodo_explicacion_id)`.
+- **Restricciones:** `PK_config_causas_relaciones (id)`; `UQ_config_causas_relaciones_efecto_explicacion`; `FK_config_causas_relaciones_efecto (causa_nodo_efecto_id, expediente_id)`; `FK_config_causas_relaciones_explicacion (causa_nodo_explicacion_id, expediente_id)`; ambas referencian `ms_causas_nodos (id, expediente_id)`; `CK_config_causas_relaciones_distintos (causa_nodo_efecto_id <> causa_nodo_explicacion_id)`; `CK_config_causas_relaciones_actualizacion`. La ausencia de ciclos se valida en la aplicación (RN-ACR-07).
+- **Índices:** `IX_config_causas_relaciones_efecto (causa_nodo_efecto_id, expediente_id)`; `IX_config_causas_relaciones_explicacion (causa_nodo_explicacion_id, expediente_id)`.
 
 #### ms_causas_raiz
 
@@ -239,8 +243,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | sustento_validacion | nvarchar(max) | No | No | Sí | Verificada o Descartada exige al menos uno de sustento, referencia de evidencia o documento; se valida en la aplicación porque los documentos están en otra tabla (RN-ACR-12) | Sustento escrito; queda nulo al desactivar la validación |
 | evidencia_diagnostico | nvarchar(max) | No | No | Sí | Ver `sustento_validacion` | Referencia de evidencia de diagnóstico; queda nula al desactivar la validación (RN-ACR-12) |
 
-- **Restricciones:** `PK_ms_causas_raiz (id)`; `UQ_ms_causas_raiz_expediente_id_numero_causa`; `FK_ms_causas_raiz_ms_expedientes`; `FK_ms_causas_raiz_ms_causas_nodos`; `FK_ms_causas_raiz_cat_estados_validacion_causa`; `CK_ms_causas_raiz_numero_causa (numero_causa >= 1)`; `CK_ms_causas_raiz_actualizacion`.
-- **Índices:** `IX_ms_causas_raiz_causa_nodo_id (causa_nodo_id)`; `IX_ms_causas_raiz_estado_validacion_causa_id (estado_validacion_causa_id)`.
+- **Restricciones:** `PK_ms_causas_raiz (id)`; `UQ_ms_causas_raiz_id_expediente_id (id, expediente_id)`; `UQ_ms_causas_raiz_expediente_id_numero_causa`; `FK_ms_causas_raiz_ms_expedientes`; `FK_ms_causas_raiz_ms_causas_nodos (causa_nodo_id, expediente_id)` a `ms_causas_nodos (id, expediente_id)`; `FK_ms_causas_raiz_cat_estados_validacion_causa`; `CK_ms_causas_raiz_numero_causa (numero_causa >= 1)`; `CK_ms_causas_raiz_actualizacion`.
+- **Índices:** `IX_ms_causas_raiz_causa_nodo_id (causa_nodo_id, expediente_id)`; `IX_ms_causas_raiz_estado_validacion_causa_id (estado_validacion_causa_id)`. En SQL Server se exige el índice único filtrado `UQ_ms_causas_raiz_causa_nodo_id (causa_nodo_id) WHERE causa_nodo_id IS NOT NULL` (D-106).
 
 #### cat_medidas_cero_fallas
 
@@ -292,8 +296,8 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 | tipo_documento | nvarchar(30) | No | No | No | `CK`: `DOCUMENTACION_COMPLEMENTARIA` (Documentación complementaria), `VALIDACION_DE_CAUSA` (Validación de causa) | Al desactivar la validación se retiran solo los adjuntos `VALIDACION_DE_CAUSA` vinculados a esa causa (RN-ACR-12) |
 | nombre_archivo | nvarchar(200) | No | No | No | No vacío | Nombre del archivo |
 
-- **Restricciones:** `PK_ms_documentos (id)`; `FK_ms_documentos_ms_expedientes`; `FK_ms_documentos_ms_causas_raiz`; `CK_ms_documentos_tipo_documento`; `CK_ms_documentos_causa (tipo_documento <> 'VALIDACION_DE_CAUSA' OR causa_raiz_id IS NOT NULL)`; `CK_ms_documentos_actualizacion`.
-- **Índices:** `IX_ms_documentos_expediente_id (expediente_id)`; `IX_ms_documentos_causa_raiz_id (causa_raiz_id)`.
+- **Restricciones:** `PK_ms_documentos (id)`; `FK_ms_documentos_ms_expedientes`; `FK_ms_documentos_ms_causas_raiz (causa_raiz_id, expediente_id)` a `ms_causas_raiz (id, expediente_id)`; `CK_ms_documentos_tipo_documento`; `CK_ms_documentos_causa (tipo_documento <> 'VALIDACION_DE_CAUSA' OR causa_raiz_id IS NOT NULL)`; `CK_ms_documentos_actualizacion`.
+- **Índices:** `IX_ms_documentos_expediente_id (expediente_id)`; `IX_ms_documentos_causa_raiz_id (causa_raiz_id, expediente_id)`.
 
 #### h_envios_propuestas
 

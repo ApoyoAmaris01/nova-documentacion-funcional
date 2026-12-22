@@ -25,6 +25,8 @@ Diferencia con SIGTASA Calidad y con la guía de Vales: Calidad usa claves forá
 
 ## 6.1 Diagramas entidad-relación por dominio
 
+Las restricciones de fila complementan la validación del servidor. El servidor sigue verificando permisos, estado y reglas que cruzan registros, como que quien decide no sea el responsable del análisis o de la acción según corresponda (RN-ACR-21, RN-ACR-24 y RN-ACR-SA-09). Un JSON válido en la base de datos no implica que cumpla el contrato de integración (RN-ACR-IO-02).
+
 Las figuras muestran las tablas con el detalle del diccionario, incluidas las columnas de auditoría que les corresponden. Las relaciones usan pata de gallo y cardinalidades escritas. Los recuadros identificados como referencias remiten a la figura donde se describe la tabla completa.
 
 El expediente pertenece a un origen y a un estado, y puede tener un enfoque. La pareja `origen_id` más `referencia_origen` es única. La programación de eficacia en ACR solo corresponde a SIGTASA Calidad.

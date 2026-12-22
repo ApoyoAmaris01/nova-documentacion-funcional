@@ -191,6 +191,7 @@ Cada escenario tiene un identificador `CA-ACR-<caso de uso>-<n.º>`, la regla qu
 | CA-ACR-06-17 | RN-ACR-07 | Un porqué sin acciones en la única ruta desde el problema hacia otros dos porqués conectados entre sí | El actor confirma eliminar el primer porqué e intenta guardar | Se retiran solo el porqué elegido y sus conexiones; los otros dos conservan su vínculo, se marcan "Sin conexión al problema" y el borrador no se guarda |
 | CA-ACR-06-18 | RN-ACR-07 | Un porqué con dos rutas al problema | El actor quita un enlace de una de las rutas | Solo se retira el enlace elegido; el porqué sigue conectado por la otra ruta |
 | CA-ACR-06-19 | RN-ACR-10 | Una acción vinculada a una causa ausente de la tabla resultante | El actor intenta guardar el análisis | Se muestra "Conserva las causas que tienen acciones vinculadas." y no se guarda |
+| CA-ACR-06-20 | RN-ACR-09 | Un nodo con una causa raíz vinculada y causas de registro previo sin nodo | Se intenta persistir otra causa raíz para el mismo nodo | Se rechaza el segundo vínculo y se conservan las causas de registro previo sin nodo |
 
 ### CU-ACR-07 · Validar causas y documentar
 

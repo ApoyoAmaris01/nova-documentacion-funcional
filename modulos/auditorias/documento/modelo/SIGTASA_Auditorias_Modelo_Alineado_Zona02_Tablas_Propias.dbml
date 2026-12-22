@@ -1,8 +1,8 @@
 // SIGTASA Auditorías · Modelo alineado · Zona 02: tablas propias (ENTREGA PARCIAL)
-// Convenciones: D-25 (auditoría NOVA en bigint y datetime2(3) UTC, pares condicionales con check), D-07 (esquema auditorias), D-16 (perfiles en Seguridad), D-27 (habilitación área-UO), D-28 (cat_estados bigint), D-29 (auditores externos).
-// Pendiente en esta zona: tablas de módulo (BC01 a BC07) y la vinculación de ms_auditores con trabajador o auditor externo (PEN-28).
+// Convenciones: D-25 (auditoría NOVA en bigint y datetime2(3) UTC, pares condicionales con check), D-07 (esquema auditorias), D-16 (perfiles en Seguridad), D-27 (habilitación área-UO), D-28 (cat_estados bigint), D-30 (auditores son trabajadores de TASA), D-51 (usuario–UO compartida con Calidad, sin tabla propia).
+// Pendiente en esta zona: tablas de módulo (BC01 a BC07).
 
-// Sustituye a config_equivalencias_perfiles (D-16). Traduce el código de perfil de Seguridad a norma y tipo. Es configuración: no asigna perfiles ni crea usuarios.
+// Traduce el código de perfil de Seguridad a norma y tipo. Es configuración: no asigna perfiles ni crea usuarios.
 Table config_perfiles_normas {
   perfil_codigo varchar(50) [pk, note: 'Código estable del perfil en Seguridad; nunca el nombre visible']
   norma_id smallint [note: 'Nulo solo para BASICO']
@@ -21,32 +21,10 @@ Table config_perfiles_normas {
     `(tipo = 'BASICO' AND norma_id IS NULL) OR (tipo <> 'BASICO' AND norma_id IS NOT NULL)` [name: 'CK_config_perfiles_normas_basico']
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_perfiles_normas_actualizado_por_par']
   }
-  Note: 'Configuración. Un perfil de Seguridad no puede aparecer con dos normas. Falta de equivalencia: no concede alcance y registra aviso (propuesta de perfiles).'
+  Note: 'Configuración. Un perfil de Seguridad no puede aparecer con dos normas. Falta de equivalencia: no concede alcance y registra aviso.'
 }
 
 Ref: config_perfiles_normas.norma_id > cat_normas.id
-
-// Sustituye a config_usuarios_unidades_operativas (D-16). Copia de la sede del usuario desde SAP. No administra usuarios ni permisos.
-Table config_usuarios_sedes {
-  usuario_id bigint [pk, note: 'Id del usuario en Seguridad (ms_usuarios.id)']
-  sede_id bigint [not null, note: 'Unidad Operativa de tipo SEDE (ms_unidades_operativas.id)']
-  fecha_sincronizacion datetime2(3) [not null]
-  creado_por bigint [not null]
-  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
-  actualizado_por bigint
-  actualizado_el datetime2(3)
-
-  indexes {
-    sede_id [name: 'IX_config_usuarios_sedes_sede_id']
-  }
-  checks {
-    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_usuarios_sedes_actualizado_por_par']
-  }
-  Note: 'Se actualiza desde SAP en el primer ingreso de cada semana; si SAP no responde se conserva la sede anterior.'
-}
-
-Ref: config_usuarios_sedes.usuario_id > ms_usuarios.id
-Ref: config_usuarios_sedes.sede_id > ms_unidades_operativas.id
 
 // Áreas habilitadas por Unidad Operativa (D-27). ms_areas es catálogo común.
 Table config_areas_unidades_operativas {

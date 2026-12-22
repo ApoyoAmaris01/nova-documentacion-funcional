@@ -1,0 +1,1613 @@
+// Modelo unificado del módulo Auditorías (SIGTASA Auditorías por norma), derivado de la V3 aprobada por el administrador de base de datos.
+// Decisiones aplicadas: D-02 (verificación de eficacia en Auditorías), D-48 (sin Repositorio Digital ni Comunicaciones; referencias sin FK), D-49 (renombres de configuraciones) y D-50.
+// Las tablas de Análisis de Causa Raíz se excluyen de este modelo; sus referencias quedan como columnas bigint sin FK.
+// Propuesta de validación con el administrador de base de datos; no es script de migración.
+// Maestros ms_. FK de negocio en singular sin prefijo; cuando intervienen varios usuarios, el calificador identifica su función (evaluador_usuario_id). Los actores de trazabilidad conservan creado_por, actualizado_por, eliminado_por y autorizado_por. BIGINT provisional hasta confirmar el contrato de Seguridad. Los históricos h_ son de solo inserción; restringir UPDATE y DELETE al desplegar. Las asignaciones con fecha_fin son registros de vigencia y conservan la trazabilidad de actualización.
+// SIGTASA AUDITORIAS POR NORMA | NOVA | Modelo TO BE V2
+// 25/11/2026 | Basado en el modelo integral anterior v0.2, NO en un contraste fisico del ZIP AS IS.
+// ZIP db_ssoma_audit_mng_dev.zip localizado, acceso a bytes denegado. Revisar correspondencia tabla/columna antes de migrar.
+// Fuentes: NOVA-DIR-MD-001 V1.0 (05/11/2026), Compromiso de Desarrollo, minutas BASC/ISO 9001/ISO 45001,
+// revisiones julio, propuesta de Seguridad 22/10 y registro de homologacion 19/11.
+// No incluye SIGTASA Calidad, Auditorias Internas ni el nuevo ACR transversal.
+// Nombres y tipos de maestros externos son proyecciones logicas: NO ejecutar DDL de esas tablas.
+// SQL Server como motor objetivo propuesto por tipos NOVA; confirmar con DBA.
+// V2: precision de auditoria (modelo Calidad V2 + indicacion del analista, 25/11/2026) prevalece sobre nomenclatura anterior.
+// Tablas propias: creado_por / creado_el / actualizado_por / actualizado_el. Actores bigint FK logica a Seguridad.ms_usuario.id (confirmado en JSON).
+// Creacion obligatoria (incluidos procesos automaticos con identidad tecnica real); actualizacion, eliminacion y autorizacion en pares opcionales.
+// Eliminacion: eliminado_por / eliminado_el, sin es_eliminado redundante. Filtrar eliminado_el IS NULL. Las bajas en detalle/borrador son propuesta sujeta a RN.
+// Configuraciones, programas, maestros de activacion y asignaciones historicas se desactivan/cierran segun vigencia o estado; no se eliminan por defecto.
+// Autorizacion: auditorias, como resumen de aprobacion vigente; limpiar si una nueva revision invalida la aprobacion. Evaluaciones guardan su actor, fecha y resultado.
+// Referencias externas: alias ms_usuarios -> ms_usuario, cat_estados -> cat_estado; no replicar tablas ni modificar sus metadatos.
+// El modelo Calidad usa int para usuarios; Seguridad V2 confirma bigint. Homologar Calidad en revision independiente.
+// Las Ref a maestros externos son relaciones logicas; materializacion de FK fisica depende del contrato/BD. No exportar DDL externo.
+// ms_usuarios se alinea a la Zona 01 (trabajador_id y perfil_id, D-66); se retira la referencia ficticia a persona_id. Equivalencia SAP por validar.
+// PK, FK, UQ, IX y CK nombrados. El exportador DBML puede no conservar nombres PK/FK; validar DDL final.
+// Estados de flujo separados del catalogo tecnico; los codigos definitivos se validan contra AS IS.
+// Nuevos catalogos de estados y aplicabilidad son normalizacion propuesta del modelo previo, no tablas AS IS verificadas.
+// Si hay diferencias de alcance entre normas, aplicar configuracion y reglas de backend, no duplicar tablas.
+// Baja logica: no eliminar fisicamente ni reutilizar codigos historicos. FKs externas son conceptuales.
+
+Project SIGTASA_Auditorias_NOVA {
+  database_type: 'SQL Server'
+  Note: 'Modelo logico TO BE V2. Auditoria segun precision de Calidad. Referencias externas logicas; no es script de migracion ni verificacion del AS IS fisico.'
+}
+
+// ===========================================================
+// ZONA 01_REFERENCIAS_EXTERNAS
+// ===========================================================
+
+Table ms_trabajadores {
+  id bigint [not null]
+  nombre_referencia nvarchar(255) [not null]
+
+  indexes {
+    id [pk, name: 'PK_ms_trabajadores']
+  }
+  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Tabla homologada del maestro de trabajadores de TASA (Esquema BD Tablas Generales v5). Proyeccion logica; tipos y atributos de homologacion pendientes de confirmar. Sin metadatos de auditoria locales.'
+}
+
+Table ms_usuarios {
+  id bigint [not null]
+  codigo_usuario varchar(50) [not null]
+  correo varchar(150)
+  tipo_documento varchar(2) [note: 'Flag DNI o CE']
+  trabajador_id bigint
+  perfil_id bigint
+
+  indexes {
+    id [pk, name: 'PK_ms_usuarios']
+  }
+  Note: 'REF EXTERNA. Seguridad NOVA (ms_usuario, Zona 01). Proyeccion minima de identificacion y vinculo: trabajador_id hacia ms_trabajadores y perfil_id hacia ms_perfiles. Sin nombres, apellidos ni estado propios; no crear ni modificar esta tabla en SIGTASA. Sin contraseñas ni atributos de auditoria locales. D-66, 21/12/2026.'
+}
+
+Table ms_unidades_negocio {
+  id bigint [not null]
+  nombre nvarchar(255) [not null]
+
+  indexes {
+    id [pk, name: 'PK_ms_unidades_negocio']
+  }
+  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Proyeccion logica del maestro corporativo; tipos y atributos de homologacion pendientes de confirmar. Sin metadatos de auditoria locales.'
+}
+
+Table ms_unidades_operativas {
+  id bigint [not null]
+  codigo nvarchar(50)
+  nombre nvarchar(255) [not null]
+  tipo nvarchar(20) [not null, note: 'SEDE, CHATA o EMBARCACION']
+  sede_id bigint
+  zona_id bigint
+  unidad_negocio_id bigint
+  es_activo bit [not null]
+  codigo_sap nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
+  codigo_ubicacion nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
+  flota nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
+
+  indexes {
+    id [pk, name: 'PK_ms_unidades_operativas']
+    unidad_negocio_id [name: 'IX_ms_unidades_operativas_unidad_negocio_id']
+  }
+  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Proyeccion de la Zona 01 de Arquitectura (D-67, 21/12/2026). Sin metadatos de auditoria locales.'
+}
+
+Table ms_areas {
+  id bigint [not null]
+  unidad_operativa_id bigint
+  nombre nvarchar(255) [not null]
+
+  indexes {
+    id [pk, name: 'PK_ms_areas']
+    unidad_operativa_id [name: 'IX_ms_areas_unidad_operativa_id']
+  }
+  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Proyeccion logica del maestro corporativo; tipos y atributos de homologacion pendientes de confirmar. Sin metadatos de auditoria locales.'
+}
+
+Table cat_estados {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+
+  indexes {
+    id [pk, name: 'PK_cat_estados']
+    codigo [unique, name: 'UQ_cat_estados_codigo']
+  }
+  Note: 'REF Seguridad V2: tabla fuente cat_estado (singular). Proyeccion minima para estados tecnicos activo/inactivo; no crear ni modificar en SIGTASA. No usar para estados de flujo.'
+}
+
+// ===========================================================
+// ZONA 02_CATALOGOS_Y_CONFIGURACIONES
+// ===========================================================
+
+Table cat_especialidades {
+  id smallint [not null]
+  codigo varchar(50) [not null]
+  nombre nvarchar(150) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_especialidades']
+    codigo [unique, name: 'UQ_cat_especialidades_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_especialidades_actualizado_por_par']
+  }
+  Note: 'Especialidades confirmadas: SEFIS, SSOMA, CALIDAD. Distintas de Norma.'
+}
+
+Table cat_normas {
+  id smallint [not null]
+  codigo varchar(50) [not null]
+  nombre nvarchar(150) [not null]
+  version varchar(30)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_normas']
+    codigo [unique, name: 'UQ_cat_normas_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_normas_actualizado_por_par']
+  }
+  Note: 'BASC, ISO 9001, ISO 45001, ISO 14001. Reglas particulares de ISO 14001 pendientes.'
+}
+
+Table cat_requisitos_normas {
+  id smallint [not null]
+  norma_id smallint [not null]
+  codigo varchar(50) [not null]
+  descripcion nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_requisitos_normas']
+    norma_id [name: 'IX_cat_requisitos_normas_norma_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_requisitos_normas_actualizado_por_par']
+  }
+  Note: 'Capítulo o requisito de una norma; jerarquía de capítulos pendiente.'
+}
+
+Table cat_estados_programas {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_programas']
+    codigo [unique, name: 'UQ_cat_estados_programas_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_programas_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo programas. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_auditorias {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_auditorias']
+    codigo [unique, name: 'UQ_cat_estados_auditorias_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_auditorias_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo auditorias. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_evaluaciones_auditorias {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_evaluaciones_auditorias']
+    codigo [unique, name: 'UQ_cat_estados_evaluaciones_auditorias_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_evaluaciones_auditorias_actualizado_por_par']
+  }
+  Note: 'Estado de revision de la auditoria: Creado, Observado, Corregido y Aprobado segun revision BASC 13/07. No equivale a estado de ejecucion. Solo se publica decision al finalizar.'
+}
+
+Table cat_estados_planes {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_planes']
+    codigo [unique, name: 'UQ_cat_estados_planes_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_planes_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo planes. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_informes {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_informes']
+    codigo [unique, name: 'UQ_cat_estados_informes_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_informes_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo informes. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_hallazgos {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_hallazgos']
+    codigo [unique, name: 'UQ_cat_estados_hallazgos_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_hallazgos_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo hallazgos. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_acr {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_acr']
+    codigo [unique, name: 'UQ_cat_estados_acr_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_acr_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo acr. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_pac {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_pac']
+    codigo [unique, name: 'UQ_cat_estados_pac_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_pac_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo pac. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_eficacias {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_eficacias']
+    codigo [unique, name: 'UQ_cat_estados_eficacias_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_eficacias_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo eficacias. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_evaluaciones_auditores {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_evaluaciones_auditores']
+    codigo [unique, name: 'UQ_cat_estados_evaluaciones_auditores_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_evaluaciones_auditores_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo evaluaciones_auditores. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_estados_envios {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_estados_envios']
+    codigo [unique, name: 'UQ_cat_estados_envios_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_envios_actualizado_por_par']
+  }
+  Note: 'Catalogo de estados del flujo envios. Valores y transiciones segun RN; no confundir con estado tecnico.'
+}
+
+Table cat_tipos_auditorias {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_tipos_auditorias']
+    codigo [unique, name: 'UQ_cat_tipos_auditorias_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_tipos_auditorias_actualizado_por_par']
+  }
+  Note: 'Interna / Externa'
+}
+
+Table cat_tipos_hallazgos {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_tipos_hallazgos']
+    codigo [unique, name: 'UQ_cat_tipos_hallazgos_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_tipos_hallazgos_actualizado_por_par']
+  }
+  Note: 'Tipo de hallazgo; aplicabilidad segun norma'
+}
+
+Table cat_fuentes_hallazgos {
+  id smallint [not null]
+  codigo varchar(30) [not null]
+  nombre varchar(60) [not null]
+  descripcion varchar(255)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cat_fuentes_hallazgos']
+    codigo [unique, name: 'UQ_cat_fuentes_hallazgos_codigo']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_fuentes_hallazgos_actualizado_por_par']
+  }
+  Note: 'Origen del hallazgo; aplicabilidad segun norma'
+}
+
+Table config_normas_tipos_hallazgos {
+  id bigint [increment, not null]
+  norma_id smallint [not null]
+  tipo_hallazgo_id smallint [not null]
+  estado_id smallint [not null]
+  es_requerido_acr bit [not null]
+  es_requerido_pac bit [not null]
+  es_requerida_eficacia bit [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_config_normas_tipos_hallazgos']
+    (norma_id, tipo_hallazgo_id) [unique, name: 'UQ_config_normas_tipos_hallazgos_norma_id_tipo_hallazgo_id']
+    tipo_hallazgo_id [name: 'IX_config_normas_tipos_hallazgos_tipo_hallazgo_id']
+    estado_id [name: 'IX_config_normas_tipos_hallazgos_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_normas_tipos_hallazgos_actualizado_por_par']
+  }
+  Note: 'D: configuracion de opciones permitidas por norma; reutilizar estructura AS IS si existe. No eliminar valores historicos.'
+}
+
+Table config_normas_fuentes_hallazgos {
+  id bigint [increment, not null]
+  norma_id smallint [not null]
+  fuente_hallazgo_id smallint [not null]
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_config_normas_fuentes_hallazgos']
+    (norma_id, fuente_hallazgo_id) [unique, name: 'UQ_config_normas_fuentes_hallazgos_norma_id_fuente_hallazgo_id']
+    fuente_hallazgo_id [name: 'IX_config_normas_fuentes_hallazgos_fuente_hallazgo_id']
+    estado_id [name: 'IX_config_normas_fuentes_hallazgos_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_normas_fuentes_hallazgos_actualizado_por_par']
+  }
+  Note: 'D: configuracion de opciones permitidas por norma; reutilizar estructura AS IS si existe. No eliminar valores historicos.'
+}
+
+Table config_perfiles_normas {
+  id bigint [increment, not null]
+  codigo_perfil varchar(50) [not null]
+  norma_id smallint [not null]
+  tipo_responsabilidad varchar(30) [not null]
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_config_perfiles_normas']
+    codigo_perfil [unique, name: 'UQ_config_perfiles_normas_codigo_perfil']
+    (norma_id, tipo_responsabilidad) [unique, name: 'UQ_config_perfiles_normas_norma_id_tipo_responsabilidad']
+    estado_id [name: 'IX_config_perfiles_normas_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_perfiles_normas_actualizado_por_par']
+    `tipo_responsabilidad IN ('PROPIETARIO','COORDINADOR','RESPONSABLE_LOCAL')` [name: 'CK_config_perfiles_normas_01']
+  }
+  Note: 'D: perfil_norma de propuesta del 22/10. Traduce codigo estable de perfil efectivo de Seguridad a norma y tipo; no asigna perfiles a usuarios. BASICO sin alcance normativo. Falta de equivalencia no concede permisos. Codigo compatible con Seguridad V2 ms_perfil.codigo varchar(50); referencia por contrato/API, sin FK a ms_perfil.id ni tabla local de perfiles.'
+}
+
+Table ms_macroprocesos {
+  id bigint [not null]
+  codigo varchar(50)
+  nombre nvarchar(255) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_ms_macroprocesos']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_macroprocesos_actualizado_por_par']
+  }
+  Note: 'Maestro reutilizable; propietario y sincronización por validar.'
+}
+
+Table ms_procesos_auditables {
+  id bigint [not null]
+  macroproceso_id bigint
+  codigo varchar(50)
+  nombre nvarchar(255) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_ms_procesos_auditables']
+    macroproceso_id [name: 'IX_ms_procesos_auditables_macroproceso_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_procesos_auditables_actualizado_por_par']
+  }
+  Note: 'Maestro reutilizable; pertenencia a macroproceso propuesta.'
+}
+
+// ===========================================================
+// ZONA 03_PROGRAMA_Y_EVALUACION
+// ===========================================================
+
+Table programas_auditorias {
+  id bigint [increment, not null]
+  especialidad_id smallint [not null]
+  codigo varchar(80) [not null]
+  anio int [not null]
+  estado_programa_id smallint [not null]
+  objetivo nvarchar(max)
+  alcance nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_programas_auditorias']
+    codigo [unique, name: 'UQ_programas_auditorias_codigo']
+    (especialidad_id, anio) [unique, name: 'UQ_programas_auditorias_especialidad_id_anio']
+    estado_programa_id [name: 'IX_programas_auditorias_estado_programa_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_programas_auditorias_actualizado_por_par']
+  }
+  Note: 'Programa agrupa auditorías por especialidad.  RN: un programa anual por especialidad (SEFIS, SSOMA, CALIDAD en documento base; alcance definitivo por confirmar). Creacion automatica; historicos por consulta. No guardar contadores.'
+}
+
+Table auditorias {
+  id bigint [increment, not null]
+  programa_auditoria_id bigint [not null]
+  norma_id smallint [not null]
+  unidad_operativa_id bigint [not null]
+  codigo varchar(80) [not null]
+  fecha_inicio date
+  fecha_fin date
+  estado_auditoria_id smallint [not null]
+  estado_evaluacion_auditoria_id smallint [not null]
+  tipo_auditoria_id smallint [not null]
+  fecha_inicio_ejecucion date
+  fecha_fin_ejecucion date
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+  autorizado_por bigint
+  autorizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_auditorias']
+    codigo [unique, name: 'UQ_auditorias_codigo']
+    programa_auditoria_id [name: 'IX_auditorias_programa_auditoria_id']
+    norma_id [name: 'IX_auditorias_norma_id']
+    unidad_operativa_id [name: 'IX_auditorias_unidad_operativa_id']
+    estado_auditoria_id [name: 'IX_auditorias_estado_auditoria_id']
+    estado_evaluacion_auditoria_id [name: 'IX_auditorias_estado_evaluacion_auditoria_id']
+    tipo_auditoria_id [name: 'IX_auditorias_tipo_auditoria_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_auditorias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_auditorias_eliminado_por_par']
+    `(autorizado_por IS NULL AND autorizado_el IS NULL) OR (autorizado_por IS NOT NULL AND autorizado_el IS NOT NULL)` [name: 'CK_auditorias_autorizado_por_par']
+    `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_auditorias_01']
+    `fecha_fin_ejecucion IS NULL OR fecha_inicio_ejecucion IS NULL OR fecha_fin_ejecucion >= fecha_inicio_ejecucion` [name: 'CK_auditorias_02']
+  }
+  Note: 'Una norma por auditoría en esta propuesta. Multinorma pendiente de confirmar por norma. Especialidad se obtiene del Programa. RN: externa pasa por programa y evaluacion, no requiere equipo, plan ni informe; vincular hallazgos externos cuando proceda. Fechas y equipo obligatorios al hito correspondiente; no modificarlos tras primer envio del informe. Baja logica y suspension detienen alertas. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias. Autorizacion vigente derivada de la decision aprobada; registrar actor y fecha en la misma transaccion de aprobacion. Las evaluaciones conservan el historial; no completar en borrador ni al observar.'
+}
+
+Table evaluaciones_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  evaluador_usuario_id bigint [not null]
+  decision varchar(50)
+  observacion nvarchar(max)
+  fecha_evaluacion datetime2(3)
+  fecha_finalizacion datetime2(3)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_evaluaciones_auditorias']
+    auditoria_id [name: 'IX_evaluaciones_auditorias_auditoria_id']
+    evaluador_usuario_id [name: 'IX_evaluaciones_auditorias_evaluador_usuario_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_evaluaciones_auditorias_actualizado_por_par']
+    `decision IS NULL OR decision IN ('APROBAR','OBSERVAR')` [name: 'CK_evaluaciones_auditorias_01']
+    `fecha_finalizacion IS NULL OR (decision IS NOT NULL AND fecha_evaluacion IS NOT NULL AND (decision <> 'OBSERVAR' OR LEN(TRIM(COALESCE(observacion,''))) > 0))` [name: 'CK_evaluaciones_auditorias_02']
+  }
+  Note: 'Decisión sobre auditoría individual; rondas conservadas. La aprobación habilita asignación del equipo en el flujo aplicable. Conservar historia y decisiones; no habilitar eliminacion de registros finalizados ni de envios emitidos.'
+}
+
+Table h_reprogramaciones_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  fecha_inicio_anterior date [not null]
+  fecha_fin_anterior date [not null]
+  fecha_inicio_nueva date [not null]
+  fecha_fin_nueva date [not null]
+  motivo nvarchar(max) [not null]
+  modificador_usuario_id bigint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_reprogramaciones_auditorias']
+    auditoria_id [name: 'IX_h_reprogramaciones_auditorias_auditoria_id']
+    modificador_usuario_id [name: 'IX_h_reprogramaciones_auditorias_modificador_usuario_id']
+  }
+  checks {
+    `fecha_fin_anterior >= fecha_inicio_anterior` [name: 'CK_h_reprogramaciones_auditorias_01']
+    `fecha_fin_nueva >= fecha_inicio_nueva` [name: 'CK_h_reprogramaciones_auditorias_02']
+  }
+  Note: 'RN: historial de cambios de fechas de ejecucion, motivo y usuario que modifica (14/04 BASC; 15/04 ISO 9001). Reutilizar historial AS IS si existe. Conservar historia y decisiones; no habilitar eliminacion de registros finalizados ni de envios emitidos.'
+}
+
+// ===========================================================
+// ZONA 04_GESTION_AUDITORIAS
+// ===========================================================
+
+Table participaciones_equipos {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  trabajador_id bigint [not null]
+  auditor_id bigint
+  funcion varchar(50) [not null]
+  fecha_inicio date [not null]
+  fecha_fin date
+  es_participacion_efectiva bit [not null, default: 0]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_participaciones_equipos']
+    auditoria_id [name: 'IX_participaciones_equipos_auditoria_id']
+    trabajador_id [name: 'IX_participaciones_equipos_trabajador_id']
+    auditor_id [name: 'IX_participaciones_equipos_auditor_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_participaciones_equipos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_participaciones_equipos_eliminado_por_par']
+    `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_participaciones_equipos_01']
+    `funcion IN ('LIDER','AUDITOR','OBSERVADOR')` [name: 'CK_participaciones_equipos_02']
+  }
+  Note: 'Líder, auditor u observador. historial de reasignación propuesto. Auditor opcional para observadores; concordancia con Trabajador y un líder activo se valida en negocio. RN: participacion efectiva registrada en informe; contar auditorias finalizadas por trabajador (no contar observador para evaluacion). Un lider y roles incompatibles por auditoria; vigencias y unicidad de equipo activo validadas en backend. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table planes_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  objetivo nvarchar(max)
+  alcance nvarchar(max)
+  fecha_finalizacion datetime2(3)
+  estado_plan_id smallint [not null]
+  fecha_primer_envio datetime2(3)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_planes_auditorias']
+    auditoria_id [unique, name: 'UQ_planes_auditorias_auditoria_id']
+    estado_plan_id [name: 'IX_planes_auditorias_estado_plan_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_planes_auditorias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_planes_auditorias_eliminado_por_par']
+  }
+  Note: 'Un plan por auditoría en el modelo inicial; versionado no incorporado hasta validación. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table actividades_planes {
+  id bigint [increment, not null]
+  plan_auditoria_id bigint [not null]
+  proceso_auditable_id bigint
+  area_id bigint
+  fecha date
+  hora_inicio time
+  hora_fin time
+  descripcion nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_actividades_planes']
+    plan_auditoria_id [name: 'IX_actividades_planes_plan_auditoria_id']
+    proceso_auditable_id [name: 'IX_actividades_planes_proceso_auditable_id']
+    area_id [name: 'IX_actividades_planes_area_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_actividades_planes_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_actividades_planes_eliminado_por_par']
+    `hora_fin IS NULL OR hora_inicio IS NULL OR hora_fin >= hora_inicio` [name: 'CK_actividades_planes_01']
+  }
+  Note: 'Actividad planificada. Se usan puentes para múltiples requisitos y participantes; cardinalidad funcional por validar. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table actividades_requisitos {
+  id bigint [increment, not null]
+  actividad_plan_id bigint [not null]
+  requisito_norma_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_actividades_requisitos']
+    (actividad_plan_id, requisito_norma_id) [unique, name: 'UQ_actividades_requisitos_actividad_plan_id_requisito_norma_id']
+    requisito_norma_id [name: 'IX_actividades_requisitos_requisito_norma_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_actividades_requisitos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_actividades_requisitos_eliminado_por_par']
+  }
+  Note: 'Asociación propuesta para requisitos de la actividad. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table actividades_participantes {
+  id bigint [increment, not null]
+  actividad_plan_id bigint [not null]
+  participacion_equipo_id bigint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_actividades_participantes']
+    (actividad_plan_id, participacion_equipo_id) [unique, name: 'UQ_actividades_participantes_actividad_plan_id_participacion_equipo_id']
+    participacion_equipo_id [name: 'IX_actividades_participantes_participacion_equipo_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_actividades_participantes_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_actividades_participantes_eliminado_por_par']
+  }
+  Note: 'Asociación propuesta de actividad con integrantes del mismo equipo de la auditoría; concordancia se valida en negocio. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table informes_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  conclusiones nvarchar(max)
+  fecha_informe date
+  estado_informe_id smallint [not null]
+  fecha_primer_envio datetime2(3)
+  fecha_finalizacion datetime2(3)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_informes_auditorias']
+    auditoria_id [unique, name: 'UQ_informes_auditorias_auditoria_id']
+    estado_informe_id [name: 'IX_informes_auditorias_estado_informe_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_informes_auditorias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_informes_auditorias_eliminado_por_par']
+  }
+  Note: 'Un informe por auditoría en la propuesta. Envíos se registran fuera de este modelo; no son informes nuevos. RN: primer envio requiere al menos una solicitud de evaluacion de equipo; reenvios opcionales. Conservar fecha original del informe. Registrar envio real y no solo finalizacion; fecha_primer_envio se establece atomicamente con la primera comunicacion exitosa. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table resultados_auditorias {
+  id bigint [increment, not null]
+  informe_auditoria_id bigint [not null]
+  actividad_plan_id bigint
+  proceso_auditable_id bigint
+  descripcion nvarchar(max)
+  resultado nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_resultados_auditorias']
+    informe_auditoria_id [name: 'IX_resultados_auditorias_informe_auditoria_id']
+    actividad_plan_id [name: 'IX_resultados_auditorias_actividad_plan_id']
+    proceso_auditable_id [name: 'IX_resultados_auditorias_proceso_auditable_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_resultados_auditorias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_resultados_auditorias_eliminado_por_par']
+  }
+  Note: 'Resultado revisado dentro del informe; relación con actividad y proceso por precisar. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table reuniones_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  tipo varchar(50) [not null]
+  fecha_hora datetime2(3)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_reuniones_auditorias']
+    auditoria_id [name: 'IX_reuniones_auditorias_auditoria_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_reuniones_auditorias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_reuniones_auditorias_eliminado_por_par']
+    `tipo IN ('APERTURA','CIERRE')` [name: 'CK_reuniones_auditorias_01']
+  }
+  Note: 'Reunión de apertura o cierre; cantidad por tipo no restringida hasta validación. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table asistencias {
+  id bigint [increment, not null]
+  reunion_auditoria_id bigint [not null]
+  trabajador_id bigint
+  nombre_externo nvarchar(255)
+  organizacion_externa nvarchar(255)
+  fecha_registro datetime2(3) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_asistencias']
+    reunion_auditoria_id [name: 'IX_asistencias_reunion_auditoria_id']
+    trabajador_id [name: 'IX_asistencias_trabajador_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_asistencias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_asistencias_eliminado_por_par']
+    `(trabajador_id IS NOT NULL AND nombre_externo IS NULL) OR (trabajador_id IS NULL AND LEN(trim(coalesce(nombre_externo,''))) > 0)` [name: 'CK_asistencias_01']
+  }
+  Note: 'Trabajador de TASA conocido o asistente externo sin identidad NOVA. No obliga a crear usuario. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+// ===========================================================
+// ZONA 05_HALLAZGOS
+// ===========================================================
+
+Table hallazgos {
+  id bigint [increment, not null]
+  auditoria_id bigint
+  resultado_auditoria_id bigint
+  norma_id smallint [not null]
+  unidad_operativa_id bigint
+  area_id bigint
+  codigo varchar(80) [not null]
+  descripcion nvarchar(max) [not null]
+  fecha_deteccion date [not null]
+  origen_hallazgo_id bigint
+  estado_hallazgo_id smallint [not null]
+  tipo_hallazgo_id smallint [not null]
+  fuente_hallazgo_id smallint [not null]
+  proceso_auditable_id bigint
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_hallazgos']
+    codigo [unique, name: 'UQ_hallazgos_codigo']
+    auditoria_id [name: 'IX_hallazgos_auditoria_id']
+    resultado_auditoria_id [name: 'IX_hallazgos_resultado_auditoria_id']
+    norma_id [name: 'IX_hallazgos_norma_id']
+    unidad_operativa_id [name: 'IX_hallazgos_unidad_operativa_id']
+    area_id [name: 'IX_hallazgos_area_id']
+    origen_hallazgo_id [name: 'IX_hallazgos_origen_hallazgo_id']
+    estado_hallazgo_id [name: 'IX_hallazgos_estado_hallazgo_id']
+    tipo_hallazgo_id [name: 'IX_hallazgos_tipo_hallazgo_id']
+    fuente_hallazgo_id [name: 'IX_hallazgos_fuente_hallazgo_id']
+    proceso_auditable_id [name: 'IX_hallazgos_proceso_auditable_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_hallazgos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_hallazgos_eliminado_por_par']
+    `origen_hallazgo_id IS NULL OR origen_hallazgo_id <> id` [name: 'CK_hallazgos_01']
+  }
+  Note: 'Único registro para ambas vistas. Auditoría y resultado opcionales; si se informan ambos, deben ser coherentes. Origen por no eficacia en BASC, ISO 9001, ISO 14001 e ISO 45001. Un único sucesor por finalización; garantizar por validación transaccional. RN: origen puede ser manual; asociar auditoria y resultado/proceso cuando aplique. No eficaz conserva origen. Tipo y fuente por norma. No conformidades con análisis de causa raíz, PAC o eficacia; observaciones con análisis o PAC según norma; oportunidades sin análisis de causa raíz. Proceso directo solo cuando no exista resultado asociado; validar consistencia, preferir derivacion del resultado. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table asignaciones_hallazgos {
+  id bigint [increment, not null]
+  hallazgo_id bigint [not null]
+  fecha_inicio date [not null]
+  fecha_fin date
+  motivo_cambio nvarchar(max)
+  responsable_usuario_id bigint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_asignaciones_hallazgos']
+    hallazgo_id [name: 'IX_asignaciones_hallazgos_hallazgo_id']
+    responsable_usuario_id [name: 'IX_asignaciones_hallazgos_responsable_usuario_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_asignaciones_hallazgos_actualizado_por_par']
+    `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_asignaciones_hallazgos_01']
+  }
+  Note: 'Historial de responsables del hallazgo. Para el flujo ordinario se valida un responsable vigente por hallazgo en backend. Conservar historia y decisiones; no habilitar eliminacion de registros finalizados ni de envios emitidos.'
+}
+
+// ===========================================================
+// ZONA 07_EFICACIA
+// ===========================================================
+
+Table verificaciones_eficacias {
+  id bigint [increment, not null]
+  plan_accion_id bigint [not null, note: 'Referencia externa a ACR (planes_acciones). Sin FK: contrato pendiente en Anexo A de ACR.']
+  fecha_programada date
+  fecha_evaluacion date
+  resultado varchar(50)
+  detalle nvarchar(max)
+  estado_eficacia_id smallint [not null]
+  fecha_finalizacion datetime2(3)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    plan_accion_id [unique, name: 'UQ_verificaciones_eficacias_plan_accion_id']
+    id [pk, name: 'PK_verificaciones_eficacias']
+    estado_eficacia_id [name: 'IX_verificaciones_eficacias_estado_eficacia_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_verificaciones_eficacias_actualizado_por_par']
+    `resultado IS NULL OR resultado IN ('EFICAZ','NO_EFICAZ')` [name: 'CK_verificaciones_eficacias_01']
+  }
+  Note: 'Una verificación por PAC aplicable. El hallazgo se obtiene por PAC y análisis de causa raíz. La conclusión No eficaz genera una copia del hallazgo y del análisis de causa raíz precedente en las cuatro normas.'
+}
+
+Table asignaciones_verificadores {
+  id bigint [increment, not null]
+  verificacion_eficacia_id bigint [not null]
+  fecha_inicio date [not null]
+  fecha_fin date
+  motivo_cambio nvarchar(max)
+  responsable_usuario_id bigint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_asignaciones_verificadores']
+    verificacion_eficacia_id [name: 'IX_asignaciones_verificadores_verificacion_eficacia_id']
+    responsable_usuario_id [name: 'IX_asignaciones_verificadores_responsable_usuario_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_asignaciones_verificadores_actualizado_por_par']
+    `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_asignaciones_verificadores_01']
+  }
+  Note: 'Trabajador que verifica eficacia; responsabilidad distinta de atender hallazgo o ejecutar acción. Conservar historia y decisiones; no habilitar eliminacion de registros finalizados ni de envios emitidos.'
+}
+
+Table evidencias_eficacias {
+  id bigint [increment, not null]
+  verificacion_eficacia_id bigint [not null]
+  documento_id bigint [not null, note: 'Referencia al id del Repositorio Digital (D-48). Sin FK.']
+  descripcion nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_evidencias_eficacias']
+    verificacion_eficacia_id [name: 'IX_evidencias_eficacias_verificacion_eficacia_id']
+    documento_id [name: 'IX_evidencias_eficacias_documento_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_evidencias_eficacias_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_evidencias_eficacias_eliminado_por_par']
+  }
+  Note: 'Archivo de sustento de eficacia; distinto de evidencia de ejecución de acción. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+// ===========================================================
+// ZONA 08_GESTION_Y_EVALUACION_AUDITORES
+// ===========================================================
+
+Table ms_auditores {
+  id bigint [not null]
+  trabajador_id bigint [not null]
+  usuario_id bigint [note: 'Identidad NOVA del auditor cuando exista; necesaria para operar como lider.']
+  motivo_inactivacion nvarchar(max)
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    usuario_id [name: 'IX_ms_auditores_usuario_id']
+    id [pk, name: 'PK_ms_auditores']
+    trabajador_id [unique, name: 'UQ_ms_auditores_trabajador_id']
+    estado_id [name: 'IX_ms_auditores_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_ms_auditores_actualizado_por_par']
+  }
+  Note: 'Registro profesional, distinto del usuario y de la función en una auditoría. Gestion profesional de auditores; no representa perfil de Seguridad. Todo auditor es trabajador de TASA (D-30); la identidad se resuelve por ms_trabajadores y las habilitaciones por norma no conceden permisos de interfaz. Vinculo explicito y opcional con usuario NOVA porque Seguridad no publica trabajador_id. Validar identidad, no duplicidad del usuario no nulo y elegibilidad de lider en backend.'
+}
+
+Table habilitaciones_auditores {
+  id bigint [increment, not null]
+  auditor_id bigint [not null]
+  norma_id smallint [not null]
+  funcion_habilitada varchar(50) [not null]
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_habilitaciones_auditores']
+    auditor_id [name: 'IX_habilitaciones_auditores_auditor_id']
+    norma_id [name: 'IX_habilitaciones_auditores_norma_id']
+    estado_id [name: 'IX_habilitaciones_auditores_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_habilitaciones_auditores_actualizado_por_par']
+  }
+  Note: 'PROPUESTA: calificación por norma y función; independiente de Seguridad.'
+}
+
+Table formaciones_auditores {
+  id bigint [increment, not null]
+  auditor_id bigint [not null]
+  norma_id smallint
+  curso nvarchar(255) [not null]
+  tipo varchar(50)
+  fecha date
+  documento_id bigint [note: 'Referencia al id del Repositorio Digital (D-48). Sin FK.']
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_formaciones_auditores']
+    auditor_id [name: 'IX_formaciones_auditores_auditor_id']
+    norma_id [name: 'IX_formaciones_auditores_norma_id']
+    documento_id [name: 'IX_formaciones_auditores_documento_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_formaciones_auditores_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_formaciones_auditores_eliminado_por_par']
+  }
+  Note: 'Formación/certificado; obligatoriedad del sustento al finalizar y múltiples normas pendientes. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table experiencias_auditores {
+  id bigint [increment, not null]
+  auditor_id bigint [not null]
+  descripcion nvarchar(max) [not null]
+  fecha_inicio date
+  fecha_fin date
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_experiencias_auditores']
+    auditor_id [name: 'IX_experiencias_auditores_auditor_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_experiencias_auditores_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_experiencias_auditores_eliminado_por_par']
+    `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_experiencias_auditores_01']
+  }
+  Note: 'Experiencia declarada; distinta de participaciones contabilizadas por el sistema. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table solicitudes_evaluaciones_auditores {
+  id bigint [increment, not null]
+  participacion_equipo_id bigint [not null]
+  fecha_solicitud datetime2(3) [not null]
+  estado_evaluacion_auditor_id smallint [not null]
+  evaluador_usuario_id bigint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_solicitudes_evaluaciones_auditores']
+    participacion_equipo_id [name: 'IX_solicitudes_evaluaciones_auditores_participacion_equipo_id']
+    estado_evaluacion_auditor_id [name: 'IX_solicitudes_evaluaciones_auditores_estado_evaluacion_auditor_id']
+    evaluador_usuario_id [name: 'IX_solicitudes_evaluaciones_auditores_evaluador_usuario_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_solicitudes_evaluaciones_auditores_actualizado_por_par']
+  }
+  Note: 'Solicitud sobre desempeño en auditoría específica. Evaluables líder y auditor según BASC. Reenvío no crea necesariamente solicitud nueva.'
+}
+
+Table evaluaciones_auditores {
+  id bigint [increment, not null]
+  solicitud_evaluacion_auditor_id bigint [not null]
+  cuestionario_auditor_id bigint
+  fecha_evaluacion datetime2(3)
+  puntaje_total decimal(10,2)
+  comentarios nvarchar(max)
+  estado_evaluacion_auditor_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_evaluaciones_auditores']
+    solicitud_evaluacion_auditor_id [unique, name: 'UQ_evaluaciones_auditores_solicitud_evaluacion_auditor_id']
+    cuestionario_auditor_id [name: 'IX_evaluaciones_auditores_cuestionario_auditor_id']
+    estado_evaluacion_auditor_id [name: 'IX_evaluaciones_auditores_estado_evaluacion_auditor_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_evaluaciones_auditores_actualizado_por_par']
+  }
+  Note: 'Resultado de una solicitud. Puntaje agregado calculado de respuestas cuando corresponda; escala y umbral por norma pendientes. Conservar historia y decisiones; no habilitar eliminacion de registros finalizados ni de envios emitidos.'
+}
+
+Table cuestionarios_auditores {
+  id bigint [increment, not null]
+  norma_id smallint
+  nombre nvarchar(255) [not null]
+  version varchar(50) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_cuestionarios_auditores']
+    norma_id [name: 'IX_cuestionarios_auditores_norma_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cuestionarios_auditores_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_cuestionarios_auditores_eliminado_por_par']
+  }
+  Note: 'EXTENSIÓN PROPUESTA para conservar criterios de evaluación; formato exacto pendiente. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table criterios_evaluaciones_auditores {
+  id bigint [increment, not null]
+  cuestionario_auditor_id bigint [not null]
+  enunciado nvarchar(max) [not null]
+  orden int [not null]
+  puntaje_minimo decimal(10,2)
+  puntaje_maximo decimal(10,2)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_criterios_evaluaciones_auditores']
+    cuestionario_auditor_id [name: 'IX_criterios_evaluaciones_auditores_cuestionario_auditor_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_criterios_evaluaciones_auditores_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_criterios_evaluaciones_auditores_eliminado_por_par']
+    `puntaje_minimo IS NULL OR puntaje_maximo IS NULL OR puntaje_maximo >= puntaje_minimo` [name: 'CK_criterios_evaluaciones_auditores_01']
+  }
+  Note: 'Criterio versionado con cuestionario. No se inventan preguntas ni escala. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table respuestas_evaluaciones_auditores {
+  id bigint [increment, not null]
+  evaluacion_auditor_id bigint [not null]
+  criterio_evaluacion_auditor_id bigint [not null]
+  puntaje decimal(10,2)
+  comentario nvarchar(max)
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_respuestas_evaluaciones_auditores']
+    (evaluacion_auditor_id, criterio_evaluacion_auditor_id) [unique, name: 'UQ_respuestas_evaluaciones_auditores_evaluacion_auditor_id_criterio_evaluacion_auditor_id']
+    criterio_evaluacion_auditor_id [name: 'IX_respuestas_evaluaciones_auditores_criterio_evaluacion_auditor_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_respuestas_evaluaciones_auditores_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_respuestas_evaluaciones_auditores_eliminado_por_par']
+  }
+  Note: 'Respuesta por criterio. Concordancia del cuestionario y límites de puntaje se validan al completar el formulario. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+// ===========================================================
+// ZONA 09_VINCULOS_CON_REPOSITORIO_DIGITAL
+// ===========================================================
+
+Table planes_documentos {
+  id bigint [increment, not null]
+  plan_auditoria_id bigint [not null]
+  documento_id bigint [not null, note: 'Referencia al id del Repositorio Digital (D-48). Sin FK.']
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_planes_documentos']
+    (plan_auditoria_id, documento_id) [unique, name: 'UQ_planes_documentos_plan_auditoria_id_documento_id']
+    documento_id [name: 'IX_planes_documentos_documento_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_planes_documentos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_planes_documentos_eliminado_por_par']
+  }
+  Note: 'Asociación explícita con documento: integridad referencial sin ID de entidad genérico. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table informes_documentos {
+  id bigint [increment, not null]
+  informe_auditoria_id bigint [not null]
+  documento_id bigint [not null, note: 'Referencia al id del Repositorio Digital (D-48). Sin FK.']
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_informes_documentos']
+    (informe_auditoria_id, documento_id) [unique, name: 'UQ_informes_documentos_informe_auditoria_id_documento_id']
+    documento_id [name: 'IX_informes_documentos_documento_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_informes_documentos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_informes_documentos_eliminado_por_par']
+  }
+  Note: 'Asociación explícita con documento: integridad referencial sin ID de entidad genérico. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table hallazgos_documentos {
+  id bigint [increment, not null]
+  hallazgo_id bigint [not null]
+  documento_id bigint [not null, note: 'Referencia al id del Repositorio Digital (D-48). Sin FK.']
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+  eliminado_por bigint
+  eliminado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_hallazgos_documentos']
+    (hallazgo_id, documento_id) [unique, name: 'UQ_hallazgos_documentos_hallazgo_id_documento_id']
+    documento_id [name: 'IX_hallazgos_documentos_documento_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_hallazgos_documentos_actualizado_por_par']
+    `(eliminado_por IS NULL AND eliminado_el IS NULL) OR (eliminado_por IS NOT NULL AND eliminado_el IS NOT NULL)` [name: 'CK_hallazgos_documentos_eliminado_por_par']
+  }
+  Note: 'Asociación explícita con documento: integridad referencial sin ID de entidad genérico. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias.'
+}
+
+Table h_eventos_suspension_auditorias {
+  id bigint [increment, not null]
+  auditoria_id bigint [not null]
+  evento varchar(12) [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+
+  indexes {
+    id [pk, name: 'PK_h_eventos_suspension_auditorias']
+    (auditoria_id, creado_el, id) [name: 'IX_h_eventos_suspension_secuencia']
+  }
+  checks {
+    `evento IN ('SUSPENSION','REANUDACION')` [name: 'CK_h_eventos_suspension_tipo']
+  }
+  Note: 'Solo inserción. Validar alternancia por auditoría en la transacción de cambio de estado. El período se obtiene de los eventos consecutivos; el vencimiento original se conserva.'
+}
+
+Ref FK_ms_unidades_operativas_ms_unidades_negocio: ms_unidades_operativas.unidad_negocio_id > ms_unidades_negocio.id
+Ref FK_ms_areas_ms_unidades_operativas: ms_areas.unidad_operativa_id > ms_unidades_operativas.id
+Ref FK_ms_procesos_auditables_ms_macroprocesos: ms_procesos_auditables.macroproceso_id > ms_macroprocesos.id
+Ref FK_cat_requisitos_normas_cat_normas: cat_requisitos_normas.norma_id > cat_normas.id
+Ref FK_programas_auditorias_cat_especialidades: programas_auditorias.especialidad_id > cat_especialidades.id
+Ref FK_auditorias_programas_auditorias: auditorias.programa_auditoria_id > programas_auditorias.id
+Ref FK_auditorias_cat_normas: auditorias.norma_id > cat_normas.id
+Ref FK_auditorias_ms_unidades_operativas: auditorias.unidad_operativa_id > ms_unidades_operativas.id
+Ref FK_evaluaciones_auditorias_auditorias: evaluaciones_auditorias.auditoria_id > auditorias.id
+Ref FK_evaluaciones_auditorias_ms_usuarios: evaluaciones_auditorias.evaluador_usuario_id > ms_usuarios.id
+Ref FK_ms_auditores_ms_trabajadores: ms_auditores.trabajador_id > ms_trabajadores.id
+Ref FK_habilitaciones_auditores_ms_auditores: habilitaciones_auditores.auditor_id > ms_auditores.id
+Ref FK_habilitaciones_auditores_cat_normas: habilitaciones_auditores.norma_id > cat_normas.id
+Ref FK_participaciones_equipos_auditorias: participaciones_equipos.auditoria_id > auditorias.id
+Ref FK_participaciones_equipos_ms_trabajadores: participaciones_equipos.trabajador_id > ms_trabajadores.id
+Ref FK_participaciones_equipos_ms_auditores: participaciones_equipos.auditor_id > ms_auditores.id
+Ref FK_planes_auditorias_auditorias: planes_auditorias.auditoria_id > auditorias.id
+Ref FK_actividades_planes_planes_auditorias: actividades_planes.plan_auditoria_id > planes_auditorias.id
+Ref FK_actividades_planes_ms_procesos_auditables: actividades_planes.proceso_auditable_id > ms_procesos_auditables.id
+Ref FK_actividades_planes_ms_areas: actividades_planes.area_id > ms_areas.id
+Ref FK_actividades_requisitos_actividades_planes: actividades_requisitos.actividad_plan_id > actividades_planes.id
+Ref FK_actividades_requisitos_cat_requisitos_normas: actividades_requisitos.requisito_norma_id > cat_requisitos_normas.id
+Ref FK_actividades_participantes_actividades_planes: actividades_participantes.actividad_plan_id > actividades_planes.id
+Ref FK_actividades_participantes_participaciones_equipos: actividades_participantes.participacion_equipo_id > participaciones_equipos.id
+Ref FK_informes_auditorias_auditorias: informes_auditorias.auditoria_id > auditorias.id
+Ref FK_resultados_auditorias_informes_auditorias: resultados_auditorias.informe_auditoria_id > informes_auditorias.id
+Ref FK_resultados_auditorias_actividades_planes: resultados_auditorias.actividad_plan_id > actividades_planes.id
+Ref FK_resultados_auditorias_ms_procesos_auditables: resultados_auditorias.proceso_auditable_id > ms_procesos_auditables.id
+Ref FK_reuniones_auditorias_auditorias: reuniones_auditorias.auditoria_id > auditorias.id
+Ref FK_asistencias_reuniones_auditorias: asistencias.reunion_auditoria_id > reuniones_auditorias.id
+Ref FK_asistencias_ms_trabajadores: asistencias.trabajador_id > ms_trabajadores.id
+Ref FK_hallazgos_auditorias: hallazgos.auditoria_id > auditorias.id
+Ref FK_hallazgos_resultados_auditorias: hallazgos.resultado_auditoria_id > resultados_auditorias.id
+Ref FK_hallazgos_cat_normas: hallazgos.norma_id > cat_normas.id
+Ref FK_hallazgos_ms_unidades_operativas: hallazgos.unidad_operativa_id > ms_unidades_operativas.id
+Ref FK_hallazgos_ms_areas: hallazgos.area_id > ms_areas.id
+Ref FK_hallazgos_hallazgos: hallazgos.origen_hallazgo_id > hallazgos.id
+Ref FK_asignaciones_hallazgos_hallazgos: asignaciones_hallazgos.hallazgo_id > hallazgos.id
+Ref FK_asignaciones_verificadores_verificaciones_eficacias: asignaciones_verificadores.verificacion_eficacia_id > verificaciones_eficacias.id
+Ref FK_evidencias_eficacias_verificaciones_eficacias: evidencias_eficacias.verificacion_eficacia_id > verificaciones_eficacias.id
+Ref FK_formaciones_auditores_ms_auditores: formaciones_auditores.auditor_id > ms_auditores.id
+Ref FK_formaciones_auditores_cat_normas: formaciones_auditores.norma_id > cat_normas.id
+Ref FK_experiencias_auditores_ms_auditores: experiencias_auditores.auditor_id > ms_auditores.id
+Ref FK_solicitudes_evaluaciones_auditores_participaciones_equipos: solicitudes_evaluaciones_auditores.participacion_equipo_id > participaciones_equipos.id
+Ref FK_evaluaciones_auditores_solicitudes_evaluaciones_auditores: evaluaciones_auditores.solicitud_evaluacion_auditor_id > solicitudes_evaluaciones_auditores.id
+Ref FK_evaluaciones_auditores_cuestionarios_auditores: evaluaciones_auditores.cuestionario_auditor_id > cuestionarios_auditores.id
+Ref FK_cuestionarios_auditores_cat_normas: cuestionarios_auditores.norma_id > cat_normas.id
+Ref FK_criterios_evaluaciones_auditores_cuestionarios_auditores: criterios_evaluaciones_auditores.cuestionario_auditor_id > cuestionarios_auditores.id
+Ref FK_respuestas_evaluaciones_auditores_evaluaciones_auditores: respuestas_evaluaciones_auditores.evaluacion_auditor_id > evaluaciones_auditores.id
+Ref FK_respuestas_evaluaciones_auditores_criterios_evaluaciones_auditores: respuestas_evaluaciones_auditores.criterio_evaluacion_auditor_id > criterios_evaluaciones_auditores.id
+Ref FK_planes_documentos_planes_auditorias: planes_documentos.plan_auditoria_id > planes_auditorias.id
+Ref FK_informes_documentos_informes_auditorias: informes_documentos.informe_auditoria_id > informes_auditorias.id
+Ref FK_hallazgos_documentos_hallazgos: hallazgos_documentos.hallazgo_id > hallazgos.id
+Ref FK_programas_auditorias_cat_estados_programas: programas_auditorias.estado_programa_id > cat_estados_programas.id
+Ref FK_auditorias_cat_estados_auditorias: auditorias.estado_auditoria_id > cat_estados_auditorias.id
+Ref FK_planes_auditorias_cat_estados_planes: planes_auditorias.estado_plan_id > cat_estados_planes.id
+Ref FK_informes_auditorias_cat_estados_informes: informes_auditorias.estado_informe_id > cat_estados_informes.id
+Ref FK_hallazgos_cat_estados_hallazgos: hallazgos.estado_hallazgo_id > cat_estados_hallazgos.id
+Ref FK_verificaciones_eficacias_cat_estados_eficacias: verificaciones_eficacias.estado_eficacia_id > cat_estados_eficacias.id
+Ref FK_solicitudes_evaluaciones_auditores_cat_estados_evaluaciones_auditores: solicitudes_evaluaciones_auditores.estado_evaluacion_auditor_id > cat_estados_evaluaciones_auditores.id
+Ref FK_evaluaciones_auditores_cat_estados_evaluaciones_auditores: evaluaciones_auditores.estado_evaluacion_auditor_id > cat_estados_evaluaciones_auditores.id
+Ref FK_ms_auditores_cat_estados: ms_auditores.estado_id > cat_estados.id
+Ref FK_habilitaciones_auditores_cat_estados: habilitaciones_auditores.estado_id > cat_estados.id
+Ref FK_auditorias_cat_tipos_auditorias: auditorias.tipo_auditoria_id > cat_tipos_auditorias.id
+Ref FK_hallazgos_cat_tipos_hallazgos: hallazgos.tipo_hallazgo_id > cat_tipos_hallazgos.id
+Ref FK_hallazgos_cat_fuentes_hallazgos: hallazgos.fuente_hallazgo_id > cat_fuentes_hallazgos.id
+Ref FK_h_reprogramaciones_auditorias_auditorias: h_reprogramaciones_auditorias.auditoria_id > auditorias.id
+Ref FK_h_reprogramaciones_auditorias_ms_usuarios: h_reprogramaciones_auditorias.modificador_usuario_id > ms_usuarios.id
+Ref FK_asignaciones_hallazgos_ms_usuarios: asignaciones_hallazgos.responsable_usuario_id > ms_usuarios.id
+Ref FK_asignaciones_verificadores_ms_usuarios: asignaciones_verificadores.responsable_usuario_id > ms_usuarios.id
+Ref FK_solicitudes_evaluaciones_auditores_ms_usuarios: solicitudes_evaluaciones_auditores.evaluador_usuario_id > ms_usuarios.id
+Ref FK_hallazgos_ms_procesos_auditables: hallazgos.proceso_auditable_id > ms_procesos_auditables.id
+Ref FK_config_normas_tipos_hallazgos_cat_normas: config_normas_tipos_hallazgos.norma_id > cat_normas.id
+Ref FK_config_normas_tipos_hallazgos_cat_tipos_hallazgos: config_normas_tipos_hallazgos.tipo_hallazgo_id > cat_tipos_hallazgos.id
+Ref FK_config_normas_tipos_hallazgos_cat_estados: config_normas_tipos_hallazgos.estado_id > cat_estados.id
+Ref FK_config_normas_fuentes_hallazgos_cat_normas: config_normas_fuentes_hallazgos.norma_id > cat_normas.id
+Ref FK_config_normas_fuentes_hallazgos_cat_fuentes_hallazgos: config_normas_fuentes_hallazgos.fuente_hallazgo_id > cat_fuentes_hallazgos.id
+Ref FK_config_normas_fuentes_hallazgos_cat_estados: config_normas_fuentes_hallazgos.estado_id > cat_estados.id
+Ref FK_config_perfiles_normas_cat_normas: config_perfiles_normas.norma_id > cat_normas.id
+Ref FK_config_perfiles_normas_cat_estados: config_perfiles_normas.estado_id > cat_estados.id
+Ref FK_config_usuarios_unidades_operativas_ms_usuarios: config_usuarios_unidades_operativas.usuario_id > ms_usuarios.id
+Ref FK_config_usuarios_unidades_operativas_ms_unidades_operativas: config_usuarios_unidades_operativas.unidad_operativa_id > ms_unidades_operativas.id
+Ref FK_config_usuarios_unidades_operativas_ms_areas: config_usuarios_unidades_operativas.area_id > ms_areas.id
+Ref FK_config_usuarios_unidades_operativas_cat_estados: config_usuarios_unidades_operativas.estado_id > cat_estados.id
+Ref FK_auditorias_cat_estados_evaluaciones_auditorias: auditorias.estado_evaluacion_auditoria_id > cat_estados_evaluaciones_auditorias.id
+Ref FK_ms_usuarios_ms_trabajadores: ms_usuarios.trabajador_id > ms_trabajadores.id
+Ref FK_ms_usuarios_ms_perfiles: ms_usuarios.perfil_id > ms_perfiles.id
+Ref FK_cat_especialidades_ms_usuarios_creado_por: cat_especialidades.creado_por > ms_usuarios.id
+Ref FK_cat_especialidades_ms_usuarios_actualizado_por: cat_especialidades.actualizado_por > ms_usuarios.id
+Ref FK_cat_normas_ms_usuarios_creado_por: cat_normas.creado_por > ms_usuarios.id
+Ref FK_cat_normas_ms_usuarios_actualizado_por: cat_normas.actualizado_por > ms_usuarios.id
+Ref FK_cat_requisitos_normas_ms_usuarios_creado_por: cat_requisitos_normas.creado_por > ms_usuarios.id
+Ref FK_cat_requisitos_normas_ms_usuarios_actualizado_por: cat_requisitos_normas.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_programas_ms_usuarios_creado_por: cat_estados_programas.creado_por > ms_usuarios.id
+Ref FK_cat_estados_programas_ms_usuarios_actualizado_por: cat_estados_programas.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_auditorias_ms_usuarios_creado_por: cat_estados_auditorias.creado_por > ms_usuarios.id
+Ref FK_cat_estados_auditorias_ms_usuarios_actualizado_por: cat_estados_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_evaluaciones_auditorias_ms_usuarios_creado_por: cat_estados_evaluaciones_auditorias.creado_por > ms_usuarios.id
+Ref FK_cat_estados_evaluaciones_auditorias_ms_usuarios_actualizado_por: cat_estados_evaluaciones_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_planes_ms_usuarios_creado_por: cat_estados_planes.creado_por > ms_usuarios.id
+Ref FK_cat_estados_planes_ms_usuarios_actualizado_por: cat_estados_planes.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_informes_ms_usuarios_creado_por: cat_estados_informes.creado_por > ms_usuarios.id
+Ref FK_cat_estados_informes_ms_usuarios_actualizado_por: cat_estados_informes.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_hallazgos_ms_usuarios_creado_por: cat_estados_hallazgos.creado_por > ms_usuarios.id
+Ref FK_cat_estados_hallazgos_ms_usuarios_actualizado_por: cat_estados_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_acr_ms_usuarios_creado_por: cat_estados_acr.creado_por > ms_usuarios.id
+Ref FK_cat_estados_acr_ms_usuarios_actualizado_por: cat_estados_acr.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_pac_ms_usuarios_creado_por: cat_estados_pac.creado_por > ms_usuarios.id
+Ref FK_cat_estados_pac_ms_usuarios_actualizado_por: cat_estados_pac.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_eficacias_ms_usuarios_creado_por: cat_estados_eficacias.creado_por > ms_usuarios.id
+Ref FK_cat_estados_eficacias_ms_usuarios_actualizado_por: cat_estados_eficacias.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_evaluaciones_auditores_ms_usuarios_creado_por: cat_estados_evaluaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_cat_estados_evaluaciones_auditores_ms_usuarios_actualizado_por: cat_estados_evaluaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_cat_estados_envios_ms_usuarios_creado_por: cat_estados_envios.creado_por > ms_usuarios.id
+Ref FK_cat_estados_envios_ms_usuarios_actualizado_por: cat_estados_envios.actualizado_por > ms_usuarios.id
+Ref FK_cat_tipos_auditorias_ms_usuarios_creado_por: cat_tipos_auditorias.creado_por > ms_usuarios.id
+Ref FK_cat_tipos_auditorias_ms_usuarios_actualizado_por: cat_tipos_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_cat_tipos_hallazgos_ms_usuarios_creado_por: cat_tipos_hallazgos.creado_por > ms_usuarios.id
+Ref FK_cat_tipos_hallazgos_ms_usuarios_actualizado_por: cat_tipos_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_cat_fuentes_hallazgos_ms_usuarios_creado_por: cat_fuentes_hallazgos.creado_por > ms_usuarios.id
+Ref FK_cat_fuentes_hallazgos_ms_usuarios_actualizado_por: cat_fuentes_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_config_normas_tipos_hallazgos_ms_usuarios_creado_por: config_normas_tipos_hallazgos.creado_por > ms_usuarios.id
+Ref FK_config_normas_tipos_hallazgos_ms_usuarios_actualizado_por: config_normas_tipos_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_config_normas_fuentes_hallazgos_ms_usuarios_creado_por: config_normas_fuentes_hallazgos.creado_por > ms_usuarios.id
+Ref FK_config_normas_fuentes_hallazgos_ms_usuarios_actualizado_por: config_normas_fuentes_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_config_perfiles_normas_ms_usuarios_creado_por: config_perfiles_normas.creado_por > ms_usuarios.id
+Ref FK_config_perfiles_normas_ms_usuarios_actualizado_por: config_perfiles_normas.actualizado_por > ms_usuarios.id
+Ref FK_config_usuarios_unidades_operativas_ms_usuarios_creado_por: config_usuarios_unidades_operativas.creado_por > ms_usuarios.id
+Ref FK_config_usuarios_unidades_operativas_ms_usuarios_actualizado_por: config_usuarios_unidades_operativas.actualizado_por > ms_usuarios.id
+Ref FK_ms_macroprocesos_ms_usuarios_creado_por: ms_macroprocesos.creado_por > ms_usuarios.id
+Ref FK_ms_macroprocesos_ms_usuarios_actualizado_por: ms_macroprocesos.actualizado_por > ms_usuarios.id
+Ref FK_ms_procesos_auditables_ms_usuarios_creado_por: ms_procesos_auditables.creado_por > ms_usuarios.id
+Ref FK_ms_procesos_auditables_ms_usuarios_actualizado_por: ms_procesos_auditables.actualizado_por > ms_usuarios.id
+Ref FK_programas_auditorias_ms_usuarios_creado_por: programas_auditorias.creado_por > ms_usuarios.id
+Ref FK_programas_auditorias_ms_usuarios_actualizado_por: programas_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_auditorias_ms_usuarios_creado_por: auditorias.creado_por > ms_usuarios.id
+Ref FK_auditorias_ms_usuarios_actualizado_por: auditorias.actualizado_por > ms_usuarios.id
+Ref FK_auditorias_ms_usuarios_eliminado_por: auditorias.eliminado_por > ms_usuarios.id
+Ref FK_auditorias_ms_usuarios_autorizado_por: auditorias.autorizado_por > ms_usuarios.id
+Ref FK_evaluaciones_auditorias_ms_usuarios_creado_por: evaluaciones_auditorias.creado_por > ms_usuarios.id
+Ref FK_evaluaciones_auditorias_ms_usuarios_actualizado_por: evaluaciones_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_h_reprogramaciones_auditorias_ms_usuarios_creado_por: h_reprogramaciones_auditorias.creado_por > ms_usuarios.id
+Ref FK_participaciones_equipos_ms_usuarios_creado_por: participaciones_equipos.creado_por > ms_usuarios.id
+Ref FK_participaciones_equipos_ms_usuarios_actualizado_por: participaciones_equipos.actualizado_por > ms_usuarios.id
+Ref FK_participaciones_equipos_ms_usuarios_eliminado_por: participaciones_equipos.eliminado_por > ms_usuarios.id
+Ref FK_planes_auditorias_ms_usuarios_creado_por: planes_auditorias.creado_por > ms_usuarios.id
+Ref FK_planes_auditorias_ms_usuarios_actualizado_por: planes_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_planes_auditorias_ms_usuarios_eliminado_por: planes_auditorias.eliminado_por > ms_usuarios.id
+Ref FK_actividades_planes_ms_usuarios_creado_por: actividades_planes.creado_por > ms_usuarios.id
+Ref FK_actividades_planes_ms_usuarios_actualizado_por: actividades_planes.actualizado_por > ms_usuarios.id
+Ref FK_actividades_planes_ms_usuarios_eliminado_por: actividades_planes.eliminado_por > ms_usuarios.id
+Ref FK_actividades_requisitos_ms_usuarios_creado_por: actividades_requisitos.creado_por > ms_usuarios.id
+Ref FK_actividades_requisitos_ms_usuarios_actualizado_por: actividades_requisitos.actualizado_por > ms_usuarios.id
+Ref FK_actividades_requisitos_ms_usuarios_eliminado_por: actividades_requisitos.eliminado_por > ms_usuarios.id
+Ref FK_actividades_participantes_ms_usuarios_creado_por: actividades_participantes.creado_por > ms_usuarios.id
+Ref FK_actividades_participantes_ms_usuarios_actualizado_por: actividades_participantes.actualizado_por > ms_usuarios.id
+Ref FK_actividades_participantes_ms_usuarios_eliminado_por: actividades_participantes.eliminado_por > ms_usuarios.id
+Ref FK_informes_auditorias_ms_usuarios_creado_por: informes_auditorias.creado_por > ms_usuarios.id
+Ref FK_informes_auditorias_ms_usuarios_actualizado_por: informes_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_informes_auditorias_ms_usuarios_eliminado_por: informes_auditorias.eliminado_por > ms_usuarios.id
+Ref FK_resultados_auditorias_ms_usuarios_creado_por: resultados_auditorias.creado_por > ms_usuarios.id
+Ref FK_resultados_auditorias_ms_usuarios_actualizado_por: resultados_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_resultados_auditorias_ms_usuarios_eliminado_por: resultados_auditorias.eliminado_por > ms_usuarios.id
+Ref FK_reuniones_auditorias_ms_usuarios_creado_por: reuniones_auditorias.creado_por > ms_usuarios.id
+Ref FK_reuniones_auditorias_ms_usuarios_actualizado_por: reuniones_auditorias.actualizado_por > ms_usuarios.id
+Ref FK_reuniones_auditorias_ms_usuarios_eliminado_por: reuniones_auditorias.eliminado_por > ms_usuarios.id
+Ref FK_asistencias_ms_usuarios_creado_por: asistencias.creado_por > ms_usuarios.id
+Ref FK_asistencias_ms_usuarios_actualizado_por: asistencias.actualizado_por > ms_usuarios.id
+Ref FK_asistencias_ms_usuarios_eliminado_por: asistencias.eliminado_por > ms_usuarios.id
+Ref FK_hallazgos_ms_usuarios_creado_por: hallazgos.creado_por > ms_usuarios.id
+Ref FK_hallazgos_ms_usuarios_actualizado_por: hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_hallazgos_ms_usuarios_eliminado_por: hallazgos.eliminado_por > ms_usuarios.id
+Ref FK_asignaciones_hallazgos_ms_usuarios_creado_por: asignaciones_hallazgos.creado_por > ms_usuarios.id
+Ref FK_asignaciones_hallazgos_ms_usuarios_actualizado_por: asignaciones_hallazgos.actualizado_por > ms_usuarios.id
+Ref FK_verificaciones_eficacias_ms_usuarios_creado_por: verificaciones_eficacias.creado_por > ms_usuarios.id
+Ref FK_verificaciones_eficacias_ms_usuarios_actualizado_por: verificaciones_eficacias.actualizado_por > ms_usuarios.id
+Ref FK_asignaciones_verificadores_ms_usuarios_creado_por: asignaciones_verificadores.creado_por > ms_usuarios.id
+Ref FK_asignaciones_verificadores_ms_usuarios_actualizado_por: asignaciones_verificadores.actualizado_por > ms_usuarios.id
+Ref FK_evidencias_eficacias_ms_usuarios_creado_por: evidencias_eficacias.creado_por > ms_usuarios.id
+Ref FK_evidencias_eficacias_ms_usuarios_actualizado_por: evidencias_eficacias.actualizado_por > ms_usuarios.id
+Ref FK_evidencias_eficacias_ms_usuarios_eliminado_por: evidencias_eficacias.eliminado_por > ms_usuarios.id
+Ref FK_ms_auditores_ms_usuarios: ms_auditores.usuario_id > ms_usuarios.id
+Ref FK_ms_auditores_ms_usuarios_creado_por: ms_auditores.creado_por > ms_usuarios.id
+Ref FK_ms_auditores_ms_usuarios_actualizado_por: ms_auditores.actualizado_por > ms_usuarios.id
+Ref FK_habilitaciones_auditores_ms_usuarios_creado_por: habilitaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_habilitaciones_auditores_ms_usuarios_actualizado_por: habilitaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_formaciones_auditores_ms_usuarios_creado_por: formaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_formaciones_auditores_ms_usuarios_actualizado_por: formaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_formaciones_auditores_ms_usuarios_eliminado_por: formaciones_auditores.eliminado_por > ms_usuarios.id
+Ref FK_experiencias_auditores_ms_usuarios_creado_por: experiencias_auditores.creado_por > ms_usuarios.id
+Ref FK_experiencias_auditores_ms_usuarios_actualizado_por: experiencias_auditores.actualizado_por > ms_usuarios.id
+Ref FK_experiencias_auditores_ms_usuarios_eliminado_por: experiencias_auditores.eliminado_por > ms_usuarios.id
+Ref FK_solicitudes_evaluaciones_auditores_ms_usuarios_creado_por: solicitudes_evaluaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_solicitudes_evaluaciones_auditores_ms_usuarios_actualizado_por: solicitudes_evaluaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_evaluaciones_auditores_ms_usuarios_creado_por: evaluaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_evaluaciones_auditores_ms_usuarios_actualizado_por: evaluaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_cuestionarios_auditores_ms_usuarios_creado_por: cuestionarios_auditores.creado_por > ms_usuarios.id
+Ref FK_cuestionarios_auditores_ms_usuarios_actualizado_por: cuestionarios_auditores.actualizado_por > ms_usuarios.id
+Ref FK_cuestionarios_auditores_ms_usuarios_eliminado_por: cuestionarios_auditores.eliminado_por > ms_usuarios.id
+Ref FK_criterios_evaluaciones_auditores_ms_usuarios_creado_por: criterios_evaluaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_criterios_evaluaciones_auditores_ms_usuarios_actualizado_por: criterios_evaluaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_criterios_evaluaciones_auditores_ms_usuarios_eliminado_por: criterios_evaluaciones_auditores.eliminado_por > ms_usuarios.id
+Ref FK_respuestas_evaluaciones_auditores_ms_usuarios_creado_por: respuestas_evaluaciones_auditores.creado_por > ms_usuarios.id
+Ref FK_respuestas_evaluaciones_auditores_ms_usuarios_actualizado_por: respuestas_evaluaciones_auditores.actualizado_por > ms_usuarios.id
+Ref FK_respuestas_evaluaciones_auditores_ms_usuarios_eliminado_por: respuestas_evaluaciones_auditores.eliminado_por > ms_usuarios.id
+Ref FK_planes_documentos_ms_usuarios_creado_por: planes_documentos.creado_por > ms_usuarios.id
+Ref FK_planes_documentos_ms_usuarios_actualizado_por: planes_documentos.actualizado_por > ms_usuarios.id
+Ref FK_planes_documentos_ms_usuarios_eliminado_por: planes_documentos.eliminado_por > ms_usuarios.id
+Ref FK_informes_documentos_ms_usuarios_creado_por: informes_documentos.creado_por > ms_usuarios.id
+Ref FK_informes_documentos_ms_usuarios_actualizado_por: informes_documentos.actualizado_por > ms_usuarios.id
+Ref FK_informes_documentos_ms_usuarios_eliminado_por: informes_documentos.eliminado_por > ms_usuarios.id
+Ref FK_hallazgos_documentos_ms_usuarios_creado_por: hallazgos_documentos.creado_por > ms_usuarios.id
+Ref FK_hallazgos_documentos_ms_usuarios_actualizado_por: hallazgos_documentos.actualizado_por > ms_usuarios.id
+Ref FK_hallazgos_documentos_ms_usuarios_eliminado_por: hallazgos_documentos.eliminado_por > ms_usuarios.id
+Ref FK_h_eventos_suspension_auditoria: h_eventos_suspension_auditorias.auditoria_id > auditorias.id
+Ref FK_h_eventos_suspension_creado_por: h_eventos_suspension_auditorias.creado_por > ms_usuarios.id
