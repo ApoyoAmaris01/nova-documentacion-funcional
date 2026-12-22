@@ -61,10 +61,9 @@ Table ms_unidades_operativas {
   zona_id bigint
   unidad_negocio_id bigint
   es_activo boolean
-  codigo_sap varchar(20)
-  codigo_ubicacion varchar(40)
-  flota varchar(50)
-  Note: 'REF EXTERNA. Maestro de la base de tablas generales (D-20, D-67). codigo_sap, codigo_ubicacion y flota pendientes de confirmar con Arquitectura (PEN-21). No crear en SIGTASA.'
+  codigo_sap nvarchar(50) [note: 'Tipo provisional (proyección igual a la Unificada). Pendiente de confirmar con Arquitectura (PEN-21)']
+  codigo_ubicacion nvarchar(50) [note: 'Tipo provisional (proyección igual a la Unificada). Pendiente de confirmar con Arquitectura (PEN-21)']
+  flota nvarchar(50) [note: 'Tipo provisional (proyección igual a la Unificada). Pendiente de confirmar con Arquitectura (PEN-21)']
 }
 
 // Gerencias y organigrama de Seguridad (D-24).

@@ -1,9 +1,9 @@
 // Modelo unificado del módulo Auditorías (SIGTASA Auditorías por norma), derivado de la V3 aprobada por el administrador de base de datos.
 // Decisiones aplicadas: D-02 (verificación de eficacia en Auditorías), D-48 (sin Repositorio Digital ni Comunicaciones; referencias sin FK), D-49 (renombres de configuraciones) y D-50.
-// Las tablas de Análisis de Causa Raíz se excluyen de este modelo; sus referencias quedan como columnas bigint sin FK.
+// Las tablas de Análisis de Causa Raíz y de plan de acción pertenecen a ACR y se excluyen de este modelo; el vínculo se hace por codigo_acr y contrato, sin FK.
 // Propuesta de validación con el administrador de base de datos; no es script de migración.
 // Maestros ms_. FK de negocio en singular sin prefijo; cuando intervienen varios usuarios, el calificador identifica su función (evaluador_usuario_id). Los actores de trazabilidad conservan creado_por, actualizado_por, eliminado_por y autorizado_por. BIGINT provisional hasta confirmar el contrato de Seguridad. Los históricos h_ son de solo inserción; restringir UPDATE y DELETE al desplegar. Las asignaciones con fecha_fin son registros de vigencia y conservan la trazabilidad de actualización.
-// SIGTASA AUDITORIAS POR NORMA | NOVA | Modelo TO BE V2
+// SIGTASA AUDITORIAS POR NORMA | NOVA | Modelo lógico V4
 // 25/11/2026 | Basado en el modelo integral anterior v0.2, NO en un contraste fisico del ZIP AS IS.
 // ZIP db_ssoma_audit_mng_dev.zip localizado, acceso a bytes denegado. Revisar correspondencia tabla/columna antes de migrar.
 // Fuentes: NOVA-DIR-MD-001 V1.0 (05/11/2026), Compromiso de Desarrollo, minutas BASC/ISO 9001/ISO 45001,
@@ -29,7 +29,7 @@
 
 Project SIGTASA_Auditorias_NOVA {
   database_type: 'SQL Server'
-  Note: 'Modelo logico TO BE V2. Auditoria segun precision de Calidad. Referencias externas logicas; no es script de migracion ni verificacion del AS IS fisico.'
+  Note: 'Modelo logico V4. Auditoria segun precision de Calidad. Referencias externas logicas; no es script de migracion ni verificacion del AS IS fisico.'
 }
 
 // ===========================================================
@@ -52,7 +52,7 @@ Table ms_usuarios {
   correo varchar(150)
   tipo_documento varchar(2) [note: 'Flag DNI o CE']
   trabajador_id bigint
-  perfil_id bigint
+  perfil_id bigint [note: 'Referencia lógica a ms_perfiles.id de Seguridad NOVA (Zona 01, D-68). Sin FK física en Auditorías.']
 
   indexes {
     id [pk, name: 'PK_ms_usuarios']
@@ -79,9 +79,9 @@ Table ms_unidades_operativas {
   zona_id bigint
   unidad_negocio_id bigint
   es_activo bit [not null]
-  codigo_sap nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
-  codigo_ubicacion nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
-  flota nvarchar(50) [note: 'Pendiente de confirmar con Arquitectura (PEN-21)']
+  codigo_sap nvarchar(50) [note: 'Tipo provisional (proyección igual a la Zona 01). Pendiente de confirmar con Arquitectura (PEN-21)']
+  codigo_ubicacion nvarchar(50) [note: 'Tipo provisional (proyección igual a la Zona 01). Pendiente de confirmar con Arquitectura (PEN-21)']
+  flota nvarchar(50) [note: 'Tipo provisional (proyección igual a la Zona 01). Pendiente de confirmar con Arquitectura (PEN-21)']
 
   indexes {
     id [pk, name: 'PK_ms_unidades_operativas']
@@ -92,14 +92,12 @@ Table ms_unidades_operativas {
 
 Table ms_areas {
   id bigint [not null]
-  unidad_operativa_id bigint
   nombre nvarchar(255) [not null]
 
   indexes {
     id [pk, name: 'PK_ms_areas']
-    unidad_operativa_id [name: 'IX_ms_areas_unidad_operativa_id']
   }
-  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Proyeccion logica del maestro corporativo; tipos y atributos de homologacion pendientes de confirmar. Sin metadatos de auditoria locales.'
+  Note: 'REF EXTERNA / NO CREAR EN SIGTASA. Proyeccion logica del maestro corporativo; tipos y atributos de homologacion pendientes de confirmar. Sin metadatos de auditoria locales. La habilitación por unidad operativa se registra en config_areas_unidades_operativas (D-27).'
 }
 
 Table cat_estados {
@@ -297,46 +295,6 @@ Table cat_estados_hallazgos {
   Note: 'Catalogo de estados del flujo hallazgos. Valores y transiciones segun RN; no confundir con estado tecnico.'
 }
 
-Table cat_estados_acr {
-  id smallint [not null]
-  codigo varchar(30) [not null]
-  nombre varchar(60) [not null]
-  descripcion varchar(255)
-  creado_por bigint [not null]
-  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
-  actualizado_por bigint
-  actualizado_el datetime2(3)
-
-  indexes {
-    id [pk, name: 'PK_cat_estados_acr']
-    codigo [unique, name: 'UQ_cat_estados_acr_codigo']
-  }
-  checks {
-    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_acr_actualizado_por_par']
-  }
-  Note: 'Catalogo de estados del flujo acr. Valores y transiciones segun RN; no confundir con estado tecnico.'
-}
-
-Table cat_estados_pac {
-  id smallint [not null]
-  codigo varchar(30) [not null]
-  nombre varchar(60) [not null]
-  descripcion varchar(255)
-  creado_por bigint [not null]
-  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
-  actualizado_por bigint
-  actualizado_el datetime2(3)
-
-  indexes {
-    id [pk, name: 'PK_cat_estados_pac']
-    codigo [unique, name: 'UQ_cat_estados_pac_codigo']
-  }
-  checks {
-    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_pac_actualizado_por_par']
-  }
-  Note: 'Catalogo de estados del flujo pac. Valores y transiciones segun RN; no confundir con estado tecnico.'
-}
-
 Table cat_estados_eficacias {
   id smallint [not null]
   codigo varchar(30) [not null]
@@ -375,26 +333,6 @@ Table cat_estados_evaluaciones_auditores {
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_evaluaciones_auditores_actualizado_por_par']
   }
   Note: 'Catalogo de estados del flujo evaluaciones_auditores. Valores y transiciones segun RN; no confundir con estado tecnico.'
-}
-
-Table cat_estados_envios {
-  id smallint [not null]
-  codigo varchar(30) [not null]
-  nombre varchar(60) [not null]
-  descripcion varchar(255)
-  creado_por bigint [not null]
-  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
-  actualizado_por bigint
-  actualizado_el datetime2(3)
-
-  indexes {
-    id [pk, name: 'PK_cat_estados_envios']
-    codigo [unique, name: 'UQ_cat_estados_envios_codigo']
-  }
-  checks {
-    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_cat_estados_envios_actualizado_por_par']
-  }
-  Note: 'Catalogo de estados del flujo envios. Valores y transiciones segun RN; no confundir con estado tecnico.'
 }
 
 Table cat_tipos_auditorias {
@@ -528,6 +466,54 @@ Table config_perfiles_normas {
   Note: 'D: perfil_norma de propuesta del 22/10. Traduce codigo estable de perfil efectivo de Seguridad a norma y tipo; no asigna perfiles a usuarios. BASICO sin alcance normativo. Falta de equivalencia no concede permisos. Codigo compatible con Seguridad V2 ms_perfil.codigo varchar(50); referencia por contrato/API, sin FK a ms_perfil.id ni tabla local de perfiles.'
 }
 
+Table config_areas_unidades_operativas {
+  id bigint [increment, not null, pk]
+  area_id bigint [not null, note: 'Referencia lógica a ms_areas.id (maestro compartido).']
+  unidad_operativa_id bigint [not null, note: 'Referencia lógica a ms_unidades_operativas.id (maestro compartido).']
+  es_activo boolean [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    (area_id, unidad_operativa_id) [unique, name: 'UQ_config_areas_unidades_operativas_area_up']
+    unidad_operativa_id [name: 'IX_config_areas_unidades_operativas_unidad_operativa_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_areas_unidades_operativas_actualizado_por_par']
+  }
+  Note: 'Configuración. Se desactiva con es_activo y no se elimina. Auditorías administra qué áreas están habilitadas en cada Unidad Operativa (D-27).'
+}
+
+Table config_usuarios_unidades_operativas {
+  id bigint [increment, not null]
+  usuario_id bigint [not null]
+  unidad_operativa_id bigint [not null]
+  area_id bigint
+  fecha_inicio_vigencia datetime2(3) [not null]
+  fecha_fin_vigencia datetime2(3)
+  fecha_ultima_sincronizacion datetime2(3) [not null]
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_config_usuarios_unidades_operativas']
+    (usuario_id, unidad_operativa_id, area_id, fecha_inicio_vigencia) [unique, name: 'UQ_config_usuarios_unidades_operativas_usuario_id_unidad_operativa_id_area_id_fecha_inicio_vigencia']
+    unidad_operativa_id [name: 'IX_config_usuarios_unidades_operativas_unidad_operativa_id']
+    area_id [name: 'IX_config_usuarios_unidades_operativas_area_id']
+    estado_id [name: 'IX_config_usuarios_unidades_operativas_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_usuarios_unidades_operativas_actualizado_por_par']
+    `fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= fecha_inicio_vigencia` [name: 'CK_config_usuarios_unidades_operativas_01']
+  }
+  Note: 'D: proyeccion de contexto SAP/NOVA compartida conceptualmente con Calidad. No administra permisos. Validar vigencias, no traslapes por combinacion, sincronizacion y alcance de area. No duplicar si ya existe en maestro compartido. Referencia compartida por SIGTASA Auditorias y SIGTASA Calidad (D-51); campos, tipos y restricciones según la versión V3 aprobada por el DBA.'
+}
+
 Table ms_macroprocesos {
   id bigint [not null]
   codigo varchar(50)
@@ -586,6 +572,7 @@ Table programas_auditorias {
   indexes {
     id [pk, name: 'PK_programas_auditorias']
     codigo [unique, name: 'UQ_programas_auditorias_codigo']
+    (id, anio) [unique, name: 'UQ_programas_auditorias_id_anio']
     (especialidad_id, anio) [unique, name: 'UQ_programas_auditorias_especialidad_id_anio']
     estado_programa_id [name: 'IX_programas_auditorias_estado_programa_id']
   }
@@ -624,7 +611,7 @@ Table auditorias {
     id [pk, name: 'PK_auditorias']
     codigo [unique, name: 'UQ_auditorias_codigo']
     (norma_id, anio, numero) [unique, name: 'UQ_auditorias_norma_id_anio_numero']
-    programa_auditoria_id [name: 'IX_auditorias_programa_auditoria_id']
+    (programa_auditoria_id, anio) [name: 'IX_auditorias_programa_auditoria_id_anio']
     norma_id [name: 'IX_auditorias_norma_id']
     unidad_operativa_id [name: 'IX_auditorias_unidad_operativa_id']
     estado_auditoria_id [name: 'IX_auditorias_estado_auditoria_id']
@@ -640,7 +627,7 @@ Table auditorias {
     `tipo_ie IN ('I', 'E')` [name: 'CK_auditorias_tipo_ie']
     `numero > 0` [name: 'CK_auditorias_numero']
   }
-  Note: 'Una norma por auditoría en esta propuesta. Multinorma pendiente de confirmar por norma. Especialidad se obtiene del Programa. Correlativo único por norma y año; el año debe coincidir con el año del programa de auditorías (PEN-35/PEN-48). RN: externa pasa por programa y evaluacion, no requiere equipo, plan ni informe; vincular hallazgos externos cuando proceda. Fechas y equipo obligatorios al hito correspondiente; no modificarlos tras primer envio del informe. Baja logica y suspension detienen alertas. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias. Autorizacion vigente derivada de la decision aprobada; registrar actor y fecha en la misma transaccion de aprobacion. Las evaluaciones conservan el historial; no completar en borrador ni al observar.'
+  Note: 'Una norma por auditoría en esta propuesta. Multinorma pendiente de confirmar por norma. Especialidad se obtiene del Programa. Correlativo único por norma, año y número (UQ_auditorias_norma_id_anio_numero). Programa y año se validan juntos con la clave compuesta (programa_auditoria_id, anio) contra programas_auditorias (id, anio), de modo que el año de la auditoría coincide con el de su programa (PEN-35/PEN-48, D-79). El código visible no sustituye al correlativo. RN: externa pasa por programa y evaluacion, no requiere equipo, plan ni informe; vincular hallazgos externos cuando proceda. Fechas y equipo obligatorios al hito correspondiente; no modificarlos tras primer envio del informe. Baja logica y suspension detienen alertas. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias. Autorizacion vigente derivada de la decision aprobada; registrar actor y fecha en la misma transaccion de aprobacion. Las evaluaciones conservan el historial; no completar en borrador ni al observar.'
 }
 
 Table evaluaciones_auditorias {
@@ -1014,7 +1001,8 @@ Table asignaciones_hallazgos {
 
 Table verificaciones_eficacias {
   id bigint [increment, not null]
-  plan_accion_id bigint [not null, note: 'Referencia externa a ACR (planes_acciones). Sin FK: contrato pendiente en Anexo A de ACR.']
+  codigo_acr nvarchar(30) [not null, note: 'Código del expediente de ACR recibido al cierre (D-76). Referencia externa por contrato, sin FK.']
+  hallazgo_id bigint [not null, note: 'Hallazgo de Auditorías cuyo cierre se verifica (D-76).']
   fecha_programada date
   fecha_evaluacion date
   resultado varchar(50)
@@ -1027,7 +1015,8 @@ Table verificaciones_eficacias {
   actualizado_el datetime2(3)
 
   indexes {
-    plan_accion_id [unique, name: 'UQ_verificaciones_eficacias_plan_accion_id']
+    codigo_acr [unique, name: 'UQ_verificaciones_eficacias_codigo_acr']
+    hallazgo_id [name: 'IX_verificaciones_eficacias_hallazgo_id']
     id [pk, name: 'PK_verificaciones_eficacias']
     estado_eficacia_id [name: 'IX_verificaciones_eficacias_estado_eficacia_id']
   }
@@ -1035,7 +1024,7 @@ Table verificaciones_eficacias {
     `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_verificaciones_eficacias_actualizado_por_par']
     `resultado IS NULL OR resultado IN ('EFICAZ','NO_EFICAZ')` [name: 'CK_verificaciones_eficacias_01']
   }
-  Note: 'Una verificación por PAC aplicable. El hallazgo se obtiene por PAC y análisis de causa raíz. La conclusión No eficaz genera una copia del hallazgo y del análisis de causa raíz precedente en las cuatro normas.'
+  Note: 'Una verificación por cierre de ACR (codigo_acr, D-76, D-77), vinculada al hallazgo. Un reenvío del mismo cierre conserva la verificación existente. La conclusión No eficaz genera una copia del hallazgo en las cuatro normas; el análisis de causa raíz se gestiona en ACR (D-02).'
 }
 
 Table asignaciones_verificadores {
@@ -1402,11 +1391,10 @@ Table h_eventos_suspension_auditorias {
 }
 
 Ref FK_ms_unidades_operativas_ms_unidades_negocio: ms_unidades_operativas.unidad_negocio_id > ms_unidades_negocio.id
-Ref FK_ms_areas_ms_unidades_operativas: ms_areas.unidad_operativa_id > ms_unidades_operativas.id
 Ref FK_ms_procesos_auditables_ms_macroprocesos: ms_procesos_auditables.macroproceso_id > ms_macroprocesos.id
 Ref FK_cat_requisitos_normas_cat_normas: cat_requisitos_normas.norma_id > cat_normas.id
 Ref FK_programas_auditorias_cat_especialidades: programas_auditorias.especialidad_id > cat_especialidades.id
-Ref FK_auditorias_programas_auditorias: auditorias.programa_auditoria_id > programas_auditorias.id
+Ref FK_auditorias_programas_auditorias: auditorias.(programa_auditoria_id, anio) > programas_auditorias.(id, anio)
 Ref FK_auditorias_cat_normas: auditorias.norma_id > cat_normas.id
 Ref FK_auditorias_ms_unidades_operativas: auditorias.unidad_operativa_id > ms_unidades_operativas.id
 Ref FK_evaluaciones_auditorias_auditorias: evaluaciones_auditorias.auditoria_id > auditorias.id
@@ -1460,6 +1448,7 @@ Ref FK_planes_auditorias_cat_estados_planes: planes_auditorias.estado_plan_id > 
 Ref FK_informes_auditorias_cat_estados_informes: informes_auditorias.estado_informe_id > cat_estados_informes.id
 Ref FK_hallazgos_cat_estados_hallazgos: hallazgos.estado_hallazgo_id > cat_estados_hallazgos.id
 Ref FK_verificaciones_eficacias_cat_estados_eficacias: verificaciones_eficacias.estado_eficacia_id > cat_estados_eficacias.id
+Ref FK_verificaciones_eficacias_hallazgos: verificaciones_eficacias.hallazgo_id > hallazgos.id
 Ref FK_solicitudes_evaluaciones_auditores_cat_estados_evaluaciones_auditores: solicitudes_evaluaciones_auditores.estado_evaluacion_auditor_id > cat_estados_evaluaciones_auditores.id
 Ref FK_evaluaciones_auditores_cat_estados_evaluaciones_auditores: evaluaciones_auditores.estado_evaluacion_auditor_id > cat_estados_evaluaciones_auditores.id
 Ref FK_ms_auditores_cat_estados: ms_auditores.estado_id > cat_estados.id
@@ -1487,7 +1476,6 @@ Ref FK_config_usuarios_unidades_operativas_ms_areas: config_usuarios_unidades_op
 Ref FK_config_usuarios_unidades_operativas_cat_estados: config_usuarios_unidades_operativas.estado_id > cat_estados.id
 Ref FK_auditorias_cat_estados_evaluaciones_auditorias: auditorias.estado_evaluacion_auditoria_id > cat_estados_evaluaciones_auditorias.id
 Ref FK_ms_usuarios_ms_trabajadores: ms_usuarios.trabajador_id > ms_trabajadores.id
-Ref FK_ms_usuarios_ms_perfiles: ms_usuarios.perfil_id > ms_perfiles.id
 Ref FK_cat_especialidades_ms_usuarios_creado_por: cat_especialidades.creado_por > ms_usuarios.id
 Ref FK_cat_especialidades_ms_usuarios_actualizado_por: cat_especialidades.actualizado_por > ms_usuarios.id
 Ref FK_cat_normas_ms_usuarios_creado_por: cat_normas.creado_por > ms_usuarios.id
@@ -1506,16 +1494,10 @@ Ref FK_cat_estados_informes_ms_usuarios_creado_por: cat_estados_informes.creado_
 Ref FK_cat_estados_informes_ms_usuarios_actualizado_por: cat_estados_informes.actualizado_por > ms_usuarios.id
 Ref FK_cat_estados_hallazgos_ms_usuarios_creado_por: cat_estados_hallazgos.creado_por > ms_usuarios.id
 Ref FK_cat_estados_hallazgos_ms_usuarios_actualizado_por: cat_estados_hallazgos.actualizado_por > ms_usuarios.id
-Ref FK_cat_estados_acr_ms_usuarios_creado_por: cat_estados_acr.creado_por > ms_usuarios.id
-Ref FK_cat_estados_acr_ms_usuarios_actualizado_por: cat_estados_acr.actualizado_por > ms_usuarios.id
-Ref FK_cat_estados_pac_ms_usuarios_creado_por: cat_estados_pac.creado_por > ms_usuarios.id
-Ref FK_cat_estados_pac_ms_usuarios_actualizado_por: cat_estados_pac.actualizado_por > ms_usuarios.id
 Ref FK_cat_estados_eficacias_ms_usuarios_creado_por: cat_estados_eficacias.creado_por > ms_usuarios.id
 Ref FK_cat_estados_eficacias_ms_usuarios_actualizado_por: cat_estados_eficacias.actualizado_por > ms_usuarios.id
 Ref FK_cat_estados_evaluaciones_auditores_ms_usuarios_creado_por: cat_estados_evaluaciones_auditores.creado_por > ms_usuarios.id
 Ref FK_cat_estados_evaluaciones_auditores_ms_usuarios_actualizado_por: cat_estados_evaluaciones_auditores.actualizado_por > ms_usuarios.id
-Ref FK_cat_estados_envios_ms_usuarios_creado_por: cat_estados_envios.creado_por > ms_usuarios.id
-Ref FK_cat_estados_envios_ms_usuarios_actualizado_por: cat_estados_envios.actualizado_por > ms_usuarios.id
 Ref FK_cat_tipos_auditorias_ms_usuarios_creado_por: cat_tipos_auditorias.creado_por > ms_usuarios.id
 Ref FK_cat_tipos_auditorias_ms_usuarios_actualizado_por: cat_tipos_auditorias.actualizado_por > ms_usuarios.id
 Ref FK_cat_tipos_hallazgos_ms_usuarios_creado_por: cat_tipos_hallazgos.creado_por > ms_usuarios.id
