@@ -11,11 +11,11 @@ El módulo se construye primero; después cada sistema de origen se adapta para 
 | Versión del documento | 1.0, primera emisión para presentación al equipo técnico |
 | Revisión con la directriz | V0.1: 26 puntos resueltos. V0.2: 28 puntos atendidos. V0.3: 6 bloqueantes y 5 no bloqueantes resueltos (D-78 a D-89, con D-88 en sustitución de D-81). Cierre de V0.3: ocho precisiones incorporadas y un punto derivado a B-71 (D-91 a D-99) |
 | Consistencia | 84 reglas, 22 casos de uso, 6 casos entre dominios y 389 escenarios |
-| Modelo de datos | 35 tablas en el esquema `acr`, alineadas a los acuerdos del DBA del 04/12/2026 (estándar de datos v1.1); pendiente la certificación del administrador de base de datos (esquema, volúmenes y tratamiento de datos sensibles, B-29 a B-36) |
+| Modelo de datos | 35 tablas en el esquema `acr`. Modelo lógico Versión 3 aprobado por el administrador de base de datos el 22/12/2026; la aprobación no sustituye las validaciones de desarrollo ni de Seguridad. |
 | Diagramas | 6 procesos entre dominios y 22 casos de uso en BPMN 2.0; en Draw.io, 9 figuras entidad-relación con las 35 tablas del diccionario, un mapa de contextos, dos diagramas de estados y uno de clases (D-72, D-73 y D-75) |
-| Dónde se retomó | Contrato funcional de ACR cerrado (D-90). La adaptación de los orígenes queda para después de implementar ACR y antes de activar cada integración; siguen abiertas las validaciones técnicas del Repositorio Digital y la certificación del modelo de datos (ver `pendientes.md`). |
-| Primera emisión funcional · V1.0 | [`ACR_Documento_Funcional_V1.0.docx`](documento/Relaese%20V1.0/ACR_Documento_Funcional_V1.0.docx), con las capturas del capítulo 9 y el cuadro de cambios. El corte anterior se conserva como revisión interna 0.3.2. |
-| Paquete de revisión del DBA · Versión 3 | En [`Revision DBA V3`](documento/Relaese%20V1.0/Revision%20DBA%20V3): `ACR_Documento_Funcional_Revision_DBA_V3.docx`, `ACR_Modelo_Logico_V3.dbml`, `ACR_Modelo_Datos_V3.drawio`, `ACR_Contexto_Tablas_V3.docx` (con su fuente Markdown) y `ACR_Indices_Filtrados_V3.sql`. El modelo sigue pendiente de certificación. |
+| Dónde se retomó | Contrato funcional de ACR cerrado (D-90). La adaptación de los orígenes queda para después de implementar ACR y antes de activar cada integración. Siguen abiertas las validaciones técnicas del Repositorio Digital y las consideraciones de desarrollo del administrador de base de datos (ver `pendientes.md`). |
+| Documento funcional vigente · V1.0 | [`ACR_Documento_Funcional_V1.0.docx`](documento/Relaese%20V1.0/ACR_Documento_Funcional_V1.0.docx), actualizado el 22/12/2026 con el modelo lógico Versión 3 aprobado. La [primera emisión del 17/12/2026](documento/Relaese%20V1.0/ACR_Documento_Funcional_V1.0_Emision_2026-12-17.docx) se conserva como antecedente. |
+| Paquete enviado al DBA · Versión 3 | El paquete de [`Revision DBA V3`](documento/Relaese%20V1.0/Revision%20DBA%20V3) se conserva tal como se envió. El DBA aprobó el modelo el 22/12/2026; las consideraciones de desarrollo figuran en `pendientes.md` y en el Anexo B del documento vigente. |
 
 ## Fuentes
 

@@ -168,7 +168,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### h_asignaciones
 
-- **Propósito:** historial de asignaciones del responsable. Equivalente AS-IS: nueva en NOVA.
+- **Propósito:** historial de asignaciones del responsable. No incluye una columna de motivo de asignación. Equivalente AS-IS: nueva en NOVA.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -199,7 +199,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### ms_causas_nodos
 
-- **Propósito:** cajas del mapa de causas. Equivalente AS-IS: tabla lineal de cinco porqués del formato ACR.
+- **Propósito:** cajas del mapa de causas. El orden se representa en `etiqueta_nivel` con formato `nivel.orden`; no hay una columna independiente de orden. Equivalente AS-IS: tabla lineal de cinco porqués del formato ACR.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|
@@ -367,7 +367,7 @@ El tipo de la clave primaria se elige por las filas que tendrá la tabla en toda
 
 #### h_eventos_expediente
 
-- **Propósito:** historial del expediente. Equivalente AS-IS: historial de cada origen.
+- **Propósito:** historial del expediente. El hecho se describe en `etiqueta`; el modelo aprobado no incluye un tipo codificado. Equivalente AS-IS: historial de cada origen.
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |
 |---|---|---|---|---|---|---|

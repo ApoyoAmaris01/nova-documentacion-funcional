@@ -600,6 +600,9 @@ Table auditorias {
   programa_auditoria_id bigint [not null]
   norma_id smallint [not null]
   unidad_operativa_id bigint [not null]
+  tipo_ie char(1) [not null]
+  anio int [not null]
+  numero int [not null]
   codigo varchar(80) [not null]
   fecha_inicio date
   fecha_fin date
@@ -620,6 +623,7 @@ Table auditorias {
   indexes {
     id [pk, name: 'PK_auditorias']
     codigo [unique, name: 'UQ_auditorias_codigo']
+    (norma_id, anio, numero) [unique, name: 'UQ_auditorias_norma_id_anio_numero']
     programa_auditoria_id [name: 'IX_auditorias_programa_auditoria_id']
     norma_id [name: 'IX_auditorias_norma_id']
     unidad_operativa_id [name: 'IX_auditorias_unidad_operativa_id']
@@ -633,8 +637,10 @@ Table auditorias {
     `(autorizado_por IS NULL AND autorizado_el IS NULL) OR (autorizado_por IS NOT NULL AND autorizado_el IS NOT NULL)` [name: 'CK_auditorias_autorizado_por_par']
     `fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio` [name: 'CK_auditorias_01']
     `fecha_fin_ejecucion IS NULL OR fecha_inicio_ejecucion IS NULL OR fecha_fin_ejecucion >= fecha_inicio_ejecucion` [name: 'CK_auditorias_02']
+    `tipo_ie IN ('I', 'E')` [name: 'CK_auditorias_tipo_ie']
+    `numero > 0` [name: 'CK_auditorias_numero']
   }
-  Note: 'Una norma por auditoría en esta propuesta. Multinorma pendiente de confirmar por norma. Especialidad se obtiene del Programa. RN: externa pasa por programa y evaluacion, no requiere equipo, plan ni informe; vincular hallazgos externos cuando proceda. Fechas y equipo obligatorios al hito correspondiente; no modificarlos tras primer envio del informe. Baja logica y suspension detienen alertas. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias. Autorizacion vigente derivada de la decision aprobada; registrar actor y fecha en la misma transaccion de aprobacion. Las evaluaciones conservan el historial; no completar en borrador ni al observar.'
+  Note: 'Una norma por auditoría en esta propuesta. Multinorma pendiente de confirmar por norma. Especialidad se obtiene del Programa. Correlativo único por norma y año; el año debe coincidir con el año del programa de auditorías (PEN-35/PEN-48). RN: externa pasa por programa y evaluacion, no requiere equipo, plan ni informe; vincular hallazgos externos cuando proceda. Fechas y equipo obligatorios al hito correspondiente; no modificarlos tras primer envio del informe. Baja logica y suspension detienen alertas. Baja logica mediante eliminado_el y eliminado_por; solo permitida segun estado y permisos. Conservar registros y referencias. Autorizacion vigente derivada de la decision aprobada; registrar actor y fecha en la misma transaccion de aprobacion. Las evaluaciones conservan el historial; no completar en borrador ni al observar.'
 }
 
 Table evaluaciones_auditorias {

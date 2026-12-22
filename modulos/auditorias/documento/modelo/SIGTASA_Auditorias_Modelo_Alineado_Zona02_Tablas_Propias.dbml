@@ -1,6 +1,6 @@
 // SIGTASA Auditorías · Modelo alineado · Zona 02: tablas propias (ENTREGA PARCIAL)
 // Convenciones: D-25 (auditoría NOVA en bigint y datetime2(3) UTC, pares condicionales con check), D-07 (esquema auditorias), D-16 (perfiles en Seguridad), D-27 (habilitación área-UO), D-28 (cat_estados bigint), D-30 (auditores son trabajadores de TASA), D-51 (usuario–UO compartida con Calidad, sin tabla propia).
-// Pendiente en esta zona: tablas de módulo (BC01 a BC07).
+// Proyección parcial. El Unificado es la fuente de verdad (D-72); BC01 a BC07 se consultan allí.
 
 // Traduce el código de perfil de Seguridad a norma y tipo. Es configuración: no asigna perfiles ni crea usuarios.
 Table config_perfiles_normas {

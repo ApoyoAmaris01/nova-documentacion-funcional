@@ -248,7 +248,7 @@
 
 #### h_casos_recibidos
 
-- **Propósito:** cada recepción de un caso derivado. El proceso de recepción escribe con su cuenta de servicio (B-31).
+- **Propósito:** registrar recepciones que crean un expediente o se vinculan con uno existente. `expediente_id` es obligatorio; un rechazo que no crea ni vincula un expediente no se persiste en esta tabla. El proceso de recepción escribe con su cuenta de servicio (B-31).
 - **Datos personales:** `contenido_recibido` incluye el reportante (B-33).
 
 | Campo | Tipo | PK | UK | NULL | Validaciones | Descripción |

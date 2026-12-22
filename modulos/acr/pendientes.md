@@ -53,6 +53,10 @@ Ocho precisiones se incorporan en la versión 0.3.1 para aprobación (D-91 a D-9
 
 ## Integraciones transversales de ACR
 
+### Aprobación del modelo lógico · 22/12/2026
+
+El administrador de base de datos aprobó el modelo ACR Versión 3 y aceptó conservar el identificador de unidad operativa junto con su nombre histórico (B-91). Quedan para desarrollo u homologación el identificador de área (B-32), el corte y los feriados (B-93), los retiros (B-94), los rechazos sin expediente y resultados reales de retorno (B-95), y la evaluación del tipo codificado de evento (B-96). La guía enviada no es el diccionario: el capítulo 6 actualizado distingue las columnas persistidas de las descripciones conceptuales y del registro técnico pendiente.
+
 ### Observaciones del administrador de base de datos · 21/12/2026
 
 | Punto | Tratamiento en el modelo revisado |
@@ -108,7 +112,7 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | PM-04 | Bandeja partida en casos propios (buscar, filtrar, limpiar, paginar, exportar) | 22 casos | 25 casos | Abierto |
 | PM-05 | Capítulo 9 con capturas por perfil, patrones responsive y archivos de referencia | Inventario | Completo | Abierto |
 
-**Diagramas (D-72 y D-73):** los capítulos 4 y 5 enlazan 6 y 22 figuras BPMN, respectivamente; el capítulo 6.1 enlaza 9 figuras de Draw.io con las 35 tablas del diccionario. Falta revisar su presentación en el Word de entrega y certificar el modelo con el administrador de base de datos.
+**Diagramas (D-72 y D-73):** los capítulos 4 y 5 enlazan 6 y 22 figuras BPMN, respectivamente; el capítulo 6.1 enlaza 9 figuras de Draw.io con las 35 tablas del diccionario. El modelo lógico Versión 3 fue aprobado el 22/12/2026.
 
 ## Prioridad baja · Cierre formal
 
@@ -117,4 +121,4 @@ Detalle con citas en `revisiones/revision-directriz-v0.1.md`; la numeración es 
 | PB-01 | Contrastar las fuentes que faltan: transcripciones de reuniones, presentación de alcance, documento funcional y DBML de Calidad | Abierto |
 | PB-02 | Nueva revisión con la directriz sobre la V0.2 y verificación de consistencia | Hecha el 04/12/2026: 28 puntos en `revisiones/revision-directriz-v0.2.md`; falta cerrarlos y repetirla |
 | PB-03 | Formato final: estilos NOVA en el Word, PDF, estados con nombre visible en los diagramas | Abierto |
-| PB-04 | Ronda de aprobaciones (Owner, Líder Técnica, Arquitecto, Jefe de Aplicaciones) y certificación del modelo por el administrador de base de datos | Abierto |
+| PB-04 | Ronda de aprobaciones (Owner, Líder Técnica, Arquitecto, Jefe de Aplicaciones) y aprobación del modelo por el administrador de base de datos | Modelo lógico Versión 3 aprobado el 22/12/2026; no consta el cierre de la ronda restante |
