@@ -80,7 +80,7 @@ def main():
                 linea = texto.count("\n", 0, coincidencia.start()) + 1
                 problemas.append(f"Marca de trabajo '{coincidencia.group(0)}' en {os.path.basename(ruta)}:{linea}")
 
-    casos_de_uso = set(re.findall(r"#### (CU-[A-Z]+-\d+)", leer(casos)))
+    casos_de_uso = set(re.findall(r"#### (CU(?:-[A-Z]+)+-\d+)", leer(casos)))
     print(f"Reglas definidas: {len(definidas)} · Escenarios: {len(escenarios)} · Casos de uso: {len(casos_de_uso)}")
     if problemas:
         print("\n".join(problemas))
