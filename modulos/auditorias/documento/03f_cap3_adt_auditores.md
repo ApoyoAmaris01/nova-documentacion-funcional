@@ -15,14 +15,14 @@
 | Atributo | Tipo | Obligatorio | Origen del dato | Fuente |
 |---|---|---|---|---|
 | Trabajador | Referencia a Trabajador | Sí; único | Usuario que registra | DECISIÓN D-30; DECISIÓN D-64 |
-| Nombres, cargo y sede | Datos del trabajador, solo de consulta; la sede es informativa | No se registran en la ficha | Tablas generales | DECISIÓN D-64; BITÁCORA F16-3.5.7 |
+| Nombres, cargo y Unidad Operativa | Datos del trabajador, solo de consulta; la Unidad Operativa es informativa | No se registran en la ficha | Tablas generales | DECISIÓN D-64; BITÁCORA F16-3.5.7 |
 | Identidad de usuario | Referencia a Usuario de NOVA Seguridad | Necesaria para operar en el sistema | NOVA Seguridad | MODELO UNIFICADO |
 | Estado | Activo o Inactivo | Sí | Usuario | BITÁCORA F16-3.5.13 |
 | Motivo de inactivación | Texto largo | Sí al inactivar | Usuario | BITÁCORA F05-3.5.12; CU-AU-07-01 |
 
 Son cuatro cosas distintas: el trabajador (Tablas generales), su usuario (NOVA Seguridad), su ficha profesional y sus habilitaciones. Registrar una ficha no crea un perfil ni otorga permisos de acceso a NOVA; toda operación en el sistema valida la identidad y los permisos efectivos del usuario. [DEF. ANALISTA 22/12/2026]
 
-La ficha es única y compartida por las normas en las que el auditor está habilitado. La Unidad Operativa o sede donde trabaja es informativa: no restringe su participación en auditorías de otras Unidades Operativas. [SESIÓN BASC 10/07/2026, 2:00:36 a 2:01:30] [BITÁCORA F16-3.5.7]
+La ficha es única y compartida por las normas en las que el auditor está habilitado. La Unidad Operativa donde trabaja es informativa: no restringe su participación en auditorías de otras Unidades Operativas. [SESIÓN BASC 10/07/2026, 2:00:36 a 2:01:30] [BITÁCORA F16-3.5.7]
 
 **Identificadores:** clave primaria interna; el trabajador es único.
 
@@ -124,13 +124,13 @@ El estado de la solicitud (Pendiente o Finalizada), el resultado de la evaluaci�
 | N.º | Estado origen | Estado destino | Evento | Regla |
 |---|---|---|---|---|
 | 1 | Sin solicitud | Pendiente | Evaluación de auditor solicitada | RN-AU-ADT-07 |
-| 2 | Pendiente | Pendiente | Guardado sin finalizar, reenvío o recordatorio | RN-AU-ADT-09, RN-AU-ADT-12 |
+| 2 | Pendiente | Pendiente | Reenvío, recordatorio o guardado sin finalizar (propuesta, Anexo B, B-72) | RN-AU-ADT-09, RN-AU-ADT-12 |
 | 3 | Pendiente | Finalizada | Finalización de la evaluación | RN-AU-ADT-09, RN-AU-ADT-10 |
 
 ```mermaid
 stateDiagram-v2
     [*] --> Pendiente: Solicitud desde PLA
-    Pendiente --> Pendiente: Guardado o recordatorio
+    Pendiente --> Pendiente: Recordatorio o guardado (propuesto)
     Pendiente --> Finalizada: Finalizar evaluación
     Finalizada --> [*]
 ```
@@ -155,7 +155,7 @@ stateDiagram-v2
 
 **Invariantes:** una solicitud tiene como máximo una evaluación; finalizada, no se modifica. (RN-AU-ADT-09, RN-AU-ADT-11)
 
-**Ciclo de vida:** en elaboración mientras la solicitud esté Pendiente y concluida al finalizar. **Operaciones clave:** responder, guardar, finalizar, consultar, descargar e imprimir.
+**Ciclo de vida:** en elaboración mientras la solicitud esté Pendiente y concluida al finalizar. **Operaciones clave:** responder, guardar sin finalizar (propuesta, Anexo B, B-72), finalizar, consultar, descargar e imprimir.
 
 #### Cuestionario
 
@@ -193,7 +193,7 @@ stateDiagram-v2
 | Puntaje | Número | Sí al finalizar | Evaluador | MODELO UNIFICADO |
 | Comentario | Texto | No | Evaluador | MODELO UNIFICADO |
 
-**Identificadores:** clave primaria interna; una respuesta por evaluación y criterio. **Relaciones:** N:1 con Evaluación de auditor y con Criterio. **Invariantes:** el puntaje está dentro de los límites del criterio. (RN-AU-ADT-08, RN-AU-ADT-09) **Ciclo de vida:** editable mientras la solicitud está Pendiente; de solo consulta al finalizar. **Operaciones clave:** registrar, guardar y consultar.
+**Identificadores:** clave primaria interna; una respuesta por evaluación y criterio. **Relaciones:** N:1 con Evaluación de auditor y con Criterio. **Invariantes:** el puntaje está dentro de los límites del criterio. (RN-AU-ADT-08, RN-AU-ADT-09) **Ciclo de vida:** editable mientras la solicitud está Pendiente; de solo consulta al finalizar. **Operaciones clave:** registrar, guardar sin finalizar (propuesta, Anexo B, B-72) y consultar.
 
 ### 3.6.3 Objetos de valor
 
@@ -214,15 +214,15 @@ stateDiagram-v2
 | RN-AU-ADT-06 | Formaciones y experiencias se dan de baja de forma lógica y conservan el historial. | Política | [DECISIÓN D-25] [MODELO UNIFICADO] | Firme |
 | RN-AU-ADT-07 | La solicitud de evaluación se crea al recibirla de PLA, por participación y evaluador, solo sobre un Auditor Líder o un Auditor que participó efectivamente, aunque haya sido reasignado antes del envío. El primer envío del informe la exige y en los reenvíos es opcional (RN-AU-PLA-14 y RN-AU-PLA-15). Un reenvío al mismo evaluador sobre la misma participación no crea otra. Elegir otro evaluador no está resuelto: adicionar una evaluación o sustituir la pendiente. | Política | [BITÁCORA F12-3.3.11] [BITÁCORA F10-3.5.33] [MODELO UNIFICADO] [DEF. ANALISTA 22/12/2026] | Firme; reasignados: Supuesto B-24; otro evaluador: Supuesto B-52 |
 | RN-AU-ADT-08 | La solicitud queda asociada a la versión del cuestionario vigente al crearse y la evaluación la conserva. El puntaje total es la suma de las respuestas. | Cálculo | [BITÁCORA CU-AU-07-02] [MODELO UNIFICADO] [DEF. ANALISTA 22/12/2026] | Puntaje: Firme; momento de la versión, contenido y escala: Supuesto B-48 |
-| RN-AU-ADT-09 | Solo el Evaluador de Auditor designado en la solicitud responde y finaliza. Se puede guardar sin finalizar, lo que no publica ningún evento. «Finalizar» exige todos los criterios respondidos y concluye la solicitud. El servidor valida la designación. | Validación | [BITÁCORA CU-AU-07-02] [BITÁCORA F10-3.5.33] [DECISIÓN D-84] | Firme |
+| RN-AU-ADT-09 | Solo el Evaluador de Auditor designado en la solicitud responde y finaliza. «Finalizar» exige todos los criterios respondidos y concluye la solicitud. El servidor valida la designación. Como propuesta, se puede guardar sin finalizar, lo que no publica ningún evento. | Validación | [BITÁCORA CU-AU-07-02] [BITÁCORA F10-3.5.33] [DECISIÓN D-84] | Firme; guardado sin finalizar: Supuesto B-72 |
 | RN-AU-ADT-10 | Si el resultado es Desaprobado, el comentario es obligatorio para finalizar. | Validación | [BITÁCORA F16-3.4.16] [BITÁCORA F10-3.5.35] [BITÁCORA CU-AU-07-02] | Firme |
 | RN-AU-ADT-11 | Una evaluación finalizada queda de solo consulta. El documento generado conserva el año de la evaluación y el nombre del archivo al descargarse. | Política | [BITÁCORA F16-3.4.15] [BITÁCORA F05-3.4.17] [DEF. ANALISTA 22/12/2026] | Documento: Firme; inmutabilidad: Supuesto B-51 |
 | RN-AU-ADT-12 | Mientras la solicitud esté Pendiente se recuerda al evaluador, cada mes, con el código y la fecha de la auditoría. El Coordinador puede además enviar un recordatorio manual. No se recuerdan evaluaciones finalizadas. | Política | [BITÁCORA F16-3.4.3 a 3.4.6] [SESIÓN BASC 10/07/2026, 1:49:12 a 1:57:15] | Recordatorio y cese: Firme; periodicidad mensual y recordatorio manual del Propietario: Supuesto B-05 |
-| RN-AU-ADT-13 | Al finalizar, el Coordinador de la norma recibe el resultado, en verde si aprobó y en rojo si desaprobó, con evaluador, evaluado, planta, auditoría, fecha de auditoría y fecha de evaluación. Una desaprobación queda en el historial, disponible para el Coordinador y el Propietario, y no inactiva al auditor ni retira habilitaciones. | Política | [BITÁCORA F12-3.3.14] [DEF. ANALISTA 22/12/2026] | Aviso: Firme; efecto de la desaprobación: Supuesto B-51 |
+| RN-AU-ADT-13 | Al finalizar, el Coordinador de la norma recibe el resultado, en verde si aprobó y en rojo si desaprobó, con evaluador, evaluado, Unidad Operativa (la «planta» de la bitácora), auditoría, fecha de auditoría y fecha de evaluación. Una desaprobación queda en el historial, disponible para el Coordinador y el Propietario, y no inactiva al auditor ni retira habilitaciones. | Política | [BITÁCORA F12-3.3.14] [DEF. ANALISTA 22/12/2026] | Aviso: Firme; efecto de la desaprobación: Supuesto B-51 |
 | RN-AU-ADT-14 | El Evaluador de Auditor accede desde el módulo a las solicitudes que tiene designadas y solo a ellas, sin requerir otro perfil. El Coordinador y el Propietario consultan y gestionan las evaluaciones de sus normas y solo responden si fueron designados. | Validación | [SESIÓN BASC 10/07/2026, 1:55:18 a 1:59:47] [BITÁCORA CU-AU-07-02] [DECISIÓN D-54] [DECISIÓN D-84] | Firme; implementación en la matriz de Seguridad: Supuesto B-47 |
 | RN-AU-ADT-15 | Se distinguen, sin contadores manuales: auditores activos por norma; auditorías en que cada auditor participó efectivamente y su historial de auditorías finalizadas, obtenidos de PLA; evaluaciones pendientes y finalizadas; y resultados de desempeño. El número de auditorías no equivale al de evaluaciones. | Cálculo | [BITÁCORA F16-3.5.3] [BITÁCORA F05-3.5.2] [DEF. ANALISTA 22/12/2026] | Firme |
 | RN-AU-ADT-16 | El Evaluador de Auditor no puede ser la persona evaluada. | Validación | [DEF. ANALISTA 22/12/2026] | Propuesta: Supuesto B-51 |
-| RN-AU-ADT-17 | El Coordinador y el Propietario de Norma gestionan la ficha, compartida entre normas, y las habilitaciones de sus normas autorizadas; no modifican las de otras normas. | Validación | [BITÁCORA CU-AU-07-01] [DEF. ANALISTA 22/12/2026] | Provisional: Supuesto B-47 |
+| RN-AU-ADT-17 | El Coordinador y el Propietario de Norma gestionan la ficha, compartida entre normas, y las habilitaciones de sus normas autorizadas; no modifican las de otras normas. La inactivación y la reactivación de la ficha son globales: solo proceden cuando sus habilitaciones son de una sola norma autorizada al usuario; en una ficha habilitada en varias normas permanecen restringidas. | Validación | [BITÁCORA CU-AU-07-01] [DEF. ANALISTA 22/12/2026] | Provisional: Supuesto B-47 |
 
 ### 3.6.5 Eventos de dominio
 

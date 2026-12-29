@@ -81,7 +81,7 @@ El módulo se divide en seis contextos delimitados propios y se relaciona con si
 - **Responsabilidad:** mantener la ficha de cada auditor y evaluar su desempeño.
 - **Entidades principales:** Auditor, Habilitación, Formación, Experiencia, Solicitud de evaluación, Evaluación de auditor, Cuestionario, Criterio, Respuesta.
 - **Objetos de valor:** Calificación por criterio.
-- **Eventos de dominio que publica:** Auditor registrado, Auditor habilitado, Habilitación retirada, Auditor inactivado, Auditor reactivado, Solicitud de evaluación registrada, Evaluación de auditor finalizada. El guardado sin finalizar no publica evento. [BITÁCORA CU-AU-07-02]
+- **Eventos de dominio que publica:** Auditor registrado, Auditor habilitado, Habilitación retirada, Auditor inactivado, Auditor reactivado, Solicitud de evaluación registrada, Evaluación de auditor finalizada. El guardado sin finalizar, que es una propuesta (Anexo B, B-72), no publica evento.
 - **Eventos de dominio que consume:** Evaluación de auditor solicitada (PLA).
 - **Dentro del alcance:** fichas, habilitaciones por norma, formación, experiencia y evaluación de desempeño.
 - **Fuera del alcance:** la creación de usuarios y perfiles (EXT03).

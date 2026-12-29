@@ -1,0 +1,53 @@
+// SIGTASA Auditorías · Modelo alineado · Zona 02: tablas propias (ENTREGA PARCIAL) · PROPUESTA V5
+// Proyección literal del Unificado V5, que es la fuente de verdad (D-72). No aprobada por el DBA.
+// Las tablas referenciadas que no aparecen aquí están en la Zona 01 o en el Unificado.
+
+Table auditorias.config_perfiles_normas {
+  id bigint [increment, not null]
+  codigo_perfil varchar(50) [not null]
+  norma_id smallint [not null]
+  tipo_responsabilidad varchar(30) [not null]
+  estado_id smallint [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    id [pk, name: 'PK_config_perfiles_normas']
+    codigo_perfil [unique, name: 'UQ_config_perfiles_normas_codigo_perfil']
+    (norma_id, tipo_responsabilidad) [unique, name: 'UQ_config_perfiles_normas_norma_id_tipo_responsabilidad']
+    estado_id [name: 'IX_config_perfiles_normas_estado_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_perfiles_normas_actualizado_por_par']
+    `tipo_responsabilidad IN ('PROPIETARIO','COORDINADOR','RESPONSABLE_LOCAL')` [name: 'CK_config_perfiles_normas_01']
+  }
+  Note: 'D: perfil_norma de propuesta del 22/10. Traduce codigo estable de perfil efectivo de Seguridad a norma y tipo; no asigna perfiles a usuarios. BASICO sin alcance normativo. Falta de equivalencia no concede permisos. Codigo compatible con Seguridad V2 ms_perfil.codigo varchar(50); referencia por contrato/API, sin FK a ms_perfil.id ni tabla local de perfiles.'
+}
+
+Ref FK_config_perfiles_normas_cat_normas: auditorias.config_perfiles_normas.norma_id > auditorias.cat_normas.id
+Ref FK_config_perfiles_normas_cat_estados: auditorias.config_perfiles_normas.estado_id > cat_estados.id
+Ref FK_config_perfiles_normas_ms_usuarios_creado_por: auditorias.config_perfiles_normas.creado_por > ms_usuarios.id
+Ref FK_config_perfiles_normas_ms_usuarios_actualizado_por: auditorias.config_perfiles_normas.actualizado_por > ms_usuarios.id
+
+Table auditorias.config_areas_unidades_operativas {
+  id bigint [increment, not null, pk]
+  area_id bigint [not null, note: 'Referencia lógica a ms_areas.id (maestro compartido).']
+  unidad_operativa_id bigint [not null, note: 'Referencia lógica a ms_unidades_operativas.id (maestro compartido).']
+  es_activo boolean [not null]
+  creado_por bigint [not null]
+  creado_el datetime2(3) [not null, default: `SYSUTCDATETIME()`]
+  actualizado_por bigint
+  actualizado_el datetime2(3)
+
+  indexes {
+    (area_id, unidad_operativa_id) [unique, name: 'UQ_config_areas_unidades_operativas_area_up']
+    unidad_operativa_id [name: 'IX_config_areas_unidades_operativas_unidad_operativa_id']
+  }
+  checks {
+    `(actualizado_por IS NULL AND actualizado_el IS NULL) OR (actualizado_por IS NOT NULL AND actualizado_el IS NOT NULL)` [name: 'CK_config_areas_unidades_operativas_actualizado_por_par']
+  }
+  Note: 'Configuración. Se desactiva con es_activo y no se elimina. Auditorías administra qué áreas están habilitadas en cada Unidad Operativa (D-27).'
+}
+
